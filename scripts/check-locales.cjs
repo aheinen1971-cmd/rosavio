@@ -35,7 +35,8 @@ async function verifyLocale(locale, label, profile) {
 function transientWindowsProcessFailure(error, profile) {
  const log = path.join(profile, 'browser.log');
  return process.platform === 'win32' &&
-  String(error).includes('Browsing context has been discarded') &&
+  (String(error).includes('Browsing context has been discarded') ||
+   String(error).includes('Automation command timed out')) &&
   fs.existsSync(log) &&
   fs.readFileSync(log, 'utf8').includes('SpawnTarget (Error:-2147024809)');
 }
