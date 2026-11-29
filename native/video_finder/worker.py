@@ -3,6 +3,7 @@ import shutil
 import sys
 import tempfile
 import subprocess
+import gc
 from pathlib import Path
 from engine import ROOT, BIN_ROOT, choices
 import yt_dlp
@@ -90,6 +91,11 @@ def download_complete(req, info):
                 # Retain the diagnostic message, not downloader-owned resources.
                 failure = str(exc)
             if failure is not None:
+                # Downloader callbacks can form cycles holding fragment streams.
+                # Release the downloader and collect these cycles before Windows
+                # attempts to remove this failed attempt's directory.
+                download = None
+                gc.collect()
                 if index + 1 < len(selectors) and incomplete_transfer(failure):
                     emit('log', message='Interrupted transfer; retrying an equivalent resolution and frame rate')
                     continue

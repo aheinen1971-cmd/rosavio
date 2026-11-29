@@ -37,6 +37,8 @@ class WorkerTests(unittest.TestCase):
                     stream = output.open('wb')
                     streams.append(weakref.ref(stream))
                     stream.write(b'incomplete')
+                    self.stream = stream
+                    self.cycle = self
                     raise RuntimeError('28745 bytes read. Giving up after 3 retries')
                 owner.assertTrue(streams[0]() is None or streams[0]().closed)
                 output.write_bytes(b'complete')
