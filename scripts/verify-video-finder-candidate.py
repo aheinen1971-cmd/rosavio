@@ -12,13 +12,15 @@ for name in ['locale-check/report.json','workspace-check/report.json','extension
   if d['media']['version']!='2.2.0':raise SystemExit('Wrong media version')
   for section in ['nativeBridge','nativeGuard']:require(d[section]['passed'],section)
   require(d['nativeBridge']['foreignURLRejected'],'foreign URL rejection')
+  require(d['nativeBridge'].get('editableFilename'),'editable filename helper')
+  require(d.get('filenameUI',{}).get('passed'),'editable filename UI')
 release=root if platform=='windows' else root/'release'
 r=json.loads((release/'release.json').read_text(encoding='utf-8-sig'))
 local=json.loads((release/'local-update-test.json').read_text(encoding='utf-8-sig'))
 for key in ['passed','workspaceAfterUpdatePassed']:require(local.get(key),key)
 require(r.get('signatureVerified'),'MAR signature')
 if platform!='windows':require(r.get('tamperNegativeTestPassed'),'tamper rejection')
-expected='20261126145619' if platform=='windows' else '20261126162523'
+expected='20261129134650' if platform=='windows' else '20261129151942'
 if r['appVersion']!='161.0' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
 if pathlib.Path(r['file']).name!=r['file']:raise SystemExit('Unsafe MAR filename')
 mar=release/r['file']
