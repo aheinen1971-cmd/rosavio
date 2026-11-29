@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-11-29T22:42:03.146726+00:00",
+  "checkedAt": "2026-11-29T22:43:52.679928+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -97,9 +97,9 @@
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "gray",
-      "version": "—",
-      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
+      "state": "green",
+      "version": "20 Seiten",
+      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
