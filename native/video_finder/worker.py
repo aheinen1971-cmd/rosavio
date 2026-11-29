@@ -2,6 +2,7 @@ import json
 import shutil
 import sys
 import tempfile
+import subprocess
 from pathlib import Path
 from engine import ROOT, BIN_ROOT, choices
 import yt_dlp
@@ -50,6 +51,25 @@ def incomplete_transfer(message):
             or 'timed out' in text)
 
 
+def validate_media(file, info, selector):
+    probe = BIN_ROOT / ('ffprobe.exe' if sys.platform == 'win32' else 'ffprobe')
+    result = subprocess.run([str(probe), '-v', 'error', '-count_packets',
+        '-show_entries', 'stream=codec_type,width,height,nb_read_packets',
+        '-of', 'json', str(file)], capture_output=True, text=True, encoding='utf-8',
+        errors='replace', timeout=600,
+        creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == 'win32' else 0)
+    if result.returncode or result.stderr.strip():
+        raise RuntimeError('Incomplete media: damaged video or audio packets')
+    streams = json.loads(result.stdout).get('streams', [])
+    video = next((s for s in streams if s.get('codec_type') == 'video'), None)
+    audio = next((s for s in streams if s.get('codec_type') == 'audio'), None)
+    expected = next((f for f in info.get('formats', []) if str(f.get('format_id')) == selector.split('+')[0]), {})
+    if not video or not audio or any(int(s.get('nb_read_packets', 0)) <= 0 for s in (video, audio)):
+        raise RuntimeError('Incomplete media: image or audio missing')
+    if any(expected.get(k) and video.get(k) != expected[k] for k in ('width', 'height')):
+        raise RuntimeError('Incomplete media: unexpected resolution')
+
+
 def download_complete(req, info):
     selectors = [req['selector']] + equivalent_selectors(info, req['selector'])
     for index, selector in enumerate(selectors):
@@ -64,15 +84,27 @@ def download_complete(req, info):
                 if result or opts['logger'].failed:
                     raise RuntimeError('; '.join(opts['logger'].errors) or 'Video download did not finish completely')
             except Exception as exc:
-                failure = exc
+                # Keeping the exception also keeps its traceback frames and any
+                # open fragment streams alive. On Windows that locks the attempt
+                # directory and prevents cleanup before the equivalent retry.
+                # Retain the diagnostic message, not downloader-owned resources.
+                failure = str(exc)
             if failure is not None:
                 if index + 1 < len(selectors) and incomplete_transfer(failure):
                     emit('log', message='Interrupted transfer; retrying an equivalent resolution and frame rate')
                     continue
-                raise failure
+                raise RuntimeError(failure)
             files = [p for p in Path(folder).iterdir() if p.suffix.lower() in ('.mp4', '.mkv', '.webm')]
             if len(files) != 1 or not files[0].stat().st_size:
                 raise RuntimeError('No complete media output')
+            try:
+                validate_media(files[0], info, selector)
+            except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+                message = str(exc)
+                if index + 1 < len(selectors):
+                    emit('log', message='Media verification failed; trying an equivalent resolution and frame rate')
+                    continue
+                raise RuntimeError(message) from None
             shutil.move(str(files[0]), str(Path(req['folder']) / files[0].name))
             emit('complete')
             return

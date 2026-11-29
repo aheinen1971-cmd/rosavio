@@ -17,6 +17,41 @@ with patch.dict(sys.modules, {'yt_dlp': types.SimpleNamespace(YoutubeDL=None)}):
 
 
 class WorkerTests(unittest.TestCase):
+    def setUp(self):
+        self.media_patch = patch.object(worker, "validate_media")
+        self.media_mock = self.media_patch.start()
+        self.addCleanup(self.media_patch.stop)
+
+    def test_interrupted_stream_released_before_fallback_cleanup(self):
+        import weakref
+        calls, streams, events = [], [], []
+        owner = self
+        class Downloader:
+            def __init__(self, opts): self.opts = opts
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def download(self, urls):
+                calls.append(self.opts['format'])
+                output = Path(self.opts['outtmpl']).parent / 'fixture.mkv'
+                if len(calls) == 1:
+                    stream = output.open('wb')
+                    streams.append(weakref.ref(stream))
+                    stream.write(b'incomplete')
+                    raise RuntimeError('28745 bytes read. Giving up after 3 retries')
+                owner.assertTrue(streams[0]() is None or streams[0]().closed)
+                output.write_bytes(b'complete')
+                return 0
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(Path, 'is_file', return_value=True), \
+             patch.object(worker.yt_dlp, 'YoutubeDL', Downloader), \
+             patch.object(worker, 'equivalent_selectors', return_value=['299+bestaudio']), \
+             patch.object(worker, 'emit', side_effect=lambda kind, **data: events.append(kind)):
+            worker.download_complete(dict(folder=directory, selector='312+bestaudio', url='neutral'), {})
+            self.assertEqual(calls, ['312+bestaudio', '299+bestaudio'])
+            self.assertEqual((Path(directory) / 'fixture.mkv').read_bytes(), b'complete')
+            self.assertEqual(events.count('complete'), 1)
+            self.assertEqual(len(list(Path(directory).iterdir())), 1)
+
     def test_bounded_retries_restart_and_require_every_fragment(self):
         with patch.object(Path, 'is_file', return_value=True):
             options = worker.options('unused')
@@ -58,6 +93,10 @@ class WorkerTests(unittest.TestCase):
     def test_interrupted_transfer_is_failure(self): self.run_download(exception=True)
     def test_complete_transfer_succeeds(self): self.run_download()
 
+    def test_corrupt_output_cannot_complete(self):
+        self.media_mock.side_effect = RuntimeError('Incomplete media: damaged packets')
+        with self.assertRaises(RuntimeError): self.run_download()
+
     def test_equivalent_format_never_downgrades_or_changes_fps_or_hdr(self):
         base = dict(width=1920,height=1080,fps=60,dynamic_range='SDR',vcodec='avc1.64002a',acodec='none',protocol='m3u8_native')
         formats = [dict(base,format_id='312'),dict(base,format_id='299',protocol='https'),
@@ -97,5 +136,22 @@ class WorkerTests(unittest.TestCase):
                     self.assertNotIn('complete',events)
                     self.assertEqual(list(Path(directory).iterdir()),[])
                 self.assertEqual(len(calls),1 if errors[0]=='Sign in required' else 2)
+
+class MediaValidationTests(unittest.TestCase):
+    def test_complete_packets_and_resolution_required(self):
+        good = [dict(codec_type='video', width=1920, height=1080, nb_read_packets='100'),
+                dict(codec_type='audio', nb_read_packets='200')]
+        info = {'formats': [dict(format_id='312', width=1920, height=1080)]}
+        cases = [(0, '', good, True), (0, 'Invalid NAL unit size', good, False),
+                 (1, '', good, False), (0, '', good[:1], False),
+                 (0, '', [dict(good[0], width=1280), good[1]], False),
+                 (0, '', [good[0], dict(good[1], nb_read_packets='0')], False)]
+        for code, error, streams, passed in cases:
+            with self.subTest(code=code, error=error, streams=streams), patch.object(worker.subprocess, 'run',
+                    return_value=types.SimpleNamespace(returncode=code, stderr=error, stdout=json.dumps({'streams': streams}))) as run:
+                if passed: worker.validate_media(Path('test.mkv'), info, '312+bestaudio')
+                else:
+                    with self.assertRaises(RuntimeError): worker.validate_media(Path('test.mkv'), info, '312+bestaudio')
+                self.assertIn('-count_packets', run.call_args.args[0])
 
 if __name__ == '__main__': unittest.main()
