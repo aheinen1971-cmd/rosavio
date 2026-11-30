@@ -45,11 +45,12 @@ const report={passed:false,build,checks:[],originalPackage:true};
    await observed(kind+' '+key,result.filename,folder);
   }
  }
- await js(`const bg=await browser.runtime.getBackgroundPage();window.nativeController=bg.getYouTubeController((await browser.windows.getCurrent()).id);window.nativeState={};nativeController.subscribe(x=>nativeState=x);nativeController.inspect('https://www.youtube.com/watch?v=aqz-KE-bpKQ');return true;`);
- const detected=await until(`if(nativeState.phase==='error')throw Error(nativeState.code);return nativeState.phase==='detected'&&!nativeState.busy?nativeState:null;`,180);
+ await js(`const bg=await browser.runtime.getBackgroundPage();bg.getYouTubeController((await browser.windows.getCurrent()).id).inspect('https://www.youtube.com/watch?v=aqz-KE-bpKQ');return true;`);
+ const currentState=`const bg=await browser.runtime.getBackgroundPage();const c=bg.getYouTubeController((await browser.windows.getCurrent()).id);let nativeState;c.subscribe(x=>nativeState=x)();`;
+ const detected=await until(currentState+`if(nativeState.phase==='error')throw Error(nativeState.code);return nativeState.phase==='detected'&&!nativeState.busy?nativeState:null;`,180);
  const quality=detected.choices.find(x=>x.selector==='18');if(!quality)throw Error('Neutral combined test quality missing');
- await js(`nativeController.setFilenameTitle('Rosavio desktop native');nativeController.download('18');return true;`);
- const saved=await until(`if(nativeState.phase==='error')throw Error(nativeState.code);return nativeState.phase==='saved'&&!nativeState.busy?nativeState:null;`,300);
+ await js(`const bg=await browser.runtime.getBackgroundPage();const c=bg.getYouTubeController((await browser.windows.getCurrent()).id);c.setFilenameTitle('Rosavio desktop native');c.download('18');return true;`);
+ const saved=await until(currentState+`if(nativeState.phase==='error')throw Error(nativeState.code);return nativeState.phase==='saved'&&!nativeState.busy?nativeState:null;`,300);
  for(const [id,folder] of [['youtube-open',false],['youtube-folder',true]]){await click('#'+id);await observed('native '+id,saved.path,folder);}
  report.passed=true;report.completedAt=new Date().toISOString();
 }catch(e){report.error=String(e);console.error(e);process.exitCode=1;if(s)try{report.ui=await s.script(`return document.body.innerText;`);}catch{}}finally{if(s)await s.close();server?.close();fs.writeFileSync(path.join(root,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));}})();

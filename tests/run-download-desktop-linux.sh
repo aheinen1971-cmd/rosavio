@@ -33,7 +33,18 @@ p.write_text(json.dumps(d))
 PY
 linux_result=0
 node tests/check-download-open-desktop.cjs "$native/rosavio" desktop-evidence/linux 20261130145709 || linux_result=$?
-flatpak install --user --noninteractive --bundle --gpg-file=flatpak-results/test-repository-public-key.gpg flatpak-results/Rosavio-Linux-x64-Test.flatpak
+# Import the retained bundle, then use the same signed repository installation
+# path as the original successful qualification. No rebuild or new signing key.
+flatpak build-import-bundle "$PWD/desktop-evidence/retained-repo" flatpak-results/Rosavio-Linux-x64-Test.flatpak
+flatpak remote-add --user --gpg-import=flatpak-results/test-repository-public-key.gpg rosavio-desktop-retained "file://$PWD/desktop-evidence/retained-repo"
+flatpak install --user --noninteractive rosavio-desktop-retained io.github.aheinen1971_cmd.Rosavio
+python3 - <<'PY'
+import json,subprocess,pathlib
+expected=json.loads(pathlib.Path('flatpak-results/report.json').read_text())
+actual=subprocess.check_output(['flatpak','info','--user','--show-commit','io.github.aheinen1971_cmd.Rosavio'],text=True).strip()
+assert actual==expected['newCommit'], 'Installed Flatpak differs from qualified candidate'
+pathlib.Path('desktop-evidence/installation-report.json').write_text(json.dumps({'passed':True,'installedCommit':actual,'expectedCommit':expected['newCommit'],'signedRepositoryInstall':True}))
+PY
 printf '#!/bin/sh\nexec flatpak run --user --filesystem="%s" io.github.aheinen1971_cmd.Rosavio "$@"\n' "$PWD/desktop-evidence/flatpak" > desktop-evidence/flatpak-launcher
 chmod u+x desktop-evidence/flatpak-launcher
 flatpak_result=0
