@@ -44,7 +44,8 @@ qa_keys=$(mktemp -d "$RUNNER_TEMP/rosavio-desktop-keys.XXXXXX")
 chmod 700 "$qa_keys"
 gpg --homedir "$qa_keys" --batch --quiet --import flatpak-results/test-repository-public-key.gpg
 expected_commit=$(python3 -c "import json; print(json.load(open('flatpak-results/report.json'))['newCommit'])")
-LC_ALL=C ostree --repo="$PWD/desktop-evidence/retained-repo" show --gpg-homedir="$qa_keys" "$expected_commit" | tee desktop-evidence/original-commit-signature.log
+ostree --repo="$PWD/desktop-evidence/retained-repo" remote add --gpg-import=flatpak-results/test-repository-public-key.gpg original-candidate "file://$PWD/desktop-evidence/retained-repo"
+LC_ALL=C ostree --repo="$PWD/desktop-evidence/retained-repo" show --gpg-verify-remote=original-candidate "$expected_commit" | tee desktop-evidence/original-commit-signature.log
 grep -F 'Good signature from' desktop-evidence/original-commit-signature.log
 gpg --homedir "$qa_keys" --batch --quiet --pinentry-mode loopback --passphrase '' --quick-generate-key 'Rosavio disposable desktop summary <qa@local.invalid>' ed25519 sign 1d
 summary_key=$(gpg --homedir "$qa_keys" --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr" {print $10; exit}')
