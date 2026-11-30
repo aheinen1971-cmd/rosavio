@@ -8,7 +8,7 @@ const report={passed:false,build,checks:[],originalPackage:true};
 (async()=>{let s,server;try{
  s=await start(path.resolve(binary),path.join(root,'profile'),2983);
  async function js(code){const r=await s.script(code);if(r?.error)throw Error(r.error);return r;}
- async function click(selector){const e=await s.command('WebDriver:FindElement',{using:'css selector',value:selector});await s.command('WebDriver:ElementClick',{id:e['element-6066-11e4-a52e-4f735466cecf']});}
+ async function click(selector){const result=await s.command('WebDriver:FindElement',{using:'css selector',value:selector});const e=result.value||result;await s.command('WebDriver:ElementClick',{id:e['element-6066-11e4-a52e-4f735466cecf']});}
  async function until(code,seconds=45){for(let i=0;i<seconds*2;i++){const r=await js(code);if(r)return r;await pause(500);}throw Error('Timeout: '+code);}
  const identity=await js(`return {buildID:Services.appinfo.appBuildID,flatpak:Services.env.get('FLATPAK_ID')};`);
  if(identity.buildID!==build)throw Error('Wrong candidate');report.identity=identity;
