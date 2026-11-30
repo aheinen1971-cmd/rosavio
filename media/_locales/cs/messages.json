@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Název souboru (bez přípony)"
+  },
+  "openVideo": {
+    "message": "Otevřít video"
+  },
+  "openFolder": {
+    "message": "Otevřít složku"
+  },
+  "openFailed": {
+    "message": "Soubor se nepodařilo otevřít. Zkontrolujte, zda stále existuje a zda je nainstalována vhodná aplikace."
   }
 }

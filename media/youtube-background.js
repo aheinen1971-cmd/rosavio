@@ -34,13 +34,14 @@ function getYouTubeController(windowId) {
       if (port !== current || closed || !message || typeof message.type !== 'string') return;
       switch (message.type) {
         case 'ready': return;
+        case 'openResult': state = {...state, openFailed:!message.ok}; break;
         case 'info':
           if (!Array.isArray(message.choices) || !message.choices.length) { fail('youtubeFailed'); return; }
           state = {...state, title:String(message.title), choices:message.choices, phase:'detected'}; break;
         case 'progress':
           state = {...state, phase:message.phase === 'finished' ? 'processing' : 'downloading',
             percent:Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
-        case 'saved': state = {...state, phase:'saved', path:String(message.path), percent:100}; break;
+        case 'saved': state = {...state, phase:'saved', path:String(message.path), percent:100,openFailed:false}; break;
         case 'cancelled': state = {...state, phase:message.cleaned ? 'cancelled' : 'cleanup',percent:null}; break;
         case 'error': state = {...state, phase:'error',code:message.code || 'youtubeFailed'}; break;
         case 'failed': if (state.phase !== 'error') state = {...state,phase:'error',code:'youtubeFailed'}; break;
@@ -85,6 +86,12 @@ function getYouTubeController(windowId) {
       if (!state.busy || !port) return;
       // Keep the terminal saved status if cancellation arrives after commit.
       try { port.postMessage({action:'cancel'}); } catch { fail('youtubeDisconnected'); }
+    },
+    openSaved(folder=false) {
+      if (state.busy || state.phase !== 'saved' || !port) return false;
+      try { port.postMessage({action:folder ? 'openFolder' : 'openVideo'}); }
+      catch { state = {...state,openFailed:true}; notify(); return false; }
+      return true;
     },
     close() { closed=true; listeners.clear(); port?.disconnect(); port=null; youtubeControllers.delete(windowId); }
   };

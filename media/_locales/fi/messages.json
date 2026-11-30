@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Tiedostonimi (ilman tiedostopäätettä)"
+  },
+  "openVideo": {
+    "message": "Avaa video"
+  },
+  "openFolder": {
+    "message": "Avaa kansio"
+  },
+  "openFailed": {
+    "message": "Tiedostoa ei voitu avata. Tarkista, että se on yhä olemassa ja sopiva sovellus on asennettu."
   }
 }

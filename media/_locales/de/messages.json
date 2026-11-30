@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Dateiname (ohne Dateiendung)"
+  },
+  "openVideo": {
+    "message": "Video öffnen"
+  },
+  "openFolder": {
+    "message": "Ordner öffnen"
+  },
+  "openFailed": {
+    "message": "Die Datei konnte nicht geöffnet werden. Prüfe, ob sie noch vorhanden ist und ein passendes Programm installiert ist."
   }
 }

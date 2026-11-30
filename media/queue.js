@@ -1,6 +1,24 @@
 const jobs = new Map();
 let tail = Promise.resolve();
 
+async function savedActions(container, id) {
+  let file;
+  try { [file] = await browser.downloads.search({id}); }
+  catch { const error=document.createElement('p');error.textContent=mediaText('openFailed');container.append(error);return; }
+  if (!file || file.state !== 'complete') return;
+  const result = document.createElement('div');
+  const name = document.createElement('p');
+  name.dir = 'auto'; name.textContent = file.filename || '';
+  const error = document.createElement('p'); error.setAttribute('role','status');
+  result.append(name);
+  for (const [key, action] of [['openVideo',()=>browser.downloads.open(id)],['openFolder',()=>browser.downloads.show(id)]]) {
+    const button = document.createElement('button');button.textContent = mediaText(key);
+    button.onclick = () => { error.textContent='';try { Promise.resolve(action()).catch(()=>{error.textContent=mediaText('openFailed');}); } catch { error.textContent=mediaText('openFailed'); } };
+    result.append(button);
+  }
+  result.append(error);container.append(result);
+}
+
 function enqueue(signal, download) {
   const task = tail.then(() => {
     if (!signal.aborted) return download();
@@ -154,6 +172,7 @@ function setupDownload(row, mediaURL, videoTitle) {
         try {
           const id = await browser.downloads.download({url,filename,saveAs:false,conflictAction:'uniquify'});
           await waitForFile(id);
+          await savedActions(files, id);
           submitted++;
           URL.revokeObjectURL(url);
         } catch {
@@ -191,6 +210,7 @@ async function trackDirect(id, title) {
     if (!file || file.state !== 'in_progress') {
       progress.hidden = true;
       status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaText('interrupted');
+      if (file?.state === 'complete') await savedActions(row, id);
       return;
     }
     if (file.totalBytes > 0) {

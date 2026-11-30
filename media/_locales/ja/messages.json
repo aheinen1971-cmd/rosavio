@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "ファイル名（拡張子なし）"
+  },
+  "openVideo": {
+    "message": "動画を開く"
+  },
+  "openFolder": {
+    "message": "フォルダーを開く"
+  },
+  "openFailed": {
+    "message": "ファイルを開けませんでした。ファイルが存在し、対応するアプリがインストールされているか確認してください。"
   }
 }

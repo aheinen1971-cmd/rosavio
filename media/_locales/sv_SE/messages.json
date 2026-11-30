@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Filnamn (utan filändelse)"
+  },
+  "openVideo": {
+    "message": "Öppna video"
+  },
+  "openFolder": {
+    "message": "Öppna mapp"
+  },
+  "openFailed": {
+    "message": "Filen kunde inte öppnas. Kontrollera att den finns kvar och att en lämplig app är installerad."
   }
 }

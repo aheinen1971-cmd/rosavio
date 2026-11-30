@@ -18,6 +18,8 @@
   const errors = new Set(['youtubeLogin','youtubeQualityChanged','youtubeUnavailable','youtubeNetwork',
     'youtubeFailed','youtubeRequestRejected','youtubeHelperUnavailable','youtubeDisconnected']);
   function render() {
+    document.querySelector('#youtube-result').hidden = state.phase !== 'saved' || state.busy;
+    document.querySelector('#youtube-open-error').textContent = state.openFailed ? mediaText('openFailed') : '';
     section.hidden = !currentURL && state.phase === 'idle';
     detect.disabled = state.busy || !currentURL;
     save.disabled = state.busy || !state.choices.length;
@@ -61,6 +63,8 @@
   name.oninput = () => controller.setFilenameTitle(name.value);
   save.onclick = () => controller.download(select.value);
   cancel.onclick = () => controller.cancel();
+  document.querySelector('#youtube-open').onclick = () => controller.openSaved();
+  document.querySelector('#youtube-folder').onclick = () => controller.openSaved(true);
   const unsubscribe = controller.subscribe(value => { state=value; render(); });
   const activated = info => { if(info.windowId===currentWindow.id) tabChanged(); };
   const updated = (id, change, tab) => { if(tab.active && tab.windowId===currentWindow.id && (change.url || change.status==='complete')) tabChanged(); };

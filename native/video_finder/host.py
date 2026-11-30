@@ -95,6 +95,16 @@ def serve(input_stream, output_stream, operation=None):
             if message is None:
                 break
             action = message.get('action')
+            if action in ('openVideo', 'openFolder'):
+                try:
+                    if set(message) != {'action'}:
+                        raise ValueError('Unexpected fields')
+                    operation.open_saved(folder=action == 'openFolder')
+                except Exception:
+                    send({'type':'openResult','ok':False})
+                else:
+                    send({'type':'openResult','ok':True})
+                continue
             if action not in ('inspect','download','cancel') or set(message)-{'action','url','selector','filenameTitle'}:
                 send({'type':'error','code':'youtubeRequestRejected'})
                 continue

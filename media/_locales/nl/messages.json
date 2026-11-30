@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Bestandsnaam (zonder extensie)"
+  },
+  "openVideo": {
+    "message": "Video openen"
+  },
+  "openFolder": {
+    "message": "Map openen"
+  },
+  "openFailed": {
+    "message": "Het bestand kon niet worden geopend. Controleer of het nog bestaat en een geschikte app is geïnstalleerd."
   }
 }

@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Nome del file (senza estensione)"
+  },
+  "openVideo": {
+    "message": "Apri video"
+  },
+  "openFolder": {
+    "message": "Apri cartella"
+  },
+  "openFailed": {
+    "message": "Impossibile aprire il file. Verifica che esista ancora e che sia installata un’app adatta."
   }
 }

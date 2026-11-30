@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Dosya adı (uzantısız)"
+  },
+  "openVideo": {
+    "message": "Videoyu aç"
+  },
+  "openFolder": {
+    "message": "Klasörü aç"
+  },
+  "openFailed": {
+    "message": "Dosya açılamadı. Dosyanın hâlâ mevcut olduğunu ve uygun bir uygulamanın yüklü olduğunu kontrol edin."
   }
 }

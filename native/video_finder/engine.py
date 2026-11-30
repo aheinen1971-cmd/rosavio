@@ -176,6 +176,22 @@ class Operation:
         self.busy = False
         self.settled = False
         self.output = Path(output) if output else downloads_folder()
+        self.saved_file = None
+
+    def open_saved(self, folder=False):
+        with self.lock:
+            if self.busy or not self.saved_file:
+                raise ValueError('No completed download')
+            path, identity = self.saved_file
+            stat = path.stat()
+            if path.is_symlink() or not path.is_file() or (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns) != identity:
+                raise ValueError('Saved file changed or missing')
+            target = path.parent if folder else path
+            if sys.platform == 'win32':
+                os.startfile(str(target))
+            else:
+                subprocess.run(['xdg-open', str(target)], check=True, timeout=10,
+                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def start(self, mode, url, selector=None, filename_title=None):
         url = normalize_url(url)
@@ -252,6 +268,9 @@ class Operation:
                         raise ValueError('Kein vollständiges Video erzeugt.')
                     output = self.output
                     target = publish_video(files[0], output, filename_title or files[0].stem)
+                    target = target.resolve()
+                    stat = target.stat()
+                    self.saved_file = (target, (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns))
                     self.events.put({'type': 'saved', 'path': str(target)})
                 else:
                     if not metadata:

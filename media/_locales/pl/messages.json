@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "Nazwa pliku (bez rozszerzenia)"
+  },
+  "openVideo": {
+    "message": "Otwórz film"
+  },
+  "openFolder": {
+    "message": "Otwórz folder"
+  },
+  "openFailed": {
+    "message": "Nie można otworzyć pliku. Sprawdź, czy nadal istnieje i czy zainstalowano odpowiedni program."
   }
 }

@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "File name (without extension)"
+  },
+  "openVideo": {
+    "message": "Open video"
+  },
+  "openFolder": {
+    "message": "Open folder"
+  },
+  "openFailed": {
+    "message": "The file could not be opened. Check that it still exists and a suitable app is installed."
   }
 }

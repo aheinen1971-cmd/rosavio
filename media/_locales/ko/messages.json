@@ -253,5 +253,14 @@
   },
   "filenameTitle": {
     "message": "파일 이름(확장자 제외)"
+  },
+  "openVideo": {
+    "message": "동영상 열기"
+  },
+  "openFolder": {
+    "message": "폴더 열기"
+  },
+  "openFailed": {
+    "message": "파일을 열 수 없습니다. 파일이 아직 존재하고 적절한 앱이 설치되어 있는지 확인하세요."
   }
 }
