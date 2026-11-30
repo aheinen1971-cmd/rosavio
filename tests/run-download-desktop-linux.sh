@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+export XDG_CURRENT_DESKTOP=XFCE
+export ROSAVIO_DESKTOP_RECEIPTS="$PWD/desktop-receipts.jsonl"
+export XDG_DOWNLOAD_DIR="$HOME/Downloads"
+mkdir -p "$HOME/Downloads" "$HOME/.config" "$HOME/.local/share/applications"
+printf 'XDG_DOWNLOAD_DIR="$HOME/Downloads"\n' > "$HOME/.config/user-dirs.dirs"
+cat > "$HOME/.local/share/applications/rosavio-qa-open.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Rosavio QA desktop receiver
+Exec=/usr/bin/python3 $PWD/tests/desktop-open-receiver.py %u
+MimeType=video/mp4;video/mp2t;video/x-matroska;inode/directory;
+Terminal=false
+EOF
+update-desktop-database "$HOME/.local/share/applications"
+for mime in video/mp4 video/mp2t video/x-matroska inode/directory; do xdg-mime default rosavio-qa-open.desktop "$mime"; done
+dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP ROSAVIO_DESKTOP_RECEIPTS || dbus-update-activation-environment DISPLAY XDG_CURRENT_DESKTOP ROSAVIO_DESKTOP_RECEIPTS
+/usr/libexec/xdg-desktop-portal-gtk > portal-gtk.log 2>&1 &
+/usr/libexec/xdg-desktop-portal > portal.log 2>&1 &
+gdbus wait --session org.freedesktop.portal.Desktop
+mkdir -p desktop-evidence
+tar -xf flatpak-results/native-candidate.tar.xz -C desktop-evidence
+native=$(find "$PWD/desktop-evidence" -name application.ini -printf '%h\n')
+chmod u+x "$native/rosavio" "$native/rosavio-bin" "$native/video-finder/"{video-finder-host,node,ffmpeg,ffprobe}
+node tests/check-download-open-desktop.cjs "$native/rosavio" desktop-evidence/linux 20261130145709
+flatpak install --user --noninteractive --bundle --gpg-file=flatpak-results/test-repository-public-key.gpg flatpak-results/Rosavio-Linux-x64-Test.flatpak
+printf '#!/bin/sh\nexec flatpak run --user --filesystem="%s" io.github.aheinen1971_cmd.Rosavio "$@"\n' "$PWD/desktop-evidence/flatpak" > desktop-evidence/flatpak-launcher
+chmod u+x desktop-evidence/flatpak-launcher
+node tests/check-download-open-desktop.cjs desktop-evidence/flatpak-launcher desktop-evidence/flatpak 20261130145709

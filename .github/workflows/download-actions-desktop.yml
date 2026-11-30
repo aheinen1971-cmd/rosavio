@@ -1,0 +1,43 @@
+name: Retained download actions desktop checks
+on:
+  push:
+    branches: [feature/download-actions-20261130]
+    paths: [tests/download-desktop-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rosavio-retained-download-desktop
+  cancel-in-progress: false
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rosavio-feature-linux-flatpak-46422515438
+          run-id: 46422515438
+          github-token: ${{ github.token }}
+          path: .
+      - name: Prepare disposable desktop only; no browser build
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2t64 libdbus-glib-1-2 libgtk-3-0t64 libx11-xcb1 libxt6 xvfb dbus-x11 xdg-utils desktop-file-utils xdg-desktop-portal xdg-desktop-portal-gtk flatpak ffmpeg python3-gi gir1.2-gtk-3.0
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive flathub org.freedesktop.Platform//25.08
+      - name: Open real saved videos and folders from retained packages
+        run: dbus-run-session -- xvfb-run -a bash tests/run-download-desktop-linux.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: download-desktop-evidence-${{ github.run_id }}
+          path: |
+            desktop-evidence/**/report.json
+            desktop-evidence/**/browser.log
+            desktop-receipts.jsonl
+            portal*.log
+          retention-days: 7
