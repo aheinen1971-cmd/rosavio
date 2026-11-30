@@ -26,7 +26,7 @@ jobs:
       - name: Prepare disposable desktop only; no browser build
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y libasound2t64 libdbus-glib-1-2 libgtk-3-0t64 libx11-xcb1 libxt6 xvfb dbus-x11 xdg-utils desktop-file-utils xdg-desktop-portal xdg-desktop-portal-gtk flatpak ffmpeg python3-gi gir1.2-gtk-3.0
+          sudo apt-get install -y libasound2t64 libdbus-glib-1-2 libgtk-3-0t64 libx11-xcb1 libxt6 xvfb dbus-x11 xdg-utils desktop-file-utils xdg-desktop-portal xdg-desktop-portal-gtk flatpak ostree ffmpeg python3-gi gir1.2-gtk-3.0
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak install --user --noninteractive flathub org.freedesktop.Platform//25.08
       - name: Open real saved videos and folders from retained packages
@@ -37,6 +37,7 @@ jobs:
           name: download-desktop-evidence-${{ github.run_id }}
           path: |
             desktop-evidence/**/report.json
+            desktop-evidence/installation-report.json
             desktop-evidence/**/browser.log
             desktop-receipts.jsonl
             portal*.log

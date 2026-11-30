@@ -35,6 +35,7 @@ linux_result=0
 node tests/check-download-open-desktop.cjs "$native/rosavio" desktop-evidence/linux 20261130145709 || linux_result=$?
 # Import the retained bundle, then use the same signed repository installation
 # path as the original successful qualification. No rebuild or new signing key.
+ostree --repo="$PWD/desktop-evidence/retained-repo" init --mode=archive-z2
 flatpak build-import-bundle "$PWD/desktop-evidence/retained-repo" flatpak-results/Rosavio-Linux-x64-Test.flatpak
 flatpak remote-add --user --gpg-import=flatpak-results/test-repository-public-key.gpg rosavio-desktop-retained "file://$PWD/desktop-evidence/retained-repo"
 flatpak install --user --noninteractive rosavio-desktop-retained io.github.aheinen1971_cmd.Rosavio
