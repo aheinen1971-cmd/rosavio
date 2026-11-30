@@ -31,8 +31,11 @@ d=json.loads(p.read_text()) if p.exists() else {'policies':{}}
 d['policies']['DisableAppUpdate']=True
 p.write_text(json.dumps(d))
 PY
-node tests/check-download-open-desktop.cjs "$native/rosavio" desktop-evidence/linux 20261130145709
+linux_result=0
+node tests/check-download-open-desktop.cjs "$native/rosavio" desktop-evidence/linux 20261130145709 || linux_result=$?
 flatpak install --user --noninteractive --bundle --gpg-file=flatpak-results/test-repository-public-key.gpg flatpak-results/Rosavio-Linux-x64-Test.flatpak
 printf '#!/bin/sh\nexec flatpak run --user --filesystem="%s" io.github.aheinen1971_cmd.Rosavio "$@"\n' "$PWD/desktop-evidence/flatpak" > desktop-evidence/flatpak-launcher
 chmod u+x desktop-evidence/flatpak-launcher
-node tests/check-download-open-desktop.cjs desktop-evidence/flatpak-launcher desktop-evidence/flatpak 20261130145709
+flatpak_result=0
+node tests/check-download-open-desktop.cjs desktop-evidence/flatpak-launcher desktop-evidence/flatpak 20261130145709 || flatpak_result=$?
+if (( linux_result != 0 || flatpak_result != 0 )); then exit 1; fi
