@@ -38,6 +38,7 @@ jobs:
           path: |
             desktop-evidence/**/report.json
             desktop-evidence/installation-report.json
+            desktop-evidence/original-commit-signature.log
             desktop-evidence/**/browser.log
             desktop-receipts.jsonl
             portal*.log
