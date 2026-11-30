@@ -37,14 +37,26 @@ node tests/check-download-open-desktop.cjs "$native/rosavio" desktop-evidence/li
 # path as the original successful qualification. No rebuild or new signing key.
 ostree --repo="$PWD/desktop-evidence/retained-repo" init --mode=archive-z2
 flatpak build-import-bundle "$PWD/desktop-evidence/retained-repo" flatpak-results/Rosavio-Linux-x64-Test.flatpak
-flatpak remote-add --user --gpg-import=flatpak-results/test-repository-public-key.gpg rosavio-desktop-retained "file://$PWD/desktop-evidence/retained-repo"
+# The bundle preserves its signed commit, but not the original signed summary.
+# Verify that original signature first; sign ONLY the new disposable summary.
+# This key never leaves the runner and is not used for product publication.
+qa_keys=$(mktemp -d "$RUNNER_TEMP/rosavio-desktop-keys.XXXXXX")
+chmod 700 "$qa_keys"
+gpg --homedir "$qa_keys" --batch --quiet --import flatpak-results/test-repository-public-key.gpg
+expected_commit=$(python3 -c "import json; print(json.load(open('flatpak-results/report.json'))['newCommit'])")
+ostree --repo="$PWD/desktop-evidence/retained-repo" show --gpg-verify --gpg-homedir="$qa_keys" "$expected_commit"
+gpg --homedir "$qa_keys" --batch --quiet --pinentry-mode loopback --passphrase '' --quick-generate-key 'Rosavio disposable desktop summary <qa@local.invalid>' ed25519 sign 1d
+summary_key=$(gpg --homedir "$qa_keys" --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr" {print $10; exit}')
+flatpak build-update-repo --gpg-homedir="$qa_keys" --gpg-sign="$summary_key" "$PWD/desktop-evidence/retained-repo"
+gpg --homedir "$qa_keys" --batch --export > "$RUNNER_TEMP/rosavio-desktop-public.gpg"
+flatpak remote-add --user --gpg-import="$RUNNER_TEMP/rosavio-desktop-public.gpg" rosavio-desktop-retained "file://$PWD/desktop-evidence/retained-repo"
 flatpak install --user --noninteractive rosavio-desktop-retained io.github.aheinen1971_cmd.Rosavio
 python3 - <<'PY'
 import json,subprocess,pathlib
 expected=json.loads(pathlib.Path('flatpak-results/report.json').read_text())
 actual=subprocess.check_output(['flatpak','info','--user','--show-commit','io.github.aheinen1971_cmd.Rosavio'],text=True).strip()
 assert actual==expected['newCommit'], 'Installed Flatpak differs from qualified candidate'
-pathlib.Path('desktop-evidence/installation-report.json').write_text(json.dumps({'passed':True,'installedCommit':actual,'expectedCommit':expected['newCommit'],'signedRepositoryInstall':True}))
+pathlib.Path('desktop-evidence/installation-report.json').write_text(json.dumps({'passed':True,'installedCommit':actual,'expectedCommit':expected['newCommit'],'signedRepositoryInstall':True,'originalCommitSignatureVerified':True,'summarySignedWithDisposableRunnerKey':True}))
 PY
 printf '#!/bin/sh\nexec flatpak run --user --filesystem="%s" io.github.aheinen1971_cmd.Rosavio "$@"\n' "$PWD/desktop-evidence/flatpak" > desktop-evidence/flatpak-launcher
 chmod u+x desktop-evidence/flatpak-launcher
