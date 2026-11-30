@@ -1,7 +1,7 @@
 name: Video Finder browser package qualification
 on:
   push:
-    branches: [feature/video-finder-youtube-20261125, feature/video-finder-names-20261128]
+    branches: [feature/video-finder-youtube-20261125, feature/video-finder-names-20261128, feature/download-actions-20261130]
     paths: [native/package-qualification.json]
 permissions:
   contents: read
@@ -19,6 +19,7 @@ jobs:
       - name: Check worker isolation before packaging
         run: |
           python tests/test_video_finder_native.py
+          python tests/test_saved_video_actions.py
           python tests/test_video_finder_names.py
           python tests/test_video_finder_worker.py
           node --test tests/video-finder-*.test.cjs tests/media-localization.test.cjs tests/media-core.test.cjs tests/media-background.test.cjs
@@ -61,6 +62,7 @@ jobs:
       - name: Check worker isolation before packaging
         run: |
           python tests/test_video_finder_native.py
+          python tests/test_saved_video_actions.py
           python tests/test_video_finder_names.py
           python tests/test_video_finder_worker.py
           node --test tests/video-finder-*.test.cjs tests/media-localization.test.cjs tests/media-core.test.cjs tests/media-background.test.cjs
