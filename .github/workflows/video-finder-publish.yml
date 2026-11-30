@@ -24,21 +24,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $r=gh api repos/aheinen1971-cmd/rosavio/actions/runs/46268898465 | ConvertFrom-Json
-          if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne 'f6af3b2b45647e41f468d833b8291e744eeb74ab'){throw 'Wrong qualification'}
-          python scripts/verify-video-finder-source.py f6af3b2b45647e41f468d833b8291e744eeb74ab
+          $r=gh api repos/aheinen1971-cmd/rosavio/actions/runs/46422515438 | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne '7e42a3583e627f0cc0199198370f91474973f1ae'){throw 'Wrong qualification'}
+          python scripts/verify-video-finder-source.py 7e42a3583e627f0cc0199198370f91474973f1ae
           if($LASTEXITCODE -ne 0){throw 'Product differs from tested source'}
+          $desktop=gh api repos/aheinen1971-cmd/rosavio/actions/runs/46469862956 | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0 -or $desktop.conclusion -ne 'success' -or $desktop.head_sha -ne '3f71f382a0258bd2410323abc660fb0b7740f39c'){throw 'Exact retained desktop qualification required'}
       - uses: actions/download-artifact@v4
         with:
-          name: rosavio-feature-windows-46268898465
-          run-id: 46268898465
+          name: rosavio-feature-windows-46422515438
+          run-id: 46422515438
           github-token: ${{ github.token }}
           path: D:/rv/release
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Require the recorded integrated YouTube check
+      - name: Require the retained five-round baseline media regression proof
         run: python scripts/require-video-finder-live-proof.py
+      - name: Require exact candidate desktop action evidence
+        run: python scripts/require-download-actions-proof.py
       - name: Verify retained proofs and package digest
         run: python scripts/verify-video-finder-candidate.py D:/rv/release windows
       - name: Prepare genuine public baseline and release tag without rebuilding
@@ -59,7 +63,7 @@ jobs:
           if($ini -notmatch '(?m)^BuildID=(\d{14})\s*$' -or $Matches[1] -ge $r.buildID){throw 'An older public baseline is required'}
           @{version=$r.appVersion;source='';previous=$previous;buildID=$r.buildID} | ConvertTo-Json -Depth 30 | Set-Content D:/rv/build-state.json -Encoding utf8NoBOM
           $tag="v$($r.appVersion)-rosavio.$env:GITHUB_RUN_ID"
-          gh api repos/aheinen1971-cmd/rosavio/git/refs -f "ref=refs/tags/$tag" -f 'sha=f6af3b2b45647e41f468d833b8291e744eeb74ab'
+          gh api repos/aheinen1971-cmd/rosavio/git/refs -f "ref=refs/tags/$tag" -f 'sha=7e42a3583e627f0cc0199198370f91474973f1ae'
           if($LASTEXITCODE -ne 0){throw 'Release tag already exists or cannot be reserved'}
           node scripts/write-github-feed.mjs aheinen1971-cmd/rosavio $tag D:/rv/release
           if($LASTEXITCODE -ne 0){throw 'Feed generation failed'}
@@ -94,8 +98,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: rosavio-feature-linux-flatpak-46268898465
-          run-id: 46268898465
+          name: rosavio-feature-linux-flatpak-46422515438
+          run-id: 46422515438
           github-token: ${{ github.token }}
           path: .
       - uses: actions/setup-python@v5

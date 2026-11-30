@@ -1,0 +1,73 @@
+{
+  "passed": false,
+  "build": "20261130145709",
+  "checks": [
+    {
+      "label": "direct openVideo",
+      "target": "/home/runner/Downloads/Rosavio desktop direct(1).mp4",
+      "desktopReceipt": {
+        "path": "/home/runner/Downloads/Rosavio desktop direct(1).mp4",
+        "folder": false,
+        "pid": 5169,
+        "receivedAt": 1796058778844,
+        "sha256": "5930681fd488089ac4c566e2fbc6ee07b946eae194537f569f9abba99a0c618b",
+        "decodePassed": true,
+        "windowRealized": true
+      },
+      "passed": true
+    },
+    {
+      "label": "direct openFolder",
+      "target": "/home/runner/Downloads/Rosavio desktop direct(1).mp4",
+      "desktopReceipt": {
+        "path": "/home/runner/Downloads",
+        "folder": true,
+        "pid": 5189,
+        "receivedAt": 1796058779156,
+        "windowRealized": true
+      },
+      "passed": true
+    },
+    {
+      "label": "hls openVideo",
+      "target": "/home/runner/Downloads/Rosavio desktop HLS(1).ts",
+      "desktopReceipt": {
+        "path": "/home/runner/Downloads/Rosavio desktop HLS(1).ts",
+        "folder": false,
+        "pid": 5193,
+        "receivedAt": 1796058779537,
+        "sha256": "53efa32bb93a4908687be6631da4a840c0b350396190749e33565c89c7ee0dcd",
+        "decodePassed": true,
+        "windowRealized": true
+      },
+      "passed": true
+    },
+    {
+      "label": "hls openFolder",
+      "target": "/home/runner/Downloads/Rosavio desktop HLS(1).ts",
+      "desktopReceipt": {
+        "path": "/home/runner/Downloads",
+        "folder": true,
+        "pid": 5211,
+        "receivedAt": 1796058779849,
+        "windowRealized": true
+      },
+      "passed": true
+    }
+  ],
+  "originalPackage": true,
+  "identity": {
+    "buildID": "20261130145709",
+    "flatpak": "io.github.aheinen1971_cmd.Rosavio"
+  },
+  "error": "Error: Error: youtubeLogin",
+  "ui": "Video Finder\nErneut suchen\nYouTube\n\nYouTube-Video erkennen\nQualität\nDateiname (ohne Dateiendung)\nVideo speichern Abbrechen\n\nYouTube verlangt eine Anmeldung oder blockiert den Abruf. Browser-Anmeldedaten werden nicht verwendet.\n\nKlicke auf Medien in der Symbolleiste für den aktuellen Tab. Öffne die Seitenleiste auf einer Webseite mit Video.\n\nneutral.mp4\nDateiname (ohne Dateiendung)\nVideo speichern\nDownloads\nRosavio desktop direct\n\nIm Downloadordner gespeichert.\n\n/home/runner/Downloads/Rosavio desktop direct(1).mp4\n\nVideo öffnenOrdner öffnen\n\nRosavio desktop HLS\nDateiname (ohne Dateiendung)\n\nIm Downloadordner gespeichert.\n\nErneut vorbereiten\n\n/home/runner/Downloads/Rosavio desktop HLS(1).ts\n\nVideo öffnenOrdner öffnen\n\nDownloadordner öffnen",
+  "installation": {
+    "passed": true,
+    "installedCommit": "81344224557ea5f002fe77e2b38e3da494dcf7d5dbe3e94242c2364b759baea2",
+    "expectedCommit": "81344224557ea5f002fe77e2b38e3da494dcf7d5dbe3e94242c2364b759baea2",
+    "signedRepositoryInstall": true,
+    "originalCommitSignatureVerified": true,
+    "summarySignedWithDisposableRunnerKey": true
+  }
+}

@@ -1,0 +1,539 @@
+{
+  "passed": true,
+  "qualifiedCommit": "7e42a3583e627f0cc0199198370f91474973f1ae",
+  "candidateRun": 46422515438,
+  "buildID": "20261130125441",
+  "helperSHA256": "2444521a6c50ea604f08042e0f4c13d180b920c6fbeb842988ddfa322f20fea9",
+  "nativeProtocol": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "real sidebar detection",
+        "state": {
+          "phase": "detected",
+          "busy": false,
+          "choices": [
+            {
+              "selector": "628+bestaudio",
+              "height": 2160,
+              "merged": true
+            },
+            {
+              "selector": "315+bestaudio",
+              "height": 2160,
+              "merged": true
+            },
+            {
+              "selector": "401+bestaudio",
+              "height": 2160,
+              "merged": true
+            },
+            {
+              "selector": "623+bestaudio",
+              "height": 1440,
+              "merged": true
+            },
+            {
+              "selector": "308+bestaudio",
+              "height": 1440,
+              "merged": true
+            },
+            {
+              "selector": "400+bestaudio",
+              "height": 1440,
+              "merged": true
+            },
+            {
+              "selector": "312+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "299+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "617+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "303+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "399+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "136+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "247+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "311+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "298+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "612+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "302+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "398+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "231+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "135+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "606+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "244+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "397+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "230+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "134+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "18",
+              "height": 360,
+              "merged": false
+            },
+            {
+              "selector": "605+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "243+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "396+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "229+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "133+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "604+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "242+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "395+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "602+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "269+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "160+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "603+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "278+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "394+bestaudio",
+              "height": 144,
+              "merged": true
+            }
+          ],
+          "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+          "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "percent": null,
+          "path": ""
+        },
+        "text": "Qualität auswählen und herunterladen.",
+        "qualityCount": 40
+      },
+      {
+        "name": "real sidebar download",
+        "state": {
+          "phase": "saved",
+          "busy": false,
+          "choices": [
+            {
+              "selector": "628+bestaudio",
+              "height": 2160,
+              "merged": true
+            },
+            {
+              "selector": "315+bestaudio",
+              "height": 2160,
+              "merged": true
+            },
+            {
+              "selector": "401+bestaudio",
+              "height": 2160,
+              "merged": true
+            },
+            {
+              "selector": "623+bestaudio",
+              "height": 1440,
+              "merged": true
+            },
+            {
+              "selector": "308+bestaudio",
+              "height": 1440,
+              "merged": true
+            },
+            {
+              "selector": "400+bestaudio",
+              "height": 1440,
+              "merged": true
+            },
+            {
+              "selector": "312+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "299+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "617+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "303+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "399+bestaudio",
+              "height": 1080,
+              "merged": true
+            },
+            {
+              "selector": "136+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "247+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "311+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "298+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "612+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "302+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "398+bestaudio",
+              "height": 720,
+              "merged": true
+            },
+            {
+              "selector": "231+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "135+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "606+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "244+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "397+bestaudio",
+              "height": 480,
+              "merged": true
+            },
+            {
+              "selector": "230+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "134+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "18",
+              "height": 360,
+              "merged": false
+            },
+            {
+              "selector": "605+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "243+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "396+bestaudio",
+              "height": 360,
+              "merged": true
+            },
+            {
+              "selector": "229+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "133+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "604+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "242+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "395+bestaudio",
+              "height": 240,
+              "merged": true
+            },
+            {
+              "selector": "602+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "269+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "160+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "603+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "278+bestaudio",
+              "height": 144,
+              "merged": true
+            },
+            {
+              "selector": "394+bestaudio",
+              "height": 144,
+              "merged": true
+            }
+          ],
+          "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+          "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "percent": 100,
+          "path": "C:\\Users\\armin\\Downloads\\Video Finder\\Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film (1).mp4",
+          "openFailed": false
+        },
+        "text": "Gespeichert: C:\\Users\\armin\\Downloads\\Video Finder\\Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film (1).mp4",
+        "qualityCount": 40
+      }
+    ],
+    "personalProfileUsed": false,
+    "diagnosticHelperReplacement": false,
+    "isolatedUpdatePolicy": false,
+    "helperSHA256": "2444521a6c50ea604f08042e0f4c13d180b920c6fbeb842988ddfa322f20fea9",
+    "ffmpegSHA256": "99f9a610e26287a1c7cae003e564aad2b89445fc4fd0b076c048f97324342e26",
+    "identity": {
+      "version": "161.0",
+      "buildID": "20261130125441",
+      "addon": "2.2.0",
+      "builtin": true,
+      "url": "moz-extension://992f424d-d164-43d6-b53e-8e5031939775/sidebar.html"
+    },
+    "sidebarURL": "moz-extension://992f424d-d164-43d6-b53e-8e5031939775/sidebar.html",
+    "filenameChecks": [
+      {
+        "suggested": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+        "chosen": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+        "filename": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film (1).mp4",
+        "passed": true
+      }
+    ],
+    "decodes": [
+      {
+        "selector": "18",
+        "exitCode": 0,
+        "stderr": "",
+        "bytes": 28523658,
+        "width": 640,
+        "height": 360
+      }
+    ],
+    "desktopActions": [
+      {
+        "id": "youtube-open",
+        "label": "Video öffnen",
+        "clicked": true,
+        "path": "C:\\Users\\armin\\Downloads\\Video Finder\\Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film (1).mp4",
+        "helperReportedFailure": false
+      },
+      {
+        "id": "youtube-folder",
+        "label": "Ordner öffnen",
+        "clicked": true,
+        "path": "C:\\Users\\armin\\Downloads\\Video Finder\\Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film (1).mp4",
+        "helperReportedFailure": false
+      }
+    ],
+    "desktopObservationRequired": true,
+    "protocolPassed": true,
+    "completedAt": "2026-11-30T16:23:24.914Z"
+  },
+  "browserDownloadAPIs": {
+    "passed": false,
+    "build": "20261130125441",
+    "checks": [
+      {
+        "label": "direct openVideo",
+        "target": "C:\\Users\\armin\\Downloads\\Rosavio desktop direct(3).mp4",
+        "apiError": false,
+        "desktopObservationRequired": true
+      },
+      {
+        "label": "direct openFolder",
+        "target": "C:\\Users\\armin\\Downloads\\Rosavio desktop direct(3).mp4",
+        "apiError": false,
+        "desktopObservationRequired": true
+      },
+      {
+        "label": "hls openVideo",
+        "target": "C:\\Users\\armin\\Downloads\\Rosavio desktop HLS(1).ts",
+        "apiError": false,
+        "desktopObservationRequired": true
+      },
+      {
+        "label": "hls openFolder",
+        "target": "C:\\Users\\armin\\Downloads\\Rosavio desktop HLS(1).ts",
+        "apiError": false,
+        "desktopObservationRequired": true
+      }
+    ],
+    "originalPackage": true,
+    "identity": {
+      "buildID": "20261130125441",
+      "flatpak": ""
+    },
+    "apiChecksPassed": true,
+    "completedAt": "2026-11-30T16:31:06.650Z"
+  },
+  "desktopObservation": {
+    "source": "User confirmed actual video and folder opening in chat, not an automated player screenshot",
+    "native": true,
+    "direct": true,
+    "hls": true
+  },
+  "personalInstallationChanged": false,
+  "freshFiveRound1080p4KClaim": false,
+  "completedAt": "2026-11-30T16:32:20.181810+00:00"
+}
