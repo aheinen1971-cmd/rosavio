@@ -1,0 +1,26 @@
+{
+  "pages": {
+    "index": "Video Finder zeigt getrennt, ob Bild, Ton oder beides heruntergeladen wird. Prozentwerte beziehen sich auf die aktuelle Spur. Wiederholungsversuche werden angezeigt; beim Zusammenfügen und Prüfen läuft der Balken ohne Prozentwert weiter. Erst nach erfolgreichem Speichern ist das Video fertig.",
+    "en": "Video Finder shows whether video, audio or both are being downloaded. Percentages refer to the current track. Retry attempts are displayed; while merging and checking, the bar continues without a percentage. The video is ready only after it has been saved successfully.",
+    "fr": "Video Finder indique si la vidéo, le son ou les deux sont en cours de téléchargement. Le pourcentage concerne la piste actuelle. Les nouvelles tentatives sont signalées ; pendant la fusion et la vérification, la barre reste animée sans pourcentage. La vidéo est prête uniquement après un enregistrement réussi.",
+    "es": "Video Finder indica si se está descargando vídeo, audio o ambos. El porcentaje corresponde a la pista actual. Se muestran los reintentos; durante la unión y la comprobación, la barra continúa sin porcentaje. El vídeo solo está listo cuando se ha guardado correctamente.",
+    "nl": "Video Finder toont of beeld, geluid of beide worden gedownload. Percentages gelden voor het huidige spoor. Nieuwe pogingen worden weergegeven; tijdens het samenvoegen en controleren blijft de balk bewegen zonder percentage. De video is pas klaar als deze succesvol is opgeslagen.",
+    "it": "Video Finder indica se sta scaricando video, audio o entrambi. La percentuale si riferisce alla traccia corrente. I nuovi tentativi vengono mostrati; durante l’unione e la verifica, la barra continua senza percentuale. Il video è pronto solo dopo il salvataggio riuscito.",
+    "pt-PT": "O Video Finder indica se está a transferir vídeo, áudio ou ambos. A percentagem refere-se à faixa atual. As novas tentativas são apresentadas; durante a junção e a verificação, a barra continua sem percentagem. O vídeo só está pronto depois de ser guardado com sucesso.",
+    "pl": "Video Finder pokazuje, czy pobierany jest obraz, dźwięk czy oba. Procent dotyczy bieżącej ścieżki. Ponowne próby są widoczne; podczas łączenia i sprawdzania pasek porusza się bez procentu. Film jest gotowy dopiero po pomyślnym zapisaniu.",
+    "cs": "Video Finder ukazuje, zda se stahuje obraz, zvuk, nebo obojí. Procenta se vztahují k aktuální stopě. Opakované pokusy jsou zobrazeny; při slučování a kontrole se pruh pohybuje bez procent. Video je připraveno až po úspěšném uložení.",
+    "da": "Video Finder viser, om video, lyd eller begge dele hentes. Procenten gælder det aktuelle spor. Nye forsøg vises; under sammenfletning og kontrol fortsætter bjælken uden procent. Videoen er først klar, når den er gemt korrekt.",
+    "sv-SE": "Video Finder visar om video, ljud eller båda hämtas. Procenttalet gäller det aktuella spåret. Nya försök visas; under sammanfogning och kontroll fortsätter stapeln utan procenttal. Videon är klar först när den har sparats.",
+    "nb-NO": "Video Finder viser om video, lyd eller begge deler lastes ned. Prosenten gjelder det aktuelle sporet. Nye forsøk vises; under sammenslåing og kontroll fortsetter linjen uten prosent. Videoen er først klar når den er lagret.",
+    "fi": "Video Finder näyttää, ladataanko kuvaa, ääntä vai molempia. Prosenttiluku koskee nykyistä raitaa. Uusintayritykset näytetään; yhdistämisen ja tarkistamisen aikana palkki liikkuu ilman prosenttilukua. Video on valmis vasta onnistuneen tallennuksen jälkeen.",
+    "tr": "Video Finder, videonun, sesin veya her ikisinin indirildiğini gösterir. Yüzde, mevcut parçaya aittir. Yeniden denemeler gösterilir; birleştirme ve kontrol sırasında çubuk yüzde göstermeden ilerler. Video yalnızca başarıyla kaydedildiğinde hazırdır.",
+    "uk": "Video Finder показує, чи завантажується відео, звук або обидва. Відсоток стосується поточної доріжки. Повторні спроби відображаються; під час об’єднання та перевірки смуга рухається без відсотка. Відео готове лише після успішного збереження.",
+    "el": "Το Video Finder δείχνει αν γίνεται λήψη εικόνας, ήχου ή και των δύο. Το ποσοστό αφορά το τρέχον κομμάτι. Οι επαναλήψεις εμφανίζονται· κατά τη συγχώνευση και τον έλεγχο, η γραμμή κινείται χωρίς ποσοστό. Το βίντεο είναι έτοιμο μόνο μετά την επιτυχή αποθήκευση.",
+    "ja": "Video Finderは映像、音声、または両方のどれをダウンロードしているかを表示します。パーセントは現在のトラックの進行状況です。再試行も表示され、結合や確認中はパーセントなしでバーが動きます。正常に保存されてから動画が完成します。",
+    "ko": "Video Finder는 영상, 오디오 또는 둘 다 다운로드 중인지 표시합니다. 백분율은 현재 트랙의 진행률입니다. 재시도도 표시되며, 병합 및 확인 중에는 백분율 없이 막대가 움직입니다. 저장이 성공적으로 끝나야 동영상이 준비됩니다.",
+    "ar": "يوضح Video Finder ما إذا كان يتم تنزيل الصورة أو الصوت أو كليهما. تشير النسبة المئوية إلى المسار الحالي. تظهر محاولات إعادة التنزيل؛ وأثناء الدمج والتحقق يتحرك الشريط دون نسبة مئوية. لا يصبح الفيديو جاهزًا إلا بعد حفظه بنجاح.",
+    "he": "Video Finder מציג אם מתבצעת הורדה של וידאו, שמע או שניהם. האחוזים מתייחסים לערוץ הנוכחי. ניסיונות חוזרים מוצגים; בזמן המיזוג והבדיקה הפס ממשיך לנוע ללא אחוזים. הסרטון מוכן רק לאחר שנשמר בהצלחה."
+  },
+  "localPages": 20,
+  "linksAndDirectionPreserved": true
+}
