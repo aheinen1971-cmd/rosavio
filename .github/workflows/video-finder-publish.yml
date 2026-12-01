@@ -65,7 +65,7 @@ jobs:
           if($ini -notmatch '(?m)^BuildID=(\d{14})\s*$' -or $Matches[1] -ge $r.buildID){throw 'An older public baseline is required'}
           @{version=$r.appVersion;source='';previous=$previous;buildID=$r.buildID} | ConvertTo-Json -Depth 30 | Set-Content D:/rv/build-state.json -Encoding utf8NoBOM
           $tag="v$($r.appVersion)-rosavio.$env:GITHUB_RUN_ID"
-          gh api repos/aheinen1971-cmd/rosavio/git/refs -f "ref=refs/tags/$tag" -f 'sha=7e42a3583e627f0cc0199198370f91474973f1ae'
+          gh api repos/aheinen1971-cmd/rosavio/git/refs -f "ref=refs/tags/$tag" -f "sha=$env:GITHUB_SHA"
           if($LASTEXITCODE -ne 0){throw 'Release tag already exists or cannot be reserved'}
           node scripts/write-github-feed.mjs aheinen1971-cmd/rosavio $tag D:/rv/release
           if($LASTEXITCODE -ne 0){throw 'Feed generation failed'}
