@@ -1,5 +1,5 @@
 {
-  "request": 14,
-  "purpose": "Qualify explicit completed video/folder actions, permissions, rejected arbitrary paths, all20languages and signed Windows/Linux/Flatpak updates. No duplicate builds; publication requires exact new package evidence.",
+  "request": 15,
+  "purpose": "Qualify named video/audio progress, visible bounded retries and indeterminate processing, with exact packaged UI sources and native capability, all20languages and signed Windows/Linux/Flatpak updates. No duplicate builds; no automatic publication.",
   "publish": false
 }

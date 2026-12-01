@@ -94,7 +94,7 @@ def serve(input_stream, output_stream, operation=None):
     thread = threading.Thread(target=pump, daemon=True)
     thread.start()
     try:
-        send({'type':'ready', 'version':1, 'editableFilename':True, 'savedActions':True})
+        send({'type':'ready', 'version':1, 'editableFilename':True, 'savedActions':True, 'detailedProgress':True})
         while active.is_set():
             message = read_message(input_stream)
             if message is None:
