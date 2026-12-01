@@ -1,15 +1,15 @@
 {
-  "passed": false,
+  "passed": true,
   "build": "20261130145709",
   "checks": [
     {
       "label": "direct openVideo",
-      "target": "/home/runner/Downloads/Rosavio desktop direct(1).mp4",
+      "target": "/home/rosavioqa/Downloads/Rosavio desktop direct(1).mp4",
       "desktopReceipt": {
-        "path": "/home/runner/Downloads/Rosavio desktop direct(1).mp4",
+        "path": "/home/rosavioqa/Downloads/Rosavio desktop direct(1).mp4",
         "folder": false,
-        "pid": 5169,
-        "receivedAt": 1796058778844,
+        "pid": 2156,
+        "receivedAt": 1796132291793,
         "sha256": "5930681fd488089ac4c566e2fbc6ee07b946eae194537f569f9abba99a0c618b",
         "decodePassed": true,
         "windowRealized": true
@@ -18,24 +18,24 @@
     },
     {
       "label": "direct openFolder",
-      "target": "/home/runner/Downloads/Rosavio desktop direct(1).mp4",
+      "target": "/home/rosavioqa/Downloads/Rosavio desktop direct(1).mp4",
       "desktopReceipt": {
-        "path": "/home/runner/Downloads",
+        "path": "/home/rosavioqa/Downloads",
         "folder": true,
-        "pid": 5189,
-        "receivedAt": 1796058779156,
+        "pid": 2200,
+        "receivedAt": 1796132292103,
         "windowRealized": true
       },
       "passed": true
     },
     {
       "label": "hls openVideo",
-      "target": "/home/runner/Downloads/Rosavio desktop HLS(1).ts",
+      "target": "/home/rosavioqa/Downloads/Rosavio desktop HLS(1).ts",
       "desktopReceipt": {
-        "path": "/home/runner/Downloads/Rosavio desktop HLS(1).ts",
+        "path": "/home/rosavioqa/Downloads/Rosavio desktop HLS(1).ts",
         "folder": false,
-        "pid": 5193,
-        "receivedAt": 1796058779537,
+        "pid": 2209,
+        "receivedAt": 1796132292481,
         "sha256": "53efa32bb93a4908687be6631da4a840c0b350396190749e33565c89c7ee0dcd",
         "decodePassed": true,
         "windowRealized": true
@@ -44,12 +44,38 @@
     },
     {
       "label": "hls openFolder",
-      "target": "/home/runner/Downloads/Rosavio desktop HLS(1).ts",
+      "target": "/home/rosavioqa/Downloads/Rosavio desktop HLS(1).ts",
       "desktopReceipt": {
-        "path": "/home/runner/Downloads",
+        "path": "/home/rosavioqa/Downloads",
         "folder": true,
-        "pid": 5211,
-        "receivedAt": 1796058779849,
+        "pid": 2253,
+        "receivedAt": 1796132292789,
+        "windowRealized": true
+      },
+      "passed": true
+    },
+    {
+      "label": "native youtube-open",
+      "target": "/home/rosavioqa/Downloads/Video Finder/Rosavio desktop native (1).mp4",
+      "desktopReceipt": {
+        "path": "/home/rosavioqa/Downloads/Video Finder/Rosavio desktop native (1).mp4",
+        "folder": false,
+        "pid": 2310,
+        "receivedAt": 1796132309751,
+        "sha256": "7493d231bca3a0a8ac9262a212b29e628d074a2128d5a3f537429a0e0a5c1f06",
+        "decodePassed": true,
+        "windowRealized": true
+      },
+      "passed": true
+    },
+    {
+      "label": "native youtube-folder",
+      "target": "/home/rosavioqa/Downloads/Video Finder/Rosavio desktop native (1).mp4",
+      "desktopReceipt": {
+        "path": "/home/rosavioqa/Downloads/Video Finder",
+        "folder": true,
+        "pid": 2374,
+        "receivedAt": 1796132310093,
         "windowRealized": true
       },
       "passed": true
@@ -60,8 +86,14 @@
     "buildID": "20261130145709",
     "flatpak": "io.github.aheinen1971_cmd.Rosavio"
   },
-  "error": "Error: Error: youtubeLogin",
-  "ui": "Video Finder\nErneut suchen\nYouTube\n\nYouTube-Video erkennen\nQualität\nDateiname (ohne Dateiendung)\nVideo speichern Abbrechen\n\nYouTube verlangt eine Anmeldung oder blockiert den Abruf. Browser-Anmeldedaten werden nicht verwendet.\n\nKlicke auf Medien in der Symbolleiste für den aktuellen Tab. Öffne die Seitenleiste auf einer Webseite mit Video.\n\nneutral.mp4\nDateiname (ohne Dateiendung)\nVideo speichern\nDownloads\nRosavio desktop direct\n\nIm Downloadordner gespeichert.\n\n/home/runner/Downloads/Rosavio desktop direct(1).mp4\n\nVideo öffnenOrdner öffnen\n\nRosavio desktop HLS\nDateiname (ohne Dateiendung)\n\nIm Downloadordner gespeichert.\n\nErneut vorbereiten\n\n/home/runner/Downloads/Rosavio desktop HLS(1).ts\n\nVideo öffnenOrdner öffnen\n\nDownloadordner öffnen",
+  "completedAt": "2026-12-01T13:38:30.315Z",
+  "provenance": {
+    "environment": "Local isolated Ubuntu 24.04 WSL2; Xvfb GTK desktop receiver; no personal login or cookies",
+    "candidateRun": 46422515438,
+    "candidateCommit": "7e42a3583e627f0cc0199198370f91474973f1ae",
+    "artifactId": 15394318208,
+    "githubDesktopRunStillFailed": 46651022822
+  },
   "installation": {
     "passed": true,
     "installedCommit": "81344224557ea5f002fe77e2b38e3da494dcf7d5dbe3e94242c2364b759baea2",

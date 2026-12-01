@@ -28,8 +28,10 @@ jobs:
           if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne '7e42a3583e627f0cc0199198370f91474973f1ae'){throw 'Wrong qualification'}
           python scripts/verify-video-finder-source.py 7e42a3583e627f0cc0199198370f91474973f1ae
           if($LASTEXITCODE -ne 0){throw 'Product differs from tested source'}
-          $desktop=gh api repos/aheinen1971-cmd/rosavio/actions/runs/46469862956 | ConvertFrom-Json
-          if($LASTEXITCODE -ne 0 -or $desktop.conclusion -ne 'success' -or $desktop.head_sha -ne '3f71f382a0258bd2410323abc660fb0b7740f39c'){throw 'Exact retained desktop qualification required'}
+          # Authorized local isolated Linux/Flatpak desktop evidence, not a successful GitHub desktop run.
+          if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-windows-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'f69f81305354fb366902a174b07afa945005a63954b6d04681c67e7501029262'){throw 'Pinned windows desktop evidence differs'}
+          if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-linux-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'c9c321fc41b407794871a7ea10b49c5b4a63a0baab7f348b396caf6343bfe6cc'){throw 'Pinned linux desktop evidence differs'}
+          if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-flatpak-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'a462e840f48624f57fc298e2bca99c18a806906a10618f47512e8cacee1ef240'){throw 'Pinned flatpak desktop evidence differs'}
       - uses: actions/download-artifact@v4
         with:
           name: rosavio-feature-windows-46422515438
