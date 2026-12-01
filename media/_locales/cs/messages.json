@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Kontrola videosouboru…"
+  },
+  "downloadDiskFull": {
+    "message": "Nedostatek místa pro uložení nebo zpracování souboru. Uvolněte místo a zkuste to znovu."
+  },
+  "downloadSaveDenied": {
+    "message": "Soubor nelze zapsat. Zkontrolujte oprávnění k zápisu a cílovou složku; zavřete otevřený cílový soubor."
+  },
+  "downloadBlocked": {
+    "message": "Web tento požadavek odmítl. Ověřte dostupnost videa v prohlížeči a zkuste to později. Vaše přihlášení se nepoužívá."
+  },
+  "downloadRateLimited": {
+    "message": "Web nyní omezuje počet požadavků. Počkejte a zkuste to později."
+  },
+  "downloadIncomplete": {
+    "message": "Video se nepodařilo celé stáhnout nebo ověřit. Úspěšné uložení nebylo potvrzeno. Zkuste to znovu."
+  },
+  "downloadToolsMissing": {
+    "message": "Chybí potřebná součást pro video. Aktualizujte Rosavio nebo opravte oficiální instalaci."
+  },
+  "downloadSecure": {
+    "message": "Zabezpečené připojení nelze ověřit. Zkontrolujte datum a čas a zkuste to později; ochranu certifikátů ponechte zapnutou."
   }
 }

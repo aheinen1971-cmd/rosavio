@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Kontrollerer videofilen …"
+  },
+  "downloadDiskFull": {
+    "message": "Ikke nok plads til at gemme eller behandle filen. Frigør plads, og prøv igen."
+  },
+  "downloadSaveDenied": {
+    "message": "Filen kunne ikke skrives. Kontrollér skriverettigheder og destinationsmappe; luk en åben destinationsfil."
+  },
+  "downloadBlocked": {
+    "message": "Webstedet afviste anmodningen. Kontrollér, om videoen er tilgængelig i browseren, og prøv senere. Dit login bruges ikke."
+  },
+  "downloadRateLimited": {
+    "message": "Webstedet begrænser antallet af anmodninger. Vent, og prøv senere."
+  },
+  "downloadIncomplete": {
+    "message": "Videoen kunne ikke hentes eller kontrolleres fuldstændigt. Det er ikke bekræftet, at den er gemt korrekt. Prøv igen."
+  },
+  "downloadToolsMissing": {
+    "message": "En nødvendig videokomponent mangler. Opdater Rosavio, eller reparer den officielle installation."
+  },
+  "downloadSecure": {
+    "message": "Den sikre forbindelse kunne ikke bekræftes. Kontrollér dato og klokkeslæt, og prøv senere; behold certifikatbeskyttelsen slået til."
   }
 }

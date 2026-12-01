@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from engine import ROOT, BIN_ROOT, choices
 import yt_dlp
+from errors import error_code
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -174,5 +175,5 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as exc:
-        emit('error', message=str(exc))
+        emit('error', code=error_code(exc))
         sys.exit(1)

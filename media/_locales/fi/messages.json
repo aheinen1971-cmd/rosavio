@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Tarkistetaan videotiedostoa…"
+  },
+  "downloadDiskFull": {
+    "message": "Tilaa ei ole riittävästi tiedoston tallentamiseen tai käsittelyyn. Vapauta tilaa ja yritä uudelleen."
+  },
+  "downloadSaveDenied": {
+    "message": "Tiedostoa ei voitu kirjoittaa. Tarkista kirjoitusoikeudet ja kohdekansio; sulje avoinna oleva kohdetiedosto."
+  },
+  "downloadBlocked": {
+    "message": "Sivusto hylkäsi pyynnön. Tarkista, onko video saatavilla selaimessa, ja yritä myöhemmin. Kirjautumistasi ei käytetä."
+  },
+  "downloadRateLimited": {
+    "message": "Sivusto rajoittaa nyt pyyntöjen määrää. Odota ja yritä myöhemmin."
+  },
+  "downloadIncomplete": {
+    "message": "Videota ei voitu ladata tai tarkistaa kokonaan. Onnistunutta tallennusta ei ole vahvistettu. Yritä uudelleen."
+  },
+  "downloadToolsMissing": {
+    "message": "Tarvittava videokomponentti puuttuu. Päivitä Rosavio tai korjaa virallinen asennus."
+  },
+  "downloadSecure": {
+    "message": "Suojattua yhteyttä ei voitu vahvistaa. Tarkista päivämäärä ja kellonaika ja yritä myöhemmin; pidä varmennesuojaus käytössä."
   }
 }

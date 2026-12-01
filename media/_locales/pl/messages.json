@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Sprawdzanie pliku wideo…"
+  },
+  "downloadDiskFull": {
+    "message": "Za mało miejsca na zapis lub przetworzenie pliku. Zwolnij miejsce i spróbuj ponownie."
+  },
+  "downloadSaveDenied": {
+    "message": "Nie można zapisać pliku. Sprawdź uprawnienia do zapisu i folder docelowy; zamknij otwarty plik docelowy."
+  },
+  "downloadBlocked": {
+    "message": "Witryna odrzuciła żądanie. Sprawdź, czy film jest dostępny w przeglądarce, i spróbuj później. Twoja sesja logowania nie jest używana."
+  },
+  "downloadRateLimited": {
+    "message": "Witryna ogranicza teraz liczbę żądań. Poczekaj i spróbuj później."
+  },
+  "downloadIncomplete": {
+    "message": "Nie udało się w pełni pobrać lub zweryfikować filmu. Pomyślny zapis nie został potwierdzony. Spróbuj ponownie."
+  },
+  "downloadToolsMissing": {
+    "message": "Brakuje wymaganego składnika wideo. Zaktualizuj Rosavio lub napraw oficjalną instalację."
+  },
+  "downloadSecure": {
+    "message": "Nie można zweryfikować bezpiecznego połączenia. Sprawdź datę i godzinę, a potem spróbuj później; pozostaw ochronę certyfikatów włączoną."
   }
 }

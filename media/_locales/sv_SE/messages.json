@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Kontrollerar videofilen …"
+  },
+  "downloadDiskFull": {
+    "message": "Det finns inte tillräckligt med utrymme för att spara eller bearbeta filen. Frigör utrymme och försök igen."
+  },
+  "downloadSaveDenied": {
+    "message": "Filen kunde inte skrivas. Kontrollera skrivbehörighet och målmapp; stäng målfilen om den är öppen."
+  },
+  "downloadBlocked": {
+    "message": "Webbplatsen nekade begäran. Kontrollera om videon är tillgänglig i webbläsaren och försök senare. Din inloggning används inte."
+  },
+  "downloadRateLimited": {
+    "message": "Webbplatsen begränsar antalet förfrågningar just nu. Vänta och försök senare."
+  },
+  "downloadIncomplete": {
+    "message": "Videon kunde inte hämtas eller verifieras fullständigt. Det har inte bekräftats att den sparats korrekt. Försök igen."
+  },
+  "downloadToolsMissing": {
+    "message": "En nödvändig videokomponent saknas. Uppdatera Rosavio eller reparera den officiella installationen."
+  },
+  "downloadSecure": {
+    "message": "Den säkra anslutningen kunde inte verifieras. Kontrollera datum och tid och försök senare; behåll certifikatskyddet aktiverat."
   }
 }

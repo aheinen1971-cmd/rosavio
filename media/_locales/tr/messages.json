@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Video dosyası kontrol ediliyor…"
+  },
+  "downloadDiskFull": {
+    "message": "Dosyayı kaydetmek veya işlemek için yeterli alan yok. Yer açıp yeniden deneyin."
+  },
+  "downloadSaveDenied": {
+    "message": "Dosya yazılamadı. Yazma izinlerini ve hedef klasörü kontrol edin; hedef dosya açıksa kapatın."
+  },
+  "downloadBlocked": {
+    "message": "Site bu isteği reddetti. Videonun tarayıcıda kullanılabilir olduğunu kontrol edip daha sonra deneyin. Oturumunuz kullanılmaz."
+  },
+  "downloadRateLimited": {
+    "message": "Site şu anda istekleri sınırlıyor. Bekleyip daha sonra deneyin."
+  },
+  "downloadIncomplete": {
+    "message": "Video tamamen indirilemedi veya doğrulanamadı. Başarıyla kaydedildiği doğrulanmadı. Yeniden deneyin."
+  },
+  "downloadToolsMissing": {
+    "message": "Gerekli bir video bileşeni eksik. Rosavio’yu güncelleyin veya resmî kurulumu onarın."
+  },
+  "downloadSecure": {
+    "message": "Güvenli bağlantı doğrulanamadı. Tarih ve saati kontrol edip daha sonra deneyin; sertifika korumasını açık tutun."
   }
 }

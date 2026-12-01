@@ -10,13 +10,29 @@ function mediaNumber(value, options) {
   return new Intl.NumberFormat(mediaLocale, options).format(value);
 }
 function mediaError(key, values) {
+  if (['playlistHttp','serverHttp'].includes(key)) {
+    if ([401,403].includes(values?.status)) key = 'downloadBlocked';
+    else if (values?.status === 429) key = 'downloadRateLimited';
+    else if ([408,500,502,503,504].includes(values?.status)) key = 'youtubeNetwork';
+  }
   const error = new Error(mediaText(key, values));
   error.mediaLocalized = true;
   return error;
 }
 function mediaErrorText(error) {
   // Third-party and platform exception text is not under our translation control.
-  return error?.mediaLocalized ? error.message : mediaText('unexpected');
+  if (error?.mediaLocalized) return error.message;
+  if (/^(NetworkError when attempting to fetch resource\.?|Failed to fetch|Load failed)$/i.test(error?.message || '')) return mediaText('youtubeNetwork');
+  return mediaText('unexpected');
+}
+function mediaDownloadError(reason) {
+  const keys = {FILE_NO_SPACE:'downloadDiskFull',FILE_ACCESS_DENIED:'downloadSaveDenied',
+    FILE_NAME_TOO_LONG:'downloadSaveDenied',FILE_READ_ONLY:'downloadSaveDenied',
+    NETWORK_FAILED:'youtubeNetwork',NETWORK_TIMEOUT:'youtubeNetwork',NETWORK_DISCONNECTED:'youtubeNetwork',
+    SERVER_FORBIDDEN:'downloadBlocked',SERVER_UNAUTHORIZED:'downloadBlocked',
+    SERVER_CERT_PROBLEM:'downloadSecure',SERVER_BAD_CONTENT:'downloadIncomplete',
+    FILE_TOO_SHORT:'downloadIncomplete',USER_CANCELED:'cancelled'};
+  return mediaError(keys[reason] || 'interrupted');
 }
 function localizeMediaPage(root = document) {
   if (root === document) {

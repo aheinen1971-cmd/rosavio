@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "동영상 파일 확인 중…"
+  },
+  "downloadDiskFull": {
+    "message": "파일을 저장하거나 처리할 공간이 부족합니다. 공간을 확보한 뒤 다시 시도하세요."
+  },
+  "downloadSaveDenied": {
+    "message": "파일을 쓸 수 없습니다. 쓰기 권한과 대상 폴더를 확인하고, 대상 파일이 열려 있다면 닫으세요."
+  },
+  "downloadBlocked": {
+    "message": "사이트가 요청을 거부했습니다. 브라우저에서 동영상을 볼 수 있는지 확인하고 나중에 다시 시도하세요. 로그인 정보는 사용하지 않습니다."
+  },
+  "downloadRateLimited": {
+    "message": "사이트가 현재 요청을 제한하고 있습니다. 잠시 기다린 뒤 다시 시도하세요."
+  },
+  "downloadIncomplete": {
+    "message": "동영상을 완전히 다운로드하거나 검증하지 못했습니다. 저장 성공이 확인되지 않았습니다. 다시 시도하세요."
+  },
+  "downloadToolsMissing": {
+    "message": "필요한 동영상 구성 요소가 없습니다. Rosavio를 업데이트하거나 공식 설치를 복구하세요."
+  },
+  "downloadSecure": {
+    "message": "보안 연결을 검증하지 못했습니다. 날짜와 시간을 확인하고 나중에 다시 시도하세요. 인증서 보호는 켜 두세요."
   }
 }
