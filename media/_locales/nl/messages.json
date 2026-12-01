@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Het bestand kon niet worden geopend. Controleer of het nog bestaat en een geschikte app is geïnstalleerd."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Beeld downloaden:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Geluid downloaden:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Beeld en geluid downloaden:"
+  },
+  "youtubeWaiting": {
+    "message": "Spoor gedownload. Volgende stap voorbereiden …"
+  },
+  "youtubeRetrying": {
+    "message": "Download opnieuw proberen …"
+  },
+  "youtubeVerifying": {
+    "message": "Videobestand controleren …"
   }
 }

@@ -39,8 +39,11 @@ function getYouTubeController(windowId) {
           if (!Array.isArray(message.choices) || !message.choices.length) { fail('youtubeFailed'); return; }
           state = {...state, title:String(message.title), choices:message.choices, phase:'detected'}; break;
         case 'progress':
-          state = {...state, phase:message.phase === 'finished' ? 'processing' : 'downloading',
-            percent:Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
+          state = {...state, phase:message.phase === 'finished' ? 'waiting' : 'downloading',
+            track:['video','audio','combined'].includes(message.track) ? message.track : 'unknown',
+            percent:message.phase === 'downloading' && Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
+        case 'retry': state = {...state,phase:'retrying',percent:null}; break;
+        case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
         case 'saved': state = {...state, phase:'saved', path:String(message.path), percent:100,openFailed:false}; break;
         case 'cancelled': state = {...state, phase:message.cleaned ? 'cancelled' : 'cleanup',percent:null}; break;
         case 'error': state = {...state, phase:'error',code:message.code || 'youtubeFailed'}; break;

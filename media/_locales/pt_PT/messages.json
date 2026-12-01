@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Não foi possível abrir o ficheiro. Verifique se ainda existe e se está instalada uma aplicação adequada."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "A transferir vídeo:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "A transferir áudio:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "A transferir vídeo e áudio:"
+  },
+  "youtubeWaiting": {
+    "message": "Faixa transferida. A preparar o passo seguinte…"
+  },
+  "youtubeRetrying": {
+    "message": "A tentar novamente a transferência…"
+  },
+  "youtubeVerifying": {
+    "message": "A verificar o ficheiro de vídeo…"
   }
 }

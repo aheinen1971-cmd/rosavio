@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "No se pudo abrir el archivo. Comprueba que siga existiendo y que haya una aplicación adecuada instalada."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Descargando vídeo:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Descargando audio:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Descargando vídeo y audio:"
+  },
+  "youtubeWaiting": {
+    "message": "Pista descargada. Preparando el siguiente paso…"
+  },
+  "youtubeRetrying": {
+    "message": "Reintentando la descarga…"
+  },
+  "youtubeVerifying": {
+    "message": "Comprobando el archivo de vídeo…"
   }
 }

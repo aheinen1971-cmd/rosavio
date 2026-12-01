@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Filen kunde inte öppnas. Kontrollera att den finns kvar och att en lämplig app är installerad."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Hämtar video:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Hämtar ljud:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Hämtar video och ljud:"
+  },
+  "youtubeWaiting": {
+    "message": "Spåret har hämtats. Förbereder nästa steg …"
+  },
+  "youtubeRetrying": {
+    "message": "Försöker hämta igen …"
+  },
+  "youtubeVerifying": {
+    "message": "Kontrollerar videofilen …"
   }
 }

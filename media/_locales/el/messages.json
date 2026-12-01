@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Δεν ήταν δυνατό το άνοιγμα του αρχείου. Ελέγξτε ότι υπάρχει ακόμα και ότι έχει εγκατασταθεί κατάλληλη εφαρμογή."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Λήψη εικόνας:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Λήψη ήχου:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Λήψη εικόνας και ήχου:"
+  },
+  "youtubeWaiting": {
+    "message": "Η λήψη του κομματιού ολοκληρώθηκε. Προετοιμασία επόμενου βήματος…"
+  },
+  "youtubeRetrying": {
+    "message": "Επανάληψη λήψης…"
+  },
+  "youtubeVerifying": {
+    "message": "Έλεγχος του αρχείου βίντεο…"
   }
 }

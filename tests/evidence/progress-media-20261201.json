@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "source": "local neutral HTTP fixture; real yt-dlp and FFmpeg; not packaged browser/YouTube",
+  "requests": [
+    "/video.mp4",
+    "/video.mp4",
+    "/audio.m4a"
+  ],
+  "events": [
+    {
+      "type": "retry"
+    },
+    {
+      "type": "progress",
+      "percent": 54.46808510638298,
+      "track": "video",
+      "phase": "downloading",
+      "bytes": 1024
+    },
+    {
+      "type": "progress",
+      "percent": 100,
+      "track": "video",
+      "phase": "downloading",
+      "bytes": 1880
+    },
+    {
+      "type": "progress",
+      "percent": null,
+      "track": "video",
+      "phase": "finished",
+      "bytes": 1880
+    },
+    {
+      "type": "progress",
+      "percent": 10.257437643994791,
+      "track": "audio",
+      "phase": "downloading",
+      "bytes": 1024
+    },
+    {
+      "type": "progress",
+      "percent": 30.772312931984374,
+      "track": "audio",
+      "phase": "downloading",
+      "bytes": 3072
+    },
+    {
+      "type": "progress",
+      "percent": 71.80206350796354,
+      "track": "audio",
+      "phase": "downloading",
+      "bytes": 7168
+    },
+    {
+      "type": "progress",
+      "percent": 100,
+      "track": "audio",
+      "phase": "downloading",
+      "bytes": 9983
+    },
+    {
+      "type": "progress",
+      "percent": null,
+      "track": "audio",
+      "phase": "finished",
+      "bytes": 9983
+    },
+    {
+      "type": "processing",
+      "stage": "processing"
+    },
+    {
+      "type": "processing",
+      "stage": "processing"
+    }
+  ],
+  "decoded": true
+}

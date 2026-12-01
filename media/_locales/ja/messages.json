@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "ファイルを開けませんでした。ファイルが存在し、対応するアプリがインストールされているか確認してください。"
+  },
+  "youtubeDownloadingVideo": {
+    "message": "映像をダウンロード中:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "音声をダウンロード中:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "映像と音声をダウンロード中:"
+  },
+  "youtubeWaiting": {
+    "message": "トラックのダウンロードが完了しました。次の処理を準備中…"
+  },
+  "youtubeRetrying": {
+    "message": "ダウンロードを再試行中…"
+  },
+  "youtubeVerifying": {
+    "message": "動画ファイルを確認中…"
   }
 }

@@ -41,11 +41,14 @@
       if (combined) select.value = combined.selector;
     }
     progress.hidden = !state.busy;
-    if (Number.isFinite(state.percent)) progress.value = state.percent;
+    if (state.phase === 'downloading' && Number.isFinite(state.percent)) progress.value = state.percent;
     else progress.removeAttribute('value');
     const phaseKeys = {idle:'youtubeHint',inspecting:'youtubeInspecting',detected:'youtubeDetected',
       downloading:'youtubeDownloading',processing:'youtubeProcessing',saved:'youtubeSaved',
-      cancelled:'youtubeCancelled',cleanup:'youtubeCleanup'};
+      cancelled:'youtubeCancelled',cleanup:'youtubeCleanup',waiting:'youtubeWaiting',
+      retrying:'youtubeRetrying',verifying:'youtubeVerifying'};
+    if (state.phase === 'downloading') phaseKeys.downloading =
+      {video:'youtubeDownloadingVideo',audio:'youtubeDownloadingAudio',combined:'youtubeDownloadingCombined'}[state.track] || 'youtubeDownloading';
     status.textContent = state.phase === 'error' ? mediaText(errors.has(state.code) ? state.code : 'youtubeFailed') :
       mediaText(phaseKeys[state.phase] || 'youtubeHint', {path:state.path || ''});
     if (state.phase === 'downloading' && Number.isFinite(state.percent)) {

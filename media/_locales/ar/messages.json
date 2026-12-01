@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "تعذر فتح الملف. تحقق من أنه ما زال موجودًا ومن تثبيت تطبيق مناسب."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "جارٍ تنزيل الصورة:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "جارٍ تنزيل الصوت:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "جارٍ تنزيل الصورة والصوت:"
+  },
+  "youtubeWaiting": {
+    "message": "اكتمل تنزيل المسار. جارٍ إعداد الخطوة التالية…"
+  },
+  "youtubeRetrying": {
+    "message": "جارٍ إعادة محاولة التنزيل…"
+  },
+  "youtubeVerifying": {
+    "message": "جارٍ التحقق من ملف الفيديو…"
   }
 }

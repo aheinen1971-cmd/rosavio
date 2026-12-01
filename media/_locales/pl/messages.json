@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Nie można otworzyć pliku. Sprawdź, czy nadal istnieje i czy zainstalowano odpowiedni program."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Pobieranie obrazu:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Pobieranie dźwięku:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Pobieranie obrazu i dźwięku:"
+  },
+  "youtubeWaiting": {
+    "message": "Ścieżka pobrana. Przygotowywanie następnego kroku…"
+  },
+  "youtubeRetrying": {
+    "message": "Ponawianie pobierania…"
+  },
+  "youtubeVerifying": {
+    "message": "Sprawdzanie pliku wideo…"
   }
 }

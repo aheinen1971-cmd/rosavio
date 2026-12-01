@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Filen kunne ikke åpnes. Kontroller at den fortsatt finnes og at en egnet app er installert."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Laster ned video:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Laster ned lyd:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Laster ned video og lyd:"
+  },
+  "youtubeWaiting": {
+    "message": "Sporet er lastet ned. Forbereder neste trinn …"
+  },
+  "youtubeRetrying": {
+    "message": "Prøver nedlastingen på nytt …"
+  },
+  "youtubeVerifying": {
+    "message": "Kontrollerer videofilen …"
   }
 }

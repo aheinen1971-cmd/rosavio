@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Tiedostoa ei voitu avata. Tarkista, että se on yhä olemassa ja sopiva sovellus on asennettu."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Ladataan kuvaa:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Ladataan ääntä:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Ladataan kuvaa ja ääntä:"
+  },
+  "youtubeWaiting": {
+    "message": "Raita ladattu. Valmistellaan seuraavaa vaihetta…"
+  },
+  "youtubeRetrying": {
+    "message": "Yritetään latausta uudelleen…"
+  },
+  "youtubeVerifying": {
+    "message": "Tarkistetaan videotiedostoa…"
   }
 }

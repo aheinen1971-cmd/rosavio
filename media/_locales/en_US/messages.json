@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "The file could not be opened. Check that it still exists and a suitable app is installed."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Downloading video:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Downloading audio:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Downloading video and audio:"
+  },
+  "youtubeWaiting": {
+    "message": "Track downloaded. Preparing the next step …"
+  },
+  "youtubeRetrying": {
+    "message": "Retrying download …"
+  },
+  "youtubeVerifying": {
+    "message": "Checking the video file …"
   }
 }

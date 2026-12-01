@@ -62,6 +62,7 @@ def serve(input_stream, output_stream, operation=None):
 
     def pump():
         last_progress = 0
+        last_progress_key = None
         while active.is_set() or operation.busy or not operation.events.empty():
             try:
                 event = operation.events.get(timeout=.1)
@@ -78,9 +79,13 @@ def serve(input_stream, output_stream, operation=None):
                     for x in event['choices'][:100]]}
             if kind == 'progress':
                 now = time.monotonic()
-                if now-last_progress < .2 and event.get('phase') != 'finished':
+                key = (event.get('phase'), event.get('track'))
+                if now-last_progress < .2 and key == last_progress_key and event.get('phase') != 'finished':
                     continue
                 last_progress = now
+                last_progress_key = key
+            else:
+                last_progress_key = None
             try:
                 send(event)
             except (BrokenPipeError, OSError):

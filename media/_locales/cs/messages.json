@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Soubor se nepodařilo otevřít. Zkontrolujte, zda stále existuje a zda je nainstalována vhodná aplikace."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Stahování obrazu:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Stahování zvuku:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Stahování obrazu a zvuku:"
+  },
+  "youtubeWaiting": {
+    "message": "Stopa stažena. Příprava dalšího kroku…"
+  },
+  "youtubeRetrying": {
+    "message": "Opakování stahování…"
+  },
+  "youtubeVerifying": {
+    "message": "Kontrola videosouboru…"
   }
 }

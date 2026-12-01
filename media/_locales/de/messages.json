@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Die Datei konnte nicht geöffnet werden. Prüfe, ob sie noch vorhanden ist und ein passendes Programm installiert ist."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Bild wird heruntergeladen:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Ton wird heruntergeladen:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Bild und Ton werden heruntergeladen:"
+  },
+  "youtubeWaiting": {
+    "message": "Spur geladen. Nächster Schritt wird vorbereitet …"
+  },
+  "youtubeRetrying": {
+    "message": "Download wird erneut versucht …"
+  },
+  "youtubeVerifying": {
+    "message": "Videodatei wird geprüft …"
   }
 }

@@ -15,6 +15,28 @@ import engine
 import host
 
 class NativeTests(unittest.TestCase):
+    def test_native_framing_keeps_track_changes_and_retry_resume(self):
+        class Fake:
+            busy=False
+            def __init__(self): self.events=__import__('queue').Queue()
+            def cancel(self): return False
+        o=Fake()
+        events=[{'type':'progress','phase':'downloading','track':'video','percent':1},
+                {'type':'progress','phase':'downloading','track':'video','percent':2},
+                {'type':'progress','phase':'downloading','track':'audio','percent':1},
+                {'type':'retry'},
+                {'type':'progress','phase':'downloading','track':'audio','percent':2},
+                {'type':'processing','stage':'verifying'},
+                {'type':'log','message':'private diagnostic URL'}]
+        for event in events: o.events.put(event)
+        out=io.BytesIO()
+        with patch.object(host.time,'monotonic',return_value=100):
+            host.serve(io.BytesIO(),out,o)
+        out.seek(0); received=[]
+        while (message:=host.read_message(out)) is not None:
+            if message['type']!='ready': received.append(message)
+        self.assertEqual(received,[events[0],*events[2:6]])
+
     def test_worker_cannot_read_browser_input(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)

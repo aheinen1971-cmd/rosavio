@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Dosya açılamadı. Dosyanın hâlâ mevcut olduğunu ve uygun bir uygulamanın yüklü olduğunu kontrol edin."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Video indiriliyor:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Ses indiriliyor:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Video ve ses indiriliyor:"
+  },
+  "youtubeWaiting": {
+    "message": "Parça indirildi. Sonraki adım hazırlanıyor…"
+  },
+  "youtubeRetrying": {
+    "message": "İndirme yeniden deneniyor…"
+  },
+  "youtubeVerifying": {
+    "message": "Video dosyası kontrol ediliyor…"
   }
 }

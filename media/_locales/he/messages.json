@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "לא ניתן לפתוח את הקובץ. יש לבדוק שהוא עדיין קיים ושמותקן יישום מתאים."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "מוריד וידאו:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "מוריד שמע:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "מוריד וידאו ושמע:"
+  },
+  "youtubeWaiting": {
+    "message": "הערוץ הורד. מכין את השלב הבא…"
+  },
+  "youtubeRetrying": {
+    "message": "מנסה שוב להוריד…"
+  },
+  "youtubeVerifying": {
+    "message": "בודק את קובץ הווידאו…"
   }
 }

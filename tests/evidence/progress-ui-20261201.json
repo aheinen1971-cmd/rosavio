@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "date": "2026-12-01",
+  "environment": "In-app browser, localhost, production sidebar JS/CSS/HTML with simulated extension/native APIs; not installed Rosavio",
+  "width": 320,
+  "locales": ["de","en-US","fr","es-ES","nl","it","pt-PT","pl","cs","da","sv-SE","nb-NO","fi","tr","uk","el","ja","ko","ar","he"],
+  "checks": ["video/audio/combined progress", "waiting/retry/processing/verification without percent", "result remains hidden until saved", "RTL direction", "status text fits narrow sidebar"],
+  "observedResult": "20/20 passed; DOM result read and screenshot inspected via browser control",
+  "harness": "work/progress-ui-preview.py"
+}

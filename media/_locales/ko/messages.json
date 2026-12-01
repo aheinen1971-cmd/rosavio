@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "파일을 열 수 없습니다. 파일이 아직 존재하고 적절한 앱이 설치되어 있는지 확인하세요."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "영상 다운로드 중:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "오디오 다운로드 중:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "영상과 오디오 다운로드 중:"
+  },
+  "youtubeWaiting": {
+    "message": "트랙 다운로드 완료. 다음 단계 준비 중…"
+  },
+  "youtubeRetrying": {
+    "message": "다운로드 재시도 중…"
+  },
+  "youtubeVerifying": {
+    "message": "동영상 파일 확인 중…"
   }
 }

@@ -4,6 +4,7 @@ import sys
 import tempfile
 import subprocess
 import gc
+import re
 from pathlib import Path
 from engine import ROOT, BIN_ROOT, choices
 import yt_dlp
@@ -18,8 +19,13 @@ class Logger:
         self.failed = False
         self.errors = []
     def debug(self, message):
-        pass
+        self.retry_status(message)
+    def retry_status(self, message):
+        # Parse only the downloader's bounded retry notice, never expose its URL/error text.
+        if re.search(r'\. Retrying(?: fragments?(?: \d+)?)? \(\d+/\d+\)\.\.\.$', str(message)):
+            emit('retry')
     def warning(self, message):
+        self.retry_status(message)
         emit('log', message=message)
     def error(self, message):
         self.failed = True
@@ -97,6 +103,7 @@ def download_complete(req, info):
                 download = None
                 gc.collect()
                 if index + 1 < len(selectors) and incomplete_transfer(failure):
+                    emit('retry')
                     emit('log', message='Interrupted transfer; retrying an equivalent resolution and frame rate')
                     continue
                 raise RuntimeError(failure)
@@ -104,10 +111,12 @@ def download_complete(req, info):
             if len(files) != 1 or not files[0].stat().st_size:
                 raise RuntimeError('No complete media output')
             try:
+                emit('processing', stage='verifying')
                 validate_media(files[0], info, selector)
             except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
                 message = str(exc)
                 if index + 1 < len(selectors):
+                    emit('retry')
                     emit('log', message='Media verification failed; trying an equivalent resolution and frame rate')
                     continue
                 raise RuntimeError(message) from None
@@ -130,12 +139,21 @@ def options(folder):
             'remote_components': set(), 'ffmpeg_location': str(ffmpeg),
             'outtmpl': str(Path(folder) / '%(id)s.%(ext)s'),
             'overwrites': False, 'windowsfilenames': True, 'merge_output_format': 'mkv',
-            'progress_hooks': [progress]}
+            'progress_hooks': [progress], 'postprocessor_hooks': [postprocess]}
+
+def postprocess(data):
+    if data.get('status') in ('started', 'processing'):
+        emit('processing', stage='processing')
 
 def progress(data):
     total = data.get('total_bytes') or data.get('total_bytes_estimate')
     percent = min(100, data.get('downloaded_bytes', 0) / total * 100) if total else None
-    emit('progress', percent=percent, phase=data.get('status'), bytes=data.get('downloaded_bytes', 0))
+    info = data.get('info_dict') or {}
+    video = info.get('vcodec') not in (None, 'none')
+    audio = info.get('acodec') not in (None, 'none')
+    track = 'combined' if video and audio else 'video' if video else 'audio' if audio else 'unknown'
+    emit('progress', percent=percent if data.get('status') == 'downloading' else None,
+         track=track, phase=data.get('status'), bytes=data.get('downloaded_bytes', 0))
 
 def main():
     req = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))

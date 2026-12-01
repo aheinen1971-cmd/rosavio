@@ -23,6 +23,24 @@ for(const locale of require('../scripts/requested-languages.json').locales)test(
  assert.ok(nodes.get('#youtube-status').textContent.includes('<unsafe&name>.mkv'));
  update({phase:'error',busy:false,choices:[],code:'unknown'});
  assert.equal(nodes.get('#youtube-status').textContent,messages.youtubeFailed.message);
+ // A completed video track is not a completed file: audio restarts its own counter.
+ for(const [track,key] of [['video','youtubeDownloadingVideo'],['audio','youtubeDownloadingAudio'],['combined','youtubeDownloadingCombined'],['unknown','youtubeDownloading']]){
+  update({phase:'downloading',busy:true,choices:[],track,percent:37});
+  assert.ok(nodes.get('#youtube-status').textContent.startsWith(messages[key].message));
+  assert.equal(nodes.get('#youtube-progress').value,37);
+ }
+ for(const [phase,key] of [['waiting','youtubeWaiting'],['retrying','youtubeRetrying'],['processing','youtubeProcessing'],['verifying','youtubeVerifying']]){
+  update({phase,busy:true,choices:[],percent:100});
+  assert.equal(nodes.get('#youtube-status').textContent,messages[key].message);
+  assert.equal(nodes.get('#youtube-progress').value,undefined);
+  assert.equal(nodes.get('#youtube-progress').hidden,false);
+  assert.equal(nodes.get('#youtube-result').hidden,true);
+  assert.equal(nodes.get('#youtube-save').disabled,true);
+  assert.equal(nodes.get('#youtube-cancel').disabled,false);
+ }
+ update({phase:'saved',busy:false,choices:[],path:'movie.mkv',percent:100});
+ assert.equal(nodes.get('#youtube-progress').hidden,true);
+ assert.equal(nodes.get('#youtube-result').hidden,false);
 });
 function fixture(){
  const ports=[];let removed;
@@ -36,6 +54,20 @@ function fixture(){
  vm.runInContext(fs.readFileSync(path.join(__dirname,'../media/youtube-background.js'),'utf8'),ctx);
  return {ctx,ports,remove:id=>removed(id)};
 }
+test('separate tracks, retry, processing and validation never imply saved output',()=>{
+ const {ctx,ports}=fixture();const c=ctx.getYouTubeController(1);let state;c.subscribe(s=>state=s);
+ c.inspect('https://youtu.be/aqz-KE-bpKQ');const receive=ports[0].receive;
+ receive({type:'progress',phase:'downloading',track:'video',percent:99});assert.equal(state.track,'video');assert.equal(state.percent,99);
+ receive({type:'progress',phase:'finished',track:'video',percent:100});assert.equal(state.phase,'waiting');assert.equal(state.percent,null);
+ receive({type:'progress',phase:'downloading',track:'audio',percent:2});assert.equal(state.track,'audio');assert.equal(state.percent,2);
+ receive({type:'retry'});assert.equal(state.phase,'retrying');assert.equal(state.percent,null);assert.equal(state.busy,true);
+ receive({type:'progress',phase:'downloading',track:'audio',percent:4});assert.equal(state.phase,'downloading');assert.equal(state.percent,4);
+ receive({type:'processing'});assert.equal(state.phase,'processing');assert.equal(state.percent,null);
+ receive({type:'processing',stage:'verifying'});assert.equal(state.phase,'verifying');assert.equal(state.percent,null);
+ receive({type:'error',code:'youtubeFailed'});receive({type:'idle'});assert.equal(state.phase,'error');assert.equal(state.path,'');
+ c.inspect('https://youtu.be/aqz-KE-bpKQ');receive({type:'retry'});c.cancel();assert.equal(ports[0].sent.at(-1).action,'cancel');
+ receive({type:'cancelled',cleaned:true});receive({type:'idle'});assert.equal(state.phase,'cancelled');assert.equal(state.busy,false);
+});
 test('only exact HTTPS YouTube video URLs; no credentials or foreign origins',()=>{
  const {ctx}=fixture();
  for(const url of ['http://youtube.com/watch?v=aqz-KE-bpKQ','https://youtube.com.evil/watch?v=aqz-KE-bpKQ','https://x@youtube.com/watch?v=aqz-KE-bpKQ','https://youtube.com/playlist?list=x'])assert.equal(ctx.videoFinderYouTubeURL(url),null);

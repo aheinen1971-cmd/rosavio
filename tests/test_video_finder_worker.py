@@ -88,7 +88,7 @@ class WorkerTests(unittest.TestCase):
                     self.assertNotIn('complete', events)
                 else:
                     worker.main()
-                    self.assertEqual(events, ['complete'])
+                    self.assertEqual(events, ['processing', 'complete'])
 
     def test_nonzero_result_is_failure(self): self.run_download(result=1)
     def test_logged_error_with_zero_exit_is_failure(self): self.run_download(logged_error=True)
@@ -155,5 +155,44 @@ class MediaValidationTests(unittest.TestCase):
                 else:
                     with self.assertRaises(RuntimeError): worker.validate_media(Path('test.mkv'), info, '312+bestaudio')
                 self.assertIn('-count_packets', run.call_args.args[0])
+
+class ProgressTests(unittest.TestCase):
+    def test_tracks_and_unknown_size_are_honest(self):
+        cases = [('avc1','none','video'),('none','aac','audio'),('avc1','aac','combined'),(None,None,'unknown')]
+        for video, audio, track in cases:
+            with self.subTest(track=track), patch.object(worker,'emit') as emit:
+                data = dict(status='downloading',downloaded_bytes=25,total_bytes=100,
+                            info_dict=dict(vcodec=video,acodec=audio))
+                worker.progress(data)
+                self.assertEqual(emit.call_args.kwargs['track'],track)
+                self.assertEqual(emit.call_args.kwargs['percent'],25)
+                data['status']='finished';worker.progress(data)
+                self.assertIsNone(emit.call_args.kwargs['percent'])
+                data['status']='downloading';data.pop('total_bytes');worker.progress(data)
+                self.assertIsNone(emit.call_args.kwargs['percent'])
+
+    def test_real_downloader_retry_notices_without_exposing_error_or_url(self):
+        # Exercise the installed downloader's real notice producer, not copied messages.
+        from yt_dlp.utils import RetryManager
+        logger = worker.Logger()
+        with patch.object(worker,'emit') as emit:
+            for suffix in (None,'fragment 3','fragments'):
+                RetryManager.report_retry('private URL',1,3,sleep_func=None,info=logger.debug,
+                    warn=logger.debug,error=logger.error,suffix=suffix)
+            retries = [c for c in emit.call_args_list if c.args == ('retry',)]
+            self.assertEqual(len(retries),3)
+            self.assertTrue(all(not c.kwargs for c in retries))
+            emit.reset_mock()
+            logger.debug('regular download message');self.assertFalse(emit.called)
+            RetryManager.report_retry('exhausted',4,3,sleep_func=None,info=logger.debug,
+                warn=logger.debug,error=logger.error)
+            self.assertFalse(any(c.args == ('retry',) for c in emit.call_args_list))
+
+    def test_processing_reports_no_percentage_or_success(self):
+        with patch.object(worker,'emit') as emit:
+            worker.postprocess({'status':'started'})
+            self.assertEqual(emit.call_args.args,('processing',))
+            self.assertNotIn('percent',emit.call_args.kwargs)
+            emit.reset_mock();worker.postprocess({'status':'finished'});self.assertFalse(emit.called)
 
 if __name__ == '__main__': unittest.main()

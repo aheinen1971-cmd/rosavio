@@ -262,5 +262,23 @@
   },
   "openFailed": {
     "message": "Не вдалося відкрити файл. Перевірте, чи він ще існує та чи встановлено відповідну програму."
+  },
+  "youtubeDownloadingVideo": {
+    "message": "Завантаження відео:"
+  },
+  "youtubeDownloadingAudio": {
+    "message": "Завантаження звуку:"
+  },
+  "youtubeDownloadingCombined": {
+    "message": "Завантаження відео та звуку:"
+  },
+  "youtubeWaiting": {
+    "message": "Доріжку завантажено. Підготовка наступного кроку…"
+  },
+  "youtubeRetrying": {
+    "message": "Повторна спроба завантаження…"
+  },
+  "youtubeVerifying": {
+    "message": "Перевірка відеофайлу…"
   }
 }
