@@ -15,6 +15,7 @@ import tempfile
 import unicodedata
 import errno
 from urllib.parse import urlsplit, parse_qs
+from errors import error_code
 
 ROOT = Path(__file__).resolve().parent
 BIN_ROOT = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else ROOT
@@ -277,7 +278,7 @@ class Operation:
                         raise ValueError('Der Download-Helfer hat keine Videoangaben geliefert.')
                     self.events.put({'type': 'done'})
         except Exception as exc:
-            self.events.put({'type': 'error', 'message': str(exc)})
+            self.events.put({'type': 'error', 'code': error_code(exc)})
             self.events.put({'type': 'failed'})
         finally:
             with self.lock:

@@ -57,7 +57,8 @@ function getYouTubeController(windowId) {
     current.onDisconnect.addListener(() => {
       if (port !== current) return;
       port = null;
-      if (!closed) fail(current.error ? 'youtubeHelperUnavailable' : 'youtubeDisconnected');
+      if (!closed && state.phase === 'error') { state = {...state,busy:false}; notify(); }
+      else if (!closed) fail(current.error ? 'youtubeHelperUnavailable' : 'youtubeDisconnected');
     });
     return current;
   }

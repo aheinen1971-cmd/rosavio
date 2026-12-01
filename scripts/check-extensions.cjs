@@ -17,6 +17,10 @@ const [binary,root]=process.argv.slice(2),pause=ms=>new Promise(r=>setTimeout(r,
  if(!progressUI?.helper)throw Error('Detailed progress helper missing');
  for(const [file,source] of Object.entries(progressUI.sources))if(source.replace(/\r\n/g,'\n')!==fs.readFileSync(path.join(__dirname,'../media',file),'utf8').replace(/\r\n/g,'\n'))throw Error('Progress package source mismatch: '+file);
  delete progressUI.sources;progressUI.passed=true;
+ const errorUI=await session.script(`const keys=['downloadDiskFull','downloadSaveDenied','downloadBlocked','downloadRateLimited','downloadIncomplete','downloadToolsMissing','downloadSecure'];if(keys.some(k=>!browser.i18n.getMessage(k)))throw Error('Error translation missing');const sources={};for(const f of ['youtube-background.js','youtube-sidebar.js','queue.js','l10n.js']){const r=await fetch(browser.runtime.getURL(f));if(!r.ok)throw Error('Error source missing');sources[f]=await r.text();}const helper=await new Promise((resolve,reject)=>{const p=browser.runtime.connectNative('org.rosavio.video_finder');const t=setTimeout(()=>{p.disconnect();reject(Error('Error handshake timeout'));},20000);p.onMessage.addListener(m=>{if(m.type==='ready'){clearTimeout(t);resolve(m.detailedErrors===true);p.disconnect();}});});return {helper,sources,labels:keys.map(k=>browser.i18n.getMessage(k))};`);
+ if(!errorUI?.helper)throw Error('Detailed errors helper missing');
+ for(const [file,source] of Object.entries(errorUI.sources))if(source.replace(/\r\n/g,'\n')!==fs.readFileSync(path.join(__dirname,'../media',file),'utf8').replace(/\r\n/g,'\n'))throw Error('Error package source mismatch: '+file);
+ delete errorUI.sources;errorUI.passed=true;
  if(!nativeBridge?.passed){
   await session.command('Marionette:SetContext',{value:'chrome'});
   const diagnostics=await session.script(`return Services.console.getMessageArray().map(x=>x.message).filter(x=>/native app|native manifest|video.finder|PyInstaller|PYI-/i.test(x)).slice(-20);`);
@@ -39,7 +43,7 @@ const [binary,root]=process.argv.slice(2),pause=ms=>new Promise(r=>setTimeout(r,
  await session.command('Marionette:SetContext',{value:'chrome'});
  const principal=await session.script(`return {system:gBrowser.selectedBrowser.contentPrincipal.isSystemPrincipal};`);
  if(principal.system)throw Error('Catalogue must not run with browser system privileges');
- fs.mkdirSync(root,{recursive:true});fs.writeFileSync(path.join(root,'report.json'),JSON.stringify({passed:true,media,nativeGuard,nativeBridge,filenameUI,savedActions,progressUI,menu,initial,results,unprivileged:true,installationMethod:'official Mozilla page and normal browser permission prompt',installationPromptManuallyTested:false},null,2));
+ fs.mkdirSync(root,{recursive:true});fs.writeFileSync(path.join(root,'report.json'),JSON.stringify({passed:true,media,nativeGuard,nativeBridge,filenameUI,savedActions,progressUI,errorUI,menu,initial,results,unprivileged:true,installationMethod:'official Mozilla page and normal browser permission prompt',installationPromptManuallyTested:false},null,2));
  console.log('Native Rosavio catalogue, official search and unprivileged content passed; installation prompt requires separate verification.');
 }finally{if(session)await session.close();}})().catch(e=>{console.error(e);process.exitCode=1});
 

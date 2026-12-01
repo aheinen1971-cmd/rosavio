@@ -16,7 +16,9 @@
   let state = {phase:'idle',busy:false,choices:[]};
   let choicesKey = '';
   const errors = new Set(['youtubeLogin','youtubeQualityChanged','youtubeUnavailable','youtubeNetwork',
-    'youtubeFailed','youtubeRequestRejected','youtubeHelperUnavailable','youtubeDisconnected']);
+    'youtubeFailed','youtubeRequestRejected','youtubeHelperUnavailable','youtubeDisconnected',
+    'downloadDiskFull','downloadSaveDenied','downloadBlocked','downloadRateLimited',
+    'downloadIncomplete','downloadToolsMissing','downloadSecure']);
   function render() {
     document.querySelector('#youtube-result').hidden = state.phase !== 'saved' || state.busy;
     document.querySelector('#youtube-open-error').textContent = state.openFailed ? mediaText('openFailed') : '';

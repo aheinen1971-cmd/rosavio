@@ -23,6 +23,9 @@ for(const locale of require('../scripts/requested-languages.json').locales)test(
  assert.ok(nodes.get('#youtube-status').textContent.includes('<unsafe&name>.mkv'));
  update({phase:'error',busy:false,choices:[],code:'unknown'});
  assert.equal(nodes.get('#youtube-status').textContent,messages.youtubeFailed.message);
+ for(const code of ['downloadDiskFull','downloadSaveDenied','downloadBlocked','downloadRateLimited','downloadIncomplete','downloadToolsMissing','downloadSecure']){
+  update({phase:'error',busy:false,choices:[],code});assert.equal(nodes.get('#youtube-status').textContent,messages[code].message);assert.equal(nodes.get('#youtube-progress').hidden,true);
+ }
  // A completed video track is not a completed file: audio restarts its own counter.
  for(const [track,key] of [['video','youtubeDownloadingVideo'],['audio','youtubeDownloadingAudio'],['combined','youtubeDownloadingCombined'],['unknown','youtubeDownloading']]){
   update({phase:'downloading',busy:true,choices:[],track,percent:37});
@@ -111,4 +114,9 @@ test('editable title survives reopen, freezes during download and resets on new 
  ports[0].receive({type:'info',title:'Next title',choices:[{selector:'18',height:360,merged:false}]});
  ports[0].receive({type:'idle'});c.setFilenameTitle('  ');c.download('18');
  assert.equal(ports[0].sent.at(-1).filenameTitle,'Next title');
+});
+
+test('specific failure survives helper disconnect and unknown failures remain generic',()=>{
+ const {ctx,ports}=fixture();const c=ctx.getYouTubeController(1);let state;c.subscribe(s=>state=s);c.inspect('https://youtu.be/aqz-KE-bpKQ');
+ ports[0].receive({type:'error',code:'downloadDiskFull'});ports[0].receive({type:'failed'});ports[0].disconnected();assert.equal(state.code,'downloadDiskFull');assert.equal(state.busy,false);
 });

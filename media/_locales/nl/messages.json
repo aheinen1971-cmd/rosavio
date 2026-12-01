@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Videobestand controleren …"
+  },
+  "downloadDiskFull": {
+    "message": "Onvoldoende ruimte om het bestand op te slaan of te verwerken. Maak ruimte vrij en probeer opnieuw."
+  },
+  "downloadSaveDenied": {
+    "message": "Het bestand kon niet worden geschreven. Controleer de schrijfrechten en doelmap; sluit een geopend doelbestand."
+  },
+  "downloadBlocked": {
+    "message": "De website weigert dit verzoek. Controleer of de video in de browser beschikbaar is en probeer later opnieuw. Je aanmelding wordt niet gebruikt."
+  },
+  "downloadRateLimited": {
+    "message": "De website beperkt momenteel het aantal verzoeken. Wacht en probeer later opnieuw."
+  },
+  "downloadIncomplete": {
+    "message": "De video kon niet volledig worden gedownload of gecontroleerd. Succesvol opslaan is niet bevestigd. Probeer opnieuw."
+  },
+  "downloadToolsMissing": {
+    "message": "Een vereist video-onderdeel ontbreekt. Werk Rosavio bij of herstel de officiële installatie."
+  },
+  "downloadSecure": {
+    "message": "De beveiligde verbinding kon niet worden gecontroleerd. Controleer datum en tijd en probeer later opnieuw; laat certificaatbeveiliging ingeschakeld."
   }
 }

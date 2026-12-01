@@ -5,6 +5,7 @@ import sys
 import threading
 import time
 from engine import Operation
+from errors import error_code, ERROR_CODES
 
 MAX_MESSAGE = 4096
 EXTENSION_ID = 'medien@rosavio.local'
@@ -35,18 +36,6 @@ def read_message(stream):
         raise ValueError('Object required')
     return message
 
-def error_code(message):
-    text = str(message).lower()
-    if any(x in text for x in ('sign in', 'bot', 'login', 'private', 'age-restricted')):
-        return 'youtubeLogin'
-    if 'requested format' in text:
-        return 'youtubeQualityChanged'
-    if any(x in text for x in ('unavailable', 'removed', 'not available')):
-        return 'youtubeUnavailable'
-    if any(x in text for x in ('connection', 'certificate', 'timed out', 'name resolution')):
-        return 'youtubeNetwork'
-    return 'youtubeFailed'
-
 def serve(input_stream, output_stream, operation=None):
     operation = operation or Operation()
     lock = threading.Lock()
@@ -72,7 +61,8 @@ def serve(input_stream, output_stream, operation=None):
             if kind == 'log':
                 continue
             if kind == 'error':
-                event = {'type': 'error', 'code': error_code(event.get('message', ''))}
+                code = event.get('code')
+                event = {'type': 'error', 'code': code if isinstance(code, str) and code in ERROR_CODES else error_code(event.get('message', ''))}
             if kind == 'info':
                 event = {'type':'info', 'title':str(event.get('title', ''))[:500], 'choices':[
                     {'selector': x['selector'], 'height': x['height'], 'merged': '+bestaudio' in x['selector']}
@@ -94,7 +84,7 @@ def serve(input_stream, output_stream, operation=None):
     thread = threading.Thread(target=pump, daemon=True)
     thread.start()
     try:
-        send({'type':'ready', 'version':1, 'editableFilename':True, 'savedActions':True, 'detailedProgress':True})
+        send({'type':'ready', 'version':1, 'editableFilename':True, 'savedActions':True, 'detailedProgress':True, 'detailedErrors':True})
         while active.is_set():
             message = read_message(input_stream)
             if message is None:
@@ -139,7 +129,7 @@ def main():
         try:
             worker_main()
         except Exception as exc:
-            emit('error', message=str(exc))
+            emit('error', code=error_code(exc))
             raise SystemExit(1)
         return
     if not sys.argv or sys.argv[-1] != EXTENSION_ID:

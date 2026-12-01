@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Verifica del file video…"
+  },
+  "downloadDiskFull": {
+    "message": "Spazio insufficiente per salvare o elaborare il file. Libera spazio e riprova."
+  },
+  "downloadSaveDenied": {
+    "message": "Impossibile scrivere il file. Controlla i permessi di scrittura e la cartella di destinazione; chiudi il file di destinazione se è aperto."
+  },
+  "downloadBlocked": {
+    "message": "Il sito ha rifiutato la richiesta. Controlla se il video è disponibile nel browser e riprova più tardi. Il tuo accesso non viene utilizzato."
+  },
+  "downloadRateLimited": {
+    "message": "Il sito sta limitando le richieste. Attendi e riprova più tardi."
+  },
+  "downloadIncomplete": {
+    "message": "Impossibile scaricare o verificare completamente il video. Il salvataggio riuscito non è stato confermato. Riprova."
+  },
+  "downloadToolsMissing": {
+    "message": "Manca un componente video necessario. Aggiorna Rosavio o ripara l’installazione ufficiale."
+  },
+  "downloadSecure": {
+    "message": "Impossibile verificare la connessione sicura. Controlla data e ora e riprova più tardi; mantieni attiva la protezione dei certificati."
   }
 }

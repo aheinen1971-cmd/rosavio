@@ -42,17 +42,20 @@ function addDownload(mediaURL, videoTitle) {
 
 function waitForFile(id) {
   return new Promise((resolve,reject) => {
-    function finish(state) {
+    function finish(state, reason) {
       if (state !== 'complete' && state !== 'interrupted') return;
       browser.downloads.onChanged.removeListener(changed);
       if (state === 'complete') resolve();
-      else reject(mediaError('interrupted'));
+      else reject(mediaDownloadError(reason));
     }
     function changed(delta) {
-      if (delta.id === id) finish(delta.state?.current);
+      if (delta.id === id && delta.state?.current === 'interrupted') {
+        // The browser may deliver the interruption reason separately from state.
+        browser.downloads.search({id}).then(([file]) => finish('interrupted',delta.error?.current || file?.error), () => finish('interrupted',delta.error?.current));
+      } else if (delta.id === id) finish(delta.state?.current);
     }
     browser.downloads.onChanged.addListener(changed);
-    browser.downloads.search({id}).then(([file]) => finish(file?.state ?? 'interrupted'), () => finish('interrupted'));
+    browser.downloads.search({id}).then(([file]) => finish(file?.state ?? 'interrupted', file?.error), () => finish('interrupted'));
   });
 }
 
@@ -209,7 +212,7 @@ async function trackDirect(id, title) {
     const [file] = await browser.downloads.search({id});
     if (!file || file.state !== 'in_progress') {
       progress.hidden = true;
-      status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaText('interrupted');
+      status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaDownloadError(file?.error).message;
       if (file?.state === 'complete') await savedActions(row, id);
       return;
     }

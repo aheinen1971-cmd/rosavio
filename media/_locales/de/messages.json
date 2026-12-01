@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Videodatei wird geprüft …"
+  },
+  "downloadDiskFull": {
+    "message": "Nicht genug Speicherplatz zum Speichern oder Verarbeiten. Speicherplatz freigeben und erneut versuchen."
+  },
+  "downloadSaveDenied": {
+    "message": "Die Datei konnte nicht geschrieben werden. Schreibrechte und Zielordner prüfen; eine geöffnete Zieldatei schließen."
+  },
+  "downloadBlocked": {
+    "message": "Die Website verweigert diesen Abruf. Prüfe, ob das Video im Browser verfügbar ist, und versuche es später erneut. Deine Anmeldung wird nicht übernommen."
+  },
+  "downloadRateLimited": {
+    "message": "Die Website begrenzt gerade die Abrufe. Bitte warten und später erneut versuchen."
+  },
+  "downloadIncomplete": {
+    "message": "Das Video wurde nicht vollständig geladen oder geprüft. Es wurde kein erfolgreich gespeichertes Video bestätigt. Bitte erneut versuchen."
+  },
+  "downloadToolsMissing": {
+    "message": "Ein benötigter Video-Baustein fehlt. Rosavio aktualisieren oder die offizielle Installation reparieren."
+  },
+  "downloadSecure": {
+    "message": "Die sichere Verbindung konnte nicht bestätigt werden. Datum und Uhrzeit prüfen und später erneut versuchen; den Zertifikatsschutz eingeschaltet lassen."
   }
 }

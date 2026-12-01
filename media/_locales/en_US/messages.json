@@ -280,5 +280,26 @@
   },
   "youtubeVerifying": {
     "message": "Checking the video file …"
+  },
+  "downloadDiskFull": {
+    "message": "Not enough space to save or process the file. Free some space and try again."
+  },
+  "downloadSaveDenied": {
+    "message": "The file could not be written. Check write permissions and the destination folder; close any open destination file."
+  },
+  "downloadBlocked": {
+    "message": "The website refused this request. Check whether the video is available in the browser and try again later. Your sign-in is not used."
+  },
+  "downloadRateLimited": {
+    "message": "The website is currently limiting requests. Please wait and try again later."
+  },
+  "downloadIncomplete": {
+    "message": "The video could not be fully downloaded or verified. A successfully saved video has not been confirmed. Please try again."
+  },
+  "downloadToolsMissing": {
+    "message": "A required video component is missing. Update Rosavio or repair the official installation."
+  },
+  "downloadSecure": {
+    "message": "The secure connection could not be verified. Check the date and time and try again later; keep certificate protection enabled."
   }
 }

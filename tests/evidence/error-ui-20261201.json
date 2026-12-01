@@ -1,0 +1,19 @@
+{
+  "checkedAtUTC": "2026-12-01T20:46:51.849540+00:00",
+  "passed": true,
+  "languages": 20,
+  "errorMessagesPerLanguage": 7,
+  "width": 320,
+  "rtl": [
+    "ar",
+    "he"
+  ],
+  "environment": "In-app browser DOM using simulated extension API and actual sidebar/controller/localization sources; not a native package test",
+  "checks": [
+    "localized error text",
+    "no saved-success panel",
+    "no busy progress",
+    "text fits narrow sidebar",
+    "document direction"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "request": 15,
-  "purpose": "Qualify named video/audio progress, visible bounded retries and indeterminate processing, with exact packaged UI sources and native capability, all20languages and signed Windows/Linux/Flatpak updates. No duplicate builds; no automatic publication.",
+  "request": 16,
+  "purpose": "Qualify actionable download error codes, seven messages in all20languages, native error redaction, browser/HLS failures, exact UI sources and detailedErrors helper capability on Windows/Linux/Flatpak. No automatic publication.",
   "publish": false
 }
