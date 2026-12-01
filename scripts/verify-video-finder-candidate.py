@@ -16,13 +16,16 @@ for name in ['locale-check/report.json','workspace-check/report.json','extension
   require(d.get('filenameUI',{}).get('passed'),'editable filename UI')
   require(d.get('savedActions',{}).get('passed'),'saved video actions')
   require(d.get('savedActions',{}).get('foreignPathRejected'),'foreign path rejected')
+  require(d.get('progressUI',{}).get('passed'),'detailed progress UI')
+  require(d.get('progressUI',{}).get('helper'),'detailed progress helper')
+  if len(d['progressUI'].get('labels',[]))!=6 or any(not isinstance(x,str) or not x.strip() for x in d['progressUI']['labels']):raise SystemExit('Six progress labels required')
 release=root if platform=='windows' else root/'release'
 r=json.loads((release/'release.json').read_text(encoding='utf-8-sig'))
 local=json.loads((release/'local-update-test.json').read_text(encoding='utf-8-sig'))
 for key in ['passed','workspaceAfterUpdatePassed']:require(local.get(key),key)
 require(r.get('signatureVerified'),'MAR signature')
 if platform!='windows':require(r.get('tamperNegativeTestPassed'),'tamper rejection')
-expected='20261130125441' if platform=='windows' else '20261130145709'
+expected='20261201152438' if platform=='windows' else '20261201171151'
 if r['appVersion']!='161.0' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
 if pathlib.Path(r['file']).name!=r['file']:raise SystemExit('Unsafe MAR filename')
 mar=release/r['file']

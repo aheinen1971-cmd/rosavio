@@ -24,18 +24,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $r=gh api repos/aheinen1971-cmd/rosavio/actions/runs/46422515438 | ConvertFrom-Json
-          if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne '7e42a3583e627f0cc0199198370f91474973f1ae'){throw 'Wrong qualification'}
-          python scripts/verify-video-finder-source.py 7e42a3583e627f0cc0199198370f91474973f1ae
+          $r=gh api repos/aheinen1971-cmd/rosavio/actions/runs/46677806890 | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne '0f9cc9ce17780767b0f5141677e0364aa2fdd3dd'){throw 'Wrong qualification'}
+          python scripts/verify-video-finder-source.py 0f9cc9ce17780767b0f5141677e0364aa2fdd3dd
           if($LASTEXITCODE -ne 0){throw 'Product differs from tested source'}
+          # Retain historical desktop proof only for byte-unchanged download/opening code.
+          git diff --exit-code 7e42a3583e627f0cc0199198370f91474973f1ae HEAD -- native/video_finder/engine.py media/sidebar.js media/queue.js
+          if($LASTEXITCODE -ne 0){throw 'Saved-file desktop baseline no longer applies'}
           # Authorized local isolated Linux/Flatpak desktop evidence, not a successful GitHub desktop run.
           if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-windows-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'f69f81305354fb366902a174b07afa945005a63954b6d04681c67e7501029262'){throw 'Pinned windows desktop evidence differs'}
           if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-linux-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'c9c321fc41b407794871a7ea10b49c5b4a63a0baab7f348b396caf6343bfe6cc'){throw 'Pinned linux desktop evidence differs'}
           if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-flatpak-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'a462e840f48624f57fc298e2bca99c18a806906a10618f47512e8cacee1ef240'){throw 'Pinned flatpak desktop evidence differs'}
       - uses: actions/download-artifact@v4
         with:
-          name: rosavio-feature-windows-46422515438
-          run-id: 46422515438
+          name: rosavio-feature-windows-46677806890
+          run-id: 46677806890
           github-token: ${{ github.token }}
           path: D:/rv/release
       - uses: actions/setup-python@v5
@@ -43,7 +46,7 @@ jobs:
           python-version: '3.12'
       - name: Require the retained five-round baseline media regression proof
         run: python scripts/require-video-finder-live-proof.py
-      - name: Require exact candidate desktop action evidence
+      - name: Require retained desktop action baseline evidence
         run: python scripts/require-download-actions-proof.py
       - name: Verify retained proofs and package digest
         run: python scripts/verify-video-finder-candidate.py D:/rv/release windows
@@ -100,8 +103,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: rosavio-feature-linux-flatpak-46422515438
-          run-id: 46422515438
+          name: rosavio-feature-linux-flatpak-46677806890
+          run-id: 46677806890
           github-token: ${{ github.token }}
           path: .
       - uses: actions/setup-python@v5

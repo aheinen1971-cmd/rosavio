@@ -5,11 +5,11 @@ class PromotionTests(unittest.TestCase):
   self.tmp=tempfile.TemporaryDirectory();self.root=pathlib.Path(self.tmp.name)
   self.write('locale-check/report.json',{'passed':True,'languages':list(range(20))})
   self.write('workspace-check/report.json',{'passed':True})
-  self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True}}
+  self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True},'progressUI':{'passed':True,'helper':True,'labels':['video','audio','both','waiting','retry','verify']}}
   self.write('extensions-check/report.json',self.ext)
   self.write('local-update-test.json',{'passed':True,'workspaceAfterUpdatePassed':True})
   (self.root/'signed.mar').write_bytes(b'exact signed test fixture')
-  self.release={'signatureVerified':True,'appVersion':'161.0','buildID':'20261130125441','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
+  self.release={'signatureVerified':True,'appVersion':'161.0','buildID':'20261201152438','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
   self.write('release.json',self.release)
   with zipfile.ZipFile(self.root/'Rosavio-Deutsch-Windows.zip','w') as z:
    for name in ['source/ffmpeg-9.1.tar.xz','source/mutagen-source.json','licenses/Python-LICENSE.txt']:z.writestr('rosavio/video-finder/'+name,'fixture')
@@ -21,6 +21,12 @@ class PromotionTests(unittest.TestCase):
   p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value))
  def check(self):return subprocess.run([sys.executable,ROOT/'scripts/verify-video-finder-candidate.py',self.root,'windows'],capture_output=True,text=True)
  def test_valid(self):self.assertEqual(self.check().returncode,0,self.check().stderr)
+ def test_old_progress_helper_rejected(self):
+  self.ext['progressUI']['helper']=False;self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
+ def test_missing_progress_proof_rejected(self):
+  del self.ext['progressUI'];self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
+ def test_incomplete_progress_labels_rejected(self):
+  self.ext['progressUI']['labels'].pop();self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
  def test_wrong_build_rejected(self):
   self.release['buildID']='20261125204035';self.write('release.json',self.release);self.assertNotEqual(self.check().returncode,0)
  def test_bridge_failure_rejected(self):
