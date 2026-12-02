@@ -1,7 +1,9 @@
 'use strict';
 const endpoint='https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/rosavio-status-data/status.json';
+const liveEndpoint='https://rosavio-status-clock.a-heinen1971.workers.dev/status';
 const labels={green:'🟢 Bestätigt',yellow:'🟡 In Arbeit / wartet',red:'🔴 Problem',gray:'⚪ Nicht bestätigt',neutral:'ℹ️ Information'};
-let busy=false,last=null,fetchFailed=false;
+const stageLabels={notStarted:'Wartet auf automatischen Start',queued:'In Warteschlange',building:'Wird gebaut',testing:'Wird geprüft',preparing:'Wird vorbereitet',verifying:'Bau beendet – Veröffentlichung wird bestätigt',checking:'Automatische Versionsprüfung',dependency:'Wartet auf Linux',published:'Geprüft und veröffentlicht',failed:'Problem',unknown:'Nicht bestätigt'};
+let busy=false,last=null,fetchFailed=false,liveFailed=false;
 function ageNotice(){
  if(!last)return;
  const age=Date.now()-Date.parse(last.checkedAt),future=age < -5*60*1000;
@@ -9,10 +11,18 @@ function ageNotice(){
  const freshness=document.getElementById('freshness');
  freshness.textContent=statusText(future?'Zeitangabe nicht plausibel':stale?'Aktualisierung verzögert':'Prüfstand aktuell')+' · '+new Intl.RelativeTimeFormat(statusLanguage,{numeric:'auto'}).format(-Math.max(0,Math.floor(age/60000)),'minute');
  freshness.className=stale||future?'warning':'';
+ const live=document.getElementById('live-freshness');
+ if(live){
+  const liveAge=Date.now()-Date.parse(last.liveCheckedAt),valid=Number.isFinite(liveAge)&&liveAge>=-60000;
+  const old=liveFailed||!valid||liveAge>120000;
+  live.textContent=statusText(old?'Bauschritte veraltet':'Bauschritte aktuell')+(valid?' · '+new Intl.RelativeTimeFormat(statusLanguage,{numeric:'auto'}).format(-Math.max(0,Math.floor(liveAge/1000)),'second'):'');
+  live.className=old?'warning':'';
+  for(const ring of document.querySelectorAll('.activity-ring'))ring.hidden=old;
+ }
  if(fetchFailed)return;
  const el=document.getElementById('notice');
- el.textContent=statusText(future?'Zeitangabe nicht plausibel':stale?'Prüfstand veraltet – der Bau kann bereits weiter sein. Erneutes Abrufen bedeutet nicht, dass GitHub neu geprüft hat.':'Gespeicherter GitHub-Prüfstand. Nächster Datenabruf dieser Seite automatisch in fünf Minuten.');
- el.className=stale||future?'warning':'';
+ el.textContent=statusText(liveFailed?'Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.':future?'Zeitangabe nicht plausibel':stale?'Prüfstand veraltet – der Bau kann bereits weiter sein. Erneutes Abrufen bedeutet nicht, dass GitHub neu geprüft hat.':'Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.');
+ el.className=stale||future||liveFailed?'warning':'';
 }
 function render(data){
  if(data.schema!==1||!Array.isArray(data.rows)||data.rows.length>30||!Number.isFinite(Date.parse(data.checkedAt)))throw Error('Ungültige Statusdaten');
@@ -26,11 +36,12 @@ function render(data){
    if(key==='state'){
     const badge=document.createElement('span');
     badge.className='badge '+row.state;
-    const active=row.state==='yellow'&&Array.isArray(row.progress?.steps)&&row.progress.steps.includes('in_progress');
+    const active=row.liveStage?row.liveActive===true:row.state==='yellow'&&Array.isArray(row.progress?.steps)&&row.progress.steps.includes('in_progress');
+    const stage=stageLabels[row.liveStage]||(row.state==='yellow'&&!active?(row.awaiting?'Wartet auf Linux':'Wartet auf automatischen Start'):null);
     if(active){
      const ring=document.createElement('span');ring.className='activity-ring';ring.setAttribute('aria-hidden','true');
-     badge.append(ring,statusText('Bau / Prüfungen laufen'));
-    }else badge.textContent=statusText(labels[row.state]);
+     badge.append(ring,statusText(stage||'Bau / Prüfungen laufen'));
+    }else badge.textContent=statusText(stage||labels[row.state]);
     td.append(badge);
    }
    else if(key==='detail'&&Object.hasOwn(packageLabels,row.label))showRelease(td,row,data.checkedAt);
@@ -62,11 +73,27 @@ function render(data){
 }
 async function refresh(){
  if(busy)return;busy=true;document.getElementById('refresh').disabled=true;
- try{const response=await fetch(endpoint,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);render(await response.json());fetchFailed=false;ageNotice();document.getElementById('retrieved').textContent=new Intl.DateTimeFormat(statusLanguage,{dateStyle:'medium',timeStyle:'medium',timeZone:'Europe/Berlin'}).format(new Date());}
+ try{
+  let data;
+  try{
+   const response=await fetch(liveEndpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});
+   if(!response.ok)throw Error('Live unavailable');
+   data=await response.json();
+   const liveTime=Date.parse(data.liveCheckedAt);
+   if(!Number.isFinite(liveTime)||liveTime>Date.now()+60000||Date.now()-liveTime>120000)throw Error('Stale live data');
+   liveFailed=false;
+  }catch{
+   liveFailed=true;
+   if(last){ageNotice();return;}
+   const response=await fetch(endpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw Error('Snapshot unavailable');data=await response.json();
+  }
+  render(data);fetchFailed=false;ageNotice();document.getElementById('retrieved').textContent=new Intl.DateTimeFormat(statusLanguage,{dateStyle:'medium',timeStyle:'medium',timeZone:'Europe/Berlin'}).format(new Date());
+ }
  catch(error){fetchFailed=true;const el=document.getElementById('notice');el.className='warning';el.textContent=statusText('Aktueller Abruf nicht möglich. ')+' '+statusText(last?'Die Tabelle zeigt den letzten abgerufenen Stand.':'Bitte später erneut abrufen.');}
  finally{busy=false;document.getElementById('refresh').disabled=false;}
 }
 document.getElementById('refresh').addEventListener('click',refresh);
-refresh();setInterval(refresh,300000);
-setInterval(ageNotice,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)ageNotice();});
+refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
+setInterval(ageNotice,10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){ageNotice();refresh();}});

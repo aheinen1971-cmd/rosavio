@@ -28,7 +28,7 @@ function showRelease(cell,row,checkedAt){
  const version=known?'🟢 '+known.version+' · #'+known.build:statusText('Prüfung derzeit nicht möglich');
  add(words[0],version);
  const waiting={linux:3,flatpak:4};
- const text=waiting[row.awaiting] ? words[waiting[row.awaiting]] : row.state==='green'?words[2]:statusText(row.detail);
+ const text=row.liveStage && row.liveStage!=='published' ? statusText(stageLabels[row.liveStage]||row.detail) : waiting[row.awaiting] ? words[waiting[row.awaiting]] : row.state==='green'?words[2]:statusText(row.detail);
  add(words[1],text);
  const start=Date.parse(row.progress?.startedAt),elapsed=Date.parse(checkedAt)-start;
  if(row.progress?.steps?.includes('in_progress')&&Number.isFinite(elapsed)&&elapsed>=0){

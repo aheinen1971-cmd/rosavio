@@ -4,7 +4,7 @@ const base=__dirname+'/../docs/status/';
 const code=fs.readFileSync(base+'status.js','utf8').split("document.getElementById('refresh').addEventListener")[0];
 const els={notice:{},freshness:{},refresh:{},retrieved:{textContent:'old fetch'}};
 let fail=false;
-const ctx={document:{getElementById:id=>els[id]},statusText:x=>x,statusLanguage:'de',Date,Intl,fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>({checkedAt:'2000-01-01T00:00:00Z'})}}};
+const ctx={document:{getElementById:id=>els[id]},statusText:x=>x,statusLanguage:'de',Date,Intl,AbortSignal,fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>({checkedAt:'2000-01-01T00:00:00Z',liveCheckedAt:new Date().toISOString()})}}};
 const locales=vm.runInNewContext(fs.readFileSync(base+'locales.js','utf8')+';STATUS_LOCALES');
 for(const [lang,words] of Object.entries(locales)){
  const elements={notice:{},freshness:{}};
@@ -25,9 +25,9 @@ vm.createContext(ctx);vm.runInContext(code+"\nrender=function(data){last=data;ag
  const lastFetch=els.retrieved.textContent;fail=true;
  await vm.runInContext('refresh()',ctx);
  assert.equal(els.retrieved.textContent,lastFetch);
- assert.match(els.notice.textContent,/Aktueller Abruf nicht möglich/);
+ assert.match(els.notice.textContent,/Live-Abruf nicht möglich/);
  vm.runInContext('ageNotice()',ctx);
- assert.match(els.notice.textContent,/Aktueller Abruf nicht möglich/);
+ assert.match(els.notice.textContent,/Live-Abruf nicht möglich/);
  assert.match(els.freshness.textContent,/Aktualisierung verzögert/);
  fail=false;await vm.runInContext('refresh()',ctx);
  assert.match(els.notice.textContent,/Prüfstand veraltet/);
@@ -43,3 +43,4 @@ vm.createContext(ctx);vm.runInContext(code+"\nrender=function(data){last=data;ag
  for(const [i,m] of links.entries()){const url=new URL(m[1].replaceAll('&amp;','&'));assert.equal(url.hostname,'github.com');assert.equal(url.pathname,'/aheinen1971-cmd/'+['rosavio','pdf-digital'][i]+'/issues/new');assert.match(url.searchParams.get('body'),/Version:/);assert.match(url.searchParams.get('body'),/Steps to reproduce:/);}
  console.log('Stale-data notice, separate fetch timestamp, failure preservation and two report forms passed.');
 })().catch(e=>{console.error(e);process.exit(1)});
+
