@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-02T14:10:05.229791+00:00",
+  "checkedAt": "2026-12-02T14:34:28.250731+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -69,7 +69,7 @@
       "state": "yellow",
       "version": "161.0",
       "detail": "Folgt auf ein neueres geprüftes Linux-Release",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/46866431932",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/46904098351",
       "progress": {
         "percent": 0,
         "note": "Noch keine abgeschlossene Phase bestätigt"
