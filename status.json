@@ -1,23 +1,22 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-02T17:39:52.076880+00:00",
+  "checkedAt": "2026-12-02T18:09:56.853831+00:00",
   "rows": [
     {
       "label": "Windows",
       "state": "yellow",
       "version": "161.0 → 161.0.1",
-      "detail": "Bau / Prüfungen laufen",
+      "detail": "Neue Version noch nicht vollständig veröffentlicht",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/46911527112",
       "progress": {
-        "percent": 75,
-        "note": "3 von 4 Phasen abgeschlossen",
+        "percent": 99,
+        "note": "4 von 4 Phasen abgeschlossen",
         "steps": [
           "success",
           "success",
           "success",
-          "in_progress"
-        ],
-        "startedAt": "2026-12-02T17:38:54Z"
+          "success"
+        ]
       },
       "available": {
         "version": "161.0",
@@ -32,37 +31,36 @@
         "key": [
           true,
           "yellow",
-          "Bau / Prüfungen laufen",
+          "Neue Version noch nicht vollständig veröffentlicht",
           null,
           [
             "success",
             "success",
             "success",
-            "in_progress"
+            "success"
           ],
           "46857094944"
         ],
-        "at": "2026-12-02T17:38:54Z"
+        "at": "2026-12-02T18:09:56.853831+00:00"
       }
     },
     {
       "label": "Linux",
       "state": "yellow",
       "version": "161.0 → 161.0.1",
-      "detail": "Bau / Prüfungen laufen",
+      "detail": "Neue Version noch nicht vollständig veröffentlicht",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/46911612911",
       "progress": {
-        "percent": 33,
-        "note": "2 von 6 Phasen abgeschlossen",
+        "percent": 99,
+        "note": "6 von 6 Phasen abgeschlossen",
         "steps": [
           "success",
           "success",
-          "in_progress",
-          "pending",
-          "pending",
-          "pending"
-        ],
-        "startedAt": "2026-12-02T15:14:11Z"
+          "success",
+          "success",
+          "success",
+          "success"
+        ]
       },
       "available": {
         "version": "161.0",
@@ -77,19 +75,19 @@
         "key": [
           true,
           "yellow",
-          "Bau / Prüfungen laufen",
+          "Neue Version noch nicht vollständig veröffentlicht",
           null,
           [
             "success",
             "success",
-            "in_progress",
-            "pending",
-            "pending",
-            "pending"
+            "success",
+            "success",
+            "success",
+            "success"
           ],
           "46857094944"
         ],
-        "at": "2026-12-02T15:14:11Z"
+        "at": "2026-12-02T18:09:56.853831+00:00"
       }
     },
     {
@@ -123,13 +121,13 @@
           [
             "success",
             "success",
-            "in_progress",
-            "pending",
-            "pending",
-            "pending"
+            "success",
+            "success",
+            "success",
+            "success"
           ]
         ],
-        "at": "2026-12-02T15:14:11Z"
+        "at": "2026-12-02T18:09:56.853831+00:00"
       }
     },
     {
@@ -156,7 +154,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "156",
+      "version": "157",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
