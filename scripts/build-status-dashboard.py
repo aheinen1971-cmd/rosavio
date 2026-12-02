@@ -24,6 +24,31 @@ def paginate(route, key=None):
         if len(batch)<100:return result
     raise ValueError('Pagination incomplete')
 
+def reconcile_target_releases(releases, target):
+    """Resolve exact reserved tags if the release collection is still stale."""
+    refs=api('git/matching-refs/tags/v'+target+'-rosavio')
+    pattern=re.compile(r'^v'+re.escape(target)+r'-rosavio(?:-linux-x64)?\.\d+$')
+    result=list(releases)
+    for ref in refs:
+        tag=ref['ref'].removeprefix('refs/tags/')
+        if not pattern.fullmatch(tag):continue
+        if any(r['tag_name']==tag and not r['draft'] and not r['prerelease'] for r in result):continue
+        route='releases/tags/'+tag
+        if os.environ.get('GH_TOKEN'):
+            response=run_gh(['gh','api','repos/'+REPO+'/'+route],check=False)
+            if response.returncode:
+                if http_status(response)==404:continue
+                raise RuntimeError('Exact release lookup failed')
+            exact=json.loads(response.stdout)
+        else:
+            try:exact=api(route)
+            except urllib.error.HTTPError as error:
+                if error.code==404:continue
+                raise
+        if exact.get('tag_name')!=tag:raise ValueError('Release tag mismatch')
+        result=[r for r in result if r['tag_name']!=tag]+[exact]
+    return result
+
 def row(label, state, version, detail, url=''):
     return dict(label=label,state=state,version=version,detail=detail,url=url)
 
@@ -156,7 +181,7 @@ def collect():
     target=get('https://product-details.mozilla.org/1.0/firefox_versions.json')['LATEST_FIREFOX_VERSION']
     if not re.fullmatch(r'\d+(\.\d+)+',target):raise ValueError('Invalid upstream version')
     data['upstream']=target
-    releases=paginate('releases'); regular=[r for r in releases if not r['draft'] and not r['prerelease']]
+    releases=reconcile_target_releases(paginate('releases'),target); regular=[r for r in releases if not r['draft'] and not r['prerelease']]
     published={}
     for platform,label,workflow,jobname in [
         ('windows','Windows','rosavio-build.yml','release'),

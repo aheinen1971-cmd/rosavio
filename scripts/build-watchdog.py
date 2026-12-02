@@ -97,9 +97,20 @@ class Client:
 
     def inventory(self, version, platform):
         workflow = PLATFORMS[platform][0]
-        return (self.pages('actions/workflows/' + workflow + '/runs', 'workflow_runs'),
-                self.pages('git/matching-refs/tags/v' + version + '-rosavio'),
-                self.pages('releases'))
+        runs = self.pages('actions/workflows/' + workflow + '/runs', 'workflow_runs')
+        refs = self.pages('git/matching-refs/tags/v' + version + '-rosavio')
+        releases = self.pages('releases')
+        # A collection can lag behind a completed publication. Resolve reserved
+        # exact tags before declaring an attempt failed; never retry a build.
+        pattern = re.compile(r'^v' + re.escape(version + '-rosavio' + PLATFORMS[platform][1]) + r'\.\d+$')
+        for ref in refs:
+            tag = ref['ref'].removeprefix('refs/tags/')
+            if pattern.fullmatch(tag) and not any(r['tag_name'] == tag and not r['draft'] and not r['prerelease'] for r in releases):
+                exact = self.api('releases/tags/' + tag, missing=True)
+                if exact is not None:
+                    if exact.get('tag_name') != tag: raise ValueError('Release tag mismatch')
+                    releases = [r for r in releases if r['tag_name'] != tag] + [exact]
+        return runs, refs, releases
 
 def check(client, version, now, apply=False):
     if not re.fullmatch(r'\d+\.\d+(?:\.\d+)?', version): raise ValueError('Invalid stable version')

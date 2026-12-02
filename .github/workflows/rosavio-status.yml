@@ -60,6 +60,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_maintenance_http.py
           python3 -m unittest discover -s tests -p test_status_dashboard.py
+          python3 -m unittest discover -s tests -p test_release_reconciliation.py
       - name: Read public evidence and update only status data
         if: steps.freshness.outputs.refresh == 'true'
         env:
@@ -79,7 +80,9 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Verify recovery safeguards
-        run: python3 -m unittest discover -s tests -p test_build_watchdog.py
+        run: |
+          python3 -m unittest discover -s tests -p test_build_watchdog.py
+          python3 -m unittest discover -s tests -p test_release_reconciliation.py
       - name: Recover missing regular version checks once
         env:
           GH_TOKEN: ${{ github.token }}
