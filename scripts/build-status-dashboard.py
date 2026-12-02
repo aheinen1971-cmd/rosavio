@@ -49,6 +49,14 @@ def reconcile_target_releases(releases, target):
         result=[r for r in result if r['tag_name']!=tag]+[exact]
     return result
 
+def reconcile_workflow_runs(workflow, runs, recent):
+    merged={r['id']:r for r in runs}
+    for r in recent:
+        if (r.get('path')=='.github/workflows/'+workflow and r.get('head_branch')=='main'
+                and r.get('head_repository',{}).get('full_name')==REPO):
+            merged[r['id']]=r
+    return sorted(merged.values(),key=lambda r:r['id'],reverse=True)
+
 def row(label, state, version, detail, url=''):
     return dict(label=label,state=state,version=version,detail=detail,url=url)
 
@@ -183,6 +191,7 @@ def collect():
     data['upstream']=target
     releases=reconcile_target_releases(paginate('releases'),target); regular=[r for r in releases if not r['draft'] and not r['prerelease']]
     published={}
+    recent=api('actions/runs?per_page=100')['workflow_runs']
     for platform,label,workflow,jobname in [
         ('windows','Windows','rosavio-build.yml','release'),
         ('linux-x64','Linux','rosavio-linux-automatic.yml','release')]:
@@ -196,6 +205,7 @@ def collect():
             else:guard.verified(release,proof,platform)
             published[platform]=release
             runs=api('actions/workflows/'+workflow+'/runs?branch=main&per_page=10')['workflow_runs']
+            runs=reconcile_workflow_runs(workflow,runs,recent)
             target_ids=None
             if current!=target:
                 refs=api('git/matching-refs/tags/v'+target+'-rosavio')
@@ -222,7 +232,8 @@ def collect():
         if proof.get('desktopIconAndExtensionTestsPending') is not False:raise ValueError('Pending tests')
         version=guard.version_of(proof['newNativeRelease'])
         flatpak_available={'version':version,'build':proof['newNativeRelease'].split('.')[-1]}
-        run=api('actions/workflows/rosavio-flatpak-automatic.yml/runs?branch=main&per_page=1')['workflow_runs'][0]
+        flatpak_runs=api('actions/workflows/rosavio-flatpak-automatic.yml/runs?branch=main&per_page=1')['workflow_runs']
+        run=reconcile_workflow_runs('rosavio-flatpak-automatic.yml',flatpak_runs,recent)[0]
         state,detail=run_state(run,version,target)
         if state=='yellow' and run['status']=='completed':detail='Folgt auf ein neueres geprüftes Linux-Release'
         linux_tag=published.get('linux-x64',{}).get('tag_name')

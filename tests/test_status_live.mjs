@@ -25,6 +25,14 @@ function fetcher(mode='idle') {return async(url,init)=>{
 result=await collectLive({GITHUB_STATUS_TOKEN:'test-only'},fetcher(),now);
 assert.equal(result.rows[0].liveStage,'notStarted');assert.equal(result.rows[2].liveStage,'dependency');assert.equal(result.checkedAt,baseline.checkedAt);assert.equal(result.liveCheckedAt,new Date(now).toISOString());
 result=await collectLive({GITHUB_STATUS_TOKEN:'test-only'},fetcher('active'),now);assert.equal(result.rows[0].progress.percent,25);
+const flatRun={...run,id:30,path:'.github/workflows/rosavio-flatpak-automatic.yml'};
+const flatFetcher=async(url,init)=>{
+ if(url.endsWith('/actions/runs?per_page=100'))return new Response(JSON.stringify({workflow_runs:[flatRun,{...flatRun,id:31,head_branch:'other'}]}));
+ if(url.includes('/actions/runs/30/jobs'))return new Response(JSON.stringify({total_count:1,jobs:[{name:'update',status:'in_progress',steps:PHASES.Flatpak.map((name,i)=>({name,status:i?'in_progress':'completed',conclusion:i?null:'success'}))}]}));
+ return fetcher()(url,init);
+};
+result=await collectLive({GITHUB_STATUS_TOKEN:'test-only'},flatFetcher,now);
+assert.equal(result.rows[2].liveRun,30);assert.equal(result.rows[2].progress.percent,50);assert.equal(result.rows[2].liveActive,true);assert.equal(result.rows[2].awaiting,undefined);
 await assert.rejects(collectLive({GITHUB_STATUS_TOKEN:'test-only'},async()=>new Response('blocked',{status:403}),now));
 const env={GITHUB_STATUS_TOKEN:'test-only'},ctx={};
 for(const path of ['/','/dispatch','/status?url=evil'])assert.equal((await liveResponse(new Request('https://example.test'+path),env,ctx,null,fetcher())).status,404);

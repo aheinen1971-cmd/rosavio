@@ -50,6 +50,10 @@ export async function collectLive(env, fetcher=fetch, now=Date.now()) {
  if(!/^\d+(\.\d+)+$/.test(target))throw Error('Invalid version');
  const refs=await get('/git/matching-refs/tags/v'+target+'-rosavio');
  if(!Array.isArray(refs))throw Error('Invalid tags');
+ // Workflow-filtered lists may lag behind the repository list. Merge both,
+ // retaining the exact workflow/branch/repository guards below.
+ const recent=await get('/actions/runs?per_page=100');
+ if(!Array.isArray(recent.workflow_runs))throw Error('Invalid recent runs');
  const results=await Promise.all(Object.entries(WORKFLOWS).map(async([label,workflow])=>{
   const original=snapshot.rows.find(r=>r.label===label);
   if(!original)throw Error('Missing platform');
@@ -59,7 +63,9 @@ export async function collectLive(env, fetcher=fetch, now=Date.now()) {
   const suffix=label==='Windows'?'':label==='Linux'?'-linux-x64':null;
   const ids=new Set(refs.filter(r=>suffix!==null && r.ref.startsWith('refs/tags/v'+target+'-rosavio'+suffix+'.')).map(r=>Number(r.ref.split('.').at(-1))));
   const floor=Number(original.available?.build||0);
-  for(const run of list.workflow_runs){
+  const merged=new Map(list.workflow_runs.map(r=>[r.id,r]));
+  for(const r of recent.workflow_runs)if(r.path==='.github/workflows/'+workflow)merged.set(r.id,r);
+  for(const run of [...merged.values()].sort((a,b)=>b.id-a.id)){
    if(run.head_branch!=='main'||run.head_repository?.full_name!=='aheinen1971-cmd/rosavio')continue;
    if(!Number.isSafeInteger(run.id)||run.id<=floor)continue;
    let bound=ids.has(run.id);

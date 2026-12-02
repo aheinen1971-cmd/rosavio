@@ -8,6 +8,10 @@ TAG='v161.0.1-rosavio.46911527112'
 R={'tag_name':TAG,'draft':False,'prerelease':False}
 REFS=[{'ref':'refs/tags/'+TAG}]
 class Tests(unittest.TestCase):
+ def test_recent_flatpak_run_reconciles_stale_filtered_list(self):
+  current={'id':20,'path':'.github/workflows/rosavio-flatpak-automatic.yml','head_branch':'main','head_repository':{'full_name':d.REPO}}
+  wrong=dict(current,id=21,head_branch='other')
+  self.assertEqual(d.reconcile_workflow_runs('rosavio-flatpak-automatic.yml',[{'id':10}],[current,wrong]),[current,{'id':10}])
  def inventory(self,exact):
   c=w.Client();c.pages=lambda route,key=None: REFS if route.startswith('git/') else []
   c.api=lambda route,missing=False:exact
