@@ -1,7 +1,7 @@
 """Allow release plumbing and documentation changes, never untested product bytes."""
 import subprocess,sys
 qualified=sys.argv[1]
-allowed={'.github/workflows/video-finder-publish.yml','scripts/cloud-publish.ps1',
+allowed={'scripts/verify-saved-actions-baseline.py','tests/evidence/errors-website-20261202.json','.github/workflows/video-finder-publish.yml','scripts/cloud-publish.ps1',
  'scripts/publish-linux-test.py','scripts/verify-video-finder-candidate.py',
  'scripts/require-video-finder-live-proof.py','scripts/verify-video-finder-source.py',
  'tests/test_video_finder_promotion.py','scripts/require-download-actions-proof.py',

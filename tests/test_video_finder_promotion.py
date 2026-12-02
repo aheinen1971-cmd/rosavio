@@ -5,11 +5,11 @@ class PromotionTests(unittest.TestCase):
   self.tmp=tempfile.TemporaryDirectory();self.root=pathlib.Path(self.tmp.name)
   self.write('locale-check/report.json',{'passed':True,'languages':list(range(20))})
   self.write('workspace-check/report.json',{'passed':True})
-  self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True},'progressUI':{'passed':True,'helper':True,'labels':['video','audio','both','waiting','retry','verify']}}
+  self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True},'errorUI':{'passed':True,'helper':True,'labels':['disk','write','blocked','rate','incomplete','tools','secure']},'progressUI':{'passed':True,'helper':True,'labels':['video','audio','both','waiting','retry','verify']}}
   self.write('extensions-check/report.json',self.ext)
   self.write('local-update-test.json',{'passed':True,'workspaceAfterUpdatePassed':True})
   (self.root/'signed.mar').write_bytes(b'exact signed test fixture')
-  self.release={'signatureVerified':True,'appVersion':'161.0','buildID':'20261201152438','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
+  self.release={'signatureVerified':True,'appVersion':'161.0','buildID':'20261201205134','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
   self.write('release.json',self.release)
   with zipfile.ZipFile(self.root/'Rosavio-Deutsch-Windows.zip','w') as z:
    for name in ['source/ffmpeg-9.1.tar.xz','source/mutagen-source.json','licenses/Python-LICENSE.txt']:z.writestr('rosavio/video-finder/'+name,'fixture')
@@ -27,6 +27,12 @@ class PromotionTests(unittest.TestCase):
   del self.ext['progressUI'];self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
  def test_incomplete_progress_labels_rejected(self):
   self.ext['progressUI']['labels'].pop();self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
+ def test_missing_error_proof_rejected(self):
+  del self.ext['errorUI'];self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
+ def test_old_error_helper_rejected(self):
+  self.ext['errorUI']['helper']=False;self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
+ def test_missing_error_label_rejected(self):
+  self.ext['errorUI']['labels'].pop();self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
  def test_wrong_build_rejected(self):
   self.release['buildID']='20261125204035';self.write('release.json',self.release);self.assertNotEqual(self.check().returncode,0)
  def test_bridge_failure_rejected(self):
