@@ -125,14 +125,14 @@ with tempfile.TemporaryDirectory(prefix='rosavio-flatpak-test-key-') as keydir:
     expectedcommit=output('ostree','--repo='+str(REPO),'rev-parse','app/'+APP+'/x86_64/'+BRANCH)
     if not re.fullmatch(r'[0-9a-f]{64}',expectedcommit) or expectedcommit==oldcommit:
         raise SystemExit('A distinct exported candidate revision is required')
-    run('flatpak','update','--user','--noninteractive',APP)
-    # A successful Flatpak command can still leave the baseline installed when
-    # repository metadata is temporarily stale. Require the exact exported tip,
-    # with a bounded wait; signature/transport errors still fail immediately.
+    # This file-backed preparation repository has an explicitly selected signed
+    # candidate. Install that revision rather than relying on cached ref discovery.
+    # The separate public trial still requires the ordinary automatic update path.
+    run('flatpak','update','--user','--noninteractive','--commit='+expectedcommit,APP)
     require_public_revision(expectedcommit,
         lambda:output('flatpak','info','--user','--show-commit',APP),
-        lambda:run('flatpak','update','--user','--noninteractive',APP),
-        phase='isolated-preparation')
+        lambda:run('flatpak','update','--user','--noninteractive','--commit='+expectedcommit,APP),
+        phase='isolated-preparation',attempts=3)
     newcommit=output('flatpak','info','--user','--show-commit',APP)
     if newcommit!=expectedcommit:raise SystemExit('Flatpak revision does not match the exported candidate')
     run('node','scripts/check-flatpak.cjs',wrapper,PROFILE,'verify',newid)
