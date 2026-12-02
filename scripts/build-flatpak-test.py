@@ -9,6 +9,7 @@ if os.environ.get('GITHUB_ACTIONS')!='true' or os.environ.get('GITHUB_REPOSITORY
     raise SystemExit('Only the authorized Rosavio test runner may run this script')
 api_token=os.environ.pop('GH_TOKEN','')
 from flatpak_release_metadata import get_release
+from flatpak_public_revision import require_public_revision
 ROOT=pathlib.Path.cwd(); OUT=ROOT/'flatpak-results'; OUT.mkdir(exist_ok=True)
 APP='io.github.aheinen1971_cmd.Rosavio'; BRANCH='stable'; RUNTIME='25.08'
 REPO=ROOT/'flatpak-test-repo'; PROFILE=ROOT/'flatpak-profile-tests'; PROFILE.mkdir()
@@ -121,9 +122,19 @@ with tempfile.TemporaryDirectory(prefix='rosavio-flatpak-test-key-') as keydir:
     run('node','scripts/check-flatpak.cjs',wrapper,PROFILE,'seed',oldid)
     oldcommit=output('flatpak','info','--user','--show-commit',APP)
     package(candidate,'flatpak-new-build')
+    expectedcommit=output('ostree','--repo='+str(REPO),'rev-parse','app/'+APP+'/x86_64/'+BRANCH)
+    if not re.fullmatch(r'[0-9a-f]{64}',expectedcommit) or expectedcommit==oldcommit:
+        raise SystemExit('A distinct exported candidate revision is required')
     run('flatpak','update','--user','--noninteractive',APP)
+    # A successful Flatpak command can still leave the baseline installed when
+    # repository metadata is temporarily stale. Require the exact exported tip,
+    # with a bounded wait; signature/transport errors still fail immediately.
+    require_public_revision(expectedcommit,
+        lambda:output('flatpak','info','--user','--show-commit',APP),
+        lambda:run('flatpak','update','--user','--noninteractive',APP),
+        phase='isolated-preparation')
     newcommit=output('flatpak','info','--user','--show-commit',APP)
-    if oldcommit==newcommit:raise SystemExit('Flatpak revision did not change')
+    if newcommit!=expectedcommit:raise SystemExit('Flatpak revision does not match the exported candidate')
     run('node','scripts/check-flatpak.cjs',wrapper,PROFILE,'verify',newid)
     verified_local=json.loads((PROFILE/'verify-report.json').read_text())
     run('node','scripts/check-locales.cjs',wrapper,PROFILE/'locales',*(['--workspace'] if verified_local.get('workspaceTested') else []))
