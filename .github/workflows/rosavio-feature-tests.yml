@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature-rosenpfad-backup-20261113]
+    branches: [feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
 permissions:
   contents: read
 concurrency:
