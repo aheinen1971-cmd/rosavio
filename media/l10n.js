@@ -17,7 +17,27 @@ function mediaError(key, values) {
   }
   const error = new Error(mediaText(key, values));
   error.mediaLocalized = true;
+  error.mediaCode = key;
   return error;
+}
+function mediaRetryAllowed(code) {
+  return ['youtubeNetwork','youtubeDisconnected','youtubeQualityChanged','downloadDiskFull',
+    'downloadSaveDenied','downloadIncomplete','interrupted','unexpected','youtubeFailed'].includes(code);
+}
+function mediaPageURL(value) {
+  try { const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password ? u.href : null; }
+  catch { return null; }
+}
+function mediaErrorActions(container, {code, pageURL, retry}) {
+  const box=document.createElement('div');box.className='error-actions';
+  if(retry&&mediaRetryAllowed(code)) {
+    const button=document.createElement('button');button.textContent=mediaText('downloadRetry');
+    button.onclick=async()=>{if(button.disabled)return;button.disabled=true;try{await retry();}catch{button.disabled=false;}};
+    box.append(button);
+  }
+  const url=mediaPageURL(pageURL);
+  if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=mediaText('downloadOpenPage');box.append(link);}
+  container.append(box);return box;
 }
 function mediaErrorText(error) {
   // Third-party and platform exception text is not under our translation control.

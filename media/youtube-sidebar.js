@@ -15,6 +15,7 @@
   let currentURL = null;
   let state = {phase:'idle',busy:false,choices:[]};
   let choicesKey = '';
+  const actions=document.createElement('div');status.after(actions);
   const errors = new Set(['youtubeLogin','youtubeQualityChanged','youtubeUnavailable','youtubeNetwork',
     'youtubeFailed','youtubeRequestRejected','youtubeHelperUnavailable','youtubeDisconnected',
     'downloadDiskFull','downloadSaveDenied','downloadBlocked','downloadRateLimited',
@@ -53,6 +54,11 @@
       {video:'youtubeDownloadingVideo',audio:'youtubeDownloadingAudio',combined:'youtubeDownloadingCombined'}[state.track] || 'youtubeDownloading';
     status.textContent = state.phase === 'error' ? mediaText(errors.has(state.code) ? state.code : 'youtubeFailed') :
       mediaText(phaseKeys[state.phase] || 'youtubeHint', {path:state.path || ''});
+    actions.replaceChildren();
+    if(state.phase==='error'&&!state.busy)mediaErrorActions(actions,{
+      code:state.code,pageURL:state.url,
+      retry:()=>state.choices.length&&state.code!=='youtubeQualityChanged' ? controller.download(select.value) : controller.inspect(state.url,true)
+    });
     if (state.phase === 'downloading' && Number.isFinite(state.percent)) {
       status.textContent += ` ${mediaNumber(state.percent,{maximumFractionDigits:0})} %`;
     }

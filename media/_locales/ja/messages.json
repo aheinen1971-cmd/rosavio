@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "安全な接続を検証できませんでした。日時を確認して後で再試行してください。証明書の保護は有効のままにしてください。"
+  },
+  "downloadRetry": {
+    "message": "再試行"
+  },
+  "downloadOpenPage": {
+    "message": "動画のページを開く"
   }
 }

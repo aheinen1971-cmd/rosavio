@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Suojattua yhteyttä ei voitu vahvistaa. Tarkista päivämäärä ja kellonaika ja yritä myöhemmin; pidä varmennesuojaus käytössä."
+  },
+  "downloadRetry": {
+    "message": "Yritä uudelleen"
+  },
+  "downloadOpenPage": {
+    "message": "Avaa videon sivu"
   }
 }

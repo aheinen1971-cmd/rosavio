@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "La connexion sécurisée n’a pas pu être vérifiée. Vérifiez la date et l’heure, puis réessayez plus tard ; laissez la protection des certificats activée."
+  },
+  "downloadRetry": {
+    "message": "Réessayer"
+  },
+  "downloadOpenPage": {
+    "message": "Ouvrir la page vidéo"
   }
 }

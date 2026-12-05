@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Güvenli bağlantı doğrulanamadı. Tarih ve saati kontrol edip daha sonra deneyin; sertifika korumasını açık tutun."
+  },
+  "downloadRetry": {
+    "message": "Yeniden dene"
+  },
+  "downloadOpenPage": {
+    "message": "Video sayfasını aç"
   }
 }

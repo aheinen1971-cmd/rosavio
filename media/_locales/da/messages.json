@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Den sikre forbindelse kunne ikke bekræftes. Kontrollér dato og klokkeslæt, og prøv senere; behold certifikatbeskyttelsen slået til."
+  },
+  "downloadRetry": {
+    "message": "Prøv igen"
+  },
+  "downloadOpenPage": {
+    "message": "Åbn videosiden"
   }
 }

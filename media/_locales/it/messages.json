@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Impossibile verificare la connessione sicura. Controlla data e ora e riprova più tardi; mantieni attiva la protezione dei certificati."
+  },
+  "downloadRetry": {
+    "message": "Riprova"
+  },
+  "downloadOpenPage": {
+    "message": "Apri la pagina del video"
   }
 }

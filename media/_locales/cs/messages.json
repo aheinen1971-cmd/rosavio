@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Zabezpečené připojení nelze ověřit. Zkontrolujte datum a čas a zkuste to později; ochranu certifikátů ponechte zapnutou."
+  },
+  "downloadRetry": {
+    "message": "Zkusit znovu"
+  },
+  "downloadOpenPage": {
+    "message": "Otevřít stránku videa"
   }
 }

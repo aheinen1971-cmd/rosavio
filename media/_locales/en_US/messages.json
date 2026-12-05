@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "The secure connection could not be verified. Check the date and time and try again later; keep certificate protection enabled."
+  },
+  "downloadRetry": {
+    "message": "Try again"
+  },
+  "downloadOpenPage": {
+    "message": "Open video page"
   }
 }

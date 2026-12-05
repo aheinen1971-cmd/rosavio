@@ -27,7 +27,7 @@ function enqueue(signal, download) {
   return task;
 }
 
-function addDownload(mediaURL, videoTitle) {
+function addDownload(mediaURL, videoTitle, pageURL) {
   let row = jobs.get(mediaURL);
   if (row) {
     row.focus();
@@ -37,7 +37,7 @@ function addDownload(mediaURL, videoTitle) {
   row.querySelector('h2').textContent = videoTitle || new URL(mediaURL).pathname.split('/').pop() || mediaText('video');
   jobs.set(mediaURL, row);
   document.querySelector('main').append(row);
-  setupDownload(row, mediaURL, videoTitle);
+  setupDownload(row, mediaURL, videoTitle, pageURL);
 }
 
 function waitForFile(id) {
@@ -59,7 +59,7 @@ function waitForFile(id) {
   });
 }
 
-function setupDownload(row, mediaURL, videoTitle) {
+function setupDownload(row, mediaURL, videoTitle, pageURL) {
   const name = row.querySelector('.filename-title');
   name.value = videoTitle || mediaText('video');
   let downloadTitle = name.value;
@@ -82,7 +82,7 @@ function setupDownload(row, mediaURL, videoTitle) {
     for (const url of manualURLs) URL.revokeObjectURL(url);
     jobs.delete(mediaURL);
     row.remove();
-    addDownload(mediaURL, name.value.trim() || videoTitle);
+    addDownload(mediaURL, name.value.trim() || videoTitle, pageURL);
   };
   let plan, selection = 0;
   const heights = new Map();
@@ -90,7 +90,10 @@ function setupDownload(row, mediaURL, videoTitle) {
   const load = (url, options) => fetch(url, {...options, signal:controller.signal});
 
   function failed(error) {
-    restart.hidden = false;
+    const code=error?.mediaCode || 'unexpected';
+    restart.hidden = !mediaRetryAllowed(code);
+    row.querySelector('.error-actions')?.remove();
+    if(!controller.signal.aborted)mediaErrorActions(row,{code,pageURL});
     statusLine.textContent = controller.signal.aborted ? mediaText('cancelled') : mediaText('failed', {error:mediaErrorText(error)});
   }
   controller.signal.addEventListener('abort', () => {
@@ -194,13 +197,14 @@ function setupDownload(row, mediaURL, videoTitle) {
       } else {
         statusLine.textContent = mediaText('partialSaved', {done:mediaNumber(submitted),total:mediaNumber(result.length)});
       }
-    }catch(error){statusLine.textContent=controller.signal.aborted ? mediaText('cancelled') : mediaText('failed', {error:mediaErrorText(error)});}
-    finally{bar.hidden=true; cancel.hidden=true; restart.hidden=false;}
+      restart.hidden=false;
+    }catch(error){failed(error);}
+    finally{bar.hidden=true; cancel.hidden=true;}
   }
   prepare();
 }
 
-async function trackDirect(id, title) {
+async function trackDirect(id, title, pageURL) {
   const row = document.createElement('section');
   const heading = document.createElement('h2');
   const progress = document.createElement('progress');
@@ -214,6 +218,10 @@ async function trackDirect(id, title) {
       progress.hidden = true;
       status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaDownloadError(file?.error).message;
       if (file?.state === 'complete') await savedActions(row, id);
+      else if(file?.error!=='USER_CANCELED')mediaErrorActions(row,{
+        code:mediaDownloadError(file?.error).mediaCode,pageURL,
+        retry:file?.canResume ? async()=>{await browser.downloads.resume(id);row.remove();return trackDirect(id,title,pageURL);} : null
+      });
       return;
     }
     if (file.totalBytes > 0) {

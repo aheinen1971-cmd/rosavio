@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "No se pudo verificar la conexión segura. Comprueba la fecha y la hora e inténtalo más tarde; mantén activada la protección de certificados."
+  },
+  "downloadRetry": {
+    "message": "Volver a intentar"
+  },
+  "downloadOpenPage": {
+    "message": "Abrir la página del vídeo"
   }
 }

@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "보안 연결을 검증하지 못했습니다. 날짜와 시간을 확인하고 나중에 다시 시도하세요. 인증서 보호는 켜 두세요."
+  },
+  "downloadRetry": {
+    "message": "다시 시도"
+  },
+  "downloadOpenPage": {
+    "message": "동영상 페이지 열기"
   }
 }

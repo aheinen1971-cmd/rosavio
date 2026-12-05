@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Nie można zweryfikować bezpiecznego połączenia. Sprawdź datę i godzinę, a potem spróbuj później; pozostaw ochronę certyfikatów włączoną."
+  },
+  "downloadRetry": {
+    "message": "Spróbuj ponownie"
+  },
+  "downloadOpenPage": {
+    "message": "Otwórz stronę filmu"
   }
 }

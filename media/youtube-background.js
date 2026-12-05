@@ -64,11 +64,12 @@ function getYouTubeController(windowId) {
   }
   const controller = {
     subscribe(listener) { listeners.add(listener); listener({...state}); return () => listeners.delete(listener); },
-    inspect(value) {
+    inspect(value, preserveFilename=false) {
       if (state.busy) return false;
       const url = videoFinderYouTubeURL(value);
       if (!url) { fail('youtubeRequestRejected'); return false; }
-      state = {phase:'inspecting',busy:true,choices:[],title:'',url,percent:null,path:''};
+      const filenameTitle=preserveFilename&&state.url===url?state.filenameTitle:undefined;
+      state = {phase:'inspecting',busy:true,choices:[],title:'',url,percent:null,path:'',filenameTitle};
       notify();
       try { connect().postMessage({action:'inspect',url}); } catch { fail('youtubeHelperUnavailable'); }
       return true;

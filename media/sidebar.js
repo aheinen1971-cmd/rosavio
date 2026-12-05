@@ -19,7 +19,7 @@ function findVideos() {
     if (!playerSource && !playlist && !pattern.test(url.pathname)) return;
     const previous = found.get(url.href);
     found.set(url.href, {
-      url: url.href, playlist, fragment,
+      url: url.href, playlist, fragment, pageURL:location.href,
       title: title || previous?.title || document.title,
       height: height || previous?.height,
       seconds: Number.isFinite(seconds) && seconds > 0 ? seconds : previous?.seconds,
@@ -72,12 +72,13 @@ function renderRow(video, container) {
     if (save.disabled) return;
 
     save.disabled = true;
+    row.querySelector('.error-actions')?.remove();
     if (video.playlist) {
       const origin = new URL(video.url).origin + '/*';
       try {
         const granted = await requestServer(origin);
         if (!granted) { statusLine.textContent = mediaText('videoAccess'); return; }
-        (await queueReady).addDownload(video.url, name.value.trim() || video.title);
+        (await queueReady).addDownload(video.url, name.value.trim() || video.title, video.pageURL);
       } catch { statusLine.textContent = mediaText('queueError'); }
       finally { save.disabled = false; }
       return;
@@ -87,8 +88,11 @@ function renderRow(video, container) {
       const filename = ext ? videoFilename(name.value.trim() || video.title, video.height, "", ext) : undefined;
       const queue = await queueReady;
       const id = await browser.downloads.download({url:video.url, filename, saveAs:false, conflictAction:"uniquify"});
-      queue.trackDirect(id, name.value.trim() || video.title || video.name);
-    } catch { statusLine.textContent = mediaText('directError'); }
+      queue.trackDirect(id, name.value.trim() || video.title || video.name, video.pageURL);
+    } catch (error) {
+      statusLine.textContent = mediaErrorText(error);
+      mediaErrorActions(row,{code:error?.mediaCode||'unexpected',pageURL:video.pageURL,retry:()=>save.onclick()});
+    }
     finally { save.disabled = false; }
   };
   row.append(save);

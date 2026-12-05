@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Die sichere Verbindung konnte nicht bestätigt werden. Datum und Uhrzeit prüfen und später erneut versuchen; den Zertifikatsschutz eingeschaltet lassen."
+  },
+  "downloadRetry": {
+    "message": "Erneut versuchen"
+  },
+  "downloadOpenPage": {
+    "message": "Videoseite öffnen"
   }
 }

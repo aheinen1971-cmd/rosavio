@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Den säkra anslutningen kunde inte verifieras. Kontrollera datum och tid och försök senare; behåll certifikatskyddet aktiverat."
+  },
+  "downloadRetry": {
+    "message": "Försök igen"
+  },
+  "downloadOpenPage": {
+    "message": "Öppna videosidan"
   }
 }

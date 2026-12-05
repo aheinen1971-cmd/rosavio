@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "De beveiligde verbinding kon niet worden gecontroleerd. Controleer datum en tijd en probeer later opnieuw; laat certificaatbeveiliging ingeschakeld."
+  },
+  "downloadRetry": {
+    "message": "Opnieuw proberen"
+  },
+  "downloadOpenPage": {
+    "message": "Videopagina openen"
   }
 }

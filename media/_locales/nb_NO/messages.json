@@ -301,5 +301,11 @@
   },
   "downloadSecure": {
     "message": "Den sikre tilkoblingen kunne ikke bekreftes. Kontroller dato og klokkeslett og prøv senere; behold sertifikatbeskyttelsen aktivert."
+  },
+  "downloadRetry": {
+    "message": "Prøv igjen"
+  },
+  "downloadOpenPage": {
+    "message": "Åpne videosiden"
   }
 }
