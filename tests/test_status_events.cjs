@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const code=fs.readFileSync(__dirname+'/../docs/status/events.js','utf8');
+const ctx=vm.createContext({localStorage:{getItem:()=>null,setItem(){}}});vm.runInContext(code,ctx);
+const create=vm.runInContext('createStatusEvents',ctx);let saved=null;
+const storage={getItem:()=>saved,setItem:(k,v)=>saved=v};
+const snapshot=(version='1',state='green',time=1000)=>({checkedAt:new Date(time).toISOString(),rows:[{label:'Windows',version,state,available:{version,build:'1'},detail:'public'}]});
+let events=create(storage);
+assert.equal(events.observe(snapshot()).size,0);
+assert.equal(events.observe({...snapshot(),liveCheckedAt:'new',rows:[{...snapshot().rows[0],detail:'new timestamp',progress:{percent:90}}]}).size,0);
+assert.ok(events.observe(snapshot('2','green',2000)).has('Windows'));
+assert.ok(events.observe(snapshot('2','green',3000)).has('Windows'),'badge persists during same visit');
+events.acknowledge();assert.equal(events.observe(snapshot('2','green',4000)).size,0);
+events=create(storage);assert.equal(events.observe(snapshot('2','green',5000)).size,0);
+assert.ok(events.observe(snapshot('2','red',6000)).has('Windows'));
+const before=saved;assert.equal(events.observe(snapshot('1','green',1000)).size,0);assert.equal(saved,before,'stale response cannot regress baseline');
+events=create({getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}});
+assert.equal(events.observe(snapshot()).size,0);assert.equal(events.persistent,false);assert.ok(events.observe(snapshot('2')).has('Windows'));
+for(const bad of ['{','null','{"schema":1,"rows":[]}','x'.repeat(50000)]){saved=bad;assert.equal(create(storage).observe(snapshot()).size,0);}
+events=create({getItem:()=>null,setItem(){}});
+events.observe({checkedAt:new Date(1000).toISOString(),rows:[{label:'PDF Digital · Downloads',version:'10',state:'neutral'}]});
+assert.ok(events.observe({checkedAt:new Date(2000).toISOString(),rows:[{label:'PDF Digital · Downloads',version:'11',state:'neutral'}]}).has('PDF Digital · Downloads'));
+assert.ok(!saved.includes('public'),'no details or URLs persisted');
+console.log('PASS status events: first visit, reload, acknowledgement, versions/errors/downloads, timestamp noise, stale/malformed/storage-denied data');

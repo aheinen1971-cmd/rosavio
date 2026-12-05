@@ -94,7 +94,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Bauschritte aktuell",
     "Bauschritte veraltet": "Bauschritte veraltet",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.",
+    "Neu seit deinem letzten Stand": "Neu seit deinem letzten Stand",
+    "Änderungen als gesehen markieren": "Änderungen als gesehen markieren",
+    "Vergleich nur für diese Sitzung verfügbar.": "Vergleich nur für diese Sitzung verfügbar."
   },
   "en": {
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Current status",
@@ -190,7 +193,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Build steps up to date",
     "Bauschritte veraltet": "Build steps outdated",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Live check unavailable; the last result remains visible.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "The visible page checks build steps every minute. Releases and download counts follow the saved verification snapshot."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "The visible page checks build steps every minute. Releases and download counts follow the saved verification snapshot.",
+    "Neu seit deinem letzten Stand": "New since your last view",
+    "Änderungen als gesehen markieren": "Mark changes as seen",
+    "Vergleich nur für diese Sitzung verfügbar.": "Comparison is available for this session only."
   },
   "fr": {
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Situation actuelle",
@@ -286,7 +292,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Étapes à jour",
     "Bauschritte veraltet": "Étapes périmées",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Actualisation indisponible ; le dernier résultat reste affiché.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "La page visible vérifie les étapes chaque minute. Les versions et téléchargements suivent le dernier état de vérification enregistré."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "La page visible vérifie les étapes chaque minute. Les versions et téléchargements suivent le dernier état de vérification enregistré.",
+    "Neu seit deinem letzten Stand": "Nouveau depuis votre dernière consultation",
+    "Änderungen als gesehen markieren": "Marquer les modifications comme vues",
+    "Vergleich nur für diese Sitzung verfügbar.": "Comparaison disponible uniquement pour cette session."
   },
   "es": {
     "{done} von {total} Phasen abgeschlossen": "Fases completadas: {done} / {total}",
@@ -382,7 +391,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Pasos actualizados",
     "Bauschritte veraltet": "Pasos desactualizados",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Consulta en directo no disponible; se conserva el último resultado.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "La página visible comprueba los pasos cada minuto. Las versiones y descargas siguen el estado de verificación guardado."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "La página visible comprueba los pasos cada minuto. Las versiones y descargas siguen el estado de verificación guardado.",
+    "Neu seit deinem letzten Stand": "Nuevo desde tu última consulta",
+    "Änderungen als gesehen markieren": "Marcar los cambios como vistos",
+    "Vergleich nur für diese Sitzung verfügbar.": "La comparación solo está disponible durante esta sesión."
   },
   "nl": {
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Huidige status",
@@ -478,7 +490,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Bouwstappen actueel",
     "Bauschritte veraltet": "Bouwstappen verouderd",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Actuele controle niet mogelijk; het laatste resultaat blijft zichtbaar.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "De zichtbare pagina controleert bouwstappen elke minuut. Uitgaven en downloadaantallen volgen de opgeslagen verificatiestand."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "De zichtbare pagina controleert bouwstappen elke minuut. Uitgaven en downloadaantallen volgen de opgeslagen verificatiestand.",
+    "Neu seit deinem letzten Stand": "Nieuw sinds je laatste bezoek",
+    "Änderungen als gesehen markieren": "Wijzigingen als gezien markeren",
+    "Vergleich nur für diese Sitzung verfügbar.": "Vergelijking is alleen beschikbaar tijdens deze sessie."
   },
   "it": {
     "{done} von {total} Phasen abgeschlossen": "Fasi completate: {done} / {total}",
@@ -574,7 +589,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Fasi aggiornate",
     "Bauschritte veraltet": "Fasi non aggiornate",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Controllo attuale non disponibile; resta visibile l’ultimo risultato.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "La pagina visibile controlla le fasi ogni minuto. Versioni e conteggi dei download seguono lo stato di verifica salvato."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "La pagina visibile controlla le fasi ogni minuto. Versioni e conteggi dei download seguono lo stato di verifica salvato.",
+    "Neu seit deinem letzten Stand": "Novità dall’ultima visita",
+    "Änderungen als gesehen markieren": "Segna le modifiche come viste",
+    "Vergleich nur für diese Sitzung verfügbar.": "Confronto disponibile solo per questa sessione."
   },
   "pt-PT": {
     "{done} von {total} Phasen abgeschlossen": "Fases concluídas: {done} / {total}",
@@ -670,7 +688,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Etapas atualizadas",
     "Bauschritte veraltet": "Etapas desatualizadas",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Consulta atual indisponível; o último resultado continua visível.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "A página visível verifica as etapas a cada minuto. As versões e contagens de transferências seguem o estado de verificação guardado."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "A página visível verifica as etapas a cada minuto. As versões e contagens de transferências seguem o estado de verificação guardado.",
+    "Neu seit deinem letzten Stand": "Novidades desde a última consulta",
+    "Änderungen als gesehen markieren": "Marcar alterações como vistas",
+    "Vergleich nur für diese Sitzung verfügbar.": "Comparação disponível apenas nesta sessão."
   },
   "pl": {
     "{done} von {total} Phasen abgeschlossen": "Ukończone etapy: {done} / {total}",
@@ -766,7 +787,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Etapy aktualne",
     "Bauschritte veraltet": "Etapy nieaktualne",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Bieżące sprawdzenie niedostępne; ostatni wynik pozostaje widoczny.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Widoczna strona sprawdza etapy co minutę. Wydania i liczby pobrań pochodzą z zapisanego stanu weryfikacji."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Widoczna strona sprawdza etapy co minutę. Wydania i liczby pobrań pochodzą z zapisanego stanu weryfikacji.",
+    "Neu seit deinem letzten Stand": "Nowe od ostatniego sprawdzenia",
+    "Änderungen als gesehen markieren": "Oznacz zmiany jako przeczytane",
+    "Vergleich nur für diese Sitzung verfügbar.": "Porównanie jest dostępne tylko w tej sesji."
   },
   "cs": {
     "{done} von {total} Phasen abgeschlossen": "Dokončené fáze: {done} / {total}",
@@ -862,7 +886,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Kroky jsou aktuální",
     "Bauschritte veraltet": "Kroky jsou zastaralé",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Aktuální kontrola není dostupná; poslední výsledek zůstává zobrazen.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Viditelná stránka kontroluje kroky každou minutu. Vydání a počty stažení vycházejí z uloženého stavu ověření."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Viditelná stránka kontroluje kroky každou minutu. Vydání a počty stažení vycházejí z uloženého stavu ověření.",
+    "Neu seit deinem letzten Stand": "Nové od poslední návštěvy",
+    "Änderungen als gesehen markieren": "Označit změny jako přečtené",
+    "Vergleich nur für diese Sitzung verfügbar.": "Porovnání je dostupné pouze v této relaci."
   },
   "da": {
     "{done} von {total} Phasen abgeschlossen": "Afsluttede faser: {done} / {total}",
@@ -958,7 +985,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Byggetrin opdateret",
     "Bauschritte veraltet": "Byggetrin forældet",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Aktuel kontrol er ikke mulig; sidste resultat vises fortsat.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Den synlige side kontrollerer byggetrin hvert minut. Udgivelser og downloadtal følger den gemte kontrolstatus."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Den synlige side kontrollerer byggetrin hvert minut. Udgivelser og downloadtal følger den gemte kontrolstatus.",
+    "Neu seit deinem letzten Stand": "Nyt siden dit sidste besøg",
+    "Änderungen als gesehen markieren": "Markér ændringer som set",
+    "Vergleich nur für diese Sitzung verfügbar.": "Sammenligning er kun tilgængelig i denne session."
   },
   "sv-SE": {
     "{done} von {total} Phasen abgeschlossen": "Slutförda faser: {done} / {total}",
@@ -1054,7 +1084,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Byggstegen är aktuella",
     "Bauschritte veraltet": "Byggstegen är inaktuella",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Aktuell kontroll är inte tillgänglig; det senaste resultatet visas.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Den synliga sidan kontrollerar byggsteg varje minut. Utgåvor och nedladdningsantal följer den sparade verifieringen."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Den synliga sidan kontrollerar byggsteg varje minut. Utgåvor och nedladdningsantal följer den sparade verifieringen.",
+    "Neu seit deinem letzten Stand": "Nytt sedan ditt senaste besök",
+    "Änderungen als gesehen markieren": "Markera ändringar som lästa",
+    "Vergleich nur für diese Sitzung verfügbar.": "Jämförelsen är bara tillgänglig under denna session."
   },
   "nb-NO": {
     "{done} von {total} Phasen abgeschlossen": "Fullførte faser: {done} / {total}",
@@ -1150,7 +1183,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Byggetrinn oppdatert",
     "Bauschritte veraltet": "Byggetrinn utdatert",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Aktuell kontroll er utilgjengelig; siste resultat vises fortsatt.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Den synlige siden kontrollerer byggetrinn hvert minutt. Utgivelser og nedlastingsantall følger den lagrede kontrollstatusen."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Den synlige siden kontrollerer byggetrinn hvert minutt. Utgivelser og nedlastingsantall følger den lagrede kontrollstatusen.",
+    "Neu seit deinem letzten Stand": "Nytt siden ditt siste besøk",
+    "Änderungen als gesehen markieren": "Merk endringer som sett",
+    "Vergleich nur für diese Sitzung verfügbar.": "Sammenligning er bare tilgjengelig i denne økten."
   },
   "fi": {
     "{done} von {total} Phasen abgeschlossen": "Valmiit vaiheet: {done} / {total}",
@@ -1246,7 +1282,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Koostevaiheet ajan tasalla",
     "Bauschritte veraltet": "Koostevaiheet vanhentuneet",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Ajantasainen tarkistus ei onnistu; viimeisin tulos jää näkyviin.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Näkyvä sivu tarkistaa koostevaiheet minuutin välein. Julkaisut ja latausmäärät perustuvat tallennettuun tarkistustilaan."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Näkyvä sivu tarkistaa koostevaiheet minuutin välein. Julkaisut ja latausmäärät perustuvat tallennettuun tarkistustilaan.",
+    "Neu seit deinem letzten Stand": "Uutta edellisen käyntisi jälkeen",
+    "Änderungen als gesehen markieren": "Merkitse muutokset nähdyiksi",
+    "Vergleich nur für diese Sitzung verfügbar.": "Vertailu on käytettävissä vain tämän istunnon ajan."
   },
   "tr": {
     "{done} von {total} Phasen abgeschlossen": "Tamamlanan aşamalar: {done} / {total}",
@@ -1342,7 +1381,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Derleme adımları güncel",
     "Bauschritte veraltet": "Derleme adımları güncel değil",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Güncel kontrol yapılamıyor; son sonuç gösterilmeye devam ediyor.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Görünür sayfa derleme adımlarını her dakika kontrol eder. Sürümler ve indirme sayıları kayıtlı doğrulama durumunu izler."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Görünür sayfa derleme adımlarını her dakika kontrol eder. Sürümler ve indirme sayıları kayıtlı doğrulama durumunu izler.",
+    "Neu seit deinem letzten Stand": "Son ziyaretinizden beri yeni",
+    "Änderungen als gesehen markieren": "Değişiklikleri görüldü olarak işaretle",
+    "Vergleich nur für diese Sitzung verfügbar.": "Karşılaştırma yalnızca bu oturumda kullanılabilir."
   },
   "uk": {
     "{done} von {total} Phasen abgeschlossen": "Завершені етапи: {done} / {total}",
@@ -1438,7 +1480,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Етапи актуальні",
     "Bauschritte veraltet": "Етапи застарілі",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Поточна перевірка недоступна; останній результат залишається видимим.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Видима сторінка перевіряє етапи щохвилини. Випуски та кількість завантажень відповідають збереженому стану перевірки."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Видима сторінка перевіряє етапи щохвилини. Випуски та кількість завантажень відповідають збереженому стану перевірки.",
+    "Neu seit deinem letzten Stand": "Нове від часу останнього перегляду",
+    "Änderungen als gesehen markieren": "Позначити зміни як переглянуті",
+    "Vergleich nur für diese Sitzung verfügbar.": "Порівняння доступне лише в цьому сеансі."
   },
   "el": {
     "{done} von {total} Phasen abgeschlossen": "Ολοκληρωμένες φάσεις: {done} / {total}",
@@ -1534,7 +1579,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "Ενημερωμένα βήματα",
     "Bauschritte veraltet": "Παρωχημένα βήματα",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "Ο τρέχων έλεγχος δεν είναι διαθέσιμος· παραμένει το τελευταίο αποτέλεσμα.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Η ορατή σελίδα ελέγχει τα βήματα κάθε λεπτό. Οι εκδόσεις και οι λήψεις ακολουθούν την αποθηκευμένη κατάσταση επαλήθευσης."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "Η ορατή σελίδα ελέγχει τα βήματα κάθε λεπτό. Οι εκδόσεις και οι λήψεις ακολουθούν την αποθηκευμένη κατάσταση επαλήθευσης.",
+    "Neu seit deinem letzten Stand": "Νέο από την τελευταία επίσκεψη",
+    "Änderungen als gesehen markieren": "Σήμανση αλλαγών ως προβεβλημένων",
+    "Vergleich nur für diese Sitzung verfügbar.": "Η σύγκριση είναι διαθέσιμη μόνο για αυτήν τη συνεδρία."
   },
   "ja": {
     "{done} von {total} Phasen abgeschlossen": "完了した段階: {done} / {total}",
@@ -1630,7 +1678,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "ビルド手順は最新です",
     "Bauschritte veraltet": "ビルド手順の情報が古くなっています",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "現在の情報を取得できません。最後の結果を表示しています。",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "表示中のページは毎分ビルド手順を確認します。公開状況とダウンロード数は保存済みの検証結果に基づきます。"
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "表示中のページは毎分ビルド手順を確認します。公開状況とダウンロード数は保存済みの検証結果に基づきます。",
+    "Neu seit deinem letzten Stand": "前回の確認からの変更",
+    "Änderungen als gesehen markieren": "変更を確認済みにする",
+    "Vergleich nur für diese Sitzung verfügbar.": "比較はこのセッション中のみ利用できます。"
   },
   "ko": {
     "{done} von {total} Phasen abgeschlossen": "완료된 단계: {done} / {total}",
@@ -1726,7 +1777,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "빌드 단계가 최신입니다",
     "Bauschritte veraltet": "빌드 단계 정보가 오래되었습니다",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "현재 정보를 가져올 수 없습니다. 마지막 결과를 표시합니다.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "표시 중인 페이지는 매분 빌드 단계를 확인합니다. 공개 버전과 다운로드 수는 저장된 검증 상태를 따릅니다."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "표시 중인 페이지는 매분 빌드 단계를 확인합니다. 공개 버전과 다운로드 수는 저장된 검증 상태를 따릅니다.",
+    "Neu seit deinem letzten Stand": "마지막 확인 이후 변경 사항",
+    "Änderungen als gesehen markieren": "변경 사항을 확인한 것으로 표시",
+    "Vergleich nur für diese Sitzung verfügbar.": "비교는 현재 세션에서만 사용할 수 있습니다."
   },
   "ar": {
     "{done} von {total} Phasen abgeschlossen": "المراحل المكتملة: {done} / {total}",
@@ -1822,7 +1876,10 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "خطوات البناء محدثة",
     "Bauschritte veraltet": "خطوات البناء قديمة",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "تعذر جلب الحالة الحالية؛ تبقى آخر نتيجة ظاهرة.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "تتحقق الصفحة الظاهرة من خطوات البناء كل دقيقة. تعتمد الإصدارات وأعداد التنزيلات على حالة التحقق المحفوظة."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "تتحقق الصفحة الظاهرة من خطوات البناء كل دقيقة. تعتمد الإصدارات وأعداد التنزيلات على حالة التحقق المحفوظة.",
+    "Neu seit deinem letzten Stand": "جديد منذ آخر عرض",
+    "Änderungen als gesehen markieren": "وضع علامة تمت المشاهدة على التغييرات",
+    "Vergleich nur für diese Sitzung verfügbar.": "المقارنة متاحة لهذه الجلسة فقط."
   },
   "he": {
     "{done} von {total} Phasen abgeschlossen": "שלבים שהושלמו: {done} / {total}",
@@ -1918,6 +1975,9 @@ const STATUS_LOCALES = {
     "Bauschritte aktuell": "שלבי הבנייה עדכניים",
     "Bauschritte veraltet": "שלבי הבנייה אינם עדכניים",
     "Live-Abruf nicht möglich; letzter Stand bleibt sichtbar.": "הבדיקה הנוכחית אינה זמינה; התוצאה האחרונה נשארת מוצגת.",
-    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "הדף הגלוי בודק את שלבי הבנייה מדי דקה. הגרסאות ומספרי ההורדות מבוססים על מצב האימות השמור."
+    "Die sichtbare Seite prüft Bauschritte jede Minute. Veröffentlichungen und Downloadzahlen folgen dem gespeicherten Prüfstand.": "הדף הגלוי בודק את שלבי הבנייה מדי דקה. הגרסאות ומספרי ההורדות מבוססים על מצב האימות השמור.",
+    "Neu seit deinem letzten Stand": "חדש מאז הבדיקה האחרונה",
+    "Änderungen als gesehen markieren": "סימון השינויים כנצפו",
+    "Vergleich nur für diese Sitzung verfügbar.": "ההשוואה זמינה בהפעלה זו בלבד."
   }
 };

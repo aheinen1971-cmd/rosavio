@@ -30,6 +30,11 @@ function render(data){
  const fragment=document.createDocumentFragment();
  for(const row of data.rows){
   if(!Object.hasOwn(labels,row.state)||!['label','version','detail'].every(k=>typeof row[k]==='string'))throw Error('Ungültige Statuszeile');
+  if(row.url)new URL(row.url);
+ }
+ const changed=typeof statusEvents==='undefined'?new Set():statusEvents.observe(data);
+ for(const row of data.rows){
+  if(!Object.hasOwn(labels,row.state)||!['label','version','detail'].every(k=>typeof row[k]==='string'))throw Error('Ungültige Statuszeile');
   const tr=document.createElement('tr');tr.dataset.platform=row.label;
   for(const key of ['label','version','state','detail']){
    const td=document.createElement('td');
@@ -46,6 +51,9 @@ function render(data){
    }
    else if(key==='detail'&&Object.hasOwn(packageLabels,row.label))showRelease(td,row,data.checkedAt);
    else td.textContent=statusText(row[key]);
+   if(key==='label'&&changed.has(row.label)){
+    const badge=document.createElement('small');badge.className='new-event';badge.textContent=statusText('Neu seit deinem letzten Stand');td.append(badge);
+   }
    if(key==='version'&&/^\d+(?:\.\d+)*(?: → \d+(?:\.\d+)*)?$/.test(row.version))td.dir='ltr';
    if(key==='label'&&['Windows','Linux','Flatpak'].includes(row.label)){
     const p=row.progress, percent=p?.percent;
@@ -67,6 +75,8 @@ function render(data){
   fragment.append(tr);
  }
  document.getElementById('rows').replaceChildren(fragment);
+ const seen=document.getElementById('mark-seen');if(seen)seen.hidden=!changed.size;
+ const comparison=document.getElementById('comparison-note');if(comparison)comparison.textContent=typeof statusEvents!=='undefined'&&!statusEvents.persistent?statusText('Vergleich nur für diese Sitzung verfügbar.'):'';
  document.getElementById('upstream').textContent=data.upstream||'—';
  document.getElementById('checked').textContent=new Intl.DateTimeFormat(statusLanguage,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'}).format(new Date(data.checkedAt));
  last=data;ageNotice();
@@ -94,6 +104,7 @@ async function refresh(){
  finally{busy=false;document.getElementById('refresh').disabled=false;}
 }
 document.getElementById('refresh').addEventListener('click',refresh);
+document.getElementById('mark-seen')?.addEventListener('click',()=>{statusEvents.acknowledge();if(last)render(last);});
 refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
 setInterval(ageNotice,10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){ageNotice();refresh();}});
