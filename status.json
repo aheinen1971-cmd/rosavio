@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-05T22:02:04.086982+00:00",
+  "checkedAt": "2026-12-05T22:12:24.483476+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -159,7 +159,7 @@
     {
       "label": "PDF Digital · Downloads",
       "state": "neutral",
-      "version": "257",
+      "version": "259",
       "detail": "Windows-Paketabrufe aller Versionen inklusive Tests; keine Nutzerzahl.",
       "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases"
     },
