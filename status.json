@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-06T02:45:00.200135+00:00",
+  "checkedAt": "2026-12-06T03:21:18.795937+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -38,27 +38,19 @@
       "state": "green",
       "version": "161.0.1",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/46911612911",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v161.0.1-rosavio-linux-x64.47599154049",
       "progress": {
         "percent": 100,
-        "note": "Geprüft und veröffentlicht",
-        "steps": [
-          "success",
-          "success",
-          "success",
-          "success",
-          "success",
-          "success"
-        ]
+        "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "161.0.1",
-        "build": "46911612911"
+        "build": "47599154049"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v161.0.1-rosavio-linux-x64.46911612911/Rosavio-Linux-x64.tar.xz"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v161.0.1-rosavio-linux-x64.47599154049/Rosavio-Linux-x64.tar.xz"
       },
       "roseChange": {
         "key": [
@@ -66,17 +58,10 @@
           "green",
           "Öffentliches Update geprüft und veröffentlicht",
           null,
-          [
-            "success",
-            "success",
-            "success",
-            "success",
-            "success",
-            "success"
-          ],
-          "46911612911"
+          null,
+          "47599154049"
         ],
-        "at": "2026-12-02T18:59:59.116115+00:00"
+        "at": "2026-12-06T03:21:18.795937+00:00"
       }
     },
     {
@@ -84,14 +69,14 @@
       "state": "green",
       "version": "161.0.1",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/47582175618",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/47600717935",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "161.0.1",
-        "build": "46911612911"
+        "build": "47599154049"
       },
       "features": {
         "reading": true,
@@ -105,16 +90,16 @@
           "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "46911612911"
+          "47599154049"
         ],
-        "at": "2026-12-05T22:18:11.913991+00:00"
+        "at": "2026-12-06T03:21:18.795937+00:00"
       }
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "green",
-      "version": "20 Seiten",
-      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
+      "state": "gray",
+      "version": "—",
+      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -134,7 +119,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "163",
+      "version": "169",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
