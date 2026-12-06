@@ -22,5 +22,10 @@ def opening(source):
     return source[source.index('async function savedActions('):source.index('function addDownload(')].replace('\r\n', '\n')
 assert opening(previous(queue)) == opening((ROOT / queue).read_text(encoding='utf8')), 'Browser opening actions changed'
 sidebar = 'media/sidebar.js'
-assert previous(sidebar).replace('\r\n','\n') == (ROOT / sidebar).read_text(encoding='utf8').replace('\r\n','\n'), 'Sidebar opening baseline changed'
+def sidebar_opening(source):
+    # Keep folder action, queue attachment and forwarded open buttons byte-identical.
+    marker = "document.querySelector('#folder').onclick"
+    assert source.count(marker) == 1, 'Unique folder action required'
+    return source[source.index(marker):].replace('\r\n','\n')
+assert sidebar_opening(previous(sidebar)) == sidebar_opening((ROOT / sidebar).read_text(encoding='utf8')), 'Sidebar opening baseline changed'
 print('Historical desktop observations retained for unchanged opening functions; new errors require current package proofs')

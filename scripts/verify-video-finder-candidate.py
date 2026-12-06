@@ -6,7 +6,14 @@ def require(value,label):
  if value is not True:raise SystemExit('Missing candidate proof: '+label)
 for name in ['locale-check/report.json','workspace-check/report.json','extensions-check/report.json']:
  d=read(name);require(d.get('passed'),name)
- if name.startswith('locale') and len(d.get('languages',[]))!=20:raise SystemExit('Twenty native languages required')
+ if name.startswith('locale'):
+  expected_languages=json.loads((pathlib.Path(__file__).parent/'requested-languages.json').read_text())['locales']
+  if sorted(x.get('locale','') for x in d.get('languages',[]) if isinstance(x,dict))!=sorted(expected_languages):raise SystemExit('Twenty distinct native languages required')
+  for language in d['languages']:
+   locale=language['locale'];proof=language.get('downloadErrorActions',{})
+   require(proof.get('passed'),'download error actions '+locale)
+   messages=json.loads((pathlib.Path(__file__).parent.parent/'media/_locales'/locale.replace('-','_')/'messages.json').read_text(encoding='utf8'))
+   if proof.get('locale')!=locale or proof.get('dir')!=('rtl' if locale in ['ar','he'] else 'ltr') or proof.get('labels')!=[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage']]:raise SystemExit('Wrong action language proof: '+locale)
  if name.startswith('extensions'):
   require(d['media']['builtIn'],'built-in media');require(d['media']['active'],'active media')
   if d['media']['version']!='2.2.0':raise SystemExit('Wrong media version')
@@ -28,8 +35,8 @@ local=json.loads((release/'local-update-test.json').read_text(encoding='utf-8-si
 for key in ['passed','workspaceAfterUpdatePassed']:require(local.get(key),key)
 require(r.get('signatureVerified'),'MAR signature')
 if platform!='windows':require(r.get('tamperNegativeTestPassed'),'tamper rejection')
-expected='20261201205134' if platform=='windows' else '20261201222959'
-if r['appVersion']!='161.0' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
+expected='20261205230103' if platform=='windows' else '20261206011532'
+if r['appVersion']!='161.0.1' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
 if pathlib.Path(r['file']).name!=r['file']:raise SystemExit('Unsafe MAR filename')
 mar=release/r['file']
 with mar.open('rb') as f:digest=hashlib.file_digest(f,'sha512').hexdigest()

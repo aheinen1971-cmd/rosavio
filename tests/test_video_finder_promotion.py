@@ -3,13 +3,17 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 class PromotionTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.root=pathlib.Path(self.tmp.name)
-  self.write('locale-check/report.json',{'passed':True,'languages':list(range(20))})
+  self.languages=[]
+  for locale in json.loads((ROOT/'scripts/requested-languages.json').read_text())['locales']:
+   messages=json.loads((ROOT/'media/_locales'/locale.replace('-','_')/'messages.json').read_text(encoding='utf8'))
+   self.languages.append({'locale':locale,'downloadErrorActions':{'passed':True,'locale':locale,'dir':'rtl' if locale in ['ar','he'] else 'ltr','labels':[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage']]}})
+  self.write('locale-check/report.json',{'passed':True,'languages':self.languages})
   self.write('workspace-check/report.json',{'passed':True})
   self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True},'errorUI':{'passed':True,'helper':True,'labels':['disk','write','blocked','rate','incomplete','tools','secure']},'progressUI':{'passed':True,'helper':True,'labels':['video','audio','both','waiting','retry','verify']}}
   self.write('extensions-check/report.json',self.ext)
   self.write('local-update-test.json',{'passed':True,'workspaceAfterUpdatePassed':True})
   (self.root/'signed.mar').write_bytes(b'exact signed test fixture')
-  self.release={'signatureVerified':True,'appVersion':'161.0','buildID':'20261201205134','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
+  self.release={'signatureVerified':True,'appVersion':'161.0.1','buildID':'20261205230103','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
   self.write('release.json',self.release)
   with zipfile.ZipFile(self.root/'Rosavio-Deutsch-Windows.zip','w') as z:
    for name in ['source/ffmpeg-9.1.tar.xz','source/mutagen-source.json','licenses/Python-LICENSE.txt']:z.writestr('rosavio/video-finder/'+name,'fixture')
@@ -20,6 +24,12 @@ class PromotionTests(unittest.TestCase):
  def write(self,name,value):
   p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value))
  def check(self):return subprocess.run([sys.executable,ROOT/'scripts/verify-video-finder-candidate.py',self.root,'windows'],capture_output=True,text=True)
+ def test_missing_action_proof_rejected(self):
+  del self.languages[0]['downloadErrorActions'];self.write('locale-check/report.json',{'passed':True,'languages':self.languages});self.assertNotEqual(self.check().returncode,0)
+ def test_wrong_action_translation_rejected(self):
+  self.languages[0]['downloadErrorActions']['labels']=['wrong','wrong'];self.write('locale-check/report.json',{'passed':True,'languages':self.languages});self.assertNotEqual(self.check().returncode,0)
+ def test_duplicate_language_rejected(self):
+  self.languages[0]=self.languages[1];self.write('locale-check/report.json',{'passed':True,'languages':self.languages});self.assertNotEqual(self.check().returncode,0)
  def test_valid(self):self.assertEqual(self.check().returncode,0,self.check().stderr)
  def test_old_progress_helper_rejected(self):
   self.ext['progressUI']['helper']=False;self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)
