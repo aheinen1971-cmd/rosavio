@@ -39,8 +39,8 @@ def source(tag,label):
 
 run('flatpak','remote-add','--user','--if-not-exists','flathub','https://flathub.org/repo/flathub.flatpakrepo')
 run('flatpak','install','--user','--noninteractive','flathub','org.freedesktop.Platform//'+RUNTIME,'org.freedesktop.Sdk//'+RUNTIME)
-oldtag=os.environ.get('ROSAVIO_FLATPAK_OLD_TAG') or 'v158.0.1-rosavio-linux-x64.40178990988'
-newtag=os.environ.get('ROSAVIO_FLATPAK_NEW_TAG') or 'v158.0.1-rosavio-linux-x64.40179413346'
+oldtag=os.environ.get('ROSAVIO_FLATPAK_OLD_TAG') or 'v161.0.1-rosavio-linux-x64.46911612911'
+newtag=os.environ.get('ROSAVIO_FLATPAK_NEW_TAG') or 'v161.0.1-rosavio-linux-x64.47599154049'
 for tag in [oldtag,newtag]:
  if not re.fullmatch(r'v\d+(?:\.\d+){1,3}-rosavio-linux-x64\.\d+',tag):raise SystemExit('Invalid tested Linux release tag')
 if os.environ.get('ROSAVIO_FLATPAK_FROM_NATIVE_TEST')=='1':
