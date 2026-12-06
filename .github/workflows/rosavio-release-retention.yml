@@ -1,0 +1,54 @@
+name: Rosavio verified release cleanup
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check and archive the plan without removing releases
+        type: boolean
+        default: true
+  workflow_run:
+    workflows: [Rosavio automatic Flatpak release]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: rosavio-release-retention
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test release-retention safeguards
+        run: python3 tests/test_release_retention.py
+      - name: Verify public delivery and plan obsolete releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release-retention.py plan
+      - name: Archive release descriptions and download counters before deletion
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosavio-release-retention-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-retention-plan.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Remove only verified obsolete browser releases
+        if: github.event_name != 'workflow_dispatch' || inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release-retention.py apply
+      - name: Preserve cleanup outcome even after interruption
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosavio-release-retention-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            release-retention-result.json
+            deleting-release.json
+          if-no-files-found: ignore
+          retention-days: 90
