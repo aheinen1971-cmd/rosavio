@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-08T18:05:12.939857+00:00",
+  "checkedAt": "2026-12-08T18:05:41.950299+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -145,7 +145,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "65",
+      "version": "49",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
