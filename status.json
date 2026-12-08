@@ -1,16 +1,23 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-08T14:40:23.231582+00:00",
+  "checkedAt": "2026-12-08T15:10:09.068832+00:00",
   "rows": [
     {
       "label": "Windows",
       "state": "yellow",
       "version": "161.0.1 → 162.0",
-      "detail": "Neue Version noch nicht vollständig veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v161.0.1-rosavio.47599154049",
+      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/48084371691",
       "progress": {
-        "percent": 0,
-        "note": "Noch keine abgeschlossene Phase bestätigt"
+        "percent": 25,
+        "note": "1 von 4 Phasen abgeschlossen",
+        "steps": [
+          "success",
+          "in_progress",
+          "pending",
+          "pending"
+        ],
+        "startedAt": "2026-12-08T14:41:33Z"
       },
       "available": {
         "version": "161.0.1",
@@ -25,23 +32,37 @@
         "key": [
           true,
           "yellow",
-          "Neue Version noch nicht vollständig veröffentlicht",
+          "Bau / Prüfungen laufen",
           null,
-          null,
+          [
+            "success",
+            "in_progress",
+            "pending",
+            "pending"
+          ],
           "47599154049"
         ],
-        "at": "2026-12-08T13:40:15.536471+00:00"
+        "at": "2026-12-08T14:41:33Z"
       }
     },
     {
       "label": "Linux",
       "state": "yellow",
       "version": "161.0.1 → 162.0",
-      "detail": "Neue Version noch nicht vollständig veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v161.0.1-rosavio-linux-x64.47599154049",
+      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/48084437379",
       "progress": {
-        "percent": 0,
-        "note": "Noch keine abgeschlossene Phase bestätigt"
+        "percent": 33,
+        "note": "2 von 6 Phasen abgeschlossen",
+        "steps": [
+          "success",
+          "success",
+          "in_progress",
+          "pending",
+          "pending",
+          "pending"
+        ],
+        "startedAt": "2026-12-08T14:43:55Z"
       },
       "available": {
         "version": "161.0.1",
@@ -56,12 +77,19 @@
         "key": [
           true,
           "yellow",
-          "Neue Version noch nicht vollständig veröffentlicht",
+          "Bau / Prüfungen laufen",
           null,
-          null,
+          [
+            "success",
+            "success",
+            "in_progress",
+            "pending",
+            "pending",
+            "pending"
+          ],
           "47599154049"
         ],
-        "at": "2026-12-08T13:40:15.536471+00:00"
+        "at": "2026-12-08T14:43:55Z"
       }
     },
     {
@@ -92,9 +120,16 @@
           "linux",
           null,
           "47599154049",
-          null
+          [
+            "success",
+            "success",
+            "in_progress",
+            "pending",
+            "pending",
+            "pending"
+          ]
         ],
-        "at": "2026-12-08T13:40:15.536471+00:00"
+        "at": "2026-12-08T14:43:55Z"
       }
     },
     {
