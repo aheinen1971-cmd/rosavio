@@ -6,7 +6,7 @@ class PromotionTests(unittest.TestCase):
   self.languages=[]
   for locale in json.loads((ROOT/'scripts/requested-languages.json').read_text())['locales']:
    messages=json.loads((ROOT/'media/_locales'/locale.replace('-','_')/'messages.json').read_text(encoding='utf8'))
-   self.languages.append({'locale':locale,'downloadErrorActions':{'passed':True,'locale':locale,'dir':'rtl' if locale in ['ar','he'] else 'ltr','labels':[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage']]}})
+   self.languages.append({'locale':locale,'downloadErrorActions':{'passed':True,'locale':locale,'dir':'rtl' if locale in ['ar','he'] else 'ltr','labels':[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage','pauseJob','resumeJob']]}})
   self.write('locale-check/report.json',{'passed':True,'languages':self.languages})
   self.write('workspace-check/report.json',{'passed':True})
   self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True},'errorUI':{'passed':True,'helper':True,'labels':['disk','write','blocked','rate','incomplete','tools','secure']},'progressUI':{'passed':True,'helper':True,'labels':['video','audio','both','waiting','retry','verify']}}
@@ -30,6 +30,8 @@ class PromotionTests(unittest.TestCase):
   self.languages[0]['downloadErrorActions']['labels']=['wrong','wrong'];self.write('locale-check/report.json',{'passed':True,'languages':self.languages});self.assertNotEqual(self.check().returncode,0)
  def test_duplicate_language_rejected(self):
   self.languages[0]=self.languages[1];self.write('locale-check/report.json',{'passed':True,'languages':self.languages});self.assertNotEqual(self.check().returncode,0)
+ def test_incomplete_queue_labels_rejected(self):
+  self.languages[-1]['downloadErrorActions']['labels']=self.languages[-1]['downloadErrorActions']['labels'][:2];self.write('locale-check/report.json',{'passed':True,'languages':self.languages});self.assertNotEqual(self.check().returncode,0)
  def test_valid(self):self.assertEqual(self.check().returncode,0,self.check().stderr)
  def test_old_progress_helper_rejected(self):
   self.ext['progressUI']['helper']=False;self.write('extensions-check/report.json',self.ext);self.assertNotEqual(self.check().returncode,0)

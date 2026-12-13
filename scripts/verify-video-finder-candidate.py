@@ -13,7 +13,7 @@ for name in ['locale-check/report.json','workspace-check/report.json','extension
    locale=language['locale'];proof=language.get('downloadErrorActions',{})
    require(proof.get('passed'),'download error actions '+locale)
    messages=json.loads((pathlib.Path(__file__).parent.parent/'media/_locales'/locale.replace('-','_')/'messages.json').read_text(encoding='utf8'))
-   if proof.get('locale')!=locale or proof.get('dir')!=('rtl' if locale in ['ar','he'] else 'ltr') or proof.get('labels')!=[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage']]:raise SystemExit('Wrong action language proof: '+locale)
+   if proof.get('locale')!=locale or proof.get('dir')!=('rtl' if locale in ['ar','he'] else 'ltr') or proof.get('labels')!=[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage','pauseJob','resumeJob']]:raise SystemExit('Wrong action language proof: '+locale)
  if name.startswith('extensions'):
   require(d['media']['builtIn'],'built-in media');require(d['media']['active'],'active media')
   if d['media']['version']!='2.2.0':raise SystemExit('Wrong media version')
