@@ -16,20 +16,27 @@ export async function tick(env, fetcher = fetch, now = Date.now()) {
     if (!r.ok) throw new Error('GitHub request failed: ' + r.status);
     return r.status === 204 ? null : r.json();
   }
-  // Fail closed on incomplete pagination, invalid data or network errors.
-  let latest = 0, complete = false;
-  for (let page = 1; page <= 30; page++) {
-    const data = await api('/actions/workflows/' + WORKFLOW + '/runs?per_page=100&page=' + page);
-    if (!Array.isArray(data.workflow_runs)) throw new Error('Invalid run list');
-    for (const run of data.workflow_runs) {
-      if (run.status !== 'completed') return 'active-run';
-      const time = Date.parse(run.created_at);
-      if (!Number.isFinite(time)) throw new Error('Invalid run timestamp');
-      latest = Math.max(latest, time);
+  const runs = '/actions/workflows/' + WORKFLOW + '/runs?per_page=100&page=1';
+  async function checkActive() {
+    for (const status of ['queued', 'in_progress', 'waiting', 'pending', 'requested']) {
+      const data = await api(runs + '&status=' + status);
+      if (!Array.isArray(data.workflow_runs) || data.total_count !== 0 || data.workflow_runs.length) {
+        if (data.workflow_runs?.length) return true;
+        throw new Error('Invalid run list');
+      }
     }
-    if (data.workflow_runs.length < 100) { complete = true; break; }
+    return false;
   }
-  if (!complete) throw new Error('Run pagination limit reached');
+  if (await checkActive()) return 'active-run';
+  const recent = await api(runs);
+  if (!Array.isArray(recent.workflow_runs) || !recent.workflow_runs.length) throw new Error('Invalid run list');
+  let latest = 0;
+  for (const run of recent.workflow_runs) {
+    if (run.status !== 'completed') return 'active-run';
+    const time = Date.parse(run.created_at);
+    if (!Number.isFinite(time)) throw new Error('Invalid run timestamp');
+    latest = Math.max(latest, time);
+  }
   if (now - latest < GAP) return 'recent-run';
   const file = await api('/contents/status.json?ref=rosavio-status-data');
   if (file.encoding !== 'base64' || typeof file.content !== 'string') throw new Error('Invalid status file');

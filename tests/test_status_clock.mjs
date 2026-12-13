@@ -16,8 +16,11 @@ async function run(name, options, expected, error=false) {
       return new Response(null,{status:204});
     }
     if(url.includes('/runs?')) {
-      const page=Number(new URL(url).searchParams.get('page'));
-      return Response.json({workflow_runs:options.pages?.(page)??options.runs??[{status:'completed',created_at:old}]});
+      const status=new URL(url).searchParams.get('status');
+      const all=options.runs??[{status:'completed',created_at:old}];
+      const matches=status?all.filter(r=>r.status===status):all;
+      if(status===options.broken)return Response.json({total_count:1,workflow_runs:[]});
+      return Response.json({total_count:matches.length,workflow_runs:matches.slice(0,100)});
     }
     return Response.json({encoding:'base64',content:btoa(JSON.stringify({checkedAt:options.checked??old}))});
   };
@@ -38,8 +41,14 @@ await run('redirect never follows credential',{redirect:true},null,true);
 await run('dry run',{env:{DRY_RUN:'true'}},'would-dispatch-status');
 await run('one status dispatch',{posts:1},'dispatched-status');
 await run('no POST retry',{ambiguous:true,posts:1},null,true);
-await run('active job on second page',{pages:p=>p===1?Array.from({length:100},()=>({status:'completed',created_at:old})):[{status:'queued',created_at:old}]},'active-run');
-await run('incomplete pagination fails closed',{pages:p=>Array.from({length:100},()=>({status:'completed',created_at:old}))},null,true);
+const history=Array.from({length:3019},()=>({status:'completed',created_at:old}));
+await run('3019 completed',{runs:history,posts:1},'dispatched-status');
+await run('large history',{runs:Array(100000).fill(history[0]),posts:1},'dispatched-status');
+for(const status of ['queued','pending','requested','waiting','in_progress']){
+  await run('old '+status,{runs:[...history,{status,created_at:old}]},'active-run');
+  await run('incomplete '+status,{broken:status},null,true);
+}
+await run('empty history',{runs:[]},null,true);
 await run('invalid run time fails closed',{runs:[{status:'completed',created_at:'invalid'}]},null,true);
 assert.equal((await worker.fetch(new Request('https://example.test/'),env,{})).status,404);
 console.log('PASS public HTTP cannot trigger a run');
