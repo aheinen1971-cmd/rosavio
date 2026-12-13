@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "동영상 페이지 열기"
+  },
+  "pauseJob": {
+    "message": "일시 중지"
+  },
+  "resumeJob": {
+    "message": "계속"
   }
 }

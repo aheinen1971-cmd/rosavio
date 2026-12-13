@@ -9,6 +9,7 @@ var RosavioTools = {
     if(action==='home'||action==='notes'){
       openTrustedLinkIn('about:rosavio-'+action,'tab');return;
     }
+    if(action==='speak') return this.readAloud(browser);
     if(action==='reader'){
       if(browser.isArticle||browser.currentURI.spec.startsWith('about:reader?'))
         AboutReaderParent.toggleReaderMode({target:document.documentElement});
@@ -28,9 +29,55 @@ var RosavioTools = {
       gBrowser.getTabDialogBox(browser).open('chrome://browser/content/qrcode/qrcode-dialog.html',{}, {url,qrCodeDataURI});
     }
   },
+  reading: null,
+  stopReading() {
+    if (!this.reading) return;
+    this.reading = null;
+    window.speechSynthesis?.cancel();
+  },
+  async readAloud(browser) {
+    if (this.reading) return this.stopReading();
+    const actor = browser.browsingContext.currentWindowGlobal;
+    const synth = window.speechSynthesis;
+    const token = this.reading = {};
+    const valid = () => this.reading === token && browser === gBrowser.selectedBrowser &&
+      actor === browser.browsingContext?.currentWindowGlobal;
+    const fail = () => {
+      if (this.reading !== token) return;
+      this.reading = null;
+      Services.prompt.alert(window,'Rosavio',rosavioToolText('Vorlesen nicht möglich. Lokale Stimme und Text prüfen.'));
+    };
+    try {
+      const content = await actor.getActor('RosavioReadAloud').sendQuery('ReadText');
+      if (!valid()) { if (this.reading === token) this.stopReading(); return; }
+      if (!content?.text || !synth) return fail();
+      if (!synth.getVoices().length) await new Promise(resolve => window.setTimeout(resolve,750));
+      const lang = (content.lang || Services.locale.appLocaleAsBCP47).toLowerCase();
+      const voices = synth.getVoices().filter(v => v.localService && v.lang.toLowerCase().split('-')[0] === lang.split('-')[0]);
+      const voice = voices.find(v => v.lang.toLowerCase() === lang) || voices[0];
+      if (!voice) return fail();
+      let rest = content.text;
+      const next = () => {
+        if (this.reading !== token) return;
+        if (!valid() || !rest) { this.reading = null; return; }
+        const sample = rest.slice(0,240);
+        let end = rest.length <= 240 ? rest.length : sample.lastIndexOf(' ');
+        if (end < 1) end = /[\uD800-\uDBFF]$/.test(sample) ? 239 : 240;
+        const speech = new window.SpeechSynthesisUtterance(rest.slice(0,end));
+        rest = rest.slice(end).trimStart();
+        speech.voice = voice; speech.lang = voice.lang;
+        speech.onend = next; speech.onerror = fail;
+        synth.speak(speech);
+      };
+      next();
+    } catch { fail(); }
+  },
   refresh(){
     const view=PanelUI.mainView,browser=gBrowser.selectedBrowser,tab=gBrowser.selectedTab;
     for(const [id,label] of [['qr','Webseite als QR-Code'],['notes','Meine Notizen'],['home','Meine Startseite'],['reader','Lesemodus ein/aus']])view.querySelector('#appMenu-rosavio-'+id).setAttribute('label',rosavioToolText(label));
+    const speak = view.querySelector('#appMenu-rosavio-speak');
+    speak.setAttribute('label',rosavioToolText(this.reading ? 'Vorlesen stoppen' : 'Offline vorlesen'));
+    speak.disabled = !this.reading && !/^https?:/.test(browser.currentURI.spec);
     view.querySelector('#appMenu-rosavio-reader').disabled=!(browser.isArticle||browser.currentURI.spec.startsWith('about:reader?'));
     view.querySelector('#appMenu-rosavio-qr').disabled=!/^https?:\/\//i.test(browser.currentURI.spec);
     view.querySelector('#appMenu-rosavio-split').disabled=tab.pinned||!Services.prefs.getBoolPref('browser.tabs.splitView.enabled',false);
@@ -38,8 +85,8 @@ var RosavioTools = {
   }
 };
 document.addEventListener('command',event=>{
- const match=/^appMenu-rosavio-(qr|notes|home|reader|split)$/.exec(event.target.id);
- if(match && PanelUI.mainView.querySelector('#'+event.target.id)===event.target && !event.target.disabled){PanelUI.hide();RosavioTools.execute(match[1]).catch(error=>Cu.reportError(error));}
+ const match=/^appMenu-rosavio-(qr|notes|home|reader|split|speak)$/.exec(event.target.id);
+ if(event.isTrusted && match && PanelUI.mainView.querySelector('#'+event.target.id)===event.target && !event.target.disabled){PanelUI.hide();RosavioTools.execute(match[1]).catch(error=>Cu.reportError(error));}
 });
 window.addEventListener('load',async()=>{await PanelUI.ensureReady();PanelUI.mainView.addEventListener('ViewShowing',()=>RosavioTools.refresh());},{once:true});
 
@@ -96,3 +143,11 @@ window.addEventListener('load', () => {
   });
 },{once:true});
 
+
+window.addEventListener('load', () => {
+  gBrowser.tabContainer.addEventListener('TabSelect', () => RosavioTools.stopReading());
+  gBrowser.tabContainer.addEventListener('TabClose', event => {
+    if (event.target === gBrowser.selectedTab) RosavioTools.stopReading();
+  });
+}, {once:true});
+window.addEventListener('unload', () => RosavioTools.stopReading(), {once:true});

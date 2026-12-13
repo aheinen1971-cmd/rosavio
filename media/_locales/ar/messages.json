@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "فتح صفحة الفيديو"
+  },
+  "pauseJob": {
+    "message": "إيقاف مؤقت"
+  },
+  "resumeJob": {
+    "message": "استئناف"
   }
 }

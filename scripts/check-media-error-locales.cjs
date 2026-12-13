@@ -7,7 +7,7 @@ module.exports=async(session,locale)=>{
   await session.command('Marionette:SetContext',{value:'content'});
   await session.command('WebDriver:Navigate',{url});
   const result=await session.script(`
-   const keys=['downloadRetry','downloadOpenPage'];
+   const keys=['downloadRetry','downloadOpenPage','pauseJob','resumeJob'];
    for(let i=0;i<100&&typeof mediaErrorActions!=='function';i++)await new Promise(r=>setTimeout(r,50));
    if(typeof mediaErrorActions!=='function')throw Error('Packaged error actions missing');
    const labels=keys.map(k=>browser.i18n.getMessage(k));if(labels.some(x=>!x))throw Error('Missing action translation');
@@ -27,7 +27,7 @@ module.exports=async(session,locale)=>{
   `);
   const messages=JSON.parse(fs.readFileSync(path.join(__dirname,'../media/_locales',locale.replaceAll('-','_'),'messages.json'),'utf8'));
   if(!result?.passed||result.locale!==locale||result.dir!==(['ar','he'].includes(locale)?'rtl':'ltr')||
-   JSON.stringify(result.labels)!==JSON.stringify(['downloadRetry','downloadOpenPage'].map(k=>messages[k].message)))throw Error('Packaged error actions failed: '+locale+' '+JSON.stringify(result));
+   JSON.stringify(result.labels)!==JSON.stringify(['downloadRetry','downloadOpenPage','pauseJob','resumeJob'].map(k=>messages[k].message)))throw Error('Packaged error actions failed: '+locale+' '+JSON.stringify(result));
   return result;
  }finally{await session.command('Marionette:SetContext',{value:'chrome'});}
 };

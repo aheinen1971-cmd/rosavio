@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "Åbn videosiden"
+  },
+  "pauseJob": {
+    "message": "Sæt på pause"
+  },
+  "resumeJob": {
+    "message": "Fortsæt"
   }
 }

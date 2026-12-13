@@ -5,7 +5,7 @@ export class RosavioWorkspaceChild extends JSWindowActorChild {
         !['RosavioWorkspaceRead','RosavioWorkspaceSave'].includes(event.type)) return;
     try {
       const data = await this.sendQuery(event.type === 'RosavioWorkspaceRead'
-        ? 'RosavioWorkspace:Read' : 'RosavioWorkspace:Save', event.detail);
+        ? 'RosavioWorkspace:Read' : 'RosavioWorkspace:Save', {workspace:event.detail, includeHistory:true});
       this.document.dispatchEvent(new this.contentWindow.CustomEvent('RosavioWorkspaceResult', {
         detail:Cu.cloneInto(data,this.contentWindow)
       }));

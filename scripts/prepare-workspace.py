@@ -6,17 +6,22 @@ source=Path(sys.argv[1]);assets=Path(__file__).with_name('rosavio-pages')
 files=['rosavio-workspace-l10n.js','rosavio-trail-backup.js','rosavio-workspace.html','rosavio-workspace.css','rosavio-workspace.js','rosavio-tools-menu.js']
 for name in files:
     (source/'browser/base/content'/name).write_text((assets/name).read_text(encoding='utf-8'),encoding='utf-8')
-for name in ['RosavioWorkspaceParent.sys.mjs','RosavioWorkspaceChild.sys.mjs']:
+for name in ['RosavioReadAloudChild.sys.mjs','RosavioWorkspaceParent.sys.mjs','RosavioWorkspaceChild.sys.mjs']:
     (source/'browser/actors'/name).write_text((assets/name).read_text(encoding='utf-8'),encoding='utf-8')
     p=source/'browser/actors/moz.build';s=p.read_text(encoding='utf-8')
     line='FINAL_TARGET_FILES.actors += ["'+name+'"]'
     if line not in s:p.write_text(s+'\n'+line+'\n',encoding='utf-8')
 p=source/'browser/components/DesktopActorRegistry.sys.mjs';s=p.read_text(encoding='utf-8')
 s=re.sub(r'\n  RosavioWorkspace: \{.*?\n  \},','',s,flags=re.S)
+s=re.sub(r'\n  RosavioReadAloud: \{.*?\n  \},','',s,flags=re.S)
 if 'RosavioWorkspace:' not in s:
     anchor='let JSWINDOWACTORS = {'
     if anchor not in s:raise SystemExit('Actor registry changed')
     s=s.replace(anchor,anchor+'''
+  RosavioReadAloud: {
+    child: {esModuleURI: "resource:///actors/RosavioReadAloudChild.sys.mjs"},
+    matches: ["https://*/*", "http://*/*"], allFrames: false,
+  },
   RosavioWorkspace: {
     parent: {esModuleURI: "resource:///actors/RosavioWorkspaceParent.sys.mjs"},
     child: {esModuleURI: "resource:///actors/RosavioWorkspaceChild.sys.mjs", events: {
@@ -41,7 +46,7 @@ p=source/'browser/base/content/appmenu-viewcache.inc.xhtml';s=p.read_text(encodi
 if 'id="appMenu-rosavio-qr"' not in s:
     anchor='<toolbarbutton id="appMenu-rosavio-privacy"'
     if anchor not in s:raise SystemExit('Prepare information pages before workspace')
-    buttons='\n'.join('<toolbarbutton id="appMenu-rosavio-'+id+'" class="subviewbutton" label="'+label+'"/>' for id,label in [('qr','Webseite als QR-Code'),('notes','Meine Notizen'),('home','Meine Startseite'),('reader','Lesemodus ein/aus'),('split','Zwei Webseiten nebeneinander')])
+    buttons='\n'.join('<toolbarbutton id="appMenu-rosavio-'+id+'" class="subviewbutton" label="'+label+'"/>' for id,label in [('qr','Webseite als QR-Code'),('notes','Meine Notizen'),('home','Meine Startseite'),('reader','Lesemodus ein/aus'),('speak','Offline vorlesen'),('split','Zwei Webseiten nebeneinander')])
     p.write_text(s.replace(anchor,buttons+'\n'+anchor,1),encoding='utf-8')
 p=source/'browser/base/jar.mn';s=p.read_text(encoding='utf-8')
 for name in files:

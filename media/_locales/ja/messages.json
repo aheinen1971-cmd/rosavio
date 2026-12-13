@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "動画のページを開く"
+  },
+  "pauseJob": {
+    "message": "一時停止"
+  },
+  "resumeJob": {
+    "message": "再開"
   }
 }

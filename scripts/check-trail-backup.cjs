@@ -55,6 +55,9 @@ module.exports=async function checkTrailBackup(s){
  await content("document.getElementById('trail-save').click();return true;");await ready();
  const saved=await disk();assert.deepEqual(saved.trail,imported);assert.equal(saved.notes,baseline.notes);assert.deepEqual(saved.links,baseline.links);assert.deepEqual(saved.places,baseline.places);
  assert.equal(await content("return document.getElementById('notes').value;"),'Unrelated draft');
+ assert.equal(await content("return document.querySelectorAll('#trail-history button').length > 0;"),true);
+ const previous=await chrome("return (await IOUtils.readJSON(PathUtils.join(PathUtils.profileDir,'rosavio-workspace.json.trails')))[0].trail;");
+ assert.deepEqual(previous,baseline.trail);
  // Invalid files must leave the saved state and the unsaved draft unchanged.
  await chrome(`await IOUtils.writeUTF8(${JSON.stringify(file)},'{invalid json');return true;`);
  await chooseFile();await pause(300);await ready();

@@ -47,7 +47,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.",
     "Rosenpfad durchsuchen": "Rosenpfad durchsuchen",
-    "Treffer: {n} von {total}": "Treffer: {n} von {total}"
+    "Treffer: {n} von {total}": "Treffer: {n} von {total}",
+    "Automatische Sicherungen": "Automatische Sicherungen",
+    "Offline vorlesen": "Offline vorlesen",
+    "Vorlesen stoppen": "Vorlesen stoppen",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Vorlesen nicht möglich. Lokale Stimme und Text prüfen."
   },
   "en-US": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Enter a website name and a valid HTTP/HTTPS address (up to 24 websites).",
@@ -97,7 +101,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Replace the draft trail? The backup is applied only when you click “Save”.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Backup loaded. Review the trail and click “Save”.",
     "Rosenpfad durchsuchen": "Search Rose Trail",
-    "Treffer: {n} von {total}": "Matches: {n} of {total}"
+    "Treffer: {n} von {total}": "Matches: {n} of {total}",
+    "Automatische Sicherungen": "Automatic backups",
+    "Offline vorlesen": "Read aloud offline",
+    "Vorlesen stoppen": "Stop reading",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Cannot read aloud. Check the local voice and text."
   },
   "fr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Veuillez saisir votre nom et une adresse HTTP/HTTPS valide (maximum 24 sites Web).",
@@ -147,7 +155,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Remplacer le parcours en cours ? La sauvegarde sera appliquée uniquement après un clic sur « Enregistrer ».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Sauvegarde chargée. Vérifiez le parcours et cliquez sur « Enregistrer ».",
     "Rosenpfad durchsuchen": "Rechercher dans le parcours des roses",
-    "Treffer: {n} von {total}": "Résultats : {n} sur {total}"
+    "Treffer: {n} von {total}": "Résultats : {n} sur {total}",
+    "Automatische Sicherungen": "Sauvegardes automatiques",
+    "Offline vorlesen": "Lire à voix haute hors ligne",
+    "Vorlesen stoppen": "Arrêter la lecture",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Lecture impossible. Vérifiez la voix locale et le texte."
   },
   "es-ES": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Ingrese su nombre y dirección HTTP/HTTPS válida (máximo 24 sitios web).",
@@ -197,7 +209,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "¿Reemplazar el borrador del recorrido? La copia solo se aplicará al pulsar «Guardar».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Copia cargada. Revisa el recorrido y pulsa «Guardar».",
     "Rosenpfad durchsuchen": "Buscar en la ruta de rosas",
-    "Treffer: {n} von {total}": "Resultados: {n} de {total}"
+    "Treffer: {n} von {total}": "Resultados: {n} de {total}",
+    "Automatische Sicherungen": "Copias de seguridad automáticas",
+    "Offline vorlesen": "Leer en voz alta sin conexión",
+    "Vorlesen stoppen": "Detener lectura",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "No se puede leer. Comprueba la voz local y el texto."
   },
   "nl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Voer uw naam en een geldig HTTP/HTTPS-adres in (maximaal 24 websites).",
@@ -247,7 +263,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Het conceptpad vervangen? De back-up wordt pas toegepast wanneer je op ‘Opslaan’ klikt.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Back-up geladen. Controleer het pad en klik op ‘Opslaan’.",
     "Rosenpfad durchsuchen": "Rozenpad doorzoeken",
-    "Treffer: {n} von {total}": "Resultaten: {n} van {total}"
+    "Treffer: {n} von {total}": "Resultaten: {n} van {total}",
+    "Automatische Sicherungen": "Automatische back-ups",
+    "Offline vorlesen": "Offline voorlezen",
+    "Vorlesen stoppen": "Voorlezen stoppen",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Voorlezen lukt niet. Controleer de lokale stem en de tekst."
   },
   "it": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Inserisci il tuo nome e un indirizzo HTTP/HTTPS valido (massimo 24 siti web).",
@@ -297,7 +317,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Sostituire la bozza del percorso? La copia verrà applicata solo facendo clic su «Salva».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Copia caricata. Controlla il percorso e fai clic su «Salva».",
     "Rosenpfad durchsuchen": "Cerca nel sentiero delle rose",
-    "Treffer: {n} von {total}": "Risultati: {n} di {total}"
+    "Treffer: {n} von {total}": "Risultati: {n} di {total}",
+    "Automatische Sicherungen": "Backup automatici",
+    "Offline vorlesen": "Leggi ad alta voce offline",
+    "Vorlesen stoppen": "Interrompi lettura",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Lettura non disponibile. Controlla la voce locale e il testo."
   },
   "pt-PT": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Insira seu nome e endereço HTTP/HTTPS válido (máximo de 24 sites).",
@@ -347,7 +371,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Substituir o rascunho do percurso? A cópia só será aplicada ao clicar em «Guardar».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Cópia carregada. Verifique o percurso e clique em «Guardar».",
     "Rosenpfad durchsuchen": "Pesquisar no caminho das rosas",
-    "Treffer: {n} von {total}": "Resultados: {n} de {total}"
+    "Treffer: {n} von {total}": "Resultados: {n} de {total}",
+    "Automatische Sicherungen": "Cópias de segurança automáticas",
+    "Offline vorlesen": "Ler em voz alta sem ligação",
+    "Vorlesen stoppen": "Parar leitura",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Leitura indisponível. Verifique a voz local e o texto."
   },
   "pl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Proszę podać swoje imię i nazwisko oraz prawidłowy adres HTTP/HTTPS (maksymalnie 24 strony internetowe).",
@@ -397,7 +425,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Zastąpić szkic ścieżki? Kopia zostanie zastosowana dopiero po kliknięciu „Zapisz”.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Kopia wczytana. Sprawdź ścieżkę i kliknij „Zapisz”.",
     "Rosenpfad durchsuchen": "Przeszukaj różaną ścieżkę",
-    "Treffer: {n} von {total}": "Wyniki: {n} z {total}"
+    "Treffer: {n} von {total}": "Wyniki: {n} z {total}",
+    "Automatische Sicherungen": "Automatyczne kopie zapasowe",
+    "Offline vorlesen": "Czytaj na głos offline",
+    "Vorlesen stoppen": "Zatrzymaj czytanie",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Nie można odczytać tekstu. Sprawdź lokalny głos i tekst."
   },
   "cs": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Zadejte prosím své jméno a platnou adresu HTTP/HTTPS (maximálně 24 webových stránek).",
@@ -447,7 +479,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Nahradit rozepsanou cestu? Záloha se použije až po kliknutí na „Uložit“.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Záloha načtena. Zkontrolujte cestu a klikněte na „Uložit“.",
     "Rosenpfad durchsuchen": "Prohledat růžovou stezku",
-    "Treffer: {n} von {total}": "Výsledky: {n} z {total}"
+    "Treffer: {n} von {total}": "Výsledky: {n} z {total}",
+    "Automatische Sicherungen": "Automatické zálohy",
+    "Offline vorlesen": "Číst nahlas offline",
+    "Vorlesen stoppen": "Zastavit čtení",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Nelze číst. Zkontrolujte místní hlas a text."
   },
   "da": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Indtast venligst dit navn og gyldig HTTP/HTTPS-adresse (maks. 24 websteder).",
@@ -497,7 +533,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Erstat stiens kladde? Sikkerhedskopien anvendes først, når du klikker på “Gem”.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Sikkerhedskopien er indlæst. Kontrollér stien, og klik på “Gem”.",
     "Rosenpfad durchsuchen": "Søg i Rosenstien",
-    "Treffer: {n} von {total}": "Resultater: {n} af {total}"
+    "Treffer: {n} von {total}": "Resultater: {n} af {total}",
+    "Automatische Sicherungen": "Automatiske sikkerhedskopier",
+    "Offline vorlesen": "Læs højt offline",
+    "Vorlesen stoppen": "Stop oplæsning",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan ikke læse højt. Kontrollér lokal stemme og tekst."
   },
   "sv-SE": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vänligen ange ditt namn och giltig HTTP/HTTPS-adress (max 24 webbplatser).",
@@ -547,7 +587,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Ersätta utkastet till stigen? Kopian används först när du klickar på ”Spara”.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Säkerhetskopian har lästs in. Kontrollera stigen och klicka på ”Spara”.",
     "Rosenpfad durchsuchen": "Sök i Rosenstigen",
-    "Treffer: {n} von {total}": "Träffar: {n} av {total}"
+    "Treffer: {n} von {total}": "Träffar: {n} av {total}",
+    "Automatische Sicherungen": "Automatiska säkerhetskopior",
+    "Offline vorlesen": "Läs upp offline",
+    "Vorlesen stoppen": "Stoppa uppläsning",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan inte läsa upp. Kontrollera lokal röst och text."
   },
   "nb-NO": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vennligst skriv inn navnet ditt og gyldig HTTP/HTTPS-adresse (maksimalt 24 nettsteder).",
@@ -597,7 +641,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Erstatt utkastet til stien? Sikkerhetskopien brukes først når du klikker på «Lagre».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Sikkerhetskopien er lastet inn. Kontroller stien og klikk på «Lagre».",
     "Rosenpfad durchsuchen": "Søk i Rosenstien",
-    "Treffer: {n} von {total}": "Treff: {n} av {total}"
+    "Treffer: {n} von {total}": "Treff: {n} av {total}",
+    "Automatische Sicherungen": "Automatiske sikkerhetskopier",
+    "Offline vorlesen": "Les høyt frakoblet",
+    "Vorlesen stoppen": "Stopp opplesning",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan ikke lese høyt. Sjekk lokal stemme og tekst."
   },
   "fi": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Anna nimesi ja kelvollinen HTTP/HTTPS-osoite (enintään 24 verkkosivustoa).",
@@ -647,7 +695,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Korvataanko polun luonnos? Varmuuskopio otetaan käyttöön vasta, kun napsautat ”Tallenna”.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Varmuuskopio ladattu. Tarkista polku ja napsauta ”Tallenna”.",
     "Rosenpfad durchsuchen": "Hae ruusupolulta",
-    "Treffer: {n} von {total}": "Osumat: {n}/{total}"
+    "Treffer: {n} von {total}": "Osumat: {n}/{total}",
+    "Automatische Sicherungen": "Automaattiset varmuuskopiot",
+    "Offline vorlesen": "Lue ääneen offline-tilassa",
+    "Vorlesen stoppen": "Lopeta lukeminen",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Ääneen lukeminen ei onnistu. Tarkista paikallinen ääni ja teksti."
   },
   "tr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Lütfen adınızı ve geçerli HTTP/HTTPS adresinizi girin (en fazla 24 web sitesi).",
@@ -697,7 +749,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Yol taslağı değiştirilsin mi? Yedek yalnızca “Kaydet” düğmesine tıkladığınızda uygulanır.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Yedek yüklendi. Yolu kontrol edin ve “Kaydet” düğmesine tıklayın.",
     "Rosenpfad durchsuchen": "Gül Yolunda ara",
-    "Treffer: {n} von {total}": "Eşleşmeler: {n} / {total}"
+    "Treffer: {n} von {total}": "Eşleşmeler: {n} / {total}",
+    "Automatische Sicherungen": "Otomatik yedekler",
+    "Offline vorlesen": "Çevrimdışı sesli oku",
+    "Vorlesen stoppen": "Okumayı durdur",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Sesli okunamıyor. Yerel sesi ve metni kontrol edin."
   },
   "uk": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Введіть своє ім’я та дійсну адресу HTTP/HTTPS (максимум 24 веб-сайти).",
@@ -747,7 +803,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Замінити чернетку шляху? Копію буде застосовано лише після натискання «Зберегти».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Копію завантажено. Перевірте шлях і натисніть «Зберегти».",
     "Rosenpfad durchsuchen": "Пошук у трояндовій стежці",
-    "Treffer: {n} von {total}": "Збіги: {n} з {total}"
+    "Treffer: {n} von {total}": "Збіги: {n} з {total}",
+    "Automatische Sicherungen": "Автоматичні резервні копії",
+    "Offline vorlesen": "Читати вголос офлайн",
+    "Vorlesen stoppen": "Зупинити читання",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Не вдалося прочитати. Перевірте локальний голос і текст."
   },
   "el": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Εισαγάγετε το όνομά σας και την έγκυρη διεύθυνση HTTP/HTTPS (μέγιστο 24 ιστότοποι).",
@@ -797,7 +857,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "Αντικατάσταση του προσχεδίου διαδρομής; Το αντίγραφο εφαρμόζεται μόνο όταν πατήσετε «Αποθήκευση».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "Το αντίγραφο φορτώθηκε. Ελέγξτε τη διαδρομή και πατήστε «Αποθήκευση».",
     "Rosenpfad durchsuchen": "Αναζήτηση στο μονοπάτι των ρόδων",
-    "Treffer: {n} von {total}": "Αποτελέσματα: {n} από {total}"
+    "Treffer: {n} von {total}": "Αποτελέσματα: {n} από {total}",
+    "Automatische Sicherungen": "Αυτόματα αντίγραφα ασφαλείας",
+    "Offline vorlesen": "Εκφώνηση εκτός σύνδεσης",
+    "Vorlesen stoppen": "Διακοπή εκφώνησης",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Αδυναμία εκφώνησης. Ελέγξτε την τοπική φωνή και το κείμενο."
   },
   "ja": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "名前と有効な HTTP/HTTPS アドレス (最大 24 の Web サイト) を入力してください。",
@@ -847,7 +911,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "編集中のパスを置き換えますか？「保存」を押すまでバックアップは適用されません。",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "バックアップを読み込みました。パスを確認して「保存」を押してください。",
     "Rosenpfad durchsuchen": "バラの小道を検索",
-    "Treffer: {n} von {total}": "一致：{total} 件中 {n} 件"
+    "Treffer: {n} von {total}": "一致：{total} 件中 {n} 件",
+    "Automatische Sicherungen": "自動バックアップ",
+    "Offline vorlesen": "オフラインで読み上げる",
+    "Vorlesen stoppen": "読み上げを停止",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "読み上げできません。端末の音声とテキストを確認してください。"
   },
   "ko": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "귀하의 이름과 유효한 HTTP/HTTPS 주소(최대 24개 웹사이트)를 입력하세요.",
@@ -897,7 +965,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "편집 중인 경로를 바꿀까요? “저장”을 눌러야 백업이 적용됩니다.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "백업을 불러왔습니다. 경로를 확인한 후 “저장”을 누르세요.",
     "Rosenpfad durchsuchen": "장미길 검색",
-    "Treffer: {n} von {total}": "결과: {total}개 중 {n}개"
+    "Treffer: {n} von {total}": "결과: {total}개 중 {n}개",
+    "Automatische Sicherungen": "자동 백업",
+    "Offline vorlesen": "오프라인으로 읽어 주기",
+    "Vorlesen stoppen": "읽기 중지",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "읽을 수 없습니다. 기기의 음성과 텍스트를 확인하세요."
   },
   "ar": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "الرجاء إدخال اسمك وعنوان HTTP/HTTPS الصحيح (بحد أقصى 24 موقعًا).",
@@ -947,7 +1019,11 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "هل تريد استبدال مسودة المسار؟ لن تُطبّق النسخة الاحتياطية إلا عند الضغط على «حفظ».",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "تم تحميل النسخة الاحتياطية. راجع المسار ثم اضغط على «حفظ».",
     "Rosenpfad durchsuchen": "البحث في درب الورد",
-    "Treffer: {n} von {total}": "النتائج: {n} من {total}"
+    "Treffer: {n} von {total}": "النتائج: {n} من {total}",
+    "Automatische Sicherungen": "نسخ احتياطية تلقائية",
+    "Offline vorlesen": "القراءة بصوت عالٍ دون اتصال",
+    "Vorlesen stoppen": "إيقاف القراءة",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "تعذرت القراءة. تحقق من الصوت المحلي والنص."
   },
   "he": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "אנא הזן את שמך וכתובת HTTP/HTTPS חוקית (מקסימום 24 אתרים).",
@@ -997,6 +1073,10 @@
     "Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.": "להחליף את טיוטת השביל? הגיבוי יוחל רק לאחר לחיצה על „שמור”.",
     "Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.": "הגיבוי נטען. יש לבדוק את השביל וללחוץ על „שמור”.",
     "Rosenpfad durchsuchen": "חיפוש בשביל הוורדים",
-    "Treffer: {n} von {total}": "תוצאות: {n} מתוך {total}"
+    "Treffer: {n} von {total}": "תוצאות: {n} מתוך {total}",
+    "Automatische Sicherungen": "גיבויים אוטומטיים",
+    "Offline vorlesen": "הקראה ללא חיבור לרשת",
+    "Vorlesen stoppen": "הפסקת ההקראה",
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "לא ניתן להקריא. יש לבדוק את הקול המקומי ואת הטקסט."
   }
 }

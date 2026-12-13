@@ -84,12 +84,36 @@ export class RosavioWorkspaceParent extends JSWindowActorParent {
     // Serialize reads/writes across tabs; reject stale edits instead of overwriting.
     return enqueue(async () => {
       const current = await read(file);
-      if (message.name === 'RosavioWorkspace:Read') return current;
-      const next = clean(message.data);
+      const includeHistory = message.data?.includeHistory === true;
+      const historyFile = file + '.trails';
+      let history = [];
+      let historyError = false;
+      try {
+       if (await IOUtils.exists(historyFile)) {
+        if ((await IOUtils.stat(historyFile)).size > 5 * 1024 * 1024) throw Error('History too large');
+        const entries = await IOUtils.readJSON(historyFile);
+        if (!Array.isArray(entries) || entries.length > 5) throw Error('Invalid history');
+        history = entries.map(({at,trail}) => {
+          if (!Number.isSafeInteger(at) || !Number.isFinite(new Date(at).getTime())) throw Error('Invalid time');
+          return {at,trail:cleanTrail(trail)};
+        });
+      }
+      } catch {
+        historyError = true;
+      }
+      const result = value => includeHistory ? {...value, history, historyError} : value;
+      if (message.name === 'RosavioWorkspace:Read') return result(current);
+      const next = clean(includeHistory ? message.data.workspace : message.data);
       if (next.revision !== current.revision) throw Error('Workspace changed in another tab');
       next.revision++;
+      if (current.trail && JSON.stringify(current.trail) !== JSON.stringify(next.trail)) {
+        if (historyError) throw Error('Cannot preserve previous trail');
+        history = [{at:Date.now(),trail:current.trail}, ...history.filter(entry =>
+          JSON.stringify(entry.trail) !== JSON.stringify(current.trail))].slice(0,5);
+        await IOUtils.writeJSON(historyFile, history, {tmpPath:historyFile+'.tmp'});
+      }
       await write(file, next);
-      return next;
+      return result(next);
     });
   }
 }

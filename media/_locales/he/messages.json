@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "פתיחת דף הסרטון"
+  },
+  "pauseJob": {
+    "message": "השהיה"
+  },
+  "resumeJob": {
+    "message": "המשך"
   }
 }

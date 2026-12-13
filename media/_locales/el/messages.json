@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "Άνοιγμα σελίδας βίντεο"
+  },
+  "pauseJob": {
+    "message": "Παύση"
+  },
+  "resumeJob": {
+    "message": "Συνέχιση"
   }
 }

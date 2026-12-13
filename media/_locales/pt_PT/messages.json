@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "Abrir a página do vídeo"
+  },
+  "pauseJob": {
+    "message": "Pausar"
+  },
+  "resumeJob": {
+    "message": "Retomar"
   }
 }

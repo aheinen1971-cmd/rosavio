@@ -87,7 +87,11 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
   let plan, selection = 0;
   const heights = new Map();
 
-  const load = (url, options) => fetch(url, {...options, signal:controller.signal});
+  let pause;
+  const load = async (url, options) => {
+    if (pause) await pause.wait();
+    return fetch(url, {...options, signal:controller.signal});
+  };
 
   function failed(error) {
     const code=error?.mediaCode || 'unexpected';
@@ -147,10 +151,12 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
     name.disabled = true;
     quality.disabled = true;
     statusLine.textContent = mediaText('waiting');
-    return enqueue(controller.signal, download);
+    pause = pauseControl(row, controller.signal);
+    return enqueue(controller.signal, download).finally(() => pause.finish());
   };
   async function download() {
     try {
+      await pause.wait();
       const audioPlan = plan.audioURL ? mediaPlan(await readList(plan.audioURL,load)) : null;
       function progress(done,total,bytes) {
         bar.hidden = false;
@@ -168,6 +174,8 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
         const {mergeTracks} = await import('./merge.mjs');
         result = [await mergeTracks(result[0].blob, sound[0].blob, controller.signal)];
       }
+      await pause.wait();
+      pause.finish();
       cancel.hidden = true;
       bar.hidden = true;
       let submitted = 0;
@@ -204,17 +212,72 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
   prepare();
 }
 
+function pauseControl(row, signal) {
+  const button = document.createElement('button');
+  let resume;
+  button.textContent = mediaText('pauseJob');
+  button.onclick = () => {
+    if (resume) {
+      resume(); resume = null;
+      button.textContent = mediaText('pauseJob');
+    } else {
+      gate = new Promise(resolve => { resume = resolve; });
+      button.textContent = mediaText('resumeJob');
+    }
+  };
+  let gate = Promise.resolve();
+  signal.addEventListener('abort', () => { resume?.(); resume = null; button.remove(); }, {once:true});
+  row.append(button);
+  return {wait:async () => { while (resume) await gate; signal.throwIfAborted(); }, finish:()=>button.remove()};
+}
+
+function queueDirect(url, filename, title, pageURL) {
+  if (jobs.has(url)) return;
+  const row = document.createElement('section');
+  const label = document.createElement('h2');
+  const status = document.createElement('p');
+  const cancel = document.createElement('button');
+  const controller = new AbortController();
+  label.textContent = title;
+  status.textContent = mediaText('waiting');
+  cancel.textContent = mediaText('cancel');
+  cancel.onclick = () => { controller.abort(); row.remove(); jobs.delete(url); };
+  row.append(label,status,cancel);
+  const pause = pauseControl(row,controller.signal);
+  jobs.set(url,row);
+  document.querySelector('main').append(row);
+  return enqueue(controller.signal, async () => {
+    try {
+      await pause.wait();
+      pause.finish(); cancel.disabled = true;
+      const id = await browser.downloads.download({url,filename,saveAs:false,conflictAction:'uniquify'});
+      row.remove();
+      await trackDirect(id,title,pageURL);
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        status.textContent = mediaErrorText(error);
+        cancel.disabled = false;
+      }
+    } finally { if (jobs.get(url) === row) jobs.delete(url); }
+  });
+}
+
 async function trackDirect(id, title, pageURL) {
   const row = document.createElement('section');
   const heading = document.createElement('h2');
   const progress = document.createElement('progress');
   const status = document.createElement('p');
   heading.textContent = title;
-  row.append(heading, progress, status);
+  const toggle = document.createElement('button');
+  const cancel = document.createElement('button');
+  cancel.textContent = mediaText('cancel');
+  cancel.onclick = () => browser.downloads.cancel(id).catch(error => status.textContent = mediaErrorText(error));
+  row.append(heading, progress, status, toggle, cancel);
   document.querySelector('main').append(row);
   for (;;) {
     const [file] = await browser.downloads.search({id});
     if (!file || file.state !== 'in_progress') {
+      toggle.remove(); cancel.remove();
       progress.hidden = true;
       status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaDownloadError(file?.error).message;
       if (file?.state === 'complete') await savedActions(row, id);
@@ -224,6 +287,14 @@ async function trackDirect(id, title, pageURL) {
       });
       return;
     }
+    const caption = mediaText(file.paused ? 'resumeJob' : 'pauseJob');
+    if (toggle.textContent !== caption) toggle.textContent = caption;
+    toggle.onclick = async () => {
+      toggle.disabled = true;
+      try { await (file.paused ? browser.downloads.resume(id) : browser.downloads.pause(id)); }
+      catch (error) { status.textContent = mediaErrorText(error); }
+      finally { toggle.disabled = false; }
+    };
     if (file.totalBytes > 0) {
       progress.max = file.totalBytes;
       progress.value = file.bytesReceived;

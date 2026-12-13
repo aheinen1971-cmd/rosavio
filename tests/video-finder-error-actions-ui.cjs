@@ -35,6 +35,24 @@ const server=http.createServer((req,res)=>{
    });
   },{locale,messages,source:fs.readFileSync(path.join(root,'youtube-background.js'),'utf8')});
   await page.goto(`http://127.0.0.1:${server.address().port}/sidebar.html`);
+  assert.deepEqual(await page.evaluate(async()=>{
+    const q=await getQueue();
+    const direct=n=>q.queueDirect('https://example.org/'+n,n+'.mp4',n,'https://example.org/');
+    const first=direct('one');
+    const pause=q.document.querySelector('main section button:last-child');
+    pause.click();
+    const second=direct('two');
+    const third=direct('three');
+    q.document.querySelector('main section:last-child button').click();
+    await new Promise(r=>setTimeout(r,20));
+    if(q.saved.length || pause.textContent!==q.browser.i18n.getMessage('resumeJob')) throw Error('Paused queue advanced');
+    pause.click();
+    await Promise.all([first,second,third]);
+    const names=q.saved.map(x=>x.filename);
+    q.saved.length=0;
+    q.document.querySelector('main').replaceChildren();
+    return names;
+  }),['one.mp4','two.mp4']);
   assert.equal(await page.evaluate(()=>sent.length),0,'never retries or inspects automatically');
   await page.locator('#youtube-detect').click();
   await page.evaluate(()=>{receive({type:'info',title:'Neutral film',choices:[{selector:'18',height:360,merged:false}]});receive({type:'idle'});});

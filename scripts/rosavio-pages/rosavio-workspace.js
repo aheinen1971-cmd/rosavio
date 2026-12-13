@@ -181,6 +181,24 @@ $('trail-save').addEventListener('click',saveTrail);
 $('trail-name').addEventListener('input',()=>{data.trail.name=$('trail-name').value;changed();});
 $('trail-note').addEventListener('input',()=>{data.trail.steps[data.trail.current].note=$('trail-note').value;changed();filterTrail();});
 document.addEventListener('RosavioWorkspaceResult',event=>{
+ const history = event.detail.history || [];
+ delete event.detail.history;
+ const list = $('trail-history');
+ list.replaceChildren();
+ if (!history.length) list.textContent = event.detail.historyError ? t('Sicherung konnte nicht verarbeitet werden.') : '—';
+ delete event.detail.historyError;
+ for (const {at,trail} of history) {
+   const button = document.createElement('button');
+   button.dir = 'auto';
+   button.textContent = [t('Sicherung öffnen'),new Date(at).toLocaleString(l10n.locale),trail.name,trail.steps.length].join(' · ');
+   button.onclick = () => {
+     if (busy || !confirm(t('Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.'))) return;
+     data.trail = structuredClone(trail);
+     render(); changed();
+     $('trail-backup-status').textContent = t('Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.');
+   };
+   list.append(button);
+ }
  savedData=structuredClone(event.detail);
  data=event.detail;
  if(pendingTrailDraft){

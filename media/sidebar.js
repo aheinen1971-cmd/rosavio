@@ -87,8 +87,7 @@ function renderRow(video, container) {
       const ext = /\.(mp4|m4v|mov|ogv|webm)$/i.exec(video.name)?.[1];
       const filename = ext ? videoFilename(name.value.trim() || video.title, video.height, "", ext) : undefined;
       const queue = await queueReady;
-      const id = await browser.downloads.download({url:video.url, filename, saveAs:false, conflictAction:"uniquify"});
-      queue.trackDirect(id, name.value.trim() || video.title || video.name, video.pageURL);
+      queue.queueDirect(video.url, filename, name.value.trim() || video.title || video.name, video.pageURL);
     } catch (error) {
       statusLine.textContent = mediaErrorText(error);
       mediaErrorActions(row,{code:error?.mediaCode||'unexpected',pageURL:video.pageURL,retry:()=>save.onclick()});

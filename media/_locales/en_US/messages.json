@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "Open video page"
+  },
+  "pauseJob": {
+    "message": "Pause"
+  },
+  "resumeJob": {
+    "message": "Resume"
   }
 }

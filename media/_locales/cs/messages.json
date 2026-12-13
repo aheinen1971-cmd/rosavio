@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "Otevřít stránku videa"
+  },
+  "pauseJob": {
+    "message": "Pozastavit"
+  },
+  "resumeJob": {
+    "message": "Pokračovat"
   }
 }

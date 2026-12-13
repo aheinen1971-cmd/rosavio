@@ -307,5 +307,11 @@
   },
   "downloadOpenPage": {
     "message": "Otwórz stronę filmu"
+  },
+  "pauseJob": {
+    "message": "Wstrzymaj"
+  },
+  "resumeJob": {
+    "message": "Wznów"
   }
 }
