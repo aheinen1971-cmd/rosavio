@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-15T13:09:25.893553+00:00",
+  "checkedAt": "2026-12-15T13:25:41.638435+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -69,7 +69,7 @@
       "state": "green",
       "version": "162.0",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49408976011",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49550560773",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
