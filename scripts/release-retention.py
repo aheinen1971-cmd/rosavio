@@ -57,11 +57,13 @@ def pages(path, key=None):
     raise RuntimeError('Incomplete pagination; no deletion permitted')
 
 
+class ProductActive(RuntimeError): pass
+
 def idle():
     for state in ACTIVE:
         for run in pages('actions/runs?status=' + state, 'workflow_runs'):
             if any(name in run['path'] for name in PRODUCTS):
-                raise RuntimeError('Product workflow still active: ' + str(run['id']))
+                raise ProductActive('Product workflow still active: ' + str(run['id']))
 
 
 def update_report(release):
@@ -178,16 +180,38 @@ def apply(saved, path):
     print(f"Removed {len(result['removed'])} obsolete browser releases; current {fresh['delivery']['version']} and previous {fresh['previousVersion']} retained")
 
 
+def ready():
+    # The last platform to finish triggers a fresh check, without occupying a runner.
+    try:
+        idle()
+    except ProductActive as exc:
+        print('Deferred until product completion:', exc)
+        return False
+    win = browser(api('releases/latest'))
+    flat = json.loads(public(f'https://github.com/{REPO}/releases/download/rosavio-flatpak-repository/public-update-report.json'))
+    native = TAG.fullmatch(flat['newNativeRelease'])
+    if not win or win[1] != 'windows' or not native or not native[2] or flat.get('passed') is not True:
+        raise RuntimeError('Invalid delivery metadata')
+    if win[0] != native[1]:
+        print('Deferred until Windows and Flatpak versions agree')
+        return False
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', choices=['plan', 'apply'])
+    parser.add_argument('mode', choices=['ready', 'plan', 'apply'])
     args = parser.parse_args()
     if os.environ.get('GITHUB_ACTIONS') != 'true' or os.environ.get('GITHUB_REPOSITORY') != REPO:
         raise SystemExit('Authorized GitHub runner required')
-    if args.mode == 'plan':
+    if args.mode == 'ready':
+        flag = ready()
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            print('ready=' + str(flag).lower(), file=output)
+    elif args.mode == 'plan':
         value = plan()
         Path('release-retention-plan.json').write_text(json.dumps(value, indent=2))
-        print(json.dumps({'current': value['delivery']['version'], 'previous': value['previousVersion'], 'removalCount': len(value['targets'])}))
+        print(json.dumps({'current': value['delivery']['version'], 'previous': value['previousVersion'], 'removalCount': len(value['targets']), 'tags': [r['tag_name'] for r in value['targets']]}))
     else:
         apply(json.loads(Path('release-retention-plan.json').read_text()), 'release-retention-result.json')
 

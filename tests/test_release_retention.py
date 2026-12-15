@@ -16,6 +16,18 @@ def release(number, ver='161.0.1', platform='windows', **extra):
 
 
 class Retention(unittest.TestCase):
+    def test_defer_then_resume(self):
+        flat = {'newNativeRelease':release(2,'162.0','linux')['tag_name'],'passed':True}
+        with patch.object(m,'idle',side_effect=[m.ProductActive('busy'),None,None]), patch.object(m,'api',return_value=release(1,'162.0')), patch.object(m,'public',side_effect=lambda url:json.dumps(flat)):
+            self.assertFalse(m.ready())
+            self.assertTrue(m.ready())
+            flat['newNativeRelease']=release(3,'162.0.1','linux')['tag_name']
+            self.assertFalse(m.ready())
+
+    def test_gate_api_failure(self):
+        with patch.object(m,'idle',side_effect=OSError()):
+            with self.assertRaises(OSError): m.ready()
+
     def test_numeric_version_order(self):
         self.assertGreater(m.version('161.0.10'), m.version('161.0.2'))
         self.assertEqual(m.version('161.0'), m.version('161.0.0'))

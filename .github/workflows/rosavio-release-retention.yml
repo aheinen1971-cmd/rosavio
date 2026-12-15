@@ -26,11 +26,20 @@ jobs:
           persist-credentials: false
       - name: Test release-retention safeguards
         run: python3 tests/test_release_retention.py
+      - name: Defer while another platform is still publishing
+        id: gate
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release-retention.py ready
       - name: Verify public delivery and plan obsolete releases
         env:
           GH_TOKEN: ${{ github.token }}
+        id: plan
+        if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.ready == 'true'
         run: python3 scripts/release-retention.py plan
       - name: Archive release descriptions and download counters before deletion
+        if: steps.plan.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: rosavio-release-retention-plan-${{ github.run_id }}-${{ github.run_attempt }}
@@ -38,7 +47,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Remove only verified obsolete browser releases
-        if: github.event_name != 'workflow_dispatch' || inputs.dry_run == false
+        if: steps.plan.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false)
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/release-retention.py apply
