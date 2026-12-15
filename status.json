@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-15T18:09:19.795585+00:00",
+  "checkedAt": "2026-12-15T18:21:42.516938+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -47,60 +47,64 @@
     },
     {
       "label": "Linux",
-      "state": "yellow",
-      "version": "162.0 → 162.0.1",
-      "detail": "Bau / Prüfungen laufen",
+      "state": "green",
+      "version": "162.0.1",
+      "detail": "Öffentliches Update geprüft und veröffentlicht",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49585640962",
       "progress": {
-        "percent": 50,
-        "note": "3 von 6 Phasen abgeschlossen",
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht",
         "steps": [
           "success",
           "success",
           "success",
-          "in_progress",
-          "pending",
-          "pending"
-        ],
-        "startedAt": "2026-12-15T18:05:30Z"
+          "success",
+          "success",
+          "success"
+        ]
       },
       "available": {
-        "version": "162.0",
-        "build": "49131151893"
+        "version": "162.0.1",
+        "build": "49585640962"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0-rosavio-linux-x64.49131151893/Rosavio-Linux-x64.tar.xz"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.1-rosavio-linux-x64.49585640962/Rosavio-Linux-x64.tar.xz"
       },
       "roseChange": {
         "key": [
           true,
-          "yellow",
-          "Bau / Prüfungen laufen",
+          "green",
+          "Öffentliches Update geprüft und veröffentlicht",
           null,
           [
             "success",
             "success",
             "success",
-            "in_progress",
-            "pending",
-            "pending"
+            "success",
+            "success",
+            "success"
           ],
-          "49131151893"
+          "49585640962"
         ],
-        "at": "2026-12-15T18:05:30Z"
+        "at": "2026-12-15T18:21:42.516938+00:00"
       }
     },
     {
       "label": "Flatpak",
       "state": "yellow",
       "version": "162.0",
-      "detail": "Folgt auf ein neueres geprüftes Linux-Release",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49550560773",
+      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49613867769",
       "progress": {
-        "percent": 0,
-        "note": "Noch keine abgeschlossene Phase bestätigt"
+        "percent": 50,
+        "note": "1 von 2 Phasen abgeschlossen",
+        "steps": [
+          "success",
+          "in_progress"
+        ],
+        "startedAt": "2026-12-15T18:21:41Z"
       },
       "available": {
         "version": "162.0",
@@ -111,32 +115,26 @@
         "rose": true,
         "download": "https://aheinen1971-cmd.github.io/rosavio/flatpak/Rosavio.flatpakref"
       },
-      "awaiting": "linux",
       "roseChange": {
         "key": [
           true,
           "yellow",
-          "Folgt auf ein neueres geprüftes Linux-Release",
-          "linux",
+          "Bau / Prüfungen laufen",
           null,
-          "49131151893",
           [
             "success",
-            "success",
-            "success",
-            "in_progress",
-            "pending",
-            "pending"
-          ]
+            "in_progress"
+          ],
+          "49131151893"
         ],
-        "at": "2026-12-15T18:05:30Z"
+        "at": "2026-12-15T18:21:41Z"
       }
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "green",
-      "version": "20 Seiten",
-      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
+      "state": "gray",
+      "version": "—",
+      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -156,7 +154,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "31",
+      "version": "32",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
