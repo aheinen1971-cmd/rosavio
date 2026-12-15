@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-15T17:39:21.222778+00:00",
+  "checkedAt": "2026-12-15T18:09:19.795585+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -52,17 +52,17 @@
       "detail": "Bau / Prüfungen laufen",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49585640962",
       "progress": {
-        "percent": 33,
-        "note": "2 von 6 Phasen abgeschlossen",
+        "percent": 50,
+        "note": "3 von 6 Phasen abgeschlossen",
         "steps": [
+          "success",
           "success",
           "success",
           "in_progress",
           "pending",
-          "pending",
           "pending"
         ],
-        "startedAt": "2026-12-15T16:13:23Z"
+        "startedAt": "2026-12-15T18:05:30Z"
       },
       "available": {
         "version": "162.0",
@@ -82,14 +82,14 @@
           [
             "success",
             "success",
+            "success",
             "in_progress",
-            "pending",
             "pending",
             "pending"
           ],
           "49131151893"
         ],
-        "at": "2026-12-15T16:13:23Z"
+        "at": "2026-12-15T18:05:30Z"
       }
     },
     {
@@ -123,13 +123,13 @@
           [
             "success",
             "success",
+            "success",
             "in_progress",
-            "pending",
             "pending",
             "pending"
           ]
         ],
-        "at": "2026-12-15T16:13:23Z"
+        "at": "2026-12-15T18:05:30Z"
       }
     },
     {
