@@ -25,7 +25,7 @@ def timestamp(value):
         raise ValueError('Timestamp needs timezone')
     return parsed.timestamp()
 
-def decide(version, platform, runs, refs, releases, entry, now):
+def decide(version, platform, runs, refs, releases, entry, now, immediate=False):
     suffix = PLATFORMS[platform][1]
     pattern = re.compile(r'^v' + re.escape(version + '-rosavio' + suffix) + r'\.(\d+)$')
     if any(not r['draft'] and not r['prerelease'] and pattern.fullmatch(r['tag_name']) for r in releases):
@@ -43,7 +43,7 @@ def decide(version, platform, runs, refs, releases, entry, now):
         if after:
             return 'completed-without-publication'
         return 'awaiting-run' if now - entry['dispatchAt'] < DISCOVERY else 'missing-dispatched-run'
-    return 'grace-period' if now - entry['firstSeen'] < GRACE else 'dispatch'
+    return 'grace-period' if not immediate and now - entry['firstSeen'] < GRACE else 'dispatch'
 
 class Client:
     def api(self, path, method='GET', data=None, missing=False):
@@ -112,7 +112,7 @@ class Client:
                     releases = [r for r in releases if r['tag_name'] != tag] + [exact]
         return runs, refs, releases
 
-def check(client, version, now, apply=False):
+def check(client, version, now, apply=False, immediate=False):
     if not re.fullmatch(r'\d+\.\d+(?:\.\d+)?', version): raise ValueError('Invalid stable version')
     state, sha = client.read()
     results = {}
@@ -125,11 +125,11 @@ def check(client, version, now, apply=False):
             if not isinstance(value, (float, int)) or not math.isfinite(value) or value > now:
                 raise ValueError('Invalid observation time')
         inventory = client.inventory(version, platform)
-        result = decide(version, platform, *inventory, entry, now)
+        result = decide(version, platform, *inventory, entry, now, immediate)
         if result == 'dispatch' and apply:
             # Re-read immediately before the durable claim. Existing workflow
             # concurrency and ordinary version checks cover a schedule race.
-            result = decide(version, platform, *client.inventory(version, platform), entry, now)
+            result = decide(version, platform, *client.inventory(version, platform), entry, now, immediate)
             if result == 'dispatch':
                 entry['dispatchAt'] = now
                 entry['sourceStatusRun'] = os.environ.get('GITHUB_RUN_ID')
@@ -147,7 +147,7 @@ def main():
         raise RuntimeError('Writes only on authorized repository runner')
     with urllib.request.urlopen('https://product-details.mozilla.org/1.0/firefox_versions.json', timeout=30) as response:
         version = json.load(response)['LATEST_FIREFOX_VERSION']
-    results = check(Client(), version, dt.datetime.now(dt.timezone.utc).timestamp(), apply)
+    results = check(Client(), version, dt.datetime.now(dt.timezone.utc).timestamp(), apply, immediate=os.environ.get("BERLIN_CHECK") == "true")
     report = f'Stable Firefox {version}: ' + json.dumps(results)
     print(report)
     if os.environ.get('GITHUB_STEP_SUMMARY'):

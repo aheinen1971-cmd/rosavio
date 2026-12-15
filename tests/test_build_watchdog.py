@@ -31,6 +31,17 @@ class Fake:
 class Tests(unittest.TestCase):
     def decision(self, runs=None, refs=None, releases=None, entry=None, platform='Windows'):
         return w.decide('161.0', platform, runs or [], refs or [], releases or [], entry or {'firstSeen': 0}, NOW)
+    def test_daily_claim_once(self):
+        c=Fake()
+        self.assertEqual(set(w.check(c,'161.0',NOW,True,True).values()),{'dispatched-once'})
+        w.check(c,'161.0',NOW,True,True)
+        w.check(c,'161.0',NOW,True)
+        self.assertEqual(len(c.posts),2)
+    def test_daily_active(self):
+        c=Fake()
+        c.inv=([{'status':'queued'}],[],[])
+        self.assertEqual(set(w.check(c,'161.0',NOW,True,True).values()),{'active-run'})
+        self.assertFalse(c.posts)
     def test_new_version_waits(self):
         c=Fake(); self.assertEqual(w.check(c,'161.0',NOW,True),dict(Windows='grace-period',Linux='grace-period')); self.assertEqual(c.posts,[])
     def test_exact_grace(self):

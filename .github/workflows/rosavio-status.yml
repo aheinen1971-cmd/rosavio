@@ -1,6 +1,11 @@
 name: Rosavio public status table
 on:
   workflow_dispatch:
+    inputs:
+      berlin_check:
+        description: Scheduled Berlin 15:15 version check
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['scripts/build-status-dashboard.py', 'scripts/maintenance_http.py', '.github/workflows/rosavio-status.yml']
@@ -86,4 +91,5 @@ jobs:
       - name: Recover missing regular version checks once
         env:
           GH_TOKEN: ${{ github.token }}
+          BERLIN_CHECK: ${{ github.event_name == 'workflow_dispatch' && inputs.berlin_check && 'true' || 'false' }}
         run: python3 scripts/build-watchdog.py --apply
