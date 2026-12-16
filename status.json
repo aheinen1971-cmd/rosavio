@@ -1,47 +1,23 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-16T16:39:21.878563+00:00",
+  "checkedAt": "2026-12-16T17:09:22.623385+00:00",
   "rows": [
     {
       "label": "Windows",
-      "state": "green",
-      "version": "162.0.1",
-      "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/49585579190",
-      "progress": {
-        "percent": 100,
-        "note": "Geprüft und veröffentlicht",
-        "steps": [
-          "success",
-          "success",
-          "success",
-          "success"
-        ]
-      },
-      "available": {
-        "version": "162.0.1",
-        "build": "49585579190"
-      },
-      "features": {
-        "reading": true,
-        "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.1-rosavio.49585579190/Rosavio-Setup-Deutsch.exe"
-      },
+      "state": "gray",
+      "version": "—",
+      "detail": "Prüfung derzeit nicht möglich",
+      "url": "",
       "roseChange": {
         "key": [
-          true,
-          "green",
-          "Öffentliches Update geprüft und veröffentlicht",
           null,
-          [
-            "success",
-            "success",
-            "success",
-            "success"
-          ],
-          "49585579190"
+          "gray",
+          "Prüfung derzeit nicht möglich",
+          null,
+          null,
+          null
         ],
-        "at": "2026-12-15T19:11:54.173741+00:00"
+        "at": "2026-12-16T17:09:22.623385+00:00"
       }
     },
     {
@@ -171,6 +147,8 @@
       "url": ""
     }
   ],
-  "errors": [],
+  "errors": [
+    "Windows: TimeoutError"
+  ],
   "upstream": "162.0.1"
 }
