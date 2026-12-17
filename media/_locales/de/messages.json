@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Fortsetzen"
+  },
+  "alreadySaved": {
+    "message": "Schon gespeichert. Zum Wiederholen erneut auf Speichern klicken."
+  },
+  "alreadyQueued": {
+    "message": "Bereits in der Liste. Bitte dort den Status prüfen."
+  },
+  "repeatVideo": {
+    "message": "Schon gespeichert. Erneut herunterladen?"
   }
 }

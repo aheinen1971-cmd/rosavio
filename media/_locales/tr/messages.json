@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Sürdür"
+  },
+  "alreadySaved": {
+    "message": "Zaten kaydedildi. Tekrarlamak için Kaydet’e tekrar tıklayın."
+  },
+  "alreadyQueued": {
+    "message": "Zaten listede. Durumu listeden kontrol edin."
+  },
+  "repeatVideo": {
+    "message": "Zaten kaydedildi. Tekrar indirilsin mi?"
   }
 }

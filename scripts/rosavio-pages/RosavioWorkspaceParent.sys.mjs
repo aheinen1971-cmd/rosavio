@@ -33,17 +33,20 @@ function enqueue(action) {
   return task;
 }
 async function write(file, data) {
-  if (new TextEncoder().encode(JSON.stringify(data)).length > 1024 * 1024) throw Error('Workspace full');
+  const {trash,...workspace}=data;
+  const bytes=value=>new TextEncoder().encode(JSON.stringify(value)).length;
+  if (bytes(workspace)>1024*1024 || bytes(data)>6*1024*1024) throw Error('Workspace full');
   await IOUtils.writeJSON(file, data, {tmpPath:file+'.tmp', backupFile:file+'.bak'});
 }
 function clean(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data) ||
-      Object.keys(data).some(k => !['revision', 'notes', 'links', 'places', 'trail'].includes(k)) ||
+      Object.keys(data).some(k => !['revision', 'notes', 'links', 'places', 'trail', 'trash'].includes(k)) ||
       !Number.isSafeInteger(data.revision) || data.revision < 0 ||
       typeof data.notes !== 'string' || data.notes.length > LIMIT ||
       !Array.isArray(data.links) || data.links.length > 24) throw Error('Invalid workspace data');
   if (data.places !== undefined && (!Array.isArray(data.places) || data.places.length > 30)) throw Error('Invalid reading places');
-  return { ...(data.trail === undefined ? {} : {trail:cleanTrail(data.trail)}), ...(data.places?.length ? {places:data.places.map(cleanPlace)} : {}), revision: data.revision, notes: data.notes, links: data.links.map(item => {
+  if (data.trash !== undefined && (!Array.isArray(data.trash) || data.trash.length > 5)) throw Error('Invalid trash');
+  return { ...(data.trash?.length ? {trash:data.trash.map(cleanTrail)} : {}), ...(data.trail === undefined ? {} : {trail:cleanTrail(data.trail)}), ...(data.places?.length ? {places:data.places.map(cleanPlace)} : {}), revision: data.revision, notes: data.notes, links: data.links.map(item => {
     if (!item || Object.keys(item).some(k => !['title','url'].includes(k)) ||
         typeof item.title !== 'string' || !item.title.trim() || item.title.length > 100 ||
         typeof item.url !== 'string' || item.url.length > 4096) throw Error('Invalid shortcut');
@@ -55,7 +58,7 @@ function clean(data) {
 async function read(file) {
   if (!await IOUtils.exists(file)) return {revision:0, notes:'', links:[]};
   const info = await IOUtils.stat(file);
-  if (info.size > 1024 * 1024) throw Error('Workspace file too large');
+  if (info.size > 6 * 1024 * 1024) throw Error('Workspace file too large');
   return clean(await IOUtils.readJSON(file));
 }
 export class RosavioWorkspaceParent extends JSWindowActorParent {

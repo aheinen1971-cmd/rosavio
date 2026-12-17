@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Hervatten"
+  },
+  "alreadySaved": {
+    "message": "Al opgeslagen. Klik nogmaals op Opslaan om te herhalen."
+  },
+  "alreadyQueued": {
+    "message": "Staat al in de lijst. Controleer daar de status."
+  },
+  "repeatVideo": {
+    "message": "Al opgeslagen. Opnieuw downloaden?"
   }
 }

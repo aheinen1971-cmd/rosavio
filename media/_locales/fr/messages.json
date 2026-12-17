@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Reprendre"
+  },
+  "alreadySaved": {
+    "message": "Déjà enregistré. Cliquez à nouveau sur Enregistrer pour recommencer."
+  },
+  "alreadyQueued": {
+    "message": "Déjà dans la liste. Vérifiez son état dans la liste."
+  },
+  "repeatVideo": {
+    "message": "Déjà enregistré. Télécharger à nouveau ?"
   }
 }

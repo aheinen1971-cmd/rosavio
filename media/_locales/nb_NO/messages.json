@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Fortsett"
+  },
+  "alreadySaved": {
+    "message": "Allerede lagret. Klikk på Lagre igjen for å gjenta."
+  },
+  "alreadyQueued": {
+    "message": "Finnes allerede i listen. Sjekk status der."
+  },
+  "repeatVideo": {
+    "message": "Allerede lagret. Laste ned igjen?"
   }
 }

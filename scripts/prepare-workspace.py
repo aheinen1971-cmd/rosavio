@@ -46,7 +46,7 @@ p=source/'browser/base/content/appmenu-viewcache.inc.xhtml';s=p.read_text(encodi
 if 'id="appMenu-rosavio-qr"' not in s:
     anchor='<toolbarbutton id="appMenu-rosavio-privacy"'
     if anchor not in s:raise SystemExit('Prepare information pages before workspace')
-    buttons='\n'.join('<toolbarbutton id="appMenu-rosavio-'+id+'" class="subviewbutton" label="'+label+'"/>' for id,label in [('qr','Webseite als QR-Code'),('notes','Meine Notizen'),('home','Meine Startseite'),('reader','Lesemodus ein/aus'),('speak','Offline vorlesen'),('split','Zwei Webseiten nebeneinander')])
+    buttons='\n'.join('<toolbarbutton id="appMenu-rosavio-'+id+'" class="subviewbutton" label="'+label+'"/>' for id,label in [('qr','Webseite als QR-Code'),('notes','Meine Notizen'),('home','Meine Startseite'),('reader','Lesemodus ein/aus'),('speak','Offline vorlesen'),('split','Zwei Webseiten nebeneinander'),('duplicates','Doppelte Tabs')])
     p.write_text(s.replace(anchor,buttons+'\n'+anchor,1),encoding='utf-8')
 p=source/'browser/base/jar.mn';s=p.read_text(encoding='utf-8')
 for name in files:

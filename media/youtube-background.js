@@ -18,6 +18,8 @@ function getYouTubeController(windowId) {
   if (youtubeControllers.has(windowId)) return youtubeControllers.get(windowId);
   let port = null;
   let closed = false;
+  const completed = new Set();
+  let downloadKey;
   let state = {phase:'idle', busy:false, choices:[], title:'', url:'', percent:null, path:''};
   const listeners = new Set();
   const notify = () => { for (const listener of listeners) { try { listener({...state}); } catch {} } };
@@ -44,7 +46,12 @@ function getYouTubeController(windowId) {
             percent:message.phase === 'downloading' && Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
         case 'retry': state = {...state,phase:'retrying',percent:null}; break;
         case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
-        case 'saved': state = {...state, phase:'saved', path:String(message.path), percent:100,openFailed:false}; break;
+        case 'saved':
+          if(downloadKey){
+            completed.add(downloadKey);
+            if(completed.size>100)completed.delete(completed.values().next().value);
+          }
+          state = {...state, phase:'saved', path:String(message.path), percent:100,openFailed:false}; break;
         case 'cancelled': state = {...state, phase:message.cleaned ? 'cancelled' : 'cleanup',percent:null}; break;
         case 'error': state = {...state, phase:'error',code:message.code || 'youtubeFailed'}; break;
         case 'failed': if (state.phase !== 'error') state = {...state,phase:'error',code:'youtubeFailed'}; break;
@@ -80,8 +87,10 @@ function getYouTubeController(windowId) {
       notify();
       return true;
     },
+    alreadySaved(selector) { return completed.has(JSON.stringify([state.url,selector])); },
     download(selector) {
       if (state.busy || !state.choices.some(c => c.selector === selector)) return false;
+      downloadKey=JSON.stringify([state.url,selector]);
       state = {...state,busy:true,phase:'downloading',percent:null,path:''}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;
       try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle}); } catch { fail('youtubeHelperUnavailable'); }

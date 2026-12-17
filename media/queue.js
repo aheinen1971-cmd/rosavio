@@ -1,4 +1,14 @@
 const jobs = new Map();
+// Per-window memory only. Keep query strings intact, since they can identify different videos.
+const completedVideos = new Set();
+function rememberVideo(key) {
+  completedVideos.delete(key);
+  completedVideos.add(key);
+  if (completedVideos.size > 100) completedVideos.delete(completedVideos.values().next().value);
+}
+function downloadStatus(url) {
+  return jobs.has(url) ? 'active' : completedVideos.has(url) ? 'saved' : '';
+}
 let tail = Promise.resolve();
 
 async function savedActions(container, id) {
@@ -138,14 +148,22 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
       }
       choices.hidden = false;
       quality.onchange = () => {
+        acknowledged = null;
         const variant = variants[quality.selectedIndex];
         return showPlan(() => readList(variant.url,load), variant.audioURL);
       };
       await quality.onchange();
     } catch (error) { failed(error); }
   }
+  let acknowledged = null;
   save.onclick = async () => {
     if (!plan || save.disabled || controller.signal.aborted) return;
+    const key = JSON.stringify([mediaURL, quality.value]);
+    if (completedVideos.has(key) && acknowledged !== key) {
+      acknowledged = key;
+      statusLine.textContent = mediaText('alreadySaved');
+      return;
+    }
     save.disabled = save.hidden = true;
     downloadTitle = name.value.trim() || videoTitle || mediaText('video');
     name.disabled = true;
@@ -200,7 +218,8 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
           files.append(row);
         }
       }
-      if (submitted === result.length) {
+      if (submitted && submitted === result.length) {
+        rememberVideo(JSON.stringify([mediaURL, quality.value]));
         statusLine.textContent = submitted === 1 ? mediaText('saved') : mediaText('partsSaved', {count:mediaNumber(submitted)});
       } else {
         statusLine.textContent = mediaText('partialSaved', {done:mediaNumber(submitted),total:mediaNumber(result.length)});
@@ -252,7 +271,7 @@ function queueDirect(url, filename, title, pageURL) {
       pause.finish(); cancel.disabled = true;
       const id = await browser.downloads.download({url,filename,saveAs:false,conflictAction:'uniquify'});
       row.remove();
-      await trackDirect(id,title,pageURL);
+      await trackDirect(id,title,pageURL,url);
     } catch (error) {
       if (!controller.signal.aborted) {
         status.textContent = mediaErrorText(error);
@@ -262,7 +281,7 @@ function queueDirect(url, filename, title, pageURL) {
   });
 }
 
-async function trackDirect(id, title, pageURL) {
+async function trackDirect(id, title, pageURL, url) {
   const row = document.createElement('section');
   const heading = document.createElement('h2');
   const progress = document.createElement('progress');
@@ -280,10 +299,10 @@ async function trackDirect(id, title, pageURL) {
       toggle.remove(); cancel.remove();
       progress.hidden = true;
       status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaDownloadError(file?.error).message;
-      if (file?.state === 'complete') await savedActions(row, id);
+      if (file?.state === 'complete') { if(url) rememberVideo(url); await savedActions(row, id); }
       else if(file?.error!=='USER_CANCELED')mediaErrorActions(row,{
         code:mediaDownloadError(file?.error).mediaCode,pageURL,
-        retry:file?.canResume ? async()=>{await browser.downloads.resume(id);row.remove();return trackDirect(id,title,pageURL);} : null
+        retry:file?.canResume ? async()=>{await browser.downloads.resume(id);row.remove();return trackDirect(id,title,pageURL,url);} : null
       });
       return;
     }

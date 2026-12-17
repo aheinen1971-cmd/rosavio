@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Pokračovat"
+  },
+  "alreadySaved": {
+    "message": "Již uloženo. Pro opakování znovu klikněte na Uložit."
+  },
+  "alreadyQueued": {
+    "message": "Již je v seznamu. Zkontrolujte tam stav."
+  },
+  "repeatVideo": {
+    "message": "Již uloženo. Stáhnout znovu?"
   }
 }

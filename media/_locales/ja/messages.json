@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "再開"
+  },
+  "alreadySaved": {
+    "message": "保存済みです。再度保存するにはもう一度保存を押してください。"
+  },
+  "alreadyQueued": {
+    "message": "すでに一覧にあります。一覧で状態を確認してください。"
+  },
+  "repeatVideo": {
+    "message": "保存済みです。もう一度ダウンロードしますか？"
   }
 }

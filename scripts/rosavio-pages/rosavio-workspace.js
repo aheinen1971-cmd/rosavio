@@ -9,7 +9,7 @@ const urlExample=document.createElement('bdi');urlExample.dir='ltr';urlExample.t
 
 const $ = id => document.getElementById(id);
 let data=null, savedData=null, pendingTrailDraft=null, dirty=false, busy=false;
-const trailDirty=()=>JSON.stringify(data?.trail)!==JSON.stringify(savedData?.trail);
+const trailDirty=()=>['trail','trash'].some(k=>JSON.stringify(data?.[k])!==JSON.stringify(savedData?.[k]));
 const isNotes=location.href==='about:rosavio-notes';
 $('title').textContent=document.title=isNotes?t("Meine Notizen · Rosavio"):t("Meine Startseite · Rosavio");
 $(isNotes?'notes-panel':'home-panel').hidden=false;
@@ -46,8 +46,40 @@ function addToTrail(place) {
  if(trail.steps.length>=30 || trail.steps.some(s=>s.url===place.url))return;
  trail.steps.push({...place,note:''});render();changed();
 }
+function discardTrail(){
+ if(busy || !data?.trail)return;
+ data.trash=[data.trail,...(data.trash||[])].slice(0,5);
+ delete data.trail;
+ render();changed();
+}
+$('trail-discard').addEventListener('click',discardTrail);
+function renderTrash(){
+ const bin=$('trail-trash');
+ bin.replaceChildren();
+ if(!data.trash?.length){bin.textContent='—';return;}
+ data.trash.forEach((trail,index)=>{
+  const row=document.createElement('p');
+  row.dir='auto';
+  row.textContent=(trail.name||t('Rosenpfad'))+' · '+trail.steps[0].quote.slice(0,80)+' ';
+  row.append(trailButton('Wiederherstellen',()=>{
+   if(busy || (data.trail && !confirm(t('Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.'))))return;
+   data.trash.splice(index,1);
+   if(data.trail)data.trash.unshift(data.trail);
+   if(!data.trash.length)delete data.trash;
+   data.trail=trail;
+   render();changed();
+  }),trailButton('Entfernen',()=>{
+   if(busy || !confirm(t('Aus dem Papierkorb entfernen?')))return;
+   data.trash.splice(index,1);
+   if(!data.trash.length)delete data.trash;
+   render();changed();
+  }));
+  bin.append(row);
+ });
+}
 function editStep(index, direction) {
  const trail=data.trail, active=trail.steps[trail.current];
+ if(direction===0 && trail.steps.length===1)return discardTrail();
  if(direction===0)trail.steps.splice(index,1);
  else {
   const other=index+direction;
@@ -70,6 +102,8 @@ function renderNavigation() {
  }
 }
 function renderTrail(){
+ renderTrash();
+ $('trail-steps').replaceChildren();
  const trail=data.trail;$('trail-editor').hidden=!trail;
  if(!trail)return;
  $('trail-name').disabled=busy;$('trail-note').disabled=busy;
@@ -150,6 +184,8 @@ function saveTrail(){
  const payload=structuredClone(savedData);
  if(data.trail)payload.trail=structuredClone(data.trail);
  else delete payload.trail;
+ if(data.trash)payload.trash=structuredClone(data.trash);
+ else delete payload.trash;
  busy=true;controls(false);renderNavigation();
  document.dispatchEvent(new CustomEvent('RosavioWorkspaceSave',{detail:payload}));
 }

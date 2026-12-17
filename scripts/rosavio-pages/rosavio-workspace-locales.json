@@ -51,7 +51,13 @@
     "Automatische Sicherungen": "Automatische Sicherungen",
     "Offline vorlesen": "Offline vorlesen",
     "Vorlesen stoppen": "Vorlesen stoppen",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Vorlesen nicht möglich. Lokale Stimme und Text prüfen."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.",
+    "In den Papierkorb": "In den Papierkorb",
+    "Papierkorb (letzte 5)": "Papierkorb (letzte 5)",
+    "Wiederherstellen": "Wiederherstellen",
+    "Aus dem Papierkorb entfernen?": "Aus dem Papierkorb entfernen?",
+    "Doppelte Tabs": "Doppelte Tabs",
+    "Zum nächsten doppelten Tab wechseln": "Zum nächsten doppelten Tab wechseln"
   },
   "en-US": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Enter a website name and a valid HTTP/HTTPS address (up to 24 websites).",
@@ -105,7 +111,13 @@
     "Automatische Sicherungen": "Automatic backups",
     "Offline vorlesen": "Read aloud offline",
     "Vorlesen stoppen": "Stop reading",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Cannot read aloud. Check the local voice and text."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Cannot read aloud. Check the local voice and text.",
+    "In den Papierkorb": "Move to trash",
+    "Papierkorb (letzte 5)": "Trash (last 5)",
+    "Wiederherstellen": "Restore",
+    "Aus dem Papierkorb entfernen?": "Remove from trash?",
+    "Doppelte Tabs": "Duplicate tabs",
+    "Zum nächsten doppelten Tab wechseln": "Switch to the next duplicate tab"
   },
   "fr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Veuillez saisir votre nom et une adresse HTTP/HTTPS valide (maximum 24 sites Web).",
@@ -159,7 +171,13 @@
     "Automatische Sicherungen": "Sauvegardes automatiques",
     "Offline vorlesen": "Lire à voix haute hors ligne",
     "Vorlesen stoppen": "Arrêter la lecture",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Lecture impossible. Vérifiez la voix locale et le texte."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Lecture impossible. Vérifiez la voix locale et le texte.",
+    "In den Papierkorb": "Mettre à la corbeille",
+    "Papierkorb (letzte 5)": "Corbeille (5 derniers)",
+    "Wiederherstellen": "Restaurer",
+    "Aus dem Papierkorb entfernen?": "Retirer de la corbeille ?",
+    "Doppelte Tabs": "Onglets en double",
+    "Zum nächsten doppelten Tab wechseln": "Passer au prochain onglet en double"
   },
   "es-ES": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Ingrese su nombre y dirección HTTP/HTTPS válida (máximo 24 sitios web).",
@@ -213,7 +231,13 @@
     "Automatische Sicherungen": "Copias de seguridad automáticas",
     "Offline vorlesen": "Leer en voz alta sin conexión",
     "Vorlesen stoppen": "Detener lectura",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "No se puede leer. Comprueba la voz local y el texto."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "No se puede leer. Comprueba la voz local y el texto.",
+    "In den Papierkorb": "Mover a la papelera",
+    "Papierkorb (letzte 5)": "Papelera (últimos 5)",
+    "Wiederherstellen": "Restaurar",
+    "Aus dem Papierkorb entfernen?": "¿Quitar de la papelera?",
+    "Doppelte Tabs": "Pestañas duplicadas",
+    "Zum nächsten doppelten Tab wechseln": "Ir a la siguiente pestaña duplicada"
   },
   "nl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Voer uw naam en een geldig HTTP/HTTPS-adres in (maximaal 24 websites).",
@@ -267,7 +291,13 @@
     "Automatische Sicherungen": "Automatische back-ups",
     "Offline vorlesen": "Offline voorlezen",
     "Vorlesen stoppen": "Voorlezen stoppen",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Voorlezen lukt niet. Controleer de lokale stem en de tekst."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Voorlezen lukt niet. Controleer de lokale stem en de tekst.",
+    "In den Papierkorb": "Naar prullenbak",
+    "Papierkorb (letzte 5)": "Prullenbak (laatste 5)",
+    "Wiederherstellen": "Herstellen",
+    "Aus dem Papierkorb entfernen?": "Uit prullenbak verwijderen?",
+    "Doppelte Tabs": "Dubbele tabbladen",
+    "Zum nächsten doppelten Tab wechseln": "Naar het volgende dubbele tabblad"
   },
   "it": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Inserisci il tuo nome e un indirizzo HTTP/HTTPS valido (massimo 24 siti web).",
@@ -321,7 +351,13 @@
     "Automatische Sicherungen": "Backup automatici",
     "Offline vorlesen": "Leggi ad alta voce offline",
     "Vorlesen stoppen": "Interrompi lettura",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Lettura non disponibile. Controlla la voce locale e il testo."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Lettura non disponibile. Controlla la voce locale e il testo.",
+    "In den Papierkorb": "Sposta nel cestino",
+    "Papierkorb (letzte 5)": "Cestino (ultimi 5)",
+    "Wiederherstellen": "Ripristina",
+    "Aus dem Papierkorb entfernen?": "Rimuovere dal cestino?",
+    "Doppelte Tabs": "Schede duplicate",
+    "Zum nächsten doppelten Tab wechseln": "Passa alla scheda duplicata successiva"
   },
   "pt-PT": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Insira seu nome e endereço HTTP/HTTPS válido (máximo de 24 sites).",
@@ -375,7 +411,13 @@
     "Automatische Sicherungen": "Cópias de segurança automáticas",
     "Offline vorlesen": "Ler em voz alta sem ligação",
     "Vorlesen stoppen": "Parar leitura",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Leitura indisponível. Verifique a voz local e o texto."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Leitura indisponível. Verifique a voz local e o texto.",
+    "In den Papierkorb": "Mover para o lixo",
+    "Papierkorb (letzte 5)": "Lixo (últimos 5)",
+    "Wiederherstellen": "Restaurar",
+    "Aus dem Papierkorb entfernen?": "Remover do lixo?",
+    "Doppelte Tabs": "Separadores duplicados",
+    "Zum nächsten doppelten Tab wechseln": "Ir para o próximo separador duplicado"
   },
   "pl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Proszę podać swoje imię i nazwisko oraz prawidłowy adres HTTP/HTTPS (maksymalnie 24 strony internetowe).",
@@ -429,7 +471,13 @@
     "Automatische Sicherungen": "Automatyczne kopie zapasowe",
     "Offline vorlesen": "Czytaj na głos offline",
     "Vorlesen stoppen": "Zatrzymaj czytanie",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Nie można odczytać tekstu. Sprawdź lokalny głos i tekst."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Nie można odczytać tekstu. Sprawdź lokalny głos i tekst.",
+    "In den Papierkorb": "Przenieś do kosza",
+    "Papierkorb (letzte 5)": "Kosz (ostatnie 5)",
+    "Wiederherstellen": "Przywróć",
+    "Aus dem Papierkorb entfernen?": "Usunąć z kosza?",
+    "Doppelte Tabs": "Powielone karty",
+    "Zum nächsten doppelten Tab wechseln": "Przejdź do następnej powielonej karty"
   },
   "cs": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Zadejte prosím své jméno a platnou adresu HTTP/HTTPS (maximálně 24 webových stránek).",
@@ -483,7 +531,13 @@
     "Automatische Sicherungen": "Automatické zálohy",
     "Offline vorlesen": "Číst nahlas offline",
     "Vorlesen stoppen": "Zastavit čtení",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Nelze číst. Zkontrolujte místní hlas a text."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Nelze číst. Zkontrolujte místní hlas a text.",
+    "In den Papierkorb": "Přesunout do koše",
+    "Papierkorb (letzte 5)": "Koš (posledních 5)",
+    "Wiederherstellen": "Obnovit",
+    "Aus dem Papierkorb entfernen?": "Odebrat z koše?",
+    "Doppelte Tabs": "Duplicitní panely",
+    "Zum nächsten doppelten Tab wechseln": "Přejít na další duplicitní panel"
   },
   "da": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Indtast venligst dit navn og gyldig HTTP/HTTPS-adresse (maks. 24 websteder).",
@@ -537,7 +591,13 @@
     "Automatische Sicherungen": "Automatiske sikkerhedskopier",
     "Offline vorlesen": "Læs højt offline",
     "Vorlesen stoppen": "Stop oplæsning",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan ikke læse højt. Kontrollér lokal stemme og tekst."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan ikke læse højt. Kontrollér lokal stemme og tekst.",
+    "In den Papierkorb": "Flyt til papirkurven",
+    "Papierkorb (letzte 5)": "Papirkurv (seneste 5)",
+    "Wiederherstellen": "Gendan",
+    "Aus dem Papierkorb entfernen?": "Fjern fra papirkurven?",
+    "Doppelte Tabs": "Dublerede faner",
+    "Zum nächsten doppelten Tab wechseln": "Gå til næste dublerede fane"
   },
   "sv-SE": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vänligen ange ditt namn och giltig HTTP/HTTPS-adress (max 24 webbplatser).",
@@ -591,7 +651,13 @@
     "Automatische Sicherungen": "Automatiska säkerhetskopior",
     "Offline vorlesen": "Läs upp offline",
     "Vorlesen stoppen": "Stoppa uppläsning",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan inte läsa upp. Kontrollera lokal röst och text."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan inte läsa upp. Kontrollera lokal röst och text.",
+    "In den Papierkorb": "Flytta till papperskorgen",
+    "Papierkorb (letzte 5)": "Papperskorg (senaste 5)",
+    "Wiederherstellen": "Återställ",
+    "Aus dem Papierkorb entfernen?": "Ta bort från papperskorgen?",
+    "Doppelte Tabs": "Dubbla flikar",
+    "Zum nächsten doppelten Tab wechseln": "Gå till nästa dubbla flik"
   },
   "nb-NO": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vennligst skriv inn navnet ditt og gyldig HTTP/HTTPS-adresse (maksimalt 24 nettsteder).",
@@ -645,7 +711,13 @@
     "Automatische Sicherungen": "Automatiske sikkerhetskopier",
     "Offline vorlesen": "Les høyt frakoblet",
     "Vorlesen stoppen": "Stopp opplesning",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan ikke lese høyt. Sjekk lokal stemme og tekst."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Kan ikke lese høyt. Sjekk lokal stemme og tekst.",
+    "In den Papierkorb": "Flytt til papirkurven",
+    "Papierkorb (letzte 5)": "Papirkurv (siste 5)",
+    "Wiederherstellen": "Gjenopprett",
+    "Aus dem Papierkorb entfernen?": "Fjerne fra papirkurven?",
+    "Doppelte Tabs": "Dupliserte faner",
+    "Zum nächsten doppelten Tab wechseln": "Gå til neste dupliserte fane"
   },
   "fi": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Anna nimesi ja kelvollinen HTTP/HTTPS-osoite (enintään 24 verkkosivustoa).",
@@ -699,7 +771,13 @@
     "Automatische Sicherungen": "Automaattiset varmuuskopiot",
     "Offline vorlesen": "Lue ääneen offline-tilassa",
     "Vorlesen stoppen": "Lopeta lukeminen",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Ääneen lukeminen ei onnistu. Tarkista paikallinen ääni ja teksti."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Ääneen lukeminen ei onnistu. Tarkista paikallinen ääni ja teksti.",
+    "In den Papierkorb": "Siirrä roskakoriin",
+    "Papierkorb (letzte 5)": "Roskakori (5 viimeistä)",
+    "Wiederherstellen": "Palauta",
+    "Aus dem Papierkorb entfernen?": "Poistetaanko roskakorista?",
+    "Doppelte Tabs": "Päällekkäiset välilehdet",
+    "Zum nächsten doppelten Tab wechseln": "Siirry seuraavaan päällekkäiseen välilehteen"
   },
   "tr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Lütfen adınızı ve geçerli HTTP/HTTPS adresinizi girin (en fazla 24 web sitesi).",
@@ -753,7 +831,13 @@
     "Automatische Sicherungen": "Otomatik yedekler",
     "Offline vorlesen": "Çevrimdışı sesli oku",
     "Vorlesen stoppen": "Okumayı durdur",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Sesli okunamıyor. Yerel sesi ve metni kontrol edin."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Sesli okunamıyor. Yerel sesi ve metni kontrol edin.",
+    "In den Papierkorb": "Çöp kutusuna taşı",
+    "Papierkorb (letzte 5)": "Çöp kutusu (son 5)",
+    "Wiederherstellen": "Geri yükle",
+    "Aus dem Papierkorb entfernen?": "Çöp kutusundan kaldırılsın mı?",
+    "Doppelte Tabs": "Yinelenen sekmeler",
+    "Zum nächsten doppelten Tab wechseln": "Sonraki yinelenen sekmeye geç"
   },
   "uk": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Введіть своє ім’я та дійсну адресу HTTP/HTTPS (максимум 24 веб-сайти).",
@@ -807,7 +891,13 @@
     "Automatische Sicherungen": "Автоматичні резервні копії",
     "Offline vorlesen": "Читати вголос офлайн",
     "Vorlesen stoppen": "Зупинити читання",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Не вдалося прочитати. Перевірте локальний голос і текст."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Не вдалося прочитати. Перевірте локальний голос і текст.",
+    "In den Papierkorb": "Перемістити до кошика",
+    "Papierkorb (letzte 5)": "Кошик (останні 5)",
+    "Wiederherstellen": "Відновити",
+    "Aus dem Papierkorb entfernen?": "Вилучити з кошика?",
+    "Doppelte Tabs": "Дублікати вкладок",
+    "Zum nächsten doppelten Tab wechseln": "Перейти до наступної дубльованої вкладки"
   },
   "el": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Εισαγάγετε το όνομά σας και την έγκυρη διεύθυνση HTTP/HTTPS (μέγιστο 24 ιστότοποι).",
@@ -861,7 +951,13 @@
     "Automatische Sicherungen": "Αυτόματα αντίγραφα ασφαλείας",
     "Offline vorlesen": "Εκφώνηση εκτός σύνδεσης",
     "Vorlesen stoppen": "Διακοπή εκφώνησης",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Αδυναμία εκφώνησης. Ελέγξτε την τοπική φωνή και το κείμενο."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "Αδυναμία εκφώνησης. Ελέγξτε την τοπική φωνή και το κείμενο.",
+    "In den Papierkorb": "Μετακίνηση στον κάδο",
+    "Papierkorb (letzte 5)": "Κάδος (τελευταία 5)",
+    "Wiederherstellen": "Επαναφορά",
+    "Aus dem Papierkorb entfernen?": "Αφαίρεση από τον κάδο;",
+    "Doppelte Tabs": "Διπλές καρτέλες",
+    "Zum nächsten doppelten Tab wechseln": "Μετάβαση στην επόμενη διπλή καρτέλα"
   },
   "ja": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "名前と有効な HTTP/HTTPS アドレス (最大 24 の Web サイト) を入力してください。",
@@ -915,7 +1011,13 @@
     "Automatische Sicherungen": "自動バックアップ",
     "Offline vorlesen": "オフラインで読み上げる",
     "Vorlesen stoppen": "読み上げを停止",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "読み上げできません。端末の音声とテキストを確認してください。"
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "読み上げできません。端末の音声とテキストを確認してください。",
+    "In den Papierkorb": "ごみ箱に移動",
+    "Papierkorb (letzte 5)": "ごみ箱（直近5件）",
+    "Wiederherstellen": "復元",
+    "Aus dem Papierkorb entfernen?": "ごみ箱から削除しますか？",
+    "Doppelte Tabs": "重複したタブ",
+    "Zum nächsten doppelten Tab wechseln": "次の重複したタブに移動"
   },
   "ko": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "귀하의 이름과 유효한 HTTP/HTTPS 주소(최대 24개 웹사이트)를 입력하세요.",
@@ -969,7 +1071,13 @@
     "Automatische Sicherungen": "자동 백업",
     "Offline vorlesen": "오프라인으로 읽어 주기",
     "Vorlesen stoppen": "읽기 중지",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "읽을 수 없습니다. 기기의 음성과 텍스트를 확인하세요."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "읽을 수 없습니다. 기기의 음성과 텍스트를 확인하세요.",
+    "In den Papierkorb": "휴지통으로 이동",
+    "Papierkorb (letzte 5)": "휴지통(최근 5개)",
+    "Wiederherstellen": "복원",
+    "Aus dem Papierkorb entfernen?": "휴지통에서 삭제할까요?",
+    "Doppelte Tabs": "중복 탭",
+    "Zum nächsten doppelten Tab wechseln": "다음 중복 탭으로 이동"
   },
   "ar": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "الرجاء إدخال اسمك وعنوان HTTP/HTTPS الصحيح (بحد أقصى 24 موقعًا).",
@@ -1023,7 +1131,13 @@
     "Automatische Sicherungen": "نسخ احتياطية تلقائية",
     "Offline vorlesen": "القراءة بصوت عالٍ دون اتصال",
     "Vorlesen stoppen": "إيقاف القراءة",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "تعذرت القراءة. تحقق من الصوت المحلي والنص."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "تعذرت القراءة. تحقق من الصوت المحلي والنص.",
+    "In den Papierkorb": "نقل إلى سلة المحذوفات",
+    "Papierkorb (letzte 5)": "سلة المحذوفات (آخر 5)",
+    "Wiederherstellen": "استعادة",
+    "Aus dem Papierkorb entfernen?": "إزالة من سلة المحذوفات؟",
+    "Doppelte Tabs": "الألسنة المكررة",
+    "Zum nächsten doppelten Tab wechseln": "انتقل إلى اللسان المكرر التالي"
   },
   "he": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "אנא הזן את שמך וכתובת HTTP/HTTPS חוקית (מקסימום 24 אתרים).",
@@ -1077,6 +1191,12 @@
     "Automatische Sicherungen": "גיבויים אוטומטיים",
     "Offline vorlesen": "הקראה ללא חיבור לרשת",
     "Vorlesen stoppen": "הפסקת ההקראה",
-    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "לא ניתן להקריא. יש לבדוק את הקול המקומי ואת הטקסט."
+    "Vorlesen nicht möglich. Lokale Stimme und Text prüfen.": "לא ניתן להקריא. יש לבדוק את הקול המקומי ואת הטקסט.",
+    "In den Papierkorb": "העברה לסל המחזור",
+    "Papierkorb (letzte 5)": "סל המחזור (5 אחרונים)",
+    "Wiederherstellen": "שחזור",
+    "Aus dem Papierkorb entfernen?": "להסיר מסל המחזור?",
+    "Doppelte Tabs": "לשוניות כפולות",
+    "Zum nächsten doppelten Tab wechseln": "מעבר ללשונית הכפולה הבאה"
   }
 }

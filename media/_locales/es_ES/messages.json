@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Reanudar"
+  },
+  "alreadySaved": {
+    "message": "Ya se ha guardado. Vuelve a pulsar Guardar para repetir."
+  },
+  "alreadyQueued": {
+    "message": "Ya está en la lista. Consulta allí su estado."
+  },
+  "repeatVideo": {
+    "message": "Ya se ha guardado. ¿Volver a descargar?"
   }
 }

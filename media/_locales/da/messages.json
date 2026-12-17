@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "Fortsæt"
+  },
+  "alreadySaved": {
+    "message": "Allerede gemt. Klik på Gem igen for at gentage."
+  },
+  "alreadyQueued": {
+    "message": "Allerede på listen. Se status der."
+  },
+  "repeatVideo": {
+    "message": "Allerede gemt. Hent igen?"
   }
 }

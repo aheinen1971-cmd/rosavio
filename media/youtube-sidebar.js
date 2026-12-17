@@ -57,7 +57,7 @@
     actions.replaceChildren();
     if(state.phase==='error'&&!state.busy)mediaErrorActions(actions,{
       code:state.code,pageURL:state.url,
-      retry:()=>state.choices.length&&state.code!=='youtubeQualityChanged' ? controller.download(select.value) : controller.inspect(state.url,true)
+      retry:()=>state.choices.length&&state.code!=='youtubeQualityChanged' ? saveVideo() : controller.inspect(state.url,true)
     });
     if (state.phase === 'downloading' && Number.isFinite(state.percent)) {
       status.textContent += ` ${mediaNumber(state.percent,{maximumFractionDigits:0})} %`;
@@ -72,7 +72,11 @@
   }
   detect.onclick = () => currentURL && controller.inspect(currentURL);
   name.oninput = () => controller.setFilenameTitle(name.value);
-  save.onclick = () => controller.download(select.value);
+  function saveVideo() {
+    if (controller.alreadySaved(select.value) && !confirm(mediaText('repeatVideo'))) return;
+    return controller.download(select.value);
+  }
+  save.onclick = saveVideo;
   cancel.onclick = () => controller.cancel();
   document.querySelector('#youtube-open').onclick = () => controller.openSaved();
   document.querySelector('#youtube-folder').onclick = () => controller.openSaved(true);

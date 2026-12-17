@@ -313,5 +313,14 @@
   },
   "resumeJob": {
     "message": "המשך"
+  },
+  "alreadySaved": {
+    "message": "כבר נשמר. לשמירה חוזרת יש ללחוץ שוב על שמירה."
+  },
+  "alreadyQueued": {
+    "message": "כבר ברשימה. אפשר לבדוק שם את המצב."
+  },
+  "repeatVideo": {
+    "message": "כבר נשמר. להוריד שוב?"
   }
 }

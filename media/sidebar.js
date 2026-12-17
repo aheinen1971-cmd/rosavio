@@ -78,7 +78,9 @@ function renderRow(video, container) {
       try {
         const granted = await requestServer(origin);
         if (!granted) { statusLine.textContent = mediaText('videoAccess'); return; }
-        (await queueReady).addDownload(video.url, name.value.trim() || video.title, video.pageURL);
+        const queue=await queueReady;
+        if(queue.downloadStatus(video.url)==='active')statusLine.textContent=mediaText('alreadyQueued');
+        queue.addDownload(video.url, name.value.trim() || video.title, video.pageURL);
       } catch { statusLine.textContent = mediaText('queueError'); }
       finally { save.disabled = false; }
       return;
@@ -87,6 +89,9 @@ function renderRow(video, container) {
       const ext = /\.(mp4|m4v|mov|ogv|webm)$/i.exec(video.name)?.[1];
       const filename = ext ? videoFilename(name.value.trim() || video.title, video.height, "", ext) : undefined;
       const queue = await queueReady;
+      const prior = queue.downloadStatus(video.url);
+      if (prior === 'active') { statusLine.textContent=mediaText('alreadyQueued'); return; }
+      if (prior === 'saved' && !confirm(mediaText('repeatVideo'))) return;
       queue.queueDirect(video.url, filename, name.value.trim() || video.title || video.name, video.pageURL);
     } catch (error) {
       statusLine.textContent = mediaErrorText(error);
