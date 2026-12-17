@@ -11,9 +11,11 @@ for name in ['locale-check/report.json','workspace-check/report.json','extension
   if sorted(x.get('locale','') for x in d.get('languages',[]) if isinstance(x,dict))!=sorted(expected_languages):raise SystemExit('Twenty distinct native languages required')
   for language in d['languages']:
    locale=language['locale'];proof=language.get('downloadErrorActions',{})
+   workspace=language.get('workspace',{})
+   require(workspace.get('passed') and workspace.get('locale')==locale and workspace.get('menuLabels')==7 and workspace.get('pages')==2,'workspace '+locale)
    require(proof.get('passed'),'download error actions '+locale)
    messages=json.loads((pathlib.Path(__file__).parent.parent/'media/_locales'/locale.replace('-','_')/'messages.json').read_text(encoding='utf8'))
-   if proof.get('locale')!=locale or proof.get('dir')!=('rtl' if locale in ['ar','he'] else 'ltr') or proof.get('labels')!=[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage','pauseJob','resumeJob']]:raise SystemExit('Wrong action language proof: '+locale)
+   if proof.get('locale')!=locale or proof.get('dir')!=('rtl' if locale in ['ar','he'] else 'ltr') or proof.get('labels')!=[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage','pauseJob','resumeJob','alreadySaved','alreadyQueued','repeatVideo']]:raise SystemExit('Wrong action language proof: '+locale)
  if name.startswith('extensions'):
   require(d['media']['builtIn'],'built-in media');require(d['media']['active'],'active media')
   if d['media']['version']!='2.2.0':raise SystemExit('Wrong media version')
@@ -35,8 +37,8 @@ local=json.loads((release/'local-update-test.json').read_text(encoding='utf-8-si
 for key in ['passed','workspaceAfterUpdatePassed']:require(local.get(key),key)
 require(r.get('signatureVerified'),'MAR signature')
 if platform!='windows':require(r.get('tamperNegativeTestPassed'),'tamper rejection')
-expected='20261213112411' if platform=='windows' else '20261213131125'
-if r['appVersion']!='162.0' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
+expected='20261217192931' if platform=='windows' else '20261217214259'
+if r['appVersion']!='162.0.1' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
 if pathlib.Path(r['file']).name!=r['file']:raise SystemExit('Unsafe MAR filename')
 mar=release/r['file']
 with mar.open('rb') as f:digest=hashlib.file_digest(f,'sha512').hexdigest()
