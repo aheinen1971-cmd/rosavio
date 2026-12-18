@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['scripts/update-website-downloads.py', 'scripts/pdf_website_release.py', 'scripts/pdf-release-public.pem', 'scripts/maintenance_http.py', '.github/workflows/rosavio-website-links.yml']
   workflow_run:
-    workflows: ['Rosavio automatic Windows release', 'Rosavio automatic Linux release', 'Rosavio automatic Flatpak release', 'Rosavio public Flatpak installation and update trial', 'Rosavio public status table']
+    workflows: ['Rosavio signed DEB', 'Rosavio automatic Windows release', 'Rosavio automatic Linux release', 'Rosavio automatic Flatpak release', 'Rosavio public Flatpak installation and update trial', 'Rosavio public status table']
     types: [completed]
 permissions:
   contents: write

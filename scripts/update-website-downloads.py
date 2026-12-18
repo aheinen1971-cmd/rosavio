@@ -100,6 +100,8 @@ def main():
     pages=list(pathlib.Path('docs').glob('*.html'))
     if len(pages)!=20:raise ValueError('Exactly twenty language pages required')
     pending=[]
+    from deb_website import verified_link,rewrite_deb
+    deb_url=verified_link(api('releases/tags/rosavio-deb-apt'),read_url)
     for page in pages:
         source=page.read_text(encoding='utf-8-sig')
         if 'Rosavio.dmg' in source:raise ValueError('Retired Mac download must not be promoted')
@@ -108,6 +110,7 @@ def main():
                 release=api('releases/tags/'+m[1]);platform=next(p for p in targets if f'-rosavio-{p}.' in m[1])
                 builds[m[1]]=verified(release,report(m[1]),platform)
         updated=rewrite_pdf_news(show_news_version(show_versions(rewrite(source,targets,builds),versions),versions),pdf_version)
+        updated=rewrite_deb(updated,deb_url)
         if source!=updated:pending.append((page,updated))
     # Validate every page before writing any; all other content remains intact.
     for page,updated in pending:page.write_text(updated,encoding='utf-8')
