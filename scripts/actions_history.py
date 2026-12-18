@@ -8,6 +8,7 @@ import subprocess
 import time
 import urllib.request
 from zoneinfo import ZoneInfo
+import test_package_retention
 
 REPO = "aheinen1971-cmd/rosavio"
 BASE = f"https://api.github.com/repos/{REPO}/"
@@ -103,7 +104,9 @@ def main():
     keep = protected(list(pages("releases")))
     runs = {r["id"]: r for r in pages("actions/runs", "workflow_runs")}
     # Exclude non-main and artifact owners before batching so they cannot block the queue.
-    for artifact in pages("actions/artifacts", "artifacts"):
+    references = keep.copy()
+    artifacts = list(pages("actions/artifacts", "artifacts"))
+    for artifact in artifacts:
         owner = artifact.get("workflow_run")
         if owner:
             keep.add(str(owner["id"]))
@@ -112,6 +115,8 @@ def main():
     report = dict(dryRun=dry, cutoff=cutoff.isoformat(), scanned=len(runs),
                   eligibleBeforeArtifactCheck=len(selected), results=[])
     try:
+        test_package_retention.clean(artifacts, runs, references, dt.datetime.now(dt.timezone.utc),
+                                     dry, api, report.setdefault("testPackages", {}))
         for run in selected[:LIMIT]:
             action = process(run, dry)
             report["results"].append(dict(id=run["id"], path=run["path"], action=action))
