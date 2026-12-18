@@ -39,3 +39,21 @@ with tempfile.TemporaryDirectory() as folder:
     streams=json.loads(probe.stdout)['streams']
     assert {x['codec_type'] for x in streams}=={'video','audio'},streams
 print('MPEG-TS/HLS video and separate audio remux passed.')
+
+# Neutral 1 s H.264 + 44100 Hz sine fixture. Copy both tracks without re-encoding.
+with tempfile.TemporaryDirectory() as folder:
+    source = fixtures/'embedded-aac.ts'
+    output = Path(folder)/'embedded.mp4'
+    subprocess.run([bundle/('ffmpeg'+suffix),'-v','error','-xerror','-i',source,
+                    '-map','0:v:0','-map','0:a:0','-c','copy','-bsf:a','aac_adtstoasc',output],
+                   check=True,timeout=30)
+    for path in (source,output):
+        probe=subprocess.run([bundle/('ffprobe'+suffix),'-v','error','-count_packets',
+            '-show_streams','-of','json',path],capture_output=True,text=True,check=True,timeout=30)
+        tracks={s['codec_type']:s for s in json.loads(probe.stdout)['streams']}
+        if (probe.stderr.strip() or tracks['audio']['codec_name']!='aac'
+                or int(tracks['audio']['sample_rate'])!=44100
+                or int(tracks['audio']['nb_read_packets'])<40
+                or int(tracks['video']['nb_read_packets'])!=12):
+            raise RuntimeError('Embedded AAC/TS remux failed stream verification')
+print('Embedded 44100 Hz AAC and 12 video frames verified before and after MP4 remux.')
