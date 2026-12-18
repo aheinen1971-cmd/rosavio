@@ -281,6 +281,12 @@ function queueDirect(url, filename, title, pageURL) {
   });
 }
 
+function directResumable(file) {
+  return file?.state === 'interrupted' && file.canResume === true &&
+    ['NETWORK_FAILED','NETWORK_TIMEOUT','NETWORK_DISCONNECTED','FILE_NO_SPACE',
+     'FILE_ACCESS_DENIED','FILE_READ_ONLY','FILE_TOO_SHORT'].includes(file.error);
+}
+
 async function trackDirect(id, title, pageURL, url) {
   const row = document.createElement('section');
   const heading = document.createElement('h2');
@@ -298,11 +304,34 @@ async function trackDirect(id, title, pageURL, url) {
     if (!file || file.state !== 'in_progress') {
       toggle.remove(); cancel.remove();
       progress.hidden = true;
+      if (directResumable(file) && file.totalBytes > 0 && file.bytesReceived > 0) {
+        progress.max = file.totalBytes;
+        progress.value = file.bytesReceived;
+        progress.hidden = false;
+      }
       status.textContent = file?.state === 'complete' ? mediaText('saved') : mediaDownloadError(file?.error).message;
       if (file?.state === 'complete') { if(url) rememberVideo(url); await savedActions(row, id); }
       else if(file?.error!=='USER_CANCELED')mediaErrorActions(row,{
         code:mediaDownloadError(file?.error).mediaCode,pageURL,
-        retry:file?.canResume ? async()=>{await browser.downloads.resume(id);row.remove();return trackDirect(id,title,pageURL,url);} : null
+        retryLabel:mediaText('resumeJob'),
+        retry:directResumable(file) ? async()=>{
+          if (url && (jobs.has(url) || completedVideos.has(url))) {
+            status.textContent = completedVideos.has(url) ? mediaText('saved') : mediaText('interrupted');
+            return;
+          }
+          if (url) jobs.set(url,row);
+          try {
+            const [latest] = await browser.downloads.search({id});
+            if (directResumable(latest)) await browser.downloads.resume(id);
+            row.remove();
+            await trackDirect(id,title,pageURL,url);
+          } catch(error) {
+            status.textContent = mediaErrorText(error);
+            throw error;
+          } finally {
+            if (url && jobs.get(url) === row) jobs.delete(url);
+          }
+        } : null
       });
       return;
     }

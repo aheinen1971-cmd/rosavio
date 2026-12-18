@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('C:/Users/armin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const root=path.resolve(__dirname,'../media'),out=path.resolve(__dirname,'evidence/error-actions-ui');
+const root=path.resolve(__dirname,'../media'),out=process.env.ROSAVIO_QA_OUT||path.resolve(__dirname,'evidence/error-actions-ui');
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
  const file=path.join(root,new URL(req.url,'http://localhost').pathname);
@@ -80,12 +80,19 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.querySelector('main .error-actions a'));
   assert.ok(await page.locator('main .restart').isHidden());
   assert.equal(await page.locator('main .error-actions a').getAttribute('href'),'https://example.org/neutral');
-  await page.evaluate(async()=>{const q=await getQueue();q.testFile={state:'interrupted',error:'NETWORK_DISCONNECTED',canResume:true};await q.trackDirect(9,'Neutral direct video','https://example.org/direct');});
-  await page.locator('main .error-actions button').click();
+  await page.evaluate(async()=>{const q=await getQueue();q.testFile={state:'interrupted',error:'NETWORK_DISCONNECTED',canResume:true,totalBytes:100,bytesReceived:35};await q.trackDirect(9,'Neutral direct video','https://example.org/direct');});
+  const resume=page.locator('main .error-actions button');
+  assert.equal(await resume.textContent(),messages.resumeJob.message);
+  assert.equal(await page.locator('main section').last().locator('progress').evaluate(p=>p.position),0.35);
+  await resume.evaluate(b=>{b.click();b.click();});
   await page.waitForFunction(async()=>JSON.stringify((await getQueue()).resumed)==='[9]');
   assert.equal(await page.locator('main .error-actions button').count(),0);
   await page.evaluate(async()=>{const q=await getQueue();q.testFile={state:'interrupted',error:'SERVER_FORBIDDEN',canResume:true};await q.trackDirect(10,'Blocked direct video','javascript:alert(1)');});
   assert.equal(await page.locator('main .error-actions button').count(),0);
+  await page.evaluate(async()=>{const q=await getQueue();q.testFile={state:'interrupted',error:'NETWORK_TIMEOUT',canResume:true};await q.trackDirect(11,'Cancelled','https://example.org');q.testFile={state:'interrupted',error:'USER_CANCELED',canResume:false};});
+  await resume.click();
+  await page.waitForFunction(()=>!document.querySelector('main .error-actions button'));
+  assert.deepEqual(await page.evaluate(async()=>(await getQueue()).resumed),[9]);
   assert.equal(await page.locator('a[href^="javascript:"]').count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.dir),['ar','he'].includes(locale)?'rtl':'ltr');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'320px overflow '+locale);

@@ -15,3 +15,12 @@
 .activity-ring[hidden]{display:none}
 .new-event{display:block;width:fit-content;margin-block:.5rem;padding:.25rem .55rem;border:1px solid #822b4a;border-radius:.5rem;background:#fff2ce;color:#54243a;font-weight:600}#mark-seen{font:inherit;padding:.5rem .8rem}#comparison-note:empty{display:none}
 #mark-seen{margin-block:1rem .25rem;border:1px solid #915067;border-radius:.65rem;background:white;color:#712d49;cursor:pointer;max-width:100%;white-space:normal}#mark-seen:focus-visible{outline:3px solid #14543b;outline-offset:3px}
+
+#history{margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:1rem}
+#history summary{cursor:pointer;font-weight:bold}
+#history div{display:flex;gap:.45rem;flex-wrap:wrap}
+#history button{font:inherit;color:inherit;background:transparent;border:1px solid;border-radius:1rem;padding:.25rem .7rem;cursor:pointer}
+#history button[aria-pressed=true]{color:white;background:#86294c}
+#history ol{padding:0;max-height:21rem;overflow:auto}
+#history li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;font-variant-numeric:tabular-nums;padding:.25rem}
+#history progress{width:100%;min-width:0;accent-color:#ad4267}

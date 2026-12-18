@@ -85,6 +85,7 @@ function render(data){
  document.getElementById('upstream').textContent=data.upstream||'—';
  document.getElementById('checked').textContent=new Intl.DateTimeFormat(statusLanguage,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'}).format(new Date(data.checkedAt));
  last=data;ageNotice();
+ if(typeof renderDownloadHistory==='function')renderDownloadHistory(data);
 }
 async function refresh(){
  if(busy)return;busy=true;document.getElementById('refresh').disabled=true;

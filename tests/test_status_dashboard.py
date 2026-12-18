@@ -5,6 +5,15 @@ sys.path.insert(0,str(pathlib.Path(__file__).parents[1]/"scripts"))
 spec=importlib.util.spec_from_file_location('dashboard',pathlib.Path(__file__).parents[1]/'scripts/build-status-dashboard.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class StatusTests(unittest.TestCase):
+ def test_history(self):
+  prior={'checkedAt':'2026-06-30T22:15:00Z','downloadHistory':[{'date':'2026-06-01','deb':2}],
+         'rows':[{'label':'Paketdownloads','version':'8'},{'label':'DEB','downloads':{'total':2}}]}
+  now={'checkedAt':'2026-07-01T10:00:00Z','rows':[{'label':'Paketdownloads','version':'6'},
+       {'label':'PDF Digital · Downloads','version':'0'},{'label':'DEB','version':'—'}]}
+  self.assertEqual(m.download_history(now,prior),[dict(date='2026-07-01',rosavio=6,deb=2,pdf=0)])
+  now['checkedAt']='2026-07-01T22:01:00Z'
+  self.assertNotIn('deb',m.download_history(now,prior)[-1])
+
  def test_target_tags_bind_exact_version_and_platform(self):
   refs=[{'ref':r} for r in ['refs/tags/v160.0.1-rosavio.10','refs/tags/v161.0-rosavio.11','refs/tags/v161.0-rosavio-linux-x64.12','refs/tags/v161.0.1-rosavio.13','refs/tags/v161.0-rosavio.14-extra']]
   self.assertEqual(m.target_run_ids(refs,'161.0','windows'),{11})

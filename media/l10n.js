@@ -28,10 +28,10 @@ function mediaPageURL(value) {
   try { const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password ? u.href : null; }
   catch { return null; }
 }
-function mediaErrorActions(container, {code, pageURL, retry}) {
+function mediaErrorActions(container, {code, pageURL, retry, retryLabel}) {
   const box=document.createElement('div');box.className='error-actions';
   if(retry&&mediaRetryAllowed(code)) {
-    const button=document.createElement('button');button.textContent=mediaText('downloadRetry');
+    const button=document.createElement('button');button.textContent=retryLabel || mediaText('downloadRetry');
     button.onclick=async()=>{if(button.disabled)return;button.disabled=true;try{await retry();}catch{button.disabled=false;}};
     box.append(button);
   }

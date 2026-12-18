@@ -279,7 +279,7 @@ def collect():
         rows.append(row('Weitersehen · Mozilla-Katalog','green',version['version'],'Öffentlicher Katalog und offizieller Download vorhanden','https://addons.mozilla.org/de/firefox/addon/rosavio-weitersehen/'))
     except Exception:
         rows.append(row('Weitersehen · Mozilla-Katalog','gray','0.1.2 eingereicht','Öffentliche Freigabe nicht bestätigt. Interner Prüfstatus ist ohne Anmeldung nicht abrufbar.'))
-    assets=[a for r in regular for a in r['assets'] if a['name'] in ('Rosavio-Setup-Deutsch.exe','Rosavio-Linux-x64.tar.xz','Rosavio.dmg')]
+    assets=[a for r in regular for a in r['assets'] if a['name'] in ('Rosavio-Setup-Deutsch.exe','Rosavio-Linux-x64.tar.xz')]
     rows.append(row('Paketdownloads','neutral',str(sum(a['download_count'] for a in assets)),'GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.'))
     try:
         rows.extend(pdf_rows())
@@ -318,11 +318,46 @@ def publish_static(snapshot):
     else:
         request('git/refs','POST',{'ref':'refs/heads/'+branch,'sha':commit['sha']})
 
+def download_history(snapshot, previous):
+    from zoneinfo import ZoneInfo
+    berlin = ZoneInfo("Europe/Berlin")
+    def day(data):
+        return datetime.datetime.fromisoformat(data["checkedAt"]).astimezone(berlin).date()
+    today = day(snapshot)
+    days = {}
+    def merge(date, values):
+        if not 0 <= (today - date).days < 30:
+            return
+        for key in ("rosavio", "deb", "pdf"):
+            value = values.get(key)
+            if type(value) is int and value >= 0:
+                stamp = date.isoformat()
+                days.setdefault(stamp, {"date": stamp})[key] = value
+
+    # Initial observations from the local release monitors. Missing dates stay absent.
+    seed = pathlib.Path(__file__).with_name("download-history-seed.json")
+    for item in previous.get("downloadHistory", json.loads(seed.read_text(encoding="utf-8"))):
+        merge(datetime.date.fromisoformat(item["date"]), item)
+    for data in (previous, snapshot):
+        if not data.get("checkedAt"):
+            continue
+        rows = {r["label"]: r for r in data["rows"]}
+        values = {"deb": rows.get("DEB", {}).get("downloads", {}).get("total")}
+        for label, key in (("Paketdownloads", "rosavio"), ("PDF Digital · Downloads", "pdf")):
+            value = rows.get(label, {}).get("version")
+            if str(value).isdecimal():
+                values[key] = int(value)
+        merge(day(data), values)
+    return [days[d] for d in sorted(days)]
+
+
 def main():
     snapshot=collect()
     import base64
     saved=api('contents/status.json?ref=rosavio-status-data')
-    feature_changes(snapshot,json.loads(base64.b64decode(saved['content'])))
+    previous=json.loads(base64.b64decode(saved['content']))
+    feature_changes(snapshot,previous)
+    snapshot['downloadHistory']=download_history(snapshot,previous)
     pathlib.Path('status-snapshot.json').write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding='utf-8')
     if '--publish' not in __import__('sys').argv:return
     if os.environ.get('GITHUB_ACTIONS')!='true' or os.environ.get('GITHUB_REPOSITORY')!=REPO:raise SystemExit('Publication only on authorized runner')
