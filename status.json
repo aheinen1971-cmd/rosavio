@@ -1,22 +1,16 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-18T21:56:39.122470+00:00",
+  "checkedAt": "2026-12-18T21:57:03.075178+00:00",
   "rows": [
     {
       "label": "Windows",
-      "state": "yellow",
+      "state": "green",
       "version": "162.0.1",
-      "detail": "Bau / Prüfungen laufen",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50396640170",
+      "detail": "Öffentliches Update geprüft und veröffentlicht",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.1-rosavio.50330299630",
       "progress": {
-        "percent": 50,
-        "note": "2 von 4 Phasen abgeschlossen",
-        "steps": [
-          "success",
-          "success",
-          "skipped",
-          "skipped"
-        ]
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.1",
@@ -30,18 +24,13 @@
       "roseChange": {
         "key": [
           true,
-          "yellow",
-          "Bau / Prüfungen laufen",
+          "green",
+          "Öffentliches Update geprüft und veröffentlicht",
           null,
-          [
-            "success",
-            "success",
-            "skipped",
-            "skipped"
-          ],
+          null,
           "50330299630"
         ],
-        "at": "2026-12-18T21:56:39.122470+00:00"
+        "at": "2026-12-18T21:57:03.075178+00:00"
       }
     },
     {
