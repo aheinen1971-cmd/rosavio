@@ -6,14 +6,14 @@ class PromotionTests(unittest.TestCase):
   self.languages=[]
   for locale in json.loads((ROOT/'scripts/requested-languages.json').read_text())['locales']:
    messages=json.loads((ROOT/'media/_locales'/locale.replace('-','_')/'messages.json').read_text(encoding='utf8'))
-   self.languages.append({'locale':locale,'downloadErrorActions':{'passed':True,'locale':locale,'dir':'rtl' if locale in ['ar','he'] else 'ltr','labels':[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage','pauseJob','resumeJob']]}})
+   self.languages.append({'locale':locale,'workspace':{'passed':True,'locale':locale,'menuLabels':7,'pages':2},'downloadErrorActions':{'passed':True,'locale':locale,'dir':'rtl' if locale in ['ar','he'] else 'ltr','labels':[messages[k]['message'] for k in ['downloadRetry','downloadOpenPage','pauseJob','resumeJob','alreadySaved','alreadyQueued','repeatVideo']]}})
   self.write('locale-check/report.json',{'passed':True,'languages':self.languages})
   self.write('workspace-check/report.json',{'passed':True})
   self.ext={'passed':True,'media':{'builtIn':True,'active':True,'version':'2.2.0'},'nativeBridge':{'passed':True,'foreignURLRejected':True,'editableFilename':True},'nativeGuard':{'passed':True},'filenameUI':{'passed':True},'savedActions':{'passed':True,'foreignPathRejected':True},'errorUI':{'passed':True,'helper':True,'labels':['disk','write','blocked','rate','incomplete','tools','secure']},'progressUI':{'passed':True,'helper':True,'labels':['video','audio','both','waiting','retry','verify']}}
   self.write('extensions-check/report.json',self.ext)
   self.write('local-update-test.json',{'passed':True,'workspaceAfterUpdatePassed':True})
   (self.root/'signed.mar').write_bytes(b'exact signed test fixture')
-  self.release={'signatureVerified':True,'appVersion':'162.0','buildID':'20261213112411','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
+  self.release={'signatureVerified':True,'appVersion':'162.0.1','buildID':'20261217192931','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
   self.write('release.json',self.release)
   with zipfile.ZipFile(self.root/'Rosavio-Deutsch-Windows.zip','w') as z:
    for name in ['source/ffmpeg-9.1.tar.xz','source/mutagen-source.json','licenses/Python-LICENSE.txt']:z.writestr('rosavio/video-finder/'+name,'fixture')
