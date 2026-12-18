@@ -1,0 +1,102 @@
+{
+  "de": [
+    "index.html",
+    "Ein frischer Blick aufs Web.",
+    "Was ist neu?"
+  ],
+  "en": [
+    "en.html",
+    "A fresh look at the web.",
+    "What’s new?"
+  ],
+  "fr": [
+    "fr.html",
+    "Un regard neuf sur le Web.",
+    "Quoi de neuf ?"
+  ],
+  "es": [
+    "es.html",
+    "Una nueva mirada a la web.",
+    "¿Qué novedades hay?"
+  ],
+  "nl": [
+    "nl.html",
+    "Een frisse blik op het web.",
+    "Wat is er nieuw?"
+  ],
+  "it": [
+    "it.html",
+    "Una nuova prospettiva sul Web.",
+    "Cosa c’è di nuovo?"
+  ],
+  "pt": [
+    "pt-PT.html",
+    "Um novo olhar sobre a Web.",
+    "O que há de novo?"
+  ],
+  "pl": [
+    "pl.html",
+    "Świeże spojrzenie na sieć.",
+    "Co nowego?"
+  ],
+  "cs": [
+    "cs.html",
+    "Nový pohled na web.",
+    "Co je nového?"
+  ],
+  "da": [
+    "da.html",
+    "Et frisk blik på nettet.",
+    "Hvad er nyt?"
+  ],
+  "sv": [
+    "sv-SE.html",
+    "En ny blick på webben.",
+    "Vad är nytt?"
+  ],
+  "nb": [
+    "nb-NO.html",
+    "Et nytt blikk på nettet.",
+    "Hva er nytt?"
+  ],
+  "fi": [
+    "fi.html",
+    "Uusi näkökulma verkkoon.",
+    "Mitä uutta?"
+  ],
+  "tr": [
+    "tr.html",
+    "Webe yeni bir bakış.",
+    "Neler yeni?"
+  ],
+  "uk": [
+    "uk.html",
+    "Новий погляд на веб.",
+    "Що нового?"
+  ],
+  "el": [
+    "el.html",
+    "Μια νέα ματιά στον ιστό.",
+    "Τι νέο υπάρχει;"
+  ],
+  "ja": [
+    "ja.html",
+    "ウェブに、新しい視点を。",
+    "新機能・変更点"
+  ],
+  "ko": [
+    "ko.html",
+    "웹을 바라보는 새로운 시선.",
+    "새로운 기능과 변경 사항"
+  ],
+  "ar": [
+    "ar.html",
+    "نظرة جديدة إلى الويب.",
+    "ما الجديد؟"
+  ],
+  "he": [
+    "he.html",
+    "מבט חדש על האינטרנט.",
+    "מה חדש?"
+  ]
+}
