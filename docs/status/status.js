@@ -66,9 +66,15 @@ function render(data){
     const box=document.createElement('div');box.className='phase-progress';
     const text=document.createElement('span');text.dir='ltr';text.textContent=valid?percent+' %':'— %';box.append(text);
     if(valid){const bar=document.createElement('progress');bar.max=100;bar.value=percent;bar.setAttribute('aria-label',row.label+' – '+statusText('abgeschlossene Updatephasen'));bar.className='phase-'+row.state;box.append(bar);}
-    const note=document.createElement('small');note.textContent=statusText(valid&&typeof p.note==='string'?p.note:'Fortschritt nicht überprüfbar');box.append(note);td.append(box);
+    const note=document.createElement('small');note.textContent=statusText(valid&&typeof p.note==='string'?p.note:'Fortschritt nicht überprüfbar');if(!valid||percent!==100)box.append(note);td.append(box);
    }
-   if(key==='detail'){const box=packageBox(row,expanded.has(row.label));if(box)td.append(box);}
+   if(key==='detail'){const box=packageBox(row,expanded.has(row.label));if(box){
+     if(row.state==='green' && row.progress?.percent===100 && row.available && (!row.liveStage||row.liveStage==='published')){
+      // Keep public release metadata and phase checks together when idle.
+      for(const line of Array.from(td.children).slice(0,2))box.append(line);
+     }
+     td.append(box);
+    }}
    if(key==='detail'&&row.url){
     const url=new URL(row.url);
     if(url.protocol==='https:'&&['github.com','aheinen1971-cmd.github.io','addons.mozilla.org'].includes(url.hostname)){

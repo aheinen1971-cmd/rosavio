@@ -1,0 +1,17 @@
+.quick,.choose{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.quick>a:last-child{font-weight:700;color:#871b3d}
+#download{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px;padding:clamp(14px,3vw,34px);margin:18px auto 42px;scroll-margin-top:1rem}
+#download .choose,#pdf-digital-download{grid-column:1/-1}
+#download .choose{justify-content:space-between}
+#download .choose h2{margin:0;font-size:clamp(22px,3vw,32px)}
+#download .choose a{color:#fff;text-decoration:underline}
+#download .linux-download-details{display:flex;flex-direction:column;align-items:start;gap:12px;min-width:0;margin:0;padding:clamp(14px,2vw,24px);background:#fffafa;border:0;border-radius:16px;color:#391f2a;text-align:start;overflow-wrap:anywhere}
+#download .linux-download-details h3{margin:0;color:#7c1935;font-size:18px;line-height:1.35}
+#download .linux-download-details p{margin:0;font-size:15px;line-height:1.55;color:#624251}
+#download .linux-download-details .button{margin:0;white-space:normal;max-width:100%;font-size:15px;text-align:start;background:#a11940;color:white;padding:13px 16px}
+#download .linux-download-details .button:hover{background:#761132}
+#download code{color:#562238;background:#faeaf0;overflow-wrap:anywhere;white-space:normal;max-width:100%}
+#download #pdf-digital-download{background:#fce6ed;scroll-margin-top:1rem}
+@media(min-width:800px){#download #pdf-digital-download{display:grid;grid-template-columns:1fr auto}#pdf-digital-download .button{grid-area:1/2/3/3;align-self:center}}
+@media(max-width:720px){#download{grid-template-columns:minmax(0,1fr)}.hero>*,.faq>*,.wrap>*,.feature-grid>*{min-width:0;overflow-wrap:anywhere}.hero .visual{display:none}.hero{padding-block:26px;gap:0}.quick{gap:16px}.wrap .button{white-space:normal;max-width:100%}}
+#download .linux-download-details:not(#pdf-digital-download){grid-column:auto;width:100%}
