@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Jo luettelossa. Tarkista tila sieltä."
   },
+  "youtubeTrackEta": {
+    "message": "Raitaa jäljellä noin {time}"
+  },
   "repeatVideo": {
     "message": "Jo tallennettu. Ladataanko uudelleen?"
   }

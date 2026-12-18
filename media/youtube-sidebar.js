@@ -62,6 +62,17 @@
     if (state.phase === 'downloading' && Number.isFinite(state.percent)) {
       status.textContent += ` ${mediaNumber(state.percent,{maximumFractionDigits:0})} %`;
     }
+    if (state.phase === 'downloading' && state.speed > 0 && Number.isFinite(state.speed)) {
+      const mega = state.speed >= 1000000;
+      const rate = mediaNumber(state.speed / (mega ? 1000000 : 1000), {
+        style:'unit', unit:mega ? 'megabyte-per-second' : 'kilobyte-per-second',
+        maximumFractionDigits:2, maximumSignificantDigits:3
+      });
+      status.textContent += ' · ' + rate;
+      if (Number.isFinite(state.eta) && state.eta > 0 && Number.isFinite(state.percent)) {
+        status.textContent += ' · ' + mediaText('youtubeTrackEta', {time:'\u2066' + formatDuration(Math.ceil(state.eta)) + '\u2069'});
+      }
+    }
   }
   async function tabChanged() {
     try {

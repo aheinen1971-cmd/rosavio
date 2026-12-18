@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Již je v seznamu. Zkontrolujte tam stav."
   },
+  "youtubeTrackEta": {
+    "message": "Do konce stopy asi {time}"
+  },
   "repeatVideo": {
     "message": "Již uloženo. Stáhnout znovu?"
   }

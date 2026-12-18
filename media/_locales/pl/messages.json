@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Już na liście. Sprawdź tam stan."
   },
+  "youtubeTrackEta": {
+    "message": "Do końca ścieżki około {time}"
+  },
   "repeatVideo": {
     "message": "Już zapisano. Pobrać ponownie?"
   }

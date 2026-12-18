@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "browser": "Rosavio 161.0, isolated local UI with simulated extension APIs",
+  "browser": "Rosavio, isolated local UI with simulated extension APIs",
   "results": [
     {
       "locale": "de",

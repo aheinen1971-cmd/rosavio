@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Staat al in de lijst. Controleer daar de status."
   },
+  "youtubeTrackEta": {
+    "message": "Geschatte resterende tijd voor dit spoor {time}"
+  },
   "repeatVideo": {
     "message": "Al opgeslagen. Opnieuw downloaden?"
   }

@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Già in elenco. Controlla lo stato nell’elenco."
   },
+  "youtubeTrackEta": {
+    "message": "Tempo residuo stimato per la traccia {time}"
+  },
   "repeatVideo": {
     "message": "Già salvato. Scaricare di nuovo?"
   }

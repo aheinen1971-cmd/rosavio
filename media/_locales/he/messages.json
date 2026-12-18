@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "כבר ברשימה. אפשר לבדוק שם את המצב."
   },
+  "youtubeTrackEta": {
+    "message": "זמן משוער שנותר לרצועה {time}"
+  },
   "repeatVideo": {
     "message": "כבר נשמר. להוריד שוב?"
   }
