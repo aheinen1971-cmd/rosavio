@@ -19,21 +19,31 @@ jobs:
   cleanup:
     if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - name: Verify deletion safeguards with isolated fixtures
-        run: python3 scripts/test-cleanup-runs.py
+        run: |
+          python3 scripts/test-cleanup-runs.py
+          python3 scripts/test_actions_history.py
       - name: Clean only reviewed resolved failures after retention
         env:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run && 'true' || 'false' }}
         run: python3 scripts/cleanup-resolved-runs.py
+      - name: Weekly retention for routine Actions history (bounded daily batch)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name != 'schedule' }}
+        run: python3 scripts/actions_history.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rosavio-cleanup-report-${{ github.run_id }}
-          path: cleanup-report.json
+          path: |
+            cleanup-report.json
+            history-report.json
           retention-days: 30
