@@ -60,3 +60,20 @@ header .brand img,.hero .browser-content>img{
   .brand img{animation:rosavio-entry .32s ease-out}
 }
 @keyframes rosavio-entry{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+.wrap .faq{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1.4fr);gap:clamp(22px,4vw,60px);padding-block:36px;align-items:start}
+.faq-heading .eyebrow{display:flex;align-items:center;gap:10px;font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.07em;color:#a5193e}
+.faq-heading .eyebrow::before{
+  content:"";flex:none;width:36px;height:36px;border-radius:12px;
+  background:#fce0e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5193e' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8 19 3 22V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4Z'/%3E%3Cpath d='M9.5 9a2.5 2.5 0 1 1 4 2c-1 .6-1.5.8-1.5 2m0 2.4v.1'/%3E%3C/svg%3E") center/22px no-repeat
+}
+.faq .faq-heading h2{font:750 clamp(1.8rem,3.3vw,2.95rem)/1.13 system-ui,sans-serif;letter-spacing:-.035em;color:#991f47;text-wrap:balance;overflow-wrap:anywhere;margin:14px 0 0}
+[dir=rtl] .faq-heading h2{letter-spacing:normal;line-height:1.35}
+.faq .faq-list{border-top:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.faq-list details{padding:0 18px;background:#fffafb;border:1px solid #efd0db;border-radius:16px;overflow-wrap:anywhere}
+.faq-list details[open]{background:#fff;border-color:#da96ae;padding-bottom:16px}
+.faq-list details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;min-height:52px;font:600 1rem/1.45 system-ui,sans-serif;color:#462433}
+.faq-list summary:hover,.faq-list details[open] summary{color:#a5193e}
+.faq-list details summary::after{flex:none;display:grid;place-items:center;width:26px;height:26px;background:#fbe4ec;color:#9c1b42;border-radius:50%;font:500 19px/1 system-ui,sans-serif}
+.faq-list details p,.faq-list details li{font-size:15px;line-height:1.65}
+@media(max-width:850px){.wrap .faq{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:25px}.faq-list details{padding-inline:13px}.faq-list details summary{font-size:15px}}
