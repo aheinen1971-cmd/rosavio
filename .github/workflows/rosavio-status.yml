@@ -14,17 +14,17 @@ on:
     # Existing clock also checks missing regular Windows/Linux version checks.
     - cron: '11,41 * * * *'
   workflow_run:
-    workflows: ['Rosavio automatic Windows release', 'Rosavio automatic Linux release', 'Rosavio automatic Flatpak release', 'Rosavio verified website download links', 'Rosavio website and signed Flatpak repository']
-    types: [completed]
+    workflows: ['Rosavio signed DEB', 'Rosavio automatic Windows release', 'Rosavio automatic Linux release', 'Rosavio automatic Flatpak release', 'Rosavio verified website download links', 'Rosavio website and signed Flatpak repository']
+    types: [in_progress, completed]
 permissions:
   contents: write
   actions: read
 concurrency:
-  group: rosavio-status-data
+  group: ${{ github.event.action == 'in_progress' && github.event.workflow_run.name != 'Rosavio signed DEB' && github.run_id || 'rosavio-status-data' }}
   cancel-in-progress: false
 jobs:
   status:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: (github.event.action != 'in_progress' || github.event.workflow_run.name == 'Rosavio signed DEB') && github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'skipped' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -65,6 +65,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_maintenance_http.py
           python3 -m unittest discover -s tests -p test_status_dashboard.py
+          python3 -m unittest discover -s tests -p test_deb_status.py
           python3 -m unittest discover -s tests -p test_release_reconciliation.py
       - name: Read public evidence and update only status data
         if: steps.freshness.outputs.refresh == 'true'

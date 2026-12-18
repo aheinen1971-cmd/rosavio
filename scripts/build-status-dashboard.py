@@ -190,6 +190,7 @@ def collect():
     if not re.fullmatch(r'\d+(\.\d+)+',target):raise ValueError('Invalid upstream version')
     data['upstream']=target
     releases=reconcile_target_releases(paginate('releases'),target); regular=[r for r in releases if not r['draft'] and not r['prerelease']]
+    linux_source=None
     published={}
     recent=api('actions/runs?per_page=100')['workflow_runs']
     for platform,label,workflow,jobname in [
@@ -203,6 +204,8 @@ def collect():
             current=guard.version_of(release['tag_name'])
             if platform=='windows':guard.windows_version(release,proof)
             else:guard.verified(release,proof,platform)
+            if platform=='linux-x64':
+                linux_source={'version':current,'buildID':proof['after']['buildID'],'published_at':release['published_at']}
             published[platform]=release
             runs=api('actions/workflows/'+workflow+'/runs?branch=main&per_page=10')['workflow_runs']
             runs=reconcile_workflow_runs(workflow,runs,recent)
@@ -284,7 +287,15 @@ def collect():
         rows.append(row('PDF Digital · Windows','gray','—','Prüfung derzeit nicht möglich','https://github.com/aheinen1971-cmd/pdf-digital/releases'))
         data['errors'].append('PDF Digital: '+type(exc).__name__)
     rows.append(row('Fehlerübersicht','red' if any(r['state']=='red' for r in rows) else 'neutral','—','Siehe rote Zeilen. Laufstatus und öffentliche Metadaten können nicht alle Browserfehler erkennen.'))
-    order=['Windows','Linux','Flatpak']
+    try:
+        import deb_status
+        rows.append(deb_status.collect(api,read_url,linux_source,target))
+    except Exception as exc:
+        data['errors'].append('DEB: '+type(exc).__name__)
+        rows.append(row('DEB','gray','—','Prüfung derzeit nicht möglich',ROOT+'/releases/tag/rosavio-deb-apt'))
+    if rows[-1]['state']=='red':
+        next(r for r in rows if r['label']=='Fehlerübersicht')['state']='red'
+    order=['Windows','Linux','Flatpak','DEB']
     rows.sort(key=lambda r:order.index(r['label']) if r['label'] in order else len(order))
     return data
 
@@ -323,5 +334,29 @@ def main():
     if exists:run_gh(args)
     else:subprocess.run(args,check=True)
     publish_static(snapshot)
+    # While an actual DEB job runs, refresh just its steps. The completion event
+    # collects the final signed repository independently. Never dispatch a build.
+    deb=next((r for r in snapshot['rows'] if r['label']=='DEB'),None)
+    if deb and deb.get('watchRun'):
+        watch_deb(snapshot,deb)
+
+def watch_deb(snapshot,deb):
+    import time,deb_status
+    run_id=deb['watchRun']
+    for _ in range(6):
+        time.sleep(20)
+        jobs=api(f'actions/runs/{run_id}/jobs')['jobs']
+        job=next((j for j in jobs if j['name']=='publish'),None)
+        if not job or job['status']!='in_progress':return
+        steps={s['name']:s for s in job.get('steps',[])}
+        if not all(name in steps for name in deb_status.PHASES):return
+        phases=[steps[n].get('conclusion') or steps[n]['status'] for n in deb_status.PHASES]
+        if phases==deb['progress']['steps'] or 'in_progress' not in phases:continue
+        done=phases.count('success')
+        deb['progress'].update(steps=phases,percent=done*25,note=f'{done} von 4 Phasen abgeschlossen')
+        deb['liveActive']=True
+        deb['liveStage']=['checking','preparing','testing','verifying'][phases.index('in_progress')]
+        deb['phaseCheckedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+        publish_static(snapshot)
 
 if __name__=='__main__':main()

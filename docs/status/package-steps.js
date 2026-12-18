@@ -21,19 +21,42 @@ ko:'패키지 검사|패키지|버전 예약|빌드 환경 준비|브라우저 �
 ar:'فحص الحزمة|الحزمة|حجز الإصدار|تجهيز بيئة البناء|بناء المتصفح|فحص التوقيع والتحديث المحلي|تجهيز الحزمة السابقة|اختبار التحديث العام|فحص ربط المهام|بناء حزمة Flatpak واختبار الإصدار العام',
 he:'בדיקת החבילה|חבילה|שריון גרסה|הכנת סביבת הבנייה|בניית הדפדפן|בדיקת החתימה והעדכון המקומי|הכנת החבילה הקודמת|בדיקת העדכון הציבורי|בדיקת שיוך המשימות|בניית Flatpak ובדיקת הגרסה הציבורית'
 };
-const packageLabels={Windows:[2,4,5,7],Linux:[2,3,4,5,6,7],Flatpak:[8,9]};
+const debWords={
+  "de": "Linux-Version prüfen|DEB erstellen und Installation prüfen|APT-Index signieren|Veröffentlichen und prüfen|Aktuelles Paket|Insgesamt",
+  "en": "Check Linux version|Create DEB and check installation|Sign APT index|Publish and verify|Current package|Total",
+  "fr": "Vérifier la version Linux|Créer le DEB et vérifier son installation|Signer l’index APT|Publier et vérifier|Paquet actuel|Total",
+  "es": "Comprobar la versión de Linux|Crear el DEB y comprobar la instalación|Firmar el índice de APT|Publicar y verificar|Paquete actual|Total",
+  "nl": "Linux-versie controleren|DEB maken en installatie controleren|APT-index ondertekenen|Publiceren en controleren|Huidig pakket|Totaal",
+  "it": "Verifica della versione Linux|Creazione del DEB e verifica dell’installazione|Firma dell’indice APT|Pubblicazione e verifica|Pacchetto attuale|Totale",
+  "pt-PT": "Verificar versão do Linux|Criar o DEB e verificar a instalação|Assinar o índice APT|Publicar e verificar|Pacote atual|Total",
+  "pl": "Sprawdzenie wersji dla Linuksa|Utworzenie pakietu DEB i sprawdzenie instalacji|Podpisanie indeksu APT|Publikacja i weryfikacja|Bieżący pakiet|Łącznie",
+  "cs": "Ověřit verzi pro Linux|Vytvořit DEB a ověřit instalaci|Podepsat index APT|Zveřejnit a ověřit|Aktuální balíček|Celkem",
+  "da": "Kontrollér Linux-versionen|Opret DEB og kontrollér installationen|Underskriv APT-indekset|Udgiv og kontrollér|Aktuel pakke|I alt",
+  "sv-SE": "Kontrollera Linux-versionen|Skapa DEB och kontrollera installationen|Signera APT-indexet|Publicera och verifiera|Aktuellt paket|Totalt",
+  "nb-NO": "Kontroller Linux-versjonen|Opprett DEB og kontroller installasjonen|Signer APT-indeksen|Publiser og kontroller|Gjeldende pakke|Totalt",
+  "fi": "Tarkista Linux-versio|Luo DEB ja tarkista asennus|Allekirjoita APT-indeksi|Julkaise ja tarkista|Nykyinen paketti|Yhteensä",
+  "tr": "Linux sürümünü doğrula|DEB oluştur ve kurulumu denetle|APT dizinini imzala|Yayımla ve doğrula|Güncel paket|Toplam",
+  "uk": "Перевірити версію для Linux|Створити DEB і перевірити встановлення|Підписати індекс APT|Опублікувати й перевірити|Поточний пакет|Усього",
+  "el": "Έλεγχος έκδοσης Linux|Δημιουργία DEB και έλεγχος εγκατάστασης|Υπογραφή ευρετηρίου APT|Δημοσίευση και επαλήθευση|Τρέχον πακέτο|Σύνολο",
+  "ja": "Linux 版を確認|DEB を作成してインストールを確認|APT インデックスに署名|公開して検証|現在のパッケージ|合計",
+  "ko": "Linux 버전 확인|DEB 생성 및 설치 확인|APT 색인 서명|게시 및 검증|현재 패키지|합계",
+  "ar": "التحقق من إصدار Linux|إنشاء حزمة DEB والتحقق من التثبيت|توقيع فهرس APT|النشر والتحقق|الحزمة الحالية|المجموع",
+  "he": "בדיקת גרסת Linux|יצירת חבילת DEB ובדיקת ההתקנה|חתימה על אינדקס APT|פרסום ואימות|החבילה הנוכחית|סך הכול"
+};
+const packageLabels={Windows:[2,4,5,7],Linux:[2,3,4,5,6,7],Flatpak:[8,9],DEB:[10,11,12,13]};
 const packageFiles={Windows:'Rosavio-Setup-Deutsch.exe',Linux:'Rosavio-Linux-x64.tar.xz',Flatpak:'io.github.aheinen1971_cmd.Rosavio'};
 const phaseIcons={success:'✅',in_progress:'▶',queued:'◷',pending:'◷',waiting:'◷',skipped:'↷',failure:'❌',timed_out:'❌',cancelled:'⊘',unknown:'—'};
 function packageBox(row, expanded){
  const states=row.progress?.steps, indices=packageLabels[row.label];
  if(!indices)return null;
  const words=packageWords[statusLanguage].split('|');
+ if(row.label==='DEB')words.push(...debWords[statusLanguage].split('|'));
  const box=document.createElement('details');box.className='package-box';box.open=expanded;
  const summary=document.createElement('summary');
  const hasSteps=Array.isArray(states)&&states.length===indices.length; const current=hasSteps?states.findIndex(s=>['in_progress','failure','timed_out','cancelled'].includes(s)):-1;
  summary.textContent=words[0]+(current<0?'':' · '+phaseIcons[states[current]]+' '+(current+1)+'/'+indices.length+' · '+words[indices[current]]);
  box.append(summary);
- const file=document.createElement('div');file.textContent=words[1]+' · '+packageFiles[row.label];file.dir='auto';box.append(file);
+ const file=document.createElement('div');file.textContent=words[1]+' · '+(row.label==='DEB'?(row.filename||'—'):packageFiles[row.label]);file.dir='auto';box.append(file);
  if(!hasSteps){const info=document.createElement('small');info.textContent=statusText(row.detail);box.append(info);return box;} const list=document.createElement('ol');
  states.forEach((state,i)=>{const step=document.createElement('li');step.textContent=(phaseIcons[state]||'—')+' '+words[indices[i]];list.append(step);});
  box.append(list);return box;

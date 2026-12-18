@@ -6,7 +6,7 @@ function createStatusEvents(storage) {
  try{const raw=storage.getItem(key);if(raw&&raw.length<=40000){const parsed=JSON.parse(raw);if(valid(parsed))baseline=parsed;}}catch{persistent=false;}
  function summary(data){return {schema:1,time:Date.parse(data.checkedAt),rows:data.rows.map(r=>[
   r.label,r.version,r.state,String(r.available?.version||''),String(r.available?.build||''),
-  r.state==='red' ? (/\/actions\/runs\/(\d+)/.exec(r.url||'')?.[1]||'') : ''
+  r.label==='DEB'&&r.downloads ? String(r.downloads.current)+'/'+String(r.downloads.total) : r.state==='red' ? (/\/actions\/runs\/(\d+)/.exec(r.url||'')?.[1]||'') : ''
  ])};}
  function save(value){try{storage.setItem(key,JSON.stringify(value));}catch{persistent=false;}}
  return {

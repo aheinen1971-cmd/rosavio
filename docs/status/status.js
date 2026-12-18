@@ -17,7 +17,11 @@ function ageNotice(){
   const old=liveFailed||!valid||liveAge>120000;
   live.textContent=statusText(old?'Bauschritte veraltet':'Bauschritte aktuell')+(valid?' · '+new Intl.RelativeTimeFormat(statusLanguage,{numeric:'auto'}).format(-Math.max(0,Math.floor(liveAge/1000)),'second'):'');
   live.className=old?'warning':'';
-  for(const ring of document.querySelectorAll('.activity-ring'))ring.hidden=old;
+  for(const ring of document.querySelectorAll('.activity-ring')){
+   const deb=ring.closest?.('tr')?.dataset.platform==='DEB';
+   const checked=deb&&last.rows.find(r=>r.label==='DEB')?.phaseCheckedAt;
+   ring.hidden=old||(deb&&Date.now()-Date.parse(checked||last.checkedAt)>120000);
+  }
  }
  if(fetchFailed)return;
  const el=document.getElementById('notice');
@@ -51,11 +55,12 @@ function render(data){
    }
    else if(key==='detail'&&Object.hasOwn(packageLabels,row.label))showRelease(td,row,data.checkedAt);
    else td.textContent=statusText(row[key]);
+   if(key==='label'&&row.label==='Paketdownloads')td.append(' · Windows + TAR.XZ');
    if(key==='label'&&changed.has(row.label)){
     const badge=document.createElement('small');badge.className='new-event';badge.textContent=statusText('Neu seit deinem letzten Stand');td.append(badge);
    }
    if(key==='version'&&/^\d+(?:\.\d+)*(?: → \d+(?:\.\d+)*)?$/.test(row.version))td.dir='ltr';
-   if(key==='label'&&['Windows','Linux','Flatpak'].includes(row.label)){
+   if(key==='label'&&['Windows','Linux','Flatpak','DEB'].includes(row.label)){
     const p=row.progress, percent=p?.percent;
     const valid=Number.isInteger(percent)&&percent>=0&&percent<=100&&(percent!==100||row.state==='green');
     const box=document.createElement('div');box.className='phase-progress';

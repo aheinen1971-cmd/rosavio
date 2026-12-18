@@ -30,6 +30,11 @@ function showRelease(cell,row,checkedAt){
  const waiting={linux:3,flatpak:4};
  const text=row.liveStage && row.liveStage!=='published' ? statusText(stageLabels[row.liveStage]||row.detail) : waiting[row.awaiting] ? words[waiting[row.awaiting]] : row.state==='green'?words[2]:statusText(row.detail);
  add(words[1],text);
+ if(row.label==='DEB'){
+  const count=n=>Number.isSafeInteger(n)&&n>=0?new Intl.NumberFormat(statusLanguage).format(n):'—';
+  const [current,total]=debWords[statusLanguage].split('|').slice(4);
+  add(statusText('Paketdownloads'),current+' '+count(row.downloads?.current)+' · '+total+' '+count(row.downloads?.total));
+ }
  const start=Date.parse(row.progress?.startedAt),elapsed=Date.parse(checkedAt)-start;
  if(row.progress?.steps?.includes('in_progress')&&Number.isFinite(elapsed)&&elapsed>=0){
   const stamp=document.createElement('small');stamp.textContent='▶ '+new Intl.RelativeTimeFormat(statusLanguage).format(-Math.floor(elapsed/60000),'minute');cell.append(stamp);
