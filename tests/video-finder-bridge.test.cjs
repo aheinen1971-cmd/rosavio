@@ -29,10 +29,15 @@ for(const locale of require('../scripts/requested-languages.json').locales)test(
   update({phase:'error',busy:false,choices:[],code});assert.equal(nodes.get('#youtube-status').textContent,messages[code].message);assert.equal(nodes.get('#youtube-progress').hidden,true);
  }
  // A completed video track is not a completed file: audio restarts its own counter.
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../media/time.js'),'utf8'),ctx);
  for(const [track,key] of [['video','youtubeDownloadingVideo'],['audio','youtubeDownloadingAudio'],['combined','youtubeDownloadingCombined'],['unknown','youtubeDownloading']]){
   update({phase:'downloading',busy:true,choices:[],track,percent:37});
   assert.ok(nodes.get('#youtube-status').textContent.startsWith(messages[key].message));
   assert.equal(nodes.get('#youtube-progress').value,37);
+  update({phase:'downloading',busy:true,choices:[],track,percent:37,speed:2100000,eta:75});
+  assert.match(nodes.get('#youtube-status').textContent,/1:15/);
+  update({phase:'downloading',busy:true,choices:[],track,percent:null,speed:750000,eta:75});
+  assert.doesNotMatch(nodes.get('#youtube-status').textContent,/1:15|NaN|undefined/);
  }
  for(const [phase,key] of [['waiting','youtubeWaiting'],['retrying','youtubeRetrying'],['processing','youtubeProcessing'],['verifying','youtubeVerifying']]){
   update({phase,busy:true,choices:[],percent:100});

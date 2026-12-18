@@ -54,11 +54,36 @@ class WorkerTests(unittest.TestCase):
             self.assertEqual(events.count('complete'), 1)
             self.assertEqual(len(list(Path(directory).iterdir())), 1)
 
+    def test_reuse_fresh_formats_only_once_and_refresh_fallback(self):
+        events=[]
+        info=dict(formats=[{'format_id':'299'}],url='default',requested_formats=['stale'])
+        class Downloader:
+            def __init__(self,opts): self.opts=opts
+            def __enter__(self): return self
+            def __exit__(self,*args): return False
+            def process_ie_result(self, fresh, download):
+                events.append((self.opts['format'],download,sorted(fresh)))
+                fresh['formats'][0]['format_id']='changed'
+                raise RuntimeError('Incomplete read')
+            def download(self,urls):
+                events.append((self.opts['format'],urls))
+                Path(self.opts['outtmpl']).parent.joinpath('fixture.mkv').write_bytes(b'ok')
+                return 0
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(Path,'is_file',return_value=True), \
+             patch.object(worker.yt_dlp,'YoutubeDL',Downloader), \
+             patch.object(worker,'equivalent_selectors',return_value=['303+bestaudio']), \
+             patch.object(worker,'emit'):
+            worker.download_complete(dict(folder=directory,selector='299+bestaudio',url='neutral'),info)
+        self.assertEqual(events,[('299+bestaudio',True,['formats']),('303+bestaudio',['neutral'])])
+        self.assertEqual(info['formats'][0]['format_id'],'299')
+
     def test_bounded_retries_restart_and_require_every_fragment(self):
         with patch.object(Path, 'is_file', return_value=True):
             options = worker.options('unused')
         self.assertEqual(options['retries'], 3)
         self.assertEqual(options['fragment_retries'], 3)
+        self.assertEqual(options['concurrent_fragment_downloads'], 3)
         self.assertFalse(options['continuedl'])
         self.assertFalse(options['skip_unavailable_fragments'])
 
@@ -157,6 +182,22 @@ class MediaValidationTests(unittest.TestCase):
                 self.assertIn('-count_packets', run.call_args.args[0])
 
 class ProgressTests(unittest.TestCase):
+    def test_rate_and_eta_never_leak_to_next_track(self):
+        with patch.object(worker,'emit') as emit:
+            data=dict(status='downloading',speed=1500000,eta=42,total_bytes=100,downloaded_bytes=25)
+            worker.progress(data)
+            self.assertEqual(emit.call_args.kwargs['speed'],1500000)
+            self.assertEqual(emit.call_args.kwargs['eta'],42)
+            for value in (None,0,-1,float('inf'),float('nan'),True,'12'):
+                worker.progress(dict(data, speed=value, eta=value))
+                self.assertIsNone(emit.call_args.kwargs['speed'])
+                self.assertIsNone(emit.call_args.kwargs['eta'])
+            worker.progress(dict(data,total_bytes=None))
+            self.assertIsNone(emit.call_args.kwargs['eta'])
+            worker.progress(dict(data,status='finished'))
+            self.assertIsNone(emit.call_args.kwargs['speed'])
+            self.assertIsNone(emit.call_args.kwargs['eta'])
+
     def test_tracks_and_unknown_size_are_honest(self):
         cases = [('avc1','none','video'),('none','aac','audio'),('avc1','aac','combined'),(None,None,'unknown')]
         for video, audio, track in cases:

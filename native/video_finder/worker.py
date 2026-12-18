@@ -1,4 +1,5 @@
 import json
+import math
 import shutil
 import sys
 import tempfile
@@ -88,7 +89,16 @@ def download_complete(req, info):
             failure = None
             try:
                 with yt_dlp.YoutubeDL(opts) as download:
-                    result = download.download([req['url']])
+                    # The save request just refreshed these URLs. Re-select the
+                    # requested tracks, never the default tracks from inspection.
+                    # Alternative attempts still fetch fresh URLs.
+                    if index == 0 and info.get('formats') and info.get('_type', 'video') == 'video':
+                        fresh = dict(info, formats=[dict(f) for f in info['formats']])
+                        for key in ('requested_formats', 'requested_downloads', 'url', 'filepath', '_filename'):
+                            fresh.pop(key, None)
+                        result = not download.process_ie_result(fresh, download=True)
+                    else:
+                        result = download.download([req['url']])
                 if result or opts['logger'].failed:
                     raise RuntimeError('; '.join(opts['logger'].errors) or 'Video download did not finish completely')
             except Exception as exc:
@@ -97,6 +107,10 @@ def download_complete(req, info):
                 # directory and prevents cleanup before the equivalent retry.
                 # Retain the diagnostic message, not downloader-owned resources.
                 failure = str(exc)
+                # A failed parallel fragment can close the shared destination
+                # before an earlier fragment is appended. Keep the primary cause.
+                if 'write to closed file' in failure.lower():
+                    failure = 'Incomplete fragment: ' + '; '.join(opts['logger'].errors)
             if failure is not None:
                 # Downloader callbacks can form cycles holding fragment streams.
                 # Release the downloader and collect these cycles before Windows
@@ -133,6 +147,7 @@ def options(folder):
         raise FileNotFoundError('Bundled video tools are missing')
     return {'logger': Logger(), 'noplaylist': True, 'cachedir': False,
             'socket_timeout': 20, 'retries': 3, 'fragment_retries': 3,
+            'concurrent_fragment_downloads': 3,
             # Restart interrupted fragments rather than reusing partial bytes.
             # A missing fragment must never become a successful, damaged video.
             'continuedl': False, 'skip_unavailable_fragments': False,
@@ -146,6 +161,9 @@ def postprocess(data):
     if data.get('status') in ('started', 'processing'):
         emit('processing', stage='processing')
 
+def metric(value):
+    return value if type(value) in (float, int) and math.isfinite(value) and value > 0 else None
+
 def progress(data):
     total = data.get('total_bytes') or data.get('total_bytes_estimate')
     percent = min(100, data.get('downloaded_bytes', 0) / total * 100) if total else None
@@ -154,6 +172,8 @@ def progress(data):
     audio = info.get('acodec') not in (None, 'none')
     track = 'combined' if video and audio else 'video' if video else 'audio' if audio else 'unknown'
     emit('progress', percent=percent if data.get('status') == 'downloading' else None,
+         speed=metric(data.get('speed')) if data.get('status') == 'downloading' else None,
+         eta=metric(data.get('eta')) if data.get('status') == 'downloading' and total else None,
          track=track, phase=data.get('status'), bytes=data.get('downloaded_bytes', 0))
 
 def main():

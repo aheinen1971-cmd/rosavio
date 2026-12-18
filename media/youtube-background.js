@@ -43,6 +43,8 @@ function getYouTubeController(windowId) {
         case 'progress':
           state = {...state, phase:message.phase === 'finished' ? 'waiting' : 'downloading',
             track:['video','audio','combined'].includes(message.track) ? message.track : 'unknown',
+            speed:message.phase === 'downloading' && Number.isFinite(message.speed) && message.speed > 0 ? message.speed : null,
+            eta:message.phase === 'downloading' && Number.isFinite(message.eta) && message.eta > 0 ? message.eta : null,
             percent:message.phase === 'downloading' && Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
         case 'retry': state = {...state,phase:'retrying',percent:null}; break;
         case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
@@ -91,7 +93,7 @@ function getYouTubeController(windowId) {
     download(selector) {
       if (state.busy || !state.choices.some(c => c.selector === selector)) return false;
       downloadKey=JSON.stringify([state.url,selector]);
-      state = {...state,busy:true,phase:'downloading',percent:null,path:''}; notify();
+      state = {...state,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;
       try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle}); } catch { fail('youtubeHelperUnavailable'); }
       return true;
