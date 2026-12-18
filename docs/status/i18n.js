@@ -26,4 +26,6 @@ for(const [code,name] of Object.entries(STATUS_LANGUAGE_NAMES)){
  const link=document.createElement('a');link.href='?lang='+encodeURIComponent(code);link.textContent=name;link.lang=code;link.hreflang=code;link.dir='auto';
  if(code===statusLanguage)link.setAttribute('aria-current','page');languageNav.append(link);
 }
-document.querySelector('header').after(languageNav);
+const languageTitle=document.querySelector('#language-title');
+languageTitle.textContent=statusText('Sprachen')+' · '+STATUS_LANGUAGE_NAMES[statusLanguage];
+languageTitle.after(languageNav);

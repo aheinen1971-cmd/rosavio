@@ -1,6 +1,7 @@
 "use strict";
 const STATUS_LOCALES = {
   "de": {
+    "Alle Prüfungen grün": "Alle Prüfungen grün",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Aktueller Status",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUS",
     "Alles auf einen Blick.": "Alles auf einen Blick.",
@@ -100,6 +101,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Vergleich nur für diese Sitzung verfügbar."
   },
   "en": {
+    "Alle Prüfungen grün": "All checks passed",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Current status",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUS",
     "Alles auf einen Blick.": "Everything at a glance.",
@@ -199,6 +201,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Comparison is available for this session only."
   },
   "fr": {
+    "Alle Prüfungen grün": "Tous les contrôles sont au vert",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Situation actuelle",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUT",
     "Alles auf einen Blick.": "Tout en un coup d'œil.",
@@ -298,6 +301,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Comparaison disponible uniquement pour cette session."
   },
   "es": {
+    "Alle Prüfungen grün": "Todas las comprobaciones correctas",
     "{done} von {total} Phasen abgeschlossen": "Fases completadas: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Última ejecución: {result}; consulta los detalles",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Estado actual",
@@ -397,6 +401,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "La comparación solo está disponible durante esta sesión."
   },
   "nl": {
+    "Alle Prüfungen grün": "Alle controles geslaagd",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Huidige status",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUS",
     "Alles auf einen Blick.": "Alles in één oogopslag.",
@@ -496,6 +501,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Vergelijking is alleen beschikbaar tijdens deze sessie."
   },
   "it": {
+    "Alle Prüfungen grün": "Tutti i controlli superati",
     "{done} von {total} Phasen abgeschlossen": "Fasi completate: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Ultima esecuzione: {result}; vedi i dettagli",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Stato attuale",
@@ -595,6 +601,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Confronto disponibile solo per questa sessione."
   },
   "pt-PT": {
+    "Alle Prüfungen grün": "Todas as verificações passaram",
     "{done} von {total} Phasen abgeschlossen": "Fases concluídas: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Última execução: {result}; consulte os detalhes",
     "Rosavio · Aktueller Status": "Rosário · Situação atual",
@@ -694,6 +701,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Comparação disponível apenas nesta sessão."
   },
   "pl": {
+    "Alle Prüfungen grün": "Wszystkie kontrole zakończone pomyślnie",
     "{done} von {total} Phasen abgeschlossen": "Ukończone etapy: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Ostatnie uruchomienie: {result}; zobacz szczegóły",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Stan obecny",
@@ -793,6 +801,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Porównanie jest dostępne tylko w tej sesji."
   },
   "cs": {
+    "Alle Prüfungen grün": "Všechny kontroly proběhly úspěšně",
     "{done} von {total} Phasen abgeschlossen": "Dokončené fáze: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Poslední běh: {result}; viz podrobnosti",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Aktuální stav",
@@ -892,6 +901,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Porovnání je dostupné pouze v této relaci."
   },
   "da": {
+    "Alle Prüfungen grün": "Alle kontroller er bestået",
     "{done} von {total} Phasen abgeschlossen": "Afsluttede faser: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Seneste kørsel: {result}; se detaljer",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Aktuel status",
@@ -991,6 +1001,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Sammenligning er kun tilgængelig i denne session."
   },
   "sv-SE": {
+    "Alle Prüfungen grün": "Alla kontroller godkända",
     "{done} von {total} Phasen abgeschlossen": "Slutförda faser: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Senaste körning: {result}; se detaljer",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Aktuell status",
@@ -1090,6 +1101,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Jämförelsen är bara tillgänglig under denna session."
   },
   "nb-NO": {
+    "Alle Prüfungen grün": "Alle kontroller er godkjent",
     "{done} von {total} Phasen abgeschlossen": "Fullførte faser: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Siste kjøring: {result}; se detaljer",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Nåværende status",
@@ -1189,6 +1201,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Sammenligning er bare tilgjengelig i denne økten."
   },
   "fi": {
+    "Alle Prüfungen grün": "Kaikki tarkistukset läpäisty",
     "{done} von {total} Phasen abgeschlossen": "Valmiit vaiheet: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Viimeisin ajo: {result}; katso lisätiedot",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Nykyinen tila",
@@ -1288,6 +1301,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Vertailu on käytettävissä vain tämän istunnon ajan."
   },
   "tr": {
+    "Alle Prüfungen grün": "Tüm kontroller başarılı",
     "{done} von {total} Phasen abgeschlossen": "Tamamlanan aşamalar: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Son çalıştırma: {result}; ayrıntılara bakın",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Mevcut durum",
@@ -1387,6 +1401,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Karşılaştırma yalnızca bu oturumda kullanılabilir."
   },
   "uk": {
+    "Alle Prüfungen grün": "Усі перевірки пройдено",
     "{done} von {total} Phasen abgeschlossen": "Завершені етапи: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Останній запуск: {result}; див. подробиці",
     "Rosavio · Aktueller Status": "Росавіо · Поточний стан",
@@ -1486,6 +1501,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Порівняння доступне лише в цьому сеансі."
   },
   "el": {
+    "Alle Prüfungen grün": "Όλοι οι έλεγχοι ολοκληρώθηκαν επιτυχώς",
     "{done} von {total} Phasen abgeschlossen": "Ολοκληρωμένες φάσεις: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Τελευταία εκτέλεση: {result}· δείτε λεπτομέρειες",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Τρέχουσα κατάσταση",
@@ -1585,6 +1601,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Η σύγκριση είναι διαθέσιμη μόνο για αυτήν τη συνεδρία."
   },
   "ja": {
+    "Alle Prüfungen grün": "すべてのチェックに合格しました",
     "{done} von {total} Phasen abgeschlossen": "完了した段階: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "最後の実行: {result}。詳細を確認してください",
     "Rosavio · Aktueller Status": "ロサヴィオ · 現在の状況",
@@ -1684,6 +1701,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "比較はこのセッション中のみ利用できます。"
   },
   "ko": {
+    "Alle Prüfungen grün": "모든 검사 통과",
     "{done} von {total} Phasen abgeschlossen": "완료된 단계: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "마지막 실행: {result}; 세부정보 확인",
     "Rosavio · Aktueller Status": "로사비오 · 현황",
@@ -1783,6 +1801,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "비교는 현재 세션에서만 사용할 수 있습니다."
   },
   "ar": {
+    "Alle Prüfungen grün": "نجحت جميع عمليات التحقق",
     "{done} von {total} Phasen abgeschlossen": "المراحل المكتملة: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "آخر تشغيل: {result}؛ راجع التفاصيل",
     "Rosavio · Aktueller Status": "روزافيو · الوضع الحالي",
@@ -1882,6 +1901,7 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "المقارنة متاحة لهذه الجلسة فقط."
   },
   "he": {
+    "Alle Prüfungen grün": "כל הבדיקות עברו בהצלחה",
     "{done} von {total} Phasen abgeschlossen": "שלבים שהושלמו: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "הריצה האחרונה: {result}; ראו פרטים",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · מצב נוכחי",

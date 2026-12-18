@@ -4,6 +4,19 @@ const liveEndpoint='https://rosavio-status-clock.a-heinen1971.workers.dev/status
 const labels={green:'🟢 Bestätigt',yellow:'🟡 In Arbeit / wartet',red:'🔴 Problem',gray:'⚪ Nicht bestätigt',neutral:'ℹ️ Information'};
 const stageLabels={notStarted:'Wartet auf automatischen Start',queued:'In Warteschlange',building:'Wird gebaut',testing:'Wird geprüft',preparing:'Wird vorbereitet',verifying:'Bau beendet – Veröffentlichung wird bestätigt',checking:'Automatische Versionsprüfung',dependency:'Wartet auf Linux',published:'Geprüft und veröffentlicht',failed:'Problem',unknown:'Nicht bestätigt'};
 let busy=false,last=null,fetchFailed=false,liveFailed=false;
+function checksPassed(data){
+ const platforms=['Windows','Linux','Flatpak','DEB'];
+ const required=[...platforms,'Webseite · 20 Sprachen','Weitersehen · GitHub','Weitersehen · Mozilla-Katalog','PDF Digital · Windows'];
+ const info=['Paketdownloads','PDF Digital · Downloads','Fehlerübersicht'];
+ const rows=new Map(data.rows.map(row=>[row.label,row]));
+ return /^\d+(?:\.\d+)+$/.test(data.upstream)&&rows.size===data.rows.length&&
+  required.every(key=>rows.get(key)?.state==='green')&&
+  info.every(key=>rows.get(key)?.state==='neutral')&&
+  rows.get('Fehlerübersicht').version==='—'&&
+  data.rows.every(r=>['neutral','green'].includes(r.state)&&!r.liveActive&&!r.awaiting&&
+   (!r.liveStage||r.liveStage==='published'))&&
+  platforms.every(key=>rows.get(key).progress?.percent===100&&rows.get(key).version===data.upstream);
+}
 function ageNotice(){
  if(!last)return;
  const age=Date.now()-Date.parse(last.checkedAt),future=age < -5*60*1000;
@@ -15,6 +28,11 @@ function ageNotice(){
  if(live){
   const liveAge=Date.now()-Date.parse(last.liveCheckedAt),valid=Number.isFinite(liveAge)&&liveAge>=-60000;
   const old=liveFailed||!valid||liveAge>120000;
+  const clear=document.getElementById('all-clear');
+  if(clear){
+   clear.hidden=fetchFailed||old||stale||future||!checksPassed(last);
+   clear.textContent=clear.hidden?'':'✓ '+statusText('Alle Prüfungen grün');
+  }
   live.textContent=statusText(old?'Bauschritte veraltet':'Bauschritte aktuell')+(valid?' · '+new Intl.RelativeTimeFormat(statusLanguage,{numeric:'auto'}).format(-Math.max(0,Math.floor(liveAge/1000)),'second'):'');
   live.className=old?'warning':'';
   for(const ring of document.querySelectorAll('.activity-ring')){
@@ -61,6 +79,8 @@ function render(data){
    }
    if(key==='version'&&/^\d+(?:\.\d+)*(?: → \d+(?:\.\d+)*)?$/.test(row.version))td.dir='ltr';
    if(key==='label'&&['Windows','Linux','Flatpak','DEB'].includes(row.label)){
+    const icon=document.getElementById('platform-icons')?.content?.querySelector('[data-os="'+row.label+'"]');
+    if(icon)td.prepend(icon.cloneNode(true));
     const p=row.progress, percent=p?.percent;
     const valid=Number.isInteger(percent)&&percent>=0&&percent<=100&&(percent!==100||row.state==='green');
     const box=document.createElement('div');box.className='phase-progress';
@@ -112,7 +132,7 @@ async function refresh(){
   }
   render(data);fetchFailed=false;ageNotice();document.getElementById('retrieved').textContent=new Intl.DateTimeFormat(statusLanguage,{dateStyle:'medium',timeStyle:'medium',timeZone:'Europe/Berlin'}).format(new Date());
  }
- catch(error){fetchFailed=true;const el=document.getElementById('notice');el.className='warning';el.textContent=statusText('Aktueller Abruf nicht möglich. ')+' '+statusText(last?'Die Tabelle zeigt den letzten abgerufenen Stand.':'Bitte später erneut abrufen.');}
+ catch(error){fetchFailed=true;const clear=document.getElementById('all-clear');if(clear)clear.hidden=true;const el=document.getElementById('notice');el.className='warning';el.textContent=statusText('Aktueller Abruf nicht möglich. ')+' '+statusText(last?'Die Tabelle zeigt den letzten abgerufenen Stand.':'Bitte später erneut abrufen.');}
  finally{busy=false;document.getElementById('refresh').disabled=false;}
 }
 document.getElementById('refresh').addEventListener('click',refresh);

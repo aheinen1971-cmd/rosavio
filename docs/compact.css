@@ -77,3 +77,26 @@ header .brand img,.hero .browser-content>img{
 .faq-list details summary::after{flex:none;display:grid;place-items:center;width:26px;height:26px;background:#fbe4ec;color:#9c1b42;border-radius:50%;font:500 19px/1 system-ui,sans-serif}
 .faq-list details p,.faq-list details li{font-size:15px;line-height:1.65}
 @media(max-width:850px){.wrap .faq{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:25px}.faq-list details{padding-inline:13px}.faq-list details summary{font-size:15px}}
+
+#download .choose h2,#rosavio-news h2{font:750 clamp(1.7rem,3vw,2.4rem)/1.2 system-ui,sans-serif}
+#download .linux-download-details h3{display:flex;align-items:center;gap:12px;min-width:0;font:700 1.15rem/1.35 system-ui,sans-serif}
+.platform-icon{box-sizing:content-box;padding:9px;flex:none;color:#a5193e;background:#fbe2ec;border-radius:13px}
+#download .linux-download-details{gap:16px}
+#download .linux-download-details .button{min-height:44px}
+#download .linux-download-details code{font-size:13px;border-radius:8px}
+#rosavio-news{padding:0;border:0;margin-block:42px}
+#rosavio-news h2{margin-bottom:10px;color:#951c42}
+#rosavio-news time{font-weight:600;color:#7a4053;font-variant-numeric:tabular-nums}
+.news-pair details{padding:10px 0}
+.news-pair summary{font:600 15px/1.5 system-ui,sans-serif;align-items:center;color:#8f1b3f}
+.news-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.news-pair article{background:#fff;border:1px solid #edcbd7;border-radius:20px;padding:clamp(18px,2.2vw,30px);overflow-wrap:anywhere}
+.news-pair article+article{background:#fff6fa}
+#rosavio-news .news-pair h3{font:700 1.3rem/1.4 system-ui,sans-serif;margin:0 0 12px;color:#851c3d}
+.news-pair p,.news-pair li{font-size:16px;line-height:1.55}
+.news-pair ul{padding-inline-start:20px;columns:2 11rem}
+.news-pair li{break-inside:avoid}
+.news-pair li::marker{color:#ae234c}
+.news-pair p:last-child{margin:12px 0 0}
+.news-pair p:last-child a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:#941a41}
+@media(max-width:760px){.news-pair{grid-template-columns:minmax(0,1fr)}#download .linux-download-details h3{font-size:1rem}.platform-icon{width:22px;height:22px;padding:7px}}
