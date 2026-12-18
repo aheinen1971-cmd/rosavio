@@ -15,3 +15,48 @@
 @media(min-width:800px){#download #pdf-digital-download{display:grid;grid-template-columns:1fr auto}#pdf-digital-download .button{grid-area:1/2/3/3;align-self:center}}
 @media(max-width:720px){#download{grid-template-columns:minmax(0,1fr)}.hero>*,.faq>*,.wrap>*,.feature-grid>*{min-width:0;overflow-wrap:anywhere}.hero .visual{display:none}.hero{padding-block:26px;gap:0}.quick{gap:16px}.wrap .button{white-space:normal;max-width:100%}}
 #download .linux-download-details:not(#pdf-digital-download){grid-column:auto;width:100%}
+
+/* Shared landing page. Keep the release marker independent of its contents. */
+header .brand img,.hero .browser-content>img{
+  width:52px;height:52px;border-radius:24%;
+  box-shadow:0 6px 15px #8f18352b,0 0 30px 6px #f86a9833
+}
+.hero .browser-content>img{width:76px;height:76px;flex-shrink:0}
+.hero>div{min-width:0}
+.hero h1{
+  font:750 clamp(2.55rem,4.7vw,4.25rem)/1.07 system-ui,"Segoe UI",sans-serif;
+  letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere;margin:16px 0 22px
+}
+.hero h1 em{color:#bc2052;font:inherit}
+[dir=rtl] .hero h1,.hero h1:is(:lang(ja),:lang(ko)){letter-spacing:normal;line-height:1.24}
+.hero #rosavio-versions{
+  position:relative;display:block;width:fit-content;max-width:100%;
+  margin:0;padding:7px 15px;padding-inline-start:32px;
+  border:1px solid #afe1c4;border-radius:18px;background:#e6f8ed;
+  color:#105937!important;font-size:clamp(.875rem,1.3vw,1rem)!important;overflow-wrap:anywhere
+}
+.hero #rosavio-versions::before{
+  content:"";position:absolute;inset-inline-start:14px;top:calc(50% - 4px);
+  width:8px;height:8px;border-radius:50%;background:#16804b;box-shadow:0 0 0 4px #17884c1c
+}
+.hero .intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.platforms{display:flex;flex-wrap:wrap;gap:12px 20px;list-style:none;padding:0;margin:20px 0 26px}
+.platforms li{display:flex;align-items:center;gap:7px;font:550 14px/1.5 system-ui,sans-serif;color:#553242}
+.platforms li:before{content:"";width:20px;height:20px;background:center/contain no-repeat}
+.platforms .win:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ac1b49'%3E%3Cpath d='M2 3.8 10.5 2.6V11H2zm10-1.5L22 1v10h-9.5zM2 13h8.5v8.4L2 20.2zm10.5 0H22v10l-9.5-1.3z'/%3E%3C/svg%3E")}
+.platforms .linux:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ac1b49'%3E%3Cpath d='M7 7a5 5 0 0 1 10 0c0 4 5 7 4 11l-3-1c0 5-12 5-12 0l-3 1c-1-4 4-7 4-11Z'/%3E%3Cellipse cx='12' cy='14.5' rx='4' ry='5.5' fill='white'/%3E%3Cpath d='M10 6v2m4-2v2' stroke='white' stroke-width='2'/%3E%3Cpath d='m9 9 3-1 3 1-3 2zM3 21l3-3 4 4zm18 0-3-3-4 4z' fill='%23d27923'/%3E%3C/svg%3E")}
+.platforms .langs:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ac1b49' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E")}
+.hero .quick .button{margin:0}
+@media(max-width:720px){
+  header .brand img{width:43px;height:43px}
+  .hero h1{font-size:clamp(2rem,9.7vw,3rem)}
+  .platforms{gap:9px 14px;margin:17px 0 22px}
+  .platforms li{font-size:13px;gap:5px}
+  .platforms li:before{width:17px;height:17px}
+  .hero .quick>a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero>div{animation:rosavio-entry .42s ease-out}
+  .brand img{animation:rosavio-entry .32s ease-out}
+}
+@keyframes rosavio-entry{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
