@@ -1,0 +1,50 @@
+name: Rosavio signed DEB
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rosavio-deb.yml']
+  workflow_run:
+    workflows: ['Rosavio automatic Linux release', 'Rosavio Linux public update verification', 'Rosavio publish qualified Rosenpfad search']
+    types: [completed]
+  schedule:
+    - cron: '43 19 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: rosavio-deb-apt
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: plan
+        name: Skip unchanged Linux releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-deb.py decide
+      - if: steps.plan.outputs.publish == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends apt-utils desktop-file-utils
+      - if: steps.plan.outputs.publish == 'true'
+        name: Repackage verified Linux archive and check installation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-deb.py prepare
+      - if: steps.plan.outputs.publish == 'true'
+        name: Sign only the APT index
+        env:
+          SIGN_KEY: ${{ secrets.ROSAVIO_FLATPAK_SIGNING_KEY }}
+          SIGN_PASSWORD: ${{ secrets.ROSAVIO_FLATPAK_SIGNING_PASSWORD }}
+        run: python3 scripts/publish-deb.py sign
+      - if: steps.plan.outputs.publish == 'true'
+        name: Publish and verify signed index and immutable package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-deb.py publish

@@ -58,6 +58,26 @@ StartupNotify=true
             shutil.copyfile(app/f'browser/chrome/icons/default/default{size}.png', dest/'rosavio-deb.png')
         meta = root/'DEBIAN'
         meta.mkdir()
+        # Scope trust to this repository. APT removes the source on purge.
+        assets = Path(__file__).resolve().parents[1]
+        public = assets/'certificates/rosavio-flatpak.asc'
+        fp = json.loads((assets/'flatpak-signing.json').read_text())['fingerprint']
+        info = subprocess.check_output(['gpg','--batch','--with-colons','--show-keys',public],text=True)
+        if info.count('pub:') != 1 or next(x.split(':')[9] for x in info.splitlines() if x.startswith('fpr:')) != fp:
+            raise ValueError('Unexpected public signing identity')
+        keys = root/'usr/share/keyrings'
+        keys.mkdir()
+        subprocess.run(['gpg','--batch','--dearmor','-o',keys/'rosavio-archive-keyring.gpg',public],check=True)
+        sources = root/'etc/apt/sources.list.d'
+        sources.mkdir(parents=True)
+        (root/'usr/share/rosavio').mkdir()
+        (root/'usr/share/rosavio/rosavio.sources').write_text("""Types: deb
+URIs: https://github.com/aheinen1971-cmd/rosavio/releases/download/rosavio-deb-apt/
+Suites: ./
+Architectures: amd64
+Signed-By: /usr/share/keyrings/rosavio-archive-keyring.gpg
+""")
+        (sources/'rosavio.sources').symlink_to('/usr/share/rosavio/rosavio.sources')
         release = f'{version}-{build}'
         size = sum((p.stat().st_size+1023)//1024 for p in (root/'usr').rglob('*') if p.is_file())
         (meta/'control').write_text(f"""Package: rosavio
@@ -74,6 +94,8 @@ Description: Rosavio web browser with twenty interface languages
  Updates are managed by the system package manager.
 """)
         for p in root.rglob('*'):
+            if p.is_symlink():
+                continue
             p.chmod(0o755 if p.is_dir() or p.stat().st_mode & 0o111 else 0o644)
         output.mkdir(parents=True,exist_ok=True)
         target = output/f'rosavio_{release}_amd64.deb'

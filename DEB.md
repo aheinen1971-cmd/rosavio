@@ -1,7 +1,7 @@
 # Rosavio for Debian-family systems (amd64)
 
-This is a local packaging and qualification path. It does not publish, dispatch Actions,
-modify the TAR or Flatpak, or install anything on the packaging host.
+The signed DEB workflow consumes the verified Linux release and skips unchanged builds.
+The local helpers below do not publish or build the browser.
 
 Use a previously verified Rosavio Linux x64 archive and the corresponding immutable
 GitHub release tag. The metadata check requires the public update and Video Finder
@@ -16,9 +16,8 @@ A newer Linux BuildID sorts later even if the browser version stays the same.
 
 The package installs under /usr/lib/rosavio and registers rosavio-deb.desktop.
 It does not set a default browser or migrate user data. The package manager owns
-the binaries. Browser self-update is disabled for this copy only. Install a newer
-DEB manually with apt install ./rosavio_...deb until a signed production source
-is provided. Never distribute QA keys or enable the QA source on a personal device.
+the binaries. Browser self-update is disabled for this copy only. The DEB registers the rosavio-deb-apt channel with a scoped Signed-By key.
+APT can then update Rosavio through the system update manager. Never distribute QA keys or enable the QA source on a personal device.
 
 ## Isolated test
 
