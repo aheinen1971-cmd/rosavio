@@ -101,6 +101,9 @@
   "best": {
     "message": "Meilleure disponible · "
   },
+  "queueVideo": {
+    "message": "Ajouter la vidéo à la file"
+  },
   "waiting": {
     "message": "En attente du téléchargement …"
   },

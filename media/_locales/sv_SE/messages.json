@@ -101,6 +101,9 @@
   "best": {
     "message": "Bästa tillgängliga · "
   },
+  "queueVideo": {
+    "message": "Lägg videon i kö"
+  },
   "waiting": {
     "message": "Väntar på hämtning …"
   },

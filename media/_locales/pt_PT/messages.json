@@ -101,6 +101,9 @@
   "best": {
     "message": "Melhor disponível · "
   },
+  "queueVideo": {
+    "message": "Adicionar vídeo à fila"
+  },
   "waiting": {
     "message": "A aguardar transferência …"
   },

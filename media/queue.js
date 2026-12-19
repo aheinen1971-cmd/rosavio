@@ -11,6 +11,30 @@ function downloadStatus(url) {
 }
 let tail = Promise.resolve();
 
+const waitingJobs = new Map();
+function enqueueWithPosition(signal, download, status) {
+  function refresh() {
+    let position = 0;
+    for (const label of waitingJobs.values()) {
+      label.textContent = mediaText('waiting') + ' · ' + (++position) + '/' + waitingJobs.size;
+    }
+  }
+  function leave() {
+    if (waitingJobs.delete(signal)) refresh();
+  }
+  if (status && !signal.aborted) {
+    waitingJobs.set(signal, status);
+    signal.addEventListener('abort', leave, {once:true});
+    refresh();
+  }
+  return enqueue(signal, () => {
+    signal.removeEventListener('abort', leave);
+    leave();
+    if (status) status.textContent = mediaText('waiting');
+    return download();
+  });
+}
+
 async function savedActions(container, id) {
   let file;
   try { [file] = await browser.downloads.search({id}); }
@@ -170,7 +194,7 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
     quality.disabled = true;
     statusLine.textContent = mediaText('waiting');
     pause = pauseControl(row, controller.signal);
-    return enqueue(controller.signal, download).finally(() => pause.finish());
+    return enqueueWithPosition(controller.signal, download, statusLine).finally(() => pause.finish());
   };
   async function download() {
     try {
@@ -265,20 +289,20 @@ function queueDirect(url, filename, title, pageURL) {
   const pause = pauseControl(row,controller.signal);
   jobs.set(url,row);
   document.querySelector('main').append(row);
-  return enqueue(controller.signal, async () => {
+  return enqueueWithPosition(controller.signal, async () => {
     try {
       await pause.wait();
       pause.finish(); cancel.disabled = true;
       const id = await browser.downloads.download({url,filename,saveAs:false,conflictAction:'uniquify'});
       row.remove();
-      await trackDirect(id,title,pageURL,url);
+      await trackDirect(id,title,pageURL,url,true);
     } catch (error) {
       if (!controller.signal.aborted) {
         status.textContent = mediaErrorText(error);
         cancel.disabled = false;
       }
     } finally { if (jobs.get(url) === row) jobs.delete(url); }
-  });
+  }, status);
 }
 
 function directResumable(file) {
@@ -287,7 +311,7 @@ function directResumable(file) {
      'FILE_ACCESS_DENIED','FILE_READ_ONLY','FILE_TOO_SHORT'].includes(file.error);
 }
 
-async function trackDirect(id, title, pageURL, url) {
+async function trackDirect(id, title, pageURL, url, autoResume=false) {
   const row = document.createElement('section');
   const heading = document.createElement('h2');
   const progress = document.createElement('progress');
@@ -296,11 +320,29 @@ async function trackDirect(id, title, pageURL, url) {
   const toggle = document.createElement('button');
   const cancel = document.createElement('button');
   cancel.textContent = mediaText('cancel');
-  cancel.onclick = () => browser.downloads.cancel(id).catch(error => status.textContent = mediaErrorText(error));
+  let cancelled = false;
+  cancel.onclick = () => {
+    cancelled = true;
+    return browser.downloads.cancel(id).catch(error => status.textContent = mediaErrorText(error));
+  };
   row.append(heading, progress, status, toggle, cancel);
   document.querySelector('main').append(row);
   for (;;) {
     const [file] = await browser.downloads.search({id});
+    // Retry once, on the same browser download only. Never restart a file.
+    const transient = item => directResumable(item) && item.error.startsWith('NETWORK_') && !item.paused;
+    if (autoResume && !cancelled && transient(file)) {
+      autoResume = false;
+      toggle.disabled = true;
+      status.textContent = mediaText('youtubeRetrying');
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      toggle.disabled = false;
+      const [latest] = await browser.downloads.search({id});
+      if (!cancelled && transient(latest)) {
+        try { await browser.downloads.resume(id); } catch { /* manual retry remains available */ }
+      }
+      continue;
+    }
     if (!file || file.state !== 'in_progress') {
       toggle.remove(); cancel.remove();
       progress.hidden = true;

@@ -101,6 +101,9 @@
   "best": {
     "message": "Paras saatavilla oleva · "
   },
+  "queueVideo": {
+    "message": "Lisää video jonoon"
+  },
   "waiting": {
     "message": "Odotetaan latausta …"
   },

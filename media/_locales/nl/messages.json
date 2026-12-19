@@ -101,6 +101,9 @@
   "best": {
     "message": "Beste beschikbaar · "
   },
+  "queueVideo": {
+    "message": "Video in wachtrij zetten"
+  },
   "waiting": {
     "message": "Wachten op download …"
   },

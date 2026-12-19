@@ -16,11 +16,46 @@
   let state = {phase:'idle',busy:false,choices:[]};
   let choicesKey = '';
   const actions=document.createElement('div');status.after(actions);
+  const waiting = document.createElement('div');
+  actions.after(waiting);
+  let previousQueue;
+  function showQueue() {
+    const urls = state.queue || [];
+    const key = JSON.stringify([currentURL,state.url,state.queueHeight,state.busy,urls]);
+    if (previousQueue === key) return;
+    previousQueue = key;
+    waiting.replaceChildren();
+    if (state.busy && state.queueHeight && currentURL && currentURL !== state.url && !urls.includes(currentURL)) {
+      const url = currentURL;
+      const add = document.createElement('button');
+      add.textContent = mediaText('queueVideo') + ' · ' + state.queueHeight + 'p';
+      add.disabled = urls.length >= 20;
+      add.onclick = () => controller.add(url);
+      waiting.append(add);
+    }
+    if (!urls.length) return;
+    const label = document.createElement('p');
+    label.textContent = mediaText('waiting') + ' (' + urls.length + ')';
+    waiting.append(label);
+    if (!state.busy) {
+      const start = document.createElement('button');
+      start.textContent = mediaText('resumeJob');
+      start.onclick = () => controller.next();
+      waiting.append(start);
+    }
+    urls.forEach((url,index) => {
+      const remove = document.createElement('button');
+      remove.textContent = (index+1) + ' · ' + url.slice(-11) + ' · ' + mediaText('cancel');
+      remove.onclick = () => controller.remove(url);
+      waiting.append(remove);
+    });
+  }
   const errors = new Set(['youtubeLogin','youtubeQualityChanged','youtubeUnavailable','youtubeNetwork',
     'youtubeFailed','youtubeRequestRejected','youtubeHelperUnavailable','youtubeDisconnected',
     'downloadDiskFull','downloadSaveDenied','downloadBlocked','downloadRateLimited',
     'downloadIncomplete','downloadToolsMissing','downloadSecure']);
   function render() {
+    showQueue();
     document.querySelector('#youtube-result').hidden = state.phase !== 'saved' || state.busy;
     document.querySelector('#youtube-open-error').textContent = state.openFailed ? mediaText('openFailed') : '';
     section.hidden = !currentURL && state.phase === 'idle';

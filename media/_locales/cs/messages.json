@@ -101,6 +101,9 @@
   "best": {
     "message": "Nejlepší dostupná · "
   },
+  "queueVideo": {
+    "message": "Zařadit video do fronty"
+  },
   "waiting": {
     "message": "Čekání na stažení …"
   },
