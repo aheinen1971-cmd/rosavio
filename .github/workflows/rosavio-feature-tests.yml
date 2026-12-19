@@ -1,7 +1,9 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
+    branches: [feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
+env:
+  ROSAVIO_CHECK_ABOUT: '1'
 permissions:
   contents: read
 concurrency:
@@ -63,6 +65,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ROSAVIO_FLATPAK_FROM_NATIVE_TEST: '1'
         run: dbus-run-session -- xvfb-run -a python scripts/build-flatpak-test.py
+      - name: Check isolated DEB from the same qualified Linux archive in twenty languages
+        run: dbus-run-session -- xvfb-run -a python tests/check-deb-candidate.py
       - name: Retain candidates and reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -71,6 +75,7 @@ jobs:
           path: |
             unix-results/
             flatpak-results/
+            deb-results/
             flatpak-profile-tests/*-report.json
             flatpak-profile-tests/locales/report.json
           retention-days: 7

@@ -46,6 +46,14 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.locator('#youtube-result').isHidden());
   assert.equal(await page.evaluate(()=>sent.at(-1).filenameTitle),'Mein eigener Film');
   assert.ok(await page.locator('#youtube-filename').isDisabled());
+  await page.evaluate(()=>receive({type:'progress',track:'video',phase:'downloading',speed:3450000,eta:71,percent:45}));
+  const rate = new Intl.NumberFormat(locale,{style:'unit',unit:'megabyte-per-second',maximumSignificantDigits:3}).format(3.45);
+  const status = page.locator('#youtube-status');
+  assert.ok((await status.textContent()).includes(rate));
+  assert.ok((await status.textContent()).includes(messages.youtubeTrackEta.message.replace('{time}','\u20661:11\u2069')));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.evaluate(()=>receive({type:'retry'}));
+  assert.equal(await status.textContent(),messages.youtubeRetrying.message);
   await page.evaluate(()=>{receive({type:'saved',path:'test.mp4'});receive({type:'idle'});renderRow({url:'https://example.org/abc.mp4',name:'abc.mp4',title:'Neutraler Film',height:720},document.querySelector('#list'));});
   await page.locator('#youtube-open').click();assert.equal(await page.evaluate(()=>sent.at(-1).action),'openVideo');
   await page.locator('#youtube-folder').click();assert.equal(await page.evaluate(()=>sent.at(-1).action),'openFolder');
@@ -53,8 +61,9 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>receive({type:'openResult',ok:false}));assert.equal(await page.locator('#youtube-open-error').textContent(),messages.openFailed.message);
   await page.evaluate(()=>receive({type:'openResult',ok:true}));assert.equal(await page.locator('#youtube-open-error').textContent(),'');
   await page.locator('#list input').fill('Direkter Film');await page.locator('#list button').click();
-  assert.equal(await page.evaluate(()=>saved.at(-1).filename),'Direkter Film – 720p.mp4');
-  assert.equal(await page.evaluate(()=>saved.at(-1).conflictAction),'uniquify');
+  await page.waitForFunction(async()=>(await getQueue()).saved.length===1);
+  assert.equal(await page.evaluate(async()=>(await getQueue()).saved[0].filename),'Direkter Film – 720p.mp4');
+  assert.equal(await page.evaluate(async()=>(await getQueue()).saved[0].conflictAction),'uniquify');
   await page.getByRole('button',{name:messages.openVideo.message,exact:true}).last().click();
   assert.deepEqual(await page.evaluate(async()=>(await getQueue()).opened.at(-1)),['open',1]);
   await page.evaluate(async()=>{(await getQueue()).failOpen=true;});
@@ -68,8 +77,9 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(async()=>{const q=await getQueue();q.document.querySelector('.status').textContent+=' ';});
   assert.equal(await page.locator('main .filename-title').inputValue(),'Geänderter Stream');
   await page.locator('main .save').click();
-  for(let attempt=0;attempt<100 && !await page.evaluate(async()=>(await getQueue()).saved.length);attempt++)await page.waitForTimeout(50);
-  assert.equal(await page.evaluate(async()=>(await getQueue()).saved[0].filename),'Geänderter Stream.ts');
+  for(let attempt=0;attempt<100 && await page.evaluate(async()=>(await getQueue()).saved.length)<2;attempt++)await page.waitForTimeout(50);
+  assert.equal(await page.evaluate(async()=>(await getQueue()).saved.length),2,await page.locator('main').innerText());
+  assert.equal(await page.evaluate(async()=>(await getQueue()).saved[1].filename),'Geänderter Stream.ts');
   assert.equal(await page.evaluate(()=>document.documentElement.dir),['ar','he'].includes(locale)?'rtl':'ltr');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);

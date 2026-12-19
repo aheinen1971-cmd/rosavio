@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Υπάρχει ήδη στη λίστα. Ελέγξτε εκεί την κατάσταση."
   },
+  "youtubeTrackEta": {
+    "message": "Υπόλοιπο ροής περίπου {time}"
+  },
   "repeatVideo": {
     "message": "Έχει ήδη αποθηκευτεί. Νέα λήψη;"
   }

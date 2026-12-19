@@ -20,6 +20,9 @@ async function verifyLocale(locale, label, profile) {
       (label ? result.about !== label : (!result.about || !result.about.includes('Rosavio') || result.about === 'About Rosavio'))) {
    throw Error('Language verification failed for ' + locale + ': ' + JSON.stringify(result));
   }
+  if (process.env.ROSAVIO_CHECK_ABOUT === '1') {
+   result.aboutPackage = await require('./check-about-package.cjs')(session, locale);
+  }
   if (process.argv.includes('--rosavio-pages')) {
    result.rosavioPages = await require('./check-page-locales.cjs')(session, locale, path.join(root, 'pages'));
   }

@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Finnes allerede i listen. Sjekk status der."
   },
+  "youtubeTrackEta": {
+    "message": "Anslått tid igjen for sporet {time}"
+  },
   "repeatVideo": {
     "message": "Allerede lagret. Laste ned igjen?"
   }

@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Zaten listede. Durumu listeden kontrol edin."
   },
+  "youtubeTrackEta": {
+    "message": "Bu parça için tahmini kalan süre {time}"
+  },
   "repeatVideo": {
     "message": "Zaten kaydedildi. Tekrar indirilsin mi?"
   }

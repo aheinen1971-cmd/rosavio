@@ -1,0 +1,55 @@
+#aboutDialog #aboutDialogContainer {
+  color-scheme: light dark;
+  --rose: light-dark(#921c49, #ffabc6);
+  color: light-dark(#311d28, #fff4f8);
+  background: radial-gradient(circle at 16% 36%, #ed528529, transparent 38%),
+              light-dark(#fff9fb, #221821);
+  overflow: auto;
+}
+#aboutDialog #leftBox {
+  margin: 0;
+  min-width: 226px;
+  background-size: 204px auto;
+  background-position: center 32px;
+  filter: drop-shadow(0 9px 14px #b2135029);
+}
+#aboutDialog #rightBox {
+  background-image: none;
+  padding: 0;
+  margin: 12px 0 0;
+  margin-inline-end: 24px;
+  width: 410px;
+}
+#rightBox > html|h1 {
+  margin: 0;
+  font: 700 36px/1.2 system-ui;
+  letter-spacing: -1px;
+  color: var(--rose);
+}
+#rightBox > html|p { margin: 2px 0 14px; font-size: 115%; }
+#aboutDialog #updateBox {
+  background: light-dark(white, #352632);
+  border: 1px solid #bd597b55;
+  border-radius: 14px;
+  padding: 12px;
+  line-height: 1.5;
+}
+#aboutDialog #updateIcon.noUpdatesFound, #aboutDialog #noUpdatesFound {
+  color: light-dark(#06643e, #8df1bc);
+  fill: currentColor;
+  font-weight: 600;
+}
+#rosavio-actions {
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block: 10px 16px;
+}
+#rosavio-actions > label { color: var(--rose) !important; text-decoration: underline; }
+#rosavio-actions > button { margin: 0; }
+#rosavio-transfer { accent-color: var(--rose); margin-top: 6px; width: 100%; }
+#detailsBox:not(:has(#updateIcon.downloading)) #rosavio-transfer,
+#detailsBox:not(:has(#updateIcon.noUpdatesFound)) #rosavio-actions > button { display: none; }
+#aboutDialog #bottomBox { background: #b34a720e; border-top: 1px solid #bd597b44; }
+#bottomBox > hbox { flex-wrap: wrap; }
+#bottomBox .bottom-link { margin: 0 14px; }

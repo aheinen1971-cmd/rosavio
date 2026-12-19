@@ -320,6 +320,9 @@
   "alreadyQueued": {
     "message": "Уже в списку. Перевірте стан там."
   },
+  "youtubeTrackEta": {
+    "message": "Орієнтовний час до кінця доріжки {time}"
+  },
   "repeatVideo": {
     "message": "Уже збережено. Завантажити ще раз?"
   }
