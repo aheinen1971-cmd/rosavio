@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T13:26:27.133623+00:00",
+  "checkedAt": "2026-12-19T13:46:26.202340+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -152,14 +152,14 @@
     {
       "label": "PDF Digital · Windows",
       "state": "green",
-      "version": "1.100.0",
+      "version": "1.101.0",
       "detail": "Windows-Veröffentlichung und Projektsignatur vorhanden; kein neuer Funktionstest.",
-      "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases/tag/v1.100.0"
+      "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases/tag/v1.101.0"
     },
     {
       "label": "PDF Digital · Downloads",
       "state": "neutral",
-      "version": "272",
+      "version": "274",
       "detail": "Windows-Paketabrufe aller Versionen inklusive Tests; keine Nutzerzahl.",
       "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases"
     },
@@ -254,7 +254,7 @@
       "date": "2026-12-19",
       "rosavio": 65,
       "deb": 5,
-      "pdf": 272
+      "pdf": 274
     }
   ]
 }
