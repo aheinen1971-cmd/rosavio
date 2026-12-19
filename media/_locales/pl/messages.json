@@ -101,6 +101,9 @@
   "best": {
     "message": "Najlepsza dostępna · "
   },
+  "queueVideo": {
+    "message": "Dodaj film do kolejki"
+  },
   "waiting": {
     "message": "Oczekiwanie na pobieranie …"
   },

@@ -101,6 +101,9 @@
   "best": {
     "message": "Mevcut en iyi · "
   },
+  "queueVideo": {
+    "message": "Videoyu sıraya ekle"
+  },
   "waiting": {
     "message": "İndirme bekleniyor …"
   },

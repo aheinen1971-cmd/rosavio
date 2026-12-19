@@ -57,7 +57,8 @@
     "Wiederherstellen": "Wiederherstellen",
     "Aus dem Papierkorb entfernen?": "Aus dem Papierkorb entfernen?",
     "Doppelte Tabs": "Doppelte Tabs",
-    "Zum nächsten doppelten Tab wechseln": "Zum nächsten doppelten Tab wechseln"
+    "Zum nächsten doppelten Tab wechseln": "Zum nächsten doppelten Tab wechseln",
+    "Häufig geöffnet": "Häufig geöffnet"
   },
   "en-US": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Enter a website name and a valid HTTP/HTTPS address (up to 24 websites).",
@@ -117,7 +118,8 @@
     "Wiederherstellen": "Restore",
     "Aus dem Papierkorb entfernen?": "Remove from trash?",
     "Doppelte Tabs": "Duplicate tabs",
-    "Zum nächsten doppelten Tab wechseln": "Switch to the next duplicate tab"
+    "Zum nächsten doppelten Tab wechseln": "Switch to the next duplicate tab",
+    "Häufig geöffnet": "Frequently opened"
   },
   "fr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Veuillez saisir votre nom et une adresse HTTP/HTTPS valide (maximum 24 sites Web).",
@@ -177,7 +179,8 @@
     "Wiederherstellen": "Restaurer",
     "Aus dem Papierkorb entfernen?": "Retirer de la corbeille ?",
     "Doppelte Tabs": "Onglets en double",
-    "Zum nächsten doppelten Tab wechseln": "Passer au prochain onglet en double"
+    "Zum nächsten doppelten Tab wechseln": "Passer au prochain onglet en double",
+    "Häufig geöffnet": "Souvent ouverts"
   },
   "es-ES": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Ingrese su nombre y dirección HTTP/HTTPS válida (máximo 24 sitios web).",
@@ -237,7 +240,8 @@
     "Wiederherstellen": "Restaurar",
     "Aus dem Papierkorb entfernen?": "¿Quitar de la papelera?",
     "Doppelte Tabs": "Pestañas duplicadas",
-    "Zum nächsten doppelten Tab wechseln": "Ir a la siguiente pestaña duplicada"
+    "Zum nächsten doppelten Tab wechseln": "Ir a la siguiente pestaña duplicada",
+    "Häufig geöffnet": "Abiertos con frecuencia"
   },
   "nl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Voer uw naam en een geldig HTTP/HTTPS-adres in (maximaal 24 websites).",
@@ -297,7 +301,8 @@
     "Wiederherstellen": "Herstellen",
     "Aus dem Papierkorb entfernen?": "Uit prullenbak verwijderen?",
     "Doppelte Tabs": "Dubbele tabbladen",
-    "Zum nächsten doppelten Tab wechseln": "Naar het volgende dubbele tabblad"
+    "Zum nächsten doppelten Tab wechseln": "Naar het volgende dubbele tabblad",
+    "Häufig geöffnet": "Vaak geopend"
   },
   "it": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Inserisci il tuo nome e un indirizzo HTTP/HTTPS valido (massimo 24 siti web).",
@@ -357,7 +362,8 @@
     "Wiederherstellen": "Ripristina",
     "Aus dem Papierkorb entfernen?": "Rimuovere dal cestino?",
     "Doppelte Tabs": "Schede duplicate",
-    "Zum nächsten doppelten Tab wechseln": "Passa alla scheda duplicata successiva"
+    "Zum nächsten doppelten Tab wechseln": "Passa alla scheda duplicata successiva",
+    "Häufig geöffnet": "Aperti spesso"
   },
   "pt-PT": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Insira seu nome e endereço HTTP/HTTPS válido (máximo de 24 sites).",
@@ -417,7 +423,8 @@
     "Wiederherstellen": "Restaurar",
     "Aus dem Papierkorb entfernen?": "Remover do lixo?",
     "Doppelte Tabs": "Separadores duplicados",
-    "Zum nächsten doppelten Tab wechseln": "Ir para o próximo separador duplicado"
+    "Zum nächsten doppelten Tab wechseln": "Ir para o próximo separador duplicado",
+    "Häufig geöffnet": "Abertos frequentemente"
   },
   "pl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Proszę podać swoje imię i nazwisko oraz prawidłowy adres HTTP/HTTPS (maksymalnie 24 strony internetowe).",
@@ -477,7 +484,8 @@
     "Wiederherstellen": "Przywróć",
     "Aus dem Papierkorb entfernen?": "Usunąć z kosza?",
     "Doppelte Tabs": "Powielone karty",
-    "Zum nächsten doppelten Tab wechseln": "Przejdź do następnej powielonej karty"
+    "Zum nächsten doppelten Tab wechseln": "Przejdź do następnej powielonej karty",
+    "Häufig geöffnet": "Często otwierane"
   },
   "cs": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Zadejte prosím své jméno a platnou adresu HTTP/HTTPS (maximálně 24 webových stránek).",
@@ -537,7 +545,8 @@
     "Wiederherstellen": "Obnovit",
     "Aus dem Papierkorb entfernen?": "Odebrat z koše?",
     "Doppelte Tabs": "Duplicitní panely",
-    "Zum nächsten doppelten Tab wechseln": "Přejít na další duplicitní panel"
+    "Zum nächsten doppelten Tab wechseln": "Přejít na další duplicitní panel",
+    "Häufig geöffnet": "Často otevírané"
   },
   "da": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Indtast venligst dit navn og gyldig HTTP/HTTPS-adresse (maks. 24 websteder).",
@@ -597,7 +606,8 @@
     "Wiederherstellen": "Gendan",
     "Aus dem Papierkorb entfernen?": "Fjern fra papirkurven?",
     "Doppelte Tabs": "Dublerede faner",
-    "Zum nächsten doppelten Tab wechseln": "Gå til næste dublerede fane"
+    "Zum nächsten doppelten Tab wechseln": "Gå til næste dublerede fane",
+    "Häufig geöffnet": "Ofte åbnet"
   },
   "sv-SE": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vänligen ange ditt namn och giltig HTTP/HTTPS-adress (max 24 webbplatser).",
@@ -657,7 +667,8 @@
     "Wiederherstellen": "Återställ",
     "Aus dem Papierkorb entfernen?": "Ta bort från papperskorgen?",
     "Doppelte Tabs": "Dubbla flikar",
-    "Zum nächsten doppelten Tab wechseln": "Gå till nästa dubbla flik"
+    "Zum nächsten doppelten Tab wechseln": "Gå till nästa dubbla flik",
+    "Häufig geöffnet": "Ofta öppnade"
   },
   "nb-NO": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vennligst skriv inn navnet ditt og gyldig HTTP/HTTPS-adresse (maksimalt 24 nettsteder).",
@@ -717,7 +728,8 @@
     "Wiederherstellen": "Gjenopprett",
     "Aus dem Papierkorb entfernen?": "Fjerne fra papirkurven?",
     "Doppelte Tabs": "Dupliserte faner",
-    "Zum nächsten doppelten Tab wechseln": "Gå til neste dupliserte fane"
+    "Zum nächsten doppelten Tab wechseln": "Gå til neste dupliserte fane",
+    "Häufig geöffnet": "Ofte åpnet"
   },
   "fi": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Anna nimesi ja kelvollinen HTTP/HTTPS-osoite (enintään 24 verkkosivustoa).",
@@ -777,7 +789,8 @@
     "Wiederherstellen": "Palauta",
     "Aus dem Papierkorb entfernen?": "Poistetaanko roskakorista?",
     "Doppelte Tabs": "Päällekkäiset välilehdet",
-    "Zum nächsten doppelten Tab wechseln": "Siirry seuraavaan päällekkäiseen välilehteen"
+    "Zum nächsten doppelten Tab wechseln": "Siirry seuraavaan päällekkäiseen välilehteen",
+    "Häufig geöffnet": "Usein avatut"
   },
   "tr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Lütfen adınızı ve geçerli HTTP/HTTPS adresinizi girin (en fazla 24 web sitesi).",
@@ -837,7 +850,8 @@
     "Wiederherstellen": "Geri yükle",
     "Aus dem Papierkorb entfernen?": "Çöp kutusundan kaldırılsın mı?",
     "Doppelte Tabs": "Yinelenen sekmeler",
-    "Zum nächsten doppelten Tab wechseln": "Sonraki yinelenen sekmeye geç"
+    "Zum nächsten doppelten Tab wechseln": "Sonraki yinelenen sekmeye geç",
+    "Häufig geöffnet": "Sık açılanlar"
   },
   "uk": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Введіть своє ім’я та дійсну адресу HTTP/HTTPS (максимум 24 веб-сайти).",
@@ -897,7 +911,8 @@
     "Wiederherstellen": "Відновити",
     "Aus dem Papierkorb entfernen?": "Вилучити з кошика?",
     "Doppelte Tabs": "Дублікати вкладок",
-    "Zum nächsten doppelten Tab wechseln": "Перейти до наступної дубльованої вкладки"
+    "Zum nächsten doppelten Tab wechseln": "Перейти до наступної дубльованої вкладки",
+    "Häufig geöffnet": "Часто відкривані"
   },
   "el": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Εισαγάγετε το όνομά σας και την έγκυρη διεύθυνση HTTP/HTTPS (μέγιστο 24 ιστότοποι).",
@@ -957,7 +972,8 @@
     "Wiederherstellen": "Επαναφορά",
     "Aus dem Papierkorb entfernen?": "Αφαίρεση από τον κάδο;",
     "Doppelte Tabs": "Διπλές καρτέλες",
-    "Zum nächsten doppelten Tab wechseln": "Μετάβαση στην επόμενη διπλή καρτέλα"
+    "Zum nächsten doppelten Tab wechseln": "Μετάβαση στην επόμενη διπλή καρτέλα",
+    "Häufig geöffnet": "Συχνά ανοιγμένα"
   },
   "ja": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "名前と有効な HTTP/HTTPS アドレス (最大 24 の Web サイト) を入力してください。",
@@ -1017,7 +1033,8 @@
     "Wiederherstellen": "復元",
     "Aus dem Papierkorb entfernen?": "ごみ箱から削除しますか？",
     "Doppelte Tabs": "重複したタブ",
-    "Zum nächsten doppelten Tab wechseln": "次の重複したタブに移動"
+    "Zum nächsten doppelten Tab wechseln": "次の重複したタブに移動",
+    "Häufig geöffnet": "よく開く項目"
   },
   "ko": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "귀하의 이름과 유효한 HTTP/HTTPS 주소(최대 24개 웹사이트)를 입력하세요.",
@@ -1077,7 +1094,8 @@
     "Wiederherstellen": "복원",
     "Aus dem Papierkorb entfernen?": "휴지통에서 삭제할까요?",
     "Doppelte Tabs": "중복 탭",
-    "Zum nächsten doppelten Tab wechseln": "다음 중복 탭으로 이동"
+    "Zum nächsten doppelten Tab wechseln": "다음 중복 탭으로 이동",
+    "Häufig geöffnet": "자주 연 항목"
   },
   "ar": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "الرجاء إدخال اسمك وعنوان HTTP/HTTPS الصحيح (بحد أقصى 24 موقعًا).",
@@ -1137,7 +1155,8 @@
     "Wiederherstellen": "استعادة",
     "Aus dem Papierkorb entfernen?": "إزالة من سلة المحذوفات؟",
     "Doppelte Tabs": "الألسنة المكررة",
-    "Zum nächsten doppelten Tab wechseln": "انتقل إلى اللسان المكرر التالي"
+    "Zum nächsten doppelten Tab wechseln": "انتقل إلى اللسان المكرر التالي",
+    "Häufig geöffnet": "الأكثر فتحًا"
   },
   "he": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "אנא הזן את שמך וכתובת HTTP/HTTPS חוקית (מקסימום 24 אתרים).",
@@ -1197,6 +1216,7 @@
     "Wiederherstellen": "שחזור",
     "Aus dem Papierkorb entfernen?": "להסיר מסל המחזור?",
     "Doppelte Tabs": "לשוניות כפולות",
-    "Zum nächsten doppelten Tab wechseln": "מעבר ללשונית הכפולה הבאה"
+    "Zum nächsten doppelten Tab wechseln": "מעבר ללשונית הכפולה הבאה",
+    "Häufig geöffnet": "נפתחו לעיתים קרובות"
   }
 }

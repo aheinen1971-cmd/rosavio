@@ -101,6 +101,9 @@
   "best": {
     "message": "Best available · "
   },
+  "queueVideo": {
+    "message": "Queue video"
+  },
   "waiting": {
     "message": "Waiting to download …"
   },

@@ -101,6 +101,9 @@
   "best": {
     "message": "최고 가용 화질 · "
   },
+  "queueVideo": {
+    "message": "동영상을 대기열에 추가"
+  },
   "waiting": {
     "message": "다운로드 대기 중…"
   },

@@ -90,6 +90,34 @@ function editStep(index, direction) {
  else trail.current=trail.steps.includes(active)?trail.steps.indexOf(active):Math.min(index,trail.steps.length-1);
  render();changed();
 }
+// Counts live only while this workspace tab is open.
+const trailVisits = new Map();
+function visited(step) {
+ const count = trailVisits.get(step.url) || 0;
+ trailVisits.delete(step.url);
+ trailVisits.set(step.url, count+1);
+ renderQuick();
+}
+function renderQuick() {
+ const area=$('trail-quick');
+ area.replaceChildren();
+ const steps=new Map((data?.trail?.steps||[]).map(step=>[step.url,step]));
+ for(const url of trailVisits.keys())if(!steps.has(url))trailVisits.delete(url);
+ area.hidden=!trailVisits.size;
+ if(area.hidden)return;
+ const title=document.createElement('strong');
+ title.textContent=t('Häufig geöffnet');area.append(title);
+ for(const [url] of [...trailVisits].reverse().sort((a,b)=>b[1]-a[1]).slice(0,3)){
+  const step=steps.get(url), destination=new URL(url);
+  if(!['https:','http:'].includes(destination.protocol))continue;
+  const link=document.createElement('a');
+  link.href=destination.href;link.target='_blank';link.rel='noopener noreferrer';
+  link.dir='auto';link.title=step.quote;
+  link.textContent=(Array.from(step.quote).slice(0,42).join('') || destination.host);
+  link.addEventListener('click',()=>visited(step));
+  area.append(' · ',link);
+ }
+}
 function renderNavigation() {
  const area=$('trail-navigation');area.replaceChildren();
  const trail=data?.trail;if(!trail)return;
@@ -97,11 +125,12 @@ function renderNavigation() {
  for(const [index,label] of [[trail.current-1,'Zurück'],[trail.current,'Weiterlesen'],[trail.current+1,'Nächste Lesestelle']]){
   if(!trail.steps[index])continue;
   const a=document.createElement('a');a.href=trail.steps[index].url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=t(label);
-  a.addEventListener('click',()=>{if(index!==trail.current){trail.current=index;changed();saveTrail();}});
+  a.addEventListener('click',()=>{visited(trail.steps[index]);if(index!==trail.current){trail.current=index;changed();saveTrail();}});
   area.append(a);
  }
 }
 function renderTrail(){
+ renderQuick();
  renderTrash();
  $('trail-steps').replaceChildren();
  const trail=data.trail;$('trail-editor').hidden=!trail;
@@ -121,6 +150,7 @@ function renderTrail(){
   if(['http:','https:'].includes(destination.protocol))open.href=destination.href;
   open.target='_blank';open.rel='noopener noreferrer';open.textContent=t('Weiterlesen');
   open.setAttribute('aria-label',t('Weiterlesen')+' · '+step.quote);
+  open.addEventListener('click',()=>visited(step));
   open.hidden=true;row.append(open);
   row.children[1].setAttribute('aria-label',t('Nach oben'));row.children[2].setAttribute('aria-label',t('Nach unten'));
   list.append(row);

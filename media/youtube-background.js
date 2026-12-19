@@ -60,9 +60,14 @@ function getYouTubeController(windowId) {
   const completed = new Set();
   let downloadKey;
   let state = {phase:'idle', busy:false, choices:[], title:'', url:'', percent:null, path:''};
+  // The native helper is single-task. Only an explicit click adds a URL.
+  const pending = new Map();
+  let activeQuality = null, inspectingNext = null;
+  const snapshot = () => ({...state, queue:[...pending.keys()], queueHeight:activeQuality?.height});
   const listeners = new Set();
-  const notify = () => { for (const listener of listeners) { try { listener({...state}); } catch {} } };
+  const notify = () => { for (const listener of listeners) { try { listener(snapshot()); } catch {} } };
   function fail(code) {
+    inspectingNext = activeQuality = null;
     state = {...state, busy:false, phase:'error', code};
     notify();
   }
@@ -97,7 +102,19 @@ function getYouTubeController(windowId) {
         case 'cancelled': state = {...state, phase:message.cleaned ? 'cancelled' : 'cleanup',percent:null}; break;
         case 'error': state = {...state, phase:'error',code:message.code || 'youtubeFailed'}; break;
         case 'failed': if (state.phase !== 'error') state = {...state,phase:'error',code:'youtubeFailed'}; break;
-        case 'idle': state = {...state,busy:false}; break;
+        case 'idle': {
+          if (!state.busy) return;
+          state = {...state,busy:false};
+          const requested = inspectingNext;
+          inspectingNext = activeQuality = null;
+          if (requested && state.phase === 'detected') {
+            const match = state.choices.find(c => c.height === requested.height && !!c.merged === requested.merged);
+            if (!match) return fail('youtubeQualityChanged');
+            if (!controller.alreadySaved(match.selector)) return controller.download(match.selector);
+          }
+          if (state.phase === 'saved' && pending.size) return controller.next();
+          break;
+        }
         case 'done': break;
         default: return;
       }
@@ -106,17 +123,35 @@ function getYouTubeController(windowId) {
     current.onDisconnect.addListener(() => {
       if (port !== current) return;
       port = null;
+      inspectingNext = activeQuality = null;
       if (!closed && state.phase === 'error') { state = {...state,busy:false}; notify(); }
       else if (!closed) fail(current.error ? 'youtubeHelperUnavailable' : 'youtubeDisconnected');
     });
     return current;
   }
   const controller = {
-    subscribe(listener) { listeners.add(listener); listener({...state}); return () => listeners.delete(listener); },
+    subscribe(listener) { listeners.add(listener); listener(snapshot()); return () => listeners.delete(listener); },
+    add(value) {
+      const url = videoFinderYouTubeURL(value);
+      if (!state.busy || !activeQuality?.height || !url || url === state.url ||
+          pending.has(url) || pending.size >= 20) return false;
+      pending.set(url,activeQuality);
+      notify();
+      return true;
+    },
+    remove(url) { pending.delete(url); notify(); },
+    next() {
+      if (closed || state.busy || !pending.size) return false;
+      const [url, quality] = pending.entries().next().value;
+      pending.delete(url);
+      inspectingNext = quality;
+      return controller.inspect(url);
+    },
     inspect(value, preserveFilename=false) {
       if (state.busy) return false;
       const url = videoFinderYouTubeURL(value);
       if (!url) { fail('youtubeRequestRejected'); return false; }
+      pending.delete(url);
       const filenameTitle=preserveFilename&&state.url===url?state.filenameTitle:undefined;
       state = {phase:'inspecting',busy:true,choices:[],title:'',url,percent:null,path:'',filenameTitle};
       notify();
@@ -133,6 +168,8 @@ function getYouTubeController(windowId) {
     download(selector) {
       if (state.busy || !state.choices.some(c => c.selector === selector)) return false;
       remaining = makeTrackTimer();
+      const choice = state.choices.find(c => c.selector === selector);
+      activeQuality = {height:choice.height, merged:!!choice.merged};
       downloadKey=JSON.stringify([state.url,selector]);
       state = {...state,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;
@@ -141,6 +178,7 @@ function getYouTubeController(windowId) {
     },
     cancel() {
       if (!state.busy || !port) return;
+      inspectingNext = activeQuality = null;
       // Keep the terminal saved status if cancellation arrives after commit.
       try { port.postMessage({action:'cancel'}); } catch { fail('youtubeDisconnected'); }
     },

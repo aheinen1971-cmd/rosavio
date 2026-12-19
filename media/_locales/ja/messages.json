@@ -101,6 +101,9 @@
   "best": {
     "message": "利用可能な最高画質 · "
   },
+  "queueVideo": {
+    "message": "動画をキューに追加"
+  },
   "waiting": {
     "message": "ダウンロード待機中…"
   },
