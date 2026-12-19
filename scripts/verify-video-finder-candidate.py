@@ -1,5 +1,5 @@
 """Fail closed when promoting the exact retained Video Finder qualification."""
-import hashlib,json,pathlib,sys,zipfile
+import os,hashlib,json,pathlib,sys,zipfile
 root=pathlib.Path(sys.argv[1]);platform=sys.argv[2]
 def read(name):return json.loads((root/name).read_text(encoding='utf-8-sig'))
 def require(value,label):
@@ -38,7 +38,12 @@ for key in ['passed','workspaceAfterUpdatePassed']:require(local.get(key),key)
 require(r.get('signatureVerified'),'MAR signature')
 if platform!='windows':require(r.get('tamperNegativeTestPassed'),'tamper rejection')
 expected='20261219021546' if platform=='windows' else '20261219034818'
-if r['appVersion']!='162.0.1' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
+if os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('ROSAVIO_PROMOTION')=='1':
+ expected=os.environ[platform.upper()+'_BUILD']
+ version=os.environ['APP_VERSION']
+else:
+ version='162.0.1'
+if r['appVersion']!=version or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
 if pathlib.Path(r['file']).name!=r['file']:raise SystemExit('Unsafe MAR filename')
 mar=release/r['file']
 with mar.open('rb') as f:digest=hashlib.file_digest(f,'sha512').hexdigest()
