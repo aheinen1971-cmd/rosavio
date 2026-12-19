@@ -13,7 +13,7 @@ class PromotionTests(unittest.TestCase):
   self.write('extensions-check/report.json',self.ext)
   self.write('local-update-test.json',{'passed':True,'workspaceAfterUpdatePassed':True})
   (self.root/'signed.mar').write_bytes(b'exact signed test fixture')
-  self.release={'signatureVerified':True,'appVersion':'162.0.1','buildID':'20261218124443','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
+  self.release={'signatureVerified':True,'appVersion':'162.0.1','buildID':'20261218213129','file':'signed.mar','hashValue':hashlib.sha512(b'exact signed test fixture').hexdigest(),'size':25}
   self.write('release.json',self.release)
   with zipfile.ZipFile(self.root/'Rosavio-Deutsch-Windows.zip','w') as z:
    for name in ['source/ffmpeg-9.1.tar.xz','source/mutagen-source.json','licenses/Python-LICENSE.txt']:z.writestr('rosavio/video-finder/'+name,'fixture')
