@@ -112,18 +112,18 @@
       "version": "162.0.1",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50422803210",
       "watchRun": 50422803210,
-      "liveStage": "preparing",
+      "liveStage": "verifying",
       "liveActive": true,
       "state": "yellow",
       "detail": "Bau / Prüfungen laufen",
       "progress": {
-        "percent": 25,
-        "note": "1 von 4 Phasen abgeschlossen",
+        "percent": 75,
+        "note": "3 von 4 Phasen abgeschlossen",
         "steps": [
           "success",
-          "in_progress",
-          "pending",
-          "pending"
+          "success",
+          "success",
+          "in_progress"
         ],
         "startedAt": "2026-12-19T01:05:38Z"
       },
@@ -131,7 +131,8 @@
       "downloads": {
         "current": 0,
         "total": 2
-      }
+      },
+      "phaseCheckedAt": "2026-12-19T01:06:47.152143+00:00"
     },
     {
       "label": "Webseite · 20 Sprachen",
