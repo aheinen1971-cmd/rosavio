@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Allerede gemt. Hent igen?"
+  },
+  "rememberQueue": {
+    "message": "Gem YouTube-køen lokalt"
+  },
+  "restoreQueue": {
+    "message": "Gendan kø"
+  },
+  "clearQueue": {
+    "message": "Slet gemt liste"
+  },
+  "youtubeFolder": {
+    "message": "Vælg YouTube-mappe"
+  },
+  "askVideoFolder": {
+    "message": "Spørg, hvor andre videoer skal gemmes"
   }
 }

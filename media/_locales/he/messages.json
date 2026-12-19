@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "כבר נשמר. להוריד שוב?"
+  },
+  "rememberQueue": {
+    "message": "שמירת תור YouTube במכשיר"
+  },
+  "restoreQueue": {
+    "message": "שחזור התור"
+  },
+  "clearQueue": {
+    "message": "מחיקת הרשימה השמורה"
+  },
+  "youtubeFolder": {
+    "message": "בחירת תיקיית YouTube"
+  },
+  "askVideoFolder": {
+    "message": "לשאול היכן לשמור סרטונים אחרים"
   }
 }

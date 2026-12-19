@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "تم الحفظ مسبقًا. هل تريد التنزيل مجددًا؟"
+  },
+  "rememberQueue": {
+    "message": "حفظ قائمة انتظار YouTube محليًا"
+  },
+  "restoreQueue": {
+    "message": "استعادة قائمة الانتظار"
+  },
+  "clearQueue": {
+    "message": "حذف القائمة المحفوظة"
+  },
+  "youtubeFolder": {
+    "message": "اختيار مجلد YouTube"
+  },
+  "askVideoFolder": {
+    "message": "السؤال عن مكان حفظ مقاطع الفيديو الأخرى"
   }
 }

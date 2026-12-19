@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Zaten kaydedildi. Tekrar indirilsin mi?"
+  },
+  "rememberQueue": {
+    "message": "YouTube kuyruğunu yerel olarak sakla"
+  },
+  "restoreQueue": {
+    "message": "Kuyruğu geri yükle"
+  },
+  "clearQueue": {
+    "message": "Kayıtlı listeyi sil"
+  },
+  "youtubeFolder": {
+    "message": "YouTube klasörünü seç"
+  },
+  "askVideoFolder": {
+    "message": "Diğer videoların kaydedileceği yeri sor"
   }
 }

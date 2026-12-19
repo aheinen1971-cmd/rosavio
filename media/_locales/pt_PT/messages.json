@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Já guardado. Transferir novamente?"
+  },
+  "rememberQueue": {
+    "message": "Guardar a fila do YouTube localmente"
+  },
+  "restoreQueue": {
+    "message": "Restaurar fila"
+  },
+  "clearQueue": {
+    "message": "Eliminar lista guardada"
+  },
+  "youtubeFolder": {
+    "message": "Escolher pasta do YouTube"
+  },
+  "askVideoFolder": {
+    "message": "Perguntar onde guardar outros vídeos"
   }
 }

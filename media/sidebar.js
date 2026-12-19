@@ -80,7 +80,7 @@ function renderRow(video, container) {
         if (!granted) { statusLine.textContent = mediaText('videoAccess'); return; }
         const queue=await queueReady;
         if(queue.downloadStatus(video.url)==='active')statusLine.textContent=mediaText('alreadyQueued');
-        queue.addDownload(video.url, name.value.trim() || video.title, video.pageURL);
+        queue.addDownload(video.url, name.value.trim() || video.title, video.pageURL, !!document.querySelector('#ask-folder')?.checked);
       } catch { statusLine.textContent = mediaText('queueError'); }
       finally { save.disabled = false; }
       return;
@@ -92,7 +92,7 @@ function renderRow(video, container) {
       const prior = queue.downloadStatus(video.url);
       if (prior === 'active') { statusLine.textContent=mediaText('alreadyQueued'); return; }
       if (prior === 'saved' && !confirm(mediaText('repeatVideo'))) return;
-      queue.queueDirect(video.url, filename, name.value.trim() || video.title || video.name, video.pageURL);
+      queue.queueDirect(video.url, filename, name.value.trim() || video.title || video.name, video.pageURL, !!document.querySelector('#ask-folder')?.checked);
     } catch (error) {
       statusLine.textContent = mediaErrorText(error);
       mediaErrorActions(row,{code:error?.mediaCode||'unexpected',pageURL:video.pageURL,retry:()=>save.onclick()});

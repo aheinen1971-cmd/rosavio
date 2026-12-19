@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Schon gespeichert. Erneut herunterladen?"
+  },
+  "rememberQueue": {
+    "message": "YouTube-Warteschlange lokal merken"
+  },
+  "restoreQueue": {
+    "message": "Warteschlange wiederherstellen"
+  },
+  "clearQueue": {
+    "message": "Gespeicherte Liste löschen"
+  },
+  "youtubeFolder": {
+    "message": "YouTube-Ordner wählen"
+  },
+  "askVideoFolder": {
+    "message": "Speicherort für andere Videos abfragen"
   }
 }

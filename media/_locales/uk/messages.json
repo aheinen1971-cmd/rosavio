@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Уже збережено. Завантажити ще раз?"
+  },
+  "rememberQueue": {
+    "message": "Зберігати чергу YouTube локально"
+  },
+  "restoreQueue": {
+    "message": "Відновити чергу"
+  },
+  "clearQueue": {
+    "message": "Видалити збережений список"
+  },
+  "youtubeFolder": {
+    "message": "Вибрати папку YouTube"
+  },
+  "askVideoFolder": {
+    "message": "Запитувати, куди зберегти інші відео"
   }
 }

@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Έχει ήδη αποθηκευτεί. Νέα λήψη;"
+  },
+  "rememberQueue": {
+    "message": "Τοπική αποθήκευση της ουράς YouTube"
+  },
+  "restoreQueue": {
+    "message": "Επαναφορά ουράς"
+  },
+  "clearQueue": {
+    "message": "Διαγραφή αποθηκευμένης λίστας"
+  },
+  "youtubeFolder": {
+    "message": "Επιλογή φακέλου YouTube"
+  },
+  "askVideoFolder": {
+    "message": "Ερώτηση για την αποθήκευση άλλων βίντεο"
   }
 }

@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "保存済みです。もう一度ダウンロードしますか？"
+  },
+  "rememberQueue": {
+    "message": "YouTube のキューを端末に保存"
+  },
+  "restoreQueue": {
+    "message": "キューを復元"
+  },
+  "clearQueue": {
+    "message": "保存済みリストを削除"
+  },
+  "youtubeFolder": {
+    "message": "YouTube の保存先を選択"
+  },
+  "askVideoFolder": {
+    "message": "他の動画の保存先を毎回確認"
   }
 }

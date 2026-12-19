@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Już zapisano. Pobrać ponownie?"
+  },
+  "rememberQueue": {
+    "message": "Zapamiętaj lokalnie kolejkę YouTube"
+  },
+  "restoreQueue": {
+    "message": "Przywróć kolejkę"
+  },
+  "clearQueue": {
+    "message": "Usuń zapisaną listę"
+  },
+  "youtubeFolder": {
+    "message": "Wybierz folder YouTube"
+  },
+  "askVideoFolder": {
+    "message": "Pytaj, gdzie zapisać inne filmy"
   }
 }

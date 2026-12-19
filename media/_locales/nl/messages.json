@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Al opgeslagen. Opnieuw downloaden?"
+  },
+  "rememberQueue": {
+    "message": "YouTube-wachtrij lokaal bewaren"
+  },
+  "restoreQueue": {
+    "message": "Wachtrij herstellen"
+  },
+  "clearQueue": {
+    "message": "Opgeslagen lijst verwijderen"
+  },
+  "youtubeFolder": {
+    "message": "YouTube-map kiezen"
+  },
+  "askVideoFolder": {
+    "message": "Vragen waar andere video's moeten worden opgeslagen"
   }
 }
