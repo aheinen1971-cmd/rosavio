@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T11:55:51.583585+00:00",
+  "checkedAt": "2026-12-19T11:57:29.737328+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -68,16 +68,11 @@
       "label": "Flatpak",
       "state": "yellow",
       "version": "162.0.1",
-      "detail": "Bau / Prüfungen laufen",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50483819574",
+      "detail": "Wartet auf GitHub-Rechner",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50484433594",
       "progress": {
-        "percent": 50,
-        "note": "1 von 2 Phasen abgeschlossen",
-        "steps": [
-          "success",
-          "in_progress"
-        ],
-        "startedAt": "2026-12-19T11:50:45Z"
+        "percent": 0,
+        "note": "Noch keine abgeschlossene Phase bestätigt"
       },
       "available": {
         "version": "162.0.1",
@@ -92,15 +87,12 @@
         "key": [
           true,
           "yellow",
-          "Bau / Prüfungen laufen",
+          "Wartet auf GitHub-Rechner",
           null,
-          [
-            "success",
-            "in_progress"
-          ],
+          null,
           "50421001140"
         ],
-        "at": "2026-12-19T11:50:45Z"
+        "at": "2026-12-19T11:57:29.737328+00:00"
       }
     },
     {
