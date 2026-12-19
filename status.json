@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T01:07:18.585658+00:00",
+  "checkedAt": "2026-12-19T01:14:52.415197+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -68,16 +68,11 @@
       "label": "Flatpak",
       "state": "yellow",
       "version": "162.0.1",
-      "detail": "Bau / Prüfungen laufen",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50422791346",
+      "detail": "Wartet auf GitHub-Rechner",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50423880565",
       "progress": {
-        "percent": 50,
-        "note": "1 von 2 Phasen abgeschlossen",
-        "steps": [
-          "success",
-          "in_progress"
-        ],
-        "startedAt": "2026-12-19T01:05:36Z"
+        "percent": 0,
+        "note": "Noch keine abgeschlossene Phase bestätigt"
       },
       "available": {
         "version": "162.0.1",
@@ -92,15 +87,12 @@
         "key": [
           true,
           "yellow",
-          "Bau / Prüfungen laufen",
+          "Wartet auf GitHub-Rechner",
           null,
-          [
-            "success",
-            "in_progress"
-          ],
+          null,
           "50330299630"
         ],
-        "at": "2026-12-19T01:05:36Z"
+        "at": "2026-12-19T01:14:52.415197+00:00"
       }
     },
     {
@@ -131,9 +123,9 @@
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "gray",
-      "version": "—",
-      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
+      "state": "green",
+      "version": "20 Seiten",
+      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
