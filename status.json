@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T16:59:07.206589+00:00",
+  "checkedAt": "2026-12-19T16:59:33.691151+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -99,26 +99,25 @@
       "label": "DEB",
       "available": {
         "version": "162.0.1",
-        "build": "20261219034818"
+        "build": "20261219154230"
       },
       "version": "162.0.1",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50514242019",
-      "liveStage": "preparing",
-      "state": "yellow",
-      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/rosavio-deb-apt",
+      "state": "green",
+      "detail": "Geprüft und veröffentlicht",
       "progress": {
-        "percent": 0,
-        "note": "0 von 4 Phasen abgeschlossen",
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht",
         "steps": [
-          "pending",
-          "pending",
-          "pending",
-          "pending"
+          "success",
+          "success",
+          "success",
+          "success"
         ]
       },
-      "filename": "rosavio_162.0.1-20261219034818_amd64.deb",
+      "filename": "rosavio_162.0.1-20261219154230_amd64.deb",
       "downloads": {
-        "current": 1,
+        "current": 0,
         "total": 5
       }
     },
