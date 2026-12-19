@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T16:58:18.944215+00:00",
+  "checkedAt": "2026-12-19T16:58:40.147866+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -68,16 +68,11 @@
       "label": "Flatpak",
       "state": "yellow",
       "version": "162.0.1",
-      "detail": "Bau / Prüfungen laufen",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50513613599",
+      "detail": "Wartet auf GitHub-Rechner",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50514221162",
       "progress": {
-        "percent": 50,
-        "note": "1 von 2 Phasen abgeschlossen",
-        "steps": [
-          "success",
-          "in_progress"
-        ],
-        "startedAt": "2026-12-19T16:52:36Z"
+        "percent": 0,
+        "note": "Noch keine abgeschlossene Phase bestätigt"
       },
       "available": {
         "version": "162.0.1",
@@ -92,15 +87,12 @@
         "key": [
           true,
           "yellow",
-          "Bau / Prüfungen laufen",
+          "Wartet auf GitHub-Rechner",
           null,
-          [
-            "success",
-            "in_progress"
-          ],
+          null,
           "50480733490"
         ],
-        "at": "2026-12-19T16:52:36Z"
+        "at": "2026-12-19T16:58:40.147866+00:00"
       }
     },
     {
@@ -110,17 +102,18 @@
         "build": "20261219034818"
       },
       "version": "162.0.1",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50513617913",
-      "state": "red",
-      "detail": "Problem",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50514242019",
+      "liveStage": "preparing",
+      "state": "yellow",
+      "detail": "Bau / Prüfungen laufen",
       "progress": {
         "percent": 0,
         "note": "0 von 4 Phasen abgeschlossen",
         "steps": [
-          "failure",
-          "skipped",
-          "skipped",
-          "skipped"
+          "pending",
+          "pending",
+          "pending",
+          "pending"
         ]
       },
       "filename": "rosavio_162.0.1-20261219034818_amd64.deb",
@@ -131,9 +124,9 @@
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "gray",
-      "version": "—",
-      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
+      "state": "green",
+      "version": "20 Seiten",
+      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -173,7 +166,7 @@
     },
     {
       "label": "Fehlerübersicht",
-      "state": "red",
+      "state": "neutral",
       "version": "—",
       "detail": "Siehe rote Zeilen. Laufstatus und öffentliche Metadaten können nicht alle Browserfehler erkennen.",
       "url": ""
