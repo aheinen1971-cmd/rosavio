@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T16:09:23.624747+00:00",
+  "checkedAt": "2026-12-19T16:39:20.466869+00:00",
   "rows": [
     {
       "label": "Windows",
       "state": "green",
       "version": "162.0.1",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.1-rosavio.50480733490",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.1-rosavio.50511828868",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.1",
-        "build": "50480733490"
+        "build": "50511828868"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.1-rosavio.50480733490/Rosavio-Setup-Deutsch.exe"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.1-rosavio.50511828868/Rosavio-Setup-Deutsch.exe"
       },
       "roseChange": {
         "key": [
@@ -28,9 +28,9 @@
           "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "50480733490"
+          "50511828868"
         ],
-        "at": "2026-12-19T11:29:51.428141+00:00"
+        "at": "2026-12-19T16:39:20.466869+00:00"
       }
     },
     {
