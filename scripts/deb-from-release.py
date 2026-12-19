@@ -1,9 +1,15 @@
 """Read-only GitHub source check. Consumes an existing Linux archive, never starts a build."""
-import argparse, hashlib, json, re, runpy, urllib.request
+import argparse, hashlib, json, os, re, runpy, urllib.request
 from pathlib import Path
 
+RELEASE_API = 'https://api.github.com/repos/aheinen1971-cmd/rosavio/releases/tags/'
+
 def read(url, limit):
-    with urllib.request.urlopen(url,timeout=60) as response:
+    request = urllib.request.Request(url)
+    if url.startswith(RELEASE_API) and os.environ.get('GH_TOKEN'):
+        # Never pass the runner credential to redirects or public asset hosts.
+        request.add_unredirected_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
+    with urllib.request.urlopen(request,timeout=60) as response:
         raw = response.read(limit+1)
         if len(raw)>limit or not response.url.startswith('https://'):
             raise ValueError('Invalid release metadata')
@@ -13,7 +19,7 @@ def source(tag):
     match = re.fullmatch(r'v(\d+(?:\.\d+)+)-rosavio-linux-x64\.\d+',tag)
     if not match:
         raise ValueError('Expected immutable Linux run tag')
-    release = json.loads(read('https://api.github.com/repos/aheinen1971-cmd/rosavio/releases/tags/'+tag,2000000))
+    release = json.loads(read(RELEASE_API+tag,2000000))
     if release['tag_name'] != tag or release['draft'] or release['prerelease']:
         raise ValueError('Unpublished release')
     def asset(name):
