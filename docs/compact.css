@@ -122,3 +122,33 @@ body::after{right:0;transform:scaleX(-1);background-position:center 32px}
   48%{translate:0 5px;filter:drop-shadow(0 1px 3px rgba(211,43,82,.34))}
 }
 @media print,(forced-colors:active){body::before,body::after{display:none}}
+
+/* Burgundy accents for the introduction and illustrated browser. */
+.hero{--wine:#720d30;--petal:#b61543}
+.hero h1,.hero .browser-content>strong{color:#421328}
+.hero .eyebrow,.hero h1 em,.hero .quick>a:last-child{color:#991036}
+.hero .dot{background:var(--petal);box-shadow:0 0 0 4px #f7d8df}
+@supports (background-clip:text){
+  @media screen and (forced-colors:none){
+    .hero h1 em{
+      background:linear-gradient(112deg,var(--wine),#bf1647 48%,#890c34);
+      background-clip:text;color:transparent;
+    }
+  }
+}
+.hero .quick .button,.hero .browser-top{
+  background:linear-gradient(115deg,#790d2f 0%,var(--petal) 55%,#8d1035 100%);
+}
+.hero .quick .button{
+  color:white;box-shadow:inset 0 1px 0 #ffffff40,0 6px 16px #92163630;
+}
+.hero .quick .button:hover,.hero .quick .button:focus-visible{background:var(--wine)}
+.hero .quick>a:last-child:hover{color:var(--wine);border-color:currentColor}
+.hero .visual::before{background:linear-gradient(145deg,#ffe6eb,#eda0b5)}
+.hero .browser{border-color:#ce7d94;box-shadow:0 18px 38px #740b3026}
+.hero .window-dot{background:#ffccd7}
+.hero .tab{background:#fff5f7;color:#57162c}
+.hero .address{color:#7b2340;border-color:#efc5d1}
+.hero .browser-content{background:radial-gradient(ellipse at 86% 96%,#f4afc2,transparent 71%),linear-gradient(130deg,#fffafb,#ffedf3)}
+.hero .shortcuts span{background:#fff4f7;border-color:#dc91a6;color:#881638}
+@media print{.hero .quick .button{color:var(--wine);background:white}}
