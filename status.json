@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T01:31:48.536508+00:00",
+  "checkedAt": "2026-12-19T01:32:53.204883+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -117,8 +117,8 @@
       },
       "filename": "rosavio_162.0.1-20261218230341_amd64.deb",
       "downloads": {
-        "current": 0,
-        "total": 3
+        "current": 1,
+        "total": 4
       }
     },
     {
@@ -253,7 +253,7 @@
     {
       "date": "2026-12-19",
       "rosavio": 54,
-      "deb": 3,
+      "deb": 4,
       "pdf": 272
     }
   ]
