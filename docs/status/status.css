@@ -72,3 +72,31 @@ main #history progress{height:16px}
 main :is(button,select,a,code){max-width:100%;white-space:normal;overflow-wrap:anywhere}
 main .summary>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){#rows{grid-template-columns:minmax(0,1fr);gap:12px}#rows tr{padding:16px}main{padding:24px 14px}main .summary{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}main .summary button{justify-self:start}main header{overflow-wrap:anywhere}}
+
+/* Use the homepage vine, with a single bloom beside the title. */
+.rose{
+  width:1em;height:1em;mask-image:radial-gradient(circle at 52% 50%,black 48%,transparent 60%);
+  background:url("../rose-vine.svg") center -0.08em / 100% auto no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(125,12,48,.18));
+}
+main{position:relative;z-index:1}
+body::before,body::after{
+  content:"";position:fixed;inset-block:-6px;pointer-events:none;
+  width:clamp(25px,calc((100vw - 1180px)/2),48px);
+  background:url("../rose-vine.svg") center top / 100% auto repeat-y;
+  filter:drop-shadow(0 2px 2px rgba(125,12,48,.15));
+}
+body::before{left:0}
+body::after{right:0;transform:scaleX(-1);background-position:center 32px}
+@media(max-width:650px){
+  body::before,body::after{width:13px;background-size:100% 183px;opacity:.82}
+}
+@media(prefers-reduced-motion:no-preference){
+  body::before,body::after,.rose{animation:rose-arrival 3.8s ease-in-out}
+  body::after{animation-delay:.28s}
+}
+@keyframes rose-arrival{
+  0%,100%{translate:0 0}
+  48%{translate:0 5px;filter:drop-shadow(0 1px 3px rgba(211,43,82,.34))}
+}
+@media print,(forced-colors:active){body::before,body::after,.rose{display:none}}
