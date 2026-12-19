@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T11:57:46.539740+00:00",
+  "checkedAt": "2026-12-19T12:17:30.548423+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -66,17 +66,17 @@
     },
     {
       "label": "Flatpak",
-      "state": "yellow",
+      "state": "green",
       "version": "162.0.1",
-      "detail": "Wartet auf GitHub-Rechner",
+      "detail": "Öffentliches Update geprüft und veröffentlicht",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50484433594",
       "progress": {
-        "percent": 0,
-        "note": "Noch keine abgeschlossene Phase bestätigt"
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.1",
-        "build": "50421001140"
+        "build": "50480733490"
       },
       "features": {
         "reading": true,
@@ -86,13 +86,13 @@
       "roseChange": {
         "key": [
           true,
-          "yellow",
-          "Wartet auf GitHub-Rechner",
+          "green",
+          "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "50421001140"
+          "50480733490"
         ],
-        "at": "2026-12-19T11:57:29.737328+00:00"
+        "at": "2026-12-19T12:17:30.548423+00:00"
       }
     },
     {
@@ -117,8 +117,8 @@
       },
       "filename": "rosavio_162.0.1-20261219034818_amd64.deb",
       "downloads": {
-        "current": 0,
-        "total": 4
+        "current": 1,
+        "total": 5
       }
     },
     {
@@ -145,7 +145,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "62",
+      "version": "64",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -252,8 +252,8 @@
     },
     {
       "date": "2026-12-19",
-      "rosavio": 62,
-      "deb": 4,
+      "rosavio": 64,
+      "deb": 5,
       "pdf": 272
     }
   ]
