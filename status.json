@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T11:33:11.897133+00:00",
+  "checkedAt": "2026-12-19T11:45:16.896910+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -69,7 +69,7 @@
       "state": "red",
       "version": "162.0.1",
       "detail": "Letzter Auftrag: failure; siehe Laufdetails",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50481898789",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50482856563",
       "progress": {
         "percent": 50,
         "note": "1 von 2 Phasen abgeschlossen",
@@ -152,7 +152,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "55",
+      "version": "59",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -259,7 +259,7 @@
     },
     {
       "date": "2026-12-19",
-      "rosavio": 55,
+      "rosavio": 59,
       "deb": 4,
       "pdf": 272
     }
