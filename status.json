@@ -120,7 +120,7 @@
         "note": "1 von 4 Phasen abgeschlossen",
         "steps": [
           "success",
-          "pending",
+          "in_progress",
           "pending",
           "pending"
         ]
@@ -129,7 +129,9 @@
       "downloads": {
         "current": 1,
         "total": 4
-      }
+      },
+      "liveActive": true,
+      "phaseCheckedAt": "2026-12-19T11:30:22.708151+00:00"
     },
     {
       "label": "Webseite · 20 Sprachen",
