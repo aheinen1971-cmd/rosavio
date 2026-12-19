@@ -24,9 +24,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $r=gh api repos/aheinen1971-cmd/rosavio/actions/runs/50378939663 | ConvertFrom-Json
-          if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne 'ab242d998f4cbde820f1a1f2b95f97745e76706d'){throw 'Wrong qualification'}
-          python scripts/verify-video-finder-source.py ab242d998f4cbde820f1a1f2b95f97745e76706d
+          $r=gh api repos/aheinen1971-cmd/rosavio/actions/runs/50430030570 | ConvertFrom-Json
+          if($LASTEXITCODE -ne 0 -or $r.conclusion -ne 'success' -or $r.head_sha -ne 'a53f0b2a2a042e67ae712b382bc24036869ae9cb'){throw 'Wrong qualification'}
+          python scripts/verify-video-finder-source.py a53f0b2a2a042e67ae712b382bc24036869ae9cb
           if($LASTEXITCODE -ne 0){throw 'Product differs from tested source'}
           # Retain historical desktop proof only for unchanged opening functions; current errors are qualified separately.
           python scripts/verify-saved-actions-baseline.py
@@ -37,8 +37,8 @@ jobs:
           if(([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes([System.IO.File]::ReadAllText('tests/evidence/download-actions-flatpak-20261130.json').Replace("`r`n","`n")))).Replace('-','').ToLowerInvariant()) -ne 'a462e840f48624f57fc298e2bca99c18a806906a10618f47512e8cacee1ef240'){throw 'Pinned flatpak desktop evidence differs'}
       - uses: actions/download-artifact@v4
         with:
-          name: rosavio-feature-windows-50378939663
-          run-id: 50378939663
+          name: rosavio-feature-windows-50430030570
+          run-id: 50430030570
           github-token: ${{ github.token }}
           path: D:/rv/release
       - uses: actions/setup-python@v5
@@ -103,8 +103,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: rosavio-feature-linux-flatpak-50378939663
-          run-id: 50378939663
+          name: rosavio-feature-linux-flatpak-50430030570
+          run-id: 50430030570
           github-token: ${{ github.token }}
           path: .
       - uses: actions/setup-python@v5

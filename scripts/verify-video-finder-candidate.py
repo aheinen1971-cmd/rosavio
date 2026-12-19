@@ -37,7 +37,7 @@ local=json.loads((release/'local-update-test.json').read_text(encoding='utf-8-si
 for key in ['passed','workspaceAfterUpdatePassed']:require(local.get(key),key)
 require(r.get('signatureVerified'),'MAR signature')
 if platform!='windows':require(r.get('tamperNegativeTestPassed'),'tamper rejection')
-expected='20261218213129' if platform=='windows' else '20261218230341'
+expected='20261219021546' if platform=='windows' else '20261219034818'
 if r['appVersion']!='162.0.1' or r['buildID']!=expected:raise SystemExit('Wrong qualified build')
 if pathlib.Path(r['file']).name!=r['file']:raise SystemExit('Unsafe MAR filename')
 mar=release/r['file']
