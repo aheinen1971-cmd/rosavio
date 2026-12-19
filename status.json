@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T11:29:51.428141+00:00",
+  "checkedAt": "2026-12-19T11:31:15.351971+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -107,31 +107,27 @@
       "label": "DEB",
       "available": {
         "version": "162.0.1",
-        "build": "20261218230341"
+        "build": "20261219034818"
       },
       "version": "162.0.1",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50481906470",
-      "watchRun": 50481906470,
-      "liveStage": "verifying",
-      "state": "yellow",
-      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/rosavio-deb-apt",
+      "state": "green",
+      "detail": "Geprüft und veröffentlicht",
       "progress": {
-        "percent": 75,
-        "note": "3 von 4 Phasen abgeschlossen",
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht",
         "steps": [
           "success",
           "success",
           "success",
-          "in_progress"
+          "success"
         ]
       },
-      "filename": "rosavio_162.0.1-20261218230341_amd64.deb",
+      "filename": "rosavio_162.0.1-20261219034818_amd64.deb",
       "downloads": {
-        "current": 1,
+        "current": 0,
         "total": 4
-      },
-      "liveActive": true,
-      "phaseCheckedAt": "2026-12-19T11:30:44.931636+00:00"
+      }
     },
     {
       "label": "Webseite · 20 Sprachen",
@@ -157,7 +153,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "54",
+      "version": "55",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -264,7 +260,7 @@
     },
     {
       "date": "2026-12-19",
-      "rosavio": 54,
+      "rosavio": 55,
       "deb": 4,
       "pdf": 272
     }
