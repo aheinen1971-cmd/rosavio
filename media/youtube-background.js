@@ -14,8 +14,47 @@ function videoFinderYouTubeURL(value) {
   } catch { return null; }
 }
 
+// Derive remaining track time from recent progress, not instantaneous fragment speed.
+function makeTrackTimer() {
+  let samples = [];
+  let estimate;
+  return (message, now = Date.now()) => {
+    const {phase, track, percent} = message;
+    if (phase !== 'downloading' || !Number.isFinite(percent) || percent < 0 || percent >= 100) {
+      samples = [];
+      return null;
+    }
+    const last = samples.at(-1);
+    if (last && (track !== last.track || now < last.time || now - last.time > 15000 || percent < last.percent)) {
+      samples = [];
+    }
+    while (samples.length && now - samples[0].time > 15000) samples.shift();
+    const first = samples[0];
+    if (!first || now - last.time >= 250) samples.push({track, percent, time:now});
+    if (!first || now - first.time < 2000 || percent <= first.percent) {
+      estimate = null;
+      return null;
+    }
+    const seconds = (100 - percent) * (now - first.time) / (1000 * (percent - first.percent));
+    if (!Number.isFinite(seconds)) return null;
+    // Limit changes to the projected finish time even when a fast fragment
+    // drops out of the window. Keep the countdown responsive near the end.
+    let next = seconds;
+    if (estimate && now - estimate.time < 15000) {
+      const elapsed = (now - estimate.time) / 1000;
+      const countdown = Math.max(0, estimate.seconds - elapsed);
+      const change = Math.max(2, estimate.seconds * 0.02) * elapsed;
+      next = Math.max(countdown - change, Math.min(countdown + change, seconds));
+      if (percent > 95) next = Math.min(next, seconds * 1.25);
+    }
+    estimate = {time:now, seconds:next};
+    return Math.ceil(next);
+  };
+}
+
 function getYouTubeController(windowId) {
   if (youtubeControllers.has(windowId)) return youtubeControllers.get(windowId);
+  let remaining = makeTrackTimer();
   let port = null;
   let closed = false;
   const completed = new Set();
@@ -34,6 +73,7 @@ function getYouTubeController(windowId) {
     port = current;
     current.onMessage.addListener(message => {
       if (port !== current || closed || !message || typeof message.type !== 'string') return;
+      if (message.type === 'retry') remaining = makeTrackTimer();
       switch (message.type) {
         case 'ready': return;
         case 'openResult': state = {...state, openFailed:!message.ok}; break;
@@ -44,7 +84,7 @@ function getYouTubeController(windowId) {
           state = {...state, phase:message.phase === 'finished' ? 'waiting' : 'downloading',
             track:['video','audio','combined'].includes(message.track) ? message.track : 'unknown',
             speed:message.phase === 'downloading' && Number.isFinite(message.speed) && message.speed > 0 ? message.speed : null,
-            eta:message.phase === 'downloading' && Number.isFinite(message.eta) && message.eta > 0 ? message.eta : null,
+            eta:remaining(message),
             percent:message.phase === 'downloading' && Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
         case 'retry': state = {...state,phase:'retrying',percent:null}; break;
         case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
@@ -92,6 +132,7 @@ function getYouTubeController(windowId) {
     alreadySaved(selector) { return completed.has(JSON.stringify([state.url,selector])); },
     download(selector) {
       if (state.busy || !state.choices.some(c => c.selector === selector)) return false;
+      remaining = makeTrackTimer();
       downloadKey=JSON.stringify([state.url,selector]);
       state = {...state,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;

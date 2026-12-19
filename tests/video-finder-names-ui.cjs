@@ -28,6 +28,16 @@ const server=http.createServer((req,res)=>{
     downloads:{download:async v=>{window.saved.push(v);return window.saved.length;},search:async()=>[{state:'complete',filename:'C:/Downloads/Film 🌹.mp4'}],open:id=>{window.opened.push(['open',id]);return window.failOpen?Promise.reject(Error('missing')):Promise.resolve();},show:id=>window.opened.push(['folder',id]),onChanged:ev(),showDefaultFolder(){}},
     runtime:{getBackgroundPage:async()=>window,connectNative:()=>({onMessage:{addListener:f=>window.receive=f},onDisconnect:ev(),postMessage:m=>window.sent.push(m)})}};
    (0,eval)(source);
+   window.testTrackTiming = () => {
+    const clock = Date.now;
+    try {
+      const sample = {type:'progress',track:'video',phase:'downloading',speed:3450000};
+      Date.now = () => 10000;
+      receive({...sample,percent:26});
+      Date.now = () => 13000;
+      receive({...sample,percent:29,eta:19998});
+    } finally { Date.now = clock; }
+   };
    let queued;
    window.getQueue=()=>queued ||= new Promise(resolve=>{
     const frame=document.createElement('iframe');frame.hidden=true;frame.src='queue.html';frame.onload=()=>resolve(frame.contentWindow);document.body.append(frame);
@@ -46,7 +56,7 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.locator('#youtube-result').isHidden());
   assert.equal(await page.evaluate(()=>sent.at(-1).filenameTitle),'Mein eigener Film');
   assert.ok(await page.locator('#youtube-filename').isDisabled());
-  await page.evaluate(()=>receive({type:'progress',track:'video',phase:'downloading',speed:3450000,eta:71,percent:45}));
+  await page.evaluate(()=>window.testTrackTiming());
   const rate = new Intl.NumberFormat(locale,{style:'unit',unit:'megabyte-per-second',maximumSignificantDigits:3}).format(3.45);
   const status = page.locator('#youtube-status');
   assert.ok((await status.textContent()).includes(rate));

@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
    name.value='Mein eigener Film';name.dispatchEvent(new Event('input'));document.querySelector('#scan').click();await pause();if(name.value!=='Mein eigener Film')throw Error('Edited title lost after scan');document.querySelector('#youtube-save').click();
    if(sent.at(-1).filenameTitle!=='Mein eigener Film'||!name.disabled)throw Error('Edited title');
    const status=document.querySelector('#youtube-status');
-   receive({type:'progress',track:'video',phase:'downloading',speed:3450000,eta:71,percent:45});
+   window.testTrackTiming();
    const rate=new Intl.NumberFormat(document.documentElement.lang,{style:'unit',unit:'megabyte-per-second',maximumSignificantDigits:3}).format(3.45);
    if(!status.textContent.includes(rate)||!status.textContent.includes('1:11'))throw Error('Missing speed or time');
    receive({type:'progress',track:'audio',phase:'downloading',speed:42000,percent:null});
