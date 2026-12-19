@@ -61,7 +61,7 @@ function enqueue(signal, download) {
   return task;
 }
 
-function addDownload(mediaURL, videoTitle, pageURL) {
+function addDownload(mediaURL, videoTitle, pageURL, ask=false) {
   let row = jobs.get(mediaURL);
   if (row) {
     row.focus();
@@ -71,7 +71,7 @@ function addDownload(mediaURL, videoTitle, pageURL) {
   row.querySelector('h2').textContent = videoTitle || new URL(mediaURL).pathname.split('/').pop() || mediaText('video');
   jobs.set(mediaURL, row);
   document.querySelector('main').append(row);
-  setupDownload(row, mediaURL, videoTitle, pageURL);
+  setupDownload(row, mediaURL, videoTitle, pageURL, ask);
 }
 
 function waitForFile(id) {
@@ -93,7 +93,7 @@ function waitForFile(id) {
   });
 }
 
-function setupDownload(row, mediaURL, videoTitle, pageURL) {
+function setupDownload(row, mediaURL, videoTitle, pageURL, ask=false) {
   const name = row.querySelector('.filename-title');
   name.value = videoTitle || mediaText('video');
   let downloadTitle = name.value;
@@ -116,7 +116,7 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
     for (const url of manualURLs) URL.revokeObjectURL(url);
     jobs.delete(mediaURL);
     row.remove();
-    addDownload(mediaURL, name.value.trim() || videoTitle, pageURL);
+    addDownload(mediaURL, name.value.trim() || videoTitle, pageURL, ask);
   };
   let plan, selection = 0;
   const heights = new Map();
@@ -226,7 +226,7 @@ function setupDownload(row, mediaURL, videoTitle, pageURL) {
         const suffix = result.length > 1 ? '-'+mediaText('part')+'-'+String(index+1).padStart(2,'0') : '';
         const filename = videoFilename(downloadTitle, heights.get(quality.value), suffix, file.ext);
         try {
-          const id = await browser.downloads.download({url,filename,saveAs:false,conflictAction:'uniquify'});
+          const id = await browser.downloads.download({url,filename,saveAs:ask,conflictAction:'uniquify'});
           await waitForFile(id);
           await savedActions(files, id);
           submitted++;
@@ -274,7 +274,7 @@ function pauseControl(row, signal) {
   return {wait:async () => { while (resume) await gate; signal.throwIfAborted(); }, finish:()=>button.remove()};
 }
 
-function queueDirect(url, filename, title, pageURL) {
+function queueDirect(url, filename, title, pageURL, ask=false) {
   if (jobs.has(url)) return;
   const row = document.createElement('section');
   const label = document.createElement('h2');
@@ -293,7 +293,7 @@ function queueDirect(url, filename, title, pageURL) {
     try {
       await pause.wait();
       pause.finish(); cancel.disabled = true;
-      const id = await browser.downloads.download({url,filename,saveAs:false,conflictAction:'uniquify'});
+      const id = await browser.downloads.download({url,filename,saveAs:ask,conflictAction:'uniquify'});
       row.remove();
       await trackDirect(id,title,pageURL,url,true);
     } catch (error) {

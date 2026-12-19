@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Jo tallennettu. Ladataanko uudelleen?"
+  },
+  "rememberQueue": {
+    "message": "Muista YouTube-jono paikallisesti"
+  },
+  "restoreQueue": {
+    "message": "Palauta jono"
+  },
+  "clearQueue": {
+    "message": "Poista tallennettu luettelo"
+  },
+  "youtubeFolder": {
+    "message": "Valitse YouTube-kansio"
+  },
+  "askVideoFolder": {
+    "message": "Kysy muiden videoiden tallennuspaikka"
   }
 }

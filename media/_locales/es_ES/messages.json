@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Ya se ha guardado. ¿Volver a descargar?"
+  },
+  "rememberQueue": {
+    "message": "Recordar la cola de YouTube localmente"
+  },
+  "restoreQueue": {
+    "message": "Restaurar cola"
+  },
+  "clearQueue": {
+    "message": "Borrar lista guardada"
+  },
+  "youtubeFolder": {
+    "message": "Elegir carpeta de YouTube"
+  },
+  "askVideoFolder": {
+    "message": "Preguntar dónde guardar otros vídeos"
   }
 }

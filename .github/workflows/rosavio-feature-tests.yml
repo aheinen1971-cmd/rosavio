@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
+    branches: [feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
 permissions:
@@ -17,6 +17,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify queue consent, private mode and folder selection
+        run: node --test tests/queue-restore.test.cjs
+      - name: Check native picker cancellation and reject external paths
+        run: python -m unittest discover -s tests -p test_video_finder_picker.py
       - name: Build isolated Windows candidate
         shell: pwsh
         env:
@@ -42,6 +46,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify queue consent, private mode and folder selection
+        run: node --test tests/queue-restore.test.cjs
+      - name: Check native picker cancellation and reject external paths
+        run: python -m unittest discover -s tests -p test_video_finder_picker.py
       - name: Prepare free standard runner
         run: |
           test "$GITHUB_ACTIONS" = true && test "$GITHUB_REPOSITORY" = aheinen1971-cmd/rosavio

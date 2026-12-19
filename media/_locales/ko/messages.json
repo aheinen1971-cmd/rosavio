@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "이미 저장했습니다. 다시 다운로드할까요?"
+  },
+  "rememberQueue": {
+    "message": "YouTube 대기열을 기기에 저장"
+  },
+  "restoreQueue": {
+    "message": "대기열 복원"
+  },
+  "clearQueue": {
+    "message": "저장된 목록 삭제"
+  },
+  "youtubeFolder": {
+    "message": "YouTube 폴더 선택"
+  },
+  "askVideoFolder": {
+    "message": "다른 동영상의 저장 위치 묻기"
   }
 }

@@ -36,6 +36,60 @@ def read_message(stream):
         raise ValueError('Object required')
     return message
 
+def choose_folder():
+    """Only the native chooser can supply a destination. None means cancelled."""
+    import ctypes as c
+    from pathlib import Path
+    if sys.platform == 'win32':
+        from ctypes import wintypes as w
+        class Browse(c.Structure):
+            _fields_ = [('owner', w.HWND), ('root', c.c_void_p), ('display', w.LPWSTR),
+                        ('title', w.LPCWSTR), ('flags', w.UINT), ('callback', c.c_void_p),
+                        ('param', w.LPARAM), ('image', c.c_int)]
+        ole, shell = c.windll.ole32, c.windll.shell32
+        if ole.OleInitialize(None) < 0:
+            raise OSError('OLE')
+        try:
+            display = c.create_unicode_buffer(260)
+            info = Browse(None, None, c.cast(display, w.LPWSTR), 'Video Finder', 0x41)
+            shell.SHBrowseForFolderW.restype = c.c_void_p
+            item = shell.SHBrowseForFolderW(c.byref(info))
+            if not item:
+                return None
+            try:
+                buf = c.create_unicode_buffer(260)
+                if not shell.SHGetPathFromIDListW(c.c_void_p(item), buf):
+                    raise OSError('Folder')
+                return Path(buf.value)
+            finally:
+                ole.CoTaskMemFree(c.c_void_p(item))
+        finally:
+            ole.OleUninitialize()
+    # GTK selects the desktop portal inside Flatpak.
+    import os
+    gtk = c.CDLL('libgtk-3.so.0')
+    if not gtk.gtk_init_check(None, None):
+        raise OSError('GTK')
+    gtk.gtk_file_chooser_native_new.restype = c.c_void_p
+    dialog = c.c_void_p(gtk.gtk_file_chooser_native_new(b'Video Finder', None, 2, None, None))
+    if not dialog:
+        raise OSError('Chooser')
+    try:
+        if gtk.gtk_native_dialog_run(dialog) != -3:
+            return None
+        gtk.gtk_file_chooser_get_filename.restype = c.c_void_p
+        raw = c.c_void_p(gtk.gtk_file_chooser_get_filename(dialog))
+        if not raw:
+            raise OSError('Folder')
+        try:
+            return Path(os.fsdecode(c.string_at(raw)))
+        finally:
+            gtk.g_free(raw)
+    finally:
+        gtk.gtk_native_dialog_destroy(dialog)
+        gtk.g_object_unref(dialog)
+
+
 def serve(input_stream, output_stream, operation=None):
     operation = operation or Operation()
     lock = threading.Lock()
@@ -90,6 +144,19 @@ def serve(input_stream, output_stream, operation=None):
             if message is None:
                 break
             action = message.get('action')
+            if action == 'chooseFolder':
+                try:
+                    if set(message) != {'action'} or operation.busy:
+                        raise ValueError('Invalid request')
+                    target = choose_folder()
+                    if target is not None:
+                        if not target.is_absolute() or not target.is_dir():
+                            raise ValueError('Invalid folder')
+                        operation.output = target
+                    send({'type': 'folder', 'path': str(operation.output)})
+                except (OSError, ValueError, AttributeError, RuntimeError):
+                    send({'type': 'folder', 'error': True})
+                continue
             if action in ('openVideo', 'openFolder'):
                 try:
                     if set(message) != {'action'}:

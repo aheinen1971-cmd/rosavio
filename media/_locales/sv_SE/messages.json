@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Redan sparad. Hämta igen?"
+  },
+  "rememberQueue": {
+    "message": "Spara YouTube-kön lokalt"
+  },
+  "restoreQueue": {
+    "message": "Återställ kön"
+  },
+  "clearQueue": {
+    "message": "Ta bort sparad lista"
+  },
+  "youtubeFolder": {
+    "message": "Välj YouTube-mapp"
+  },
+  "askVideoFolder": {
+    "message": "Fråga var andra videor ska sparas"
   }
 }

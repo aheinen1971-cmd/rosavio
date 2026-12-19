@@ -2,7 +2,7 @@
 (async () => {
   const background = await browser.runtime.getBackgroundPage();
   const currentWindow = await browser.windows.getCurrent();
-  const controller = background.getYouTubeController(currentWindow.id);
+  const controller = background.getYouTubeController(currentWindow.id, currentWindow.incognito!==false);
   const section = document.querySelector('#youtube');
   const detect = document.querySelector('#youtube-detect');
   const select = document.querySelector('#youtube-quality');
@@ -18,6 +18,22 @@
   const actions=document.createElement('div');status.after(actions);
   const waiting = document.createElement('div');
   actions.after(waiting);
+  const options=document.createElement('div');
+  const label=document.createElement('label'), remember=document.createElement('input');
+  remember.type='checkbox';
+  remember.onchange=()=>controller.remember(remember.checked);
+  label.append(remember,mediaText('rememberQueue'));
+  options.append(label);
+  function option(key,run){
+    const button=document.createElement('button');
+    button.textContent=mediaText(key);button.onclick=run;options.append(button);
+    return button;
+  }
+  const restore=option('restoreQueue',()=>controller.remember(true,true));
+  const clear=option('clearQueue',()=>controller.remember(false));
+  const choose=option('youtubeFolder',()=>controller.chooseFolder());
+  const path=document.createElement('div');path.dir='auto';
+  options.append(path);waiting.after(options);
   let previousQueue;
   function showQueue() {
     const urls = state.queue || [];
@@ -58,10 +74,16 @@
     showQueue();
     document.querySelector('#youtube-result').hidden = state.phase !== 'saved' || state.busy;
     document.querySelector('#youtube-open-error').textContent = state.openFailed ? mediaText('openFailed') : '';
-    section.hidden = !currentURL && state.phase === 'idle';
+    section.hidden = !currentURL && state.phase === 'idle' && !state.restorable && !state.queue?.length && !state.remembered;
+    label.hidden=currentWindow.incognito!==false || !!state.restorable || !!state.ownedElsewhere;
+    remember.checked=!!state.remembered;
+    restore.hidden=clear.hidden=!state.restorable;
+    restore.disabled=state.busy || !!state.queue?.length;
+    choose.disabled=state.busy;
+    path.textContent=state.storageFailed || state.folderError ? mediaText('downloadSaveDenied') : state.folder || '';
     detect.disabled = state.busy || !currentURL;
     save.disabled = state.busy || !state.choices.length;
-    cancel.disabled = !state.busy;
+    cancel.disabled = !state.busy || !!state.picking;
     select.disabled = state.busy || !state.choices.length;
     title.textContent = state.title || '';
     name.value = state.filenameTitle ?? state.title ?? '';

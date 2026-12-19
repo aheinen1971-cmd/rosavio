@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Již uloženo. Stáhnout znovu?"
+  },
+  "rememberQueue": {
+    "message": "Zapamatovat frontu YouTube místně"
+  },
+  "restoreQueue": {
+    "message": "Obnovit frontu"
+  },
+  "clearQueue": {
+    "message": "Smazat uložený seznam"
+  },
+  "youtubeFolder": {
+    "message": "Vybrat složku pro YouTube"
+  },
+  "askVideoFolder": {
+    "message": "Ptát se na umístění ostatních videí"
   }
 }

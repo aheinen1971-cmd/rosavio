@@ -129,7 +129,25 @@ function renderNavigation() {
   area.append(a);
  }
 }
+function renderMerge(){
+ $('trail-merge')?.remove();
+ const trail=data.trail;
+ if(!trail)return;
+ const indices=new Map(),steps=[],map=[];
+ for(const step of trail.steps){
+  const key=JSON.stringify(Object.entries(step).sort(([a],[b])=>a<b?-1:a>b?1:0));
+  if(!indices.has(key)){indices.set(key,steps.length);steps.push(step);}
+  map.push(indices.get(key));
+ }
+ if(steps.length===trail.steps.length)return;
+ const button=trailButton("Identische Stellen zusammenführen",()=>{
+  trail.current=map[trail.current];trail.steps=steps;render();changed();
+ },busy);
+ button.id='trail-merge';
+ $('trail-steps').before(button);
+}
 function renderTrail(){
+ renderMerge();
  renderQuick();
  renderTrash();
  $('trail-steps').replaceChildren();
@@ -245,7 +263,7 @@ $('trail-file').addEventListener('change',async()=>{
 });
 $('trail-save').addEventListener('click',saveTrail);
 $('trail-name').addEventListener('input',()=>{data.trail.name=$('trail-name').value;changed();});
-$('trail-note').addEventListener('input',()=>{data.trail.steps[data.trail.current].note=$('trail-note').value;changed();filterTrail();});
+$('trail-note').addEventListener('input',()=>{data.trail.steps[data.trail.current].note=$('trail-note').value;changed();renderMerge();filterTrail();});
 document.addEventListener('RosavioWorkspaceResult',event=>{
  const history = event.detail.history || [];
  delete event.detail.history;

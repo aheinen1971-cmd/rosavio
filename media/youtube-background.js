@@ -52,7 +52,9 @@ function makeTrackTimer() {
   };
 }
 
-function getYouTubeController(windowId) {
+let queueOwner = null;
+const queueStorageKey = 'rosavio.youtube.pending.v1';
+function getYouTubeController(windowId, privateWindow=true) {
   if (youtubeControllers.has(windowId)) return youtubeControllers.get(windowId);
   let remaining = makeTrackTimer();
   let port = null;
@@ -63,9 +65,31 @@ function getYouTubeController(windowId) {
   // The native helper is single-task. Only an explicit click adds a URL.
   const pending = new Map();
   let activeQuality = null, inspectingNext = null;
-  const snapshot = () => ({...state, queue:[...pending.keys()], queueHeight:activeQuality?.height});
+  let folder = '', picking = false, storageFailed = false;
+  function stored() {
+    if (privateWindow || queueOwner !== null) return false;
+    try { return !!localStorage.getItem(queueStorageKey); }
+    catch { storageFailed=true; return false; }
+  }
+  let previous;
+  function persist() {
+    if (queueOwner !== windowId) return;
+    const items = [...pending];
+    const current = inspectingNext || activeQuality;
+    if (current && !['saved','cancelled','cleanup'].includes(state.phase)) items.unshift([state.url,current]);
+    const value = items.length ? JSON.stringify(items) : '';
+    if (value === previous) return;
+    try {
+      if (value) localStorage.setItem(queueStorageKey,value);
+      else localStorage.removeItem(queueStorageKey);
+      previous=value;
+      storageFailed=false;
+    } catch { storageFailed=true; }
+  }
+  const snapshot = () => ({...state, folder, picking, remembered:queueOwner===windowId,
+    restorable:stored(), storageFailed, ownedElsewhere:queueOwner!==null && queueOwner!==windowId, queue:[...pending.keys()], queueHeight:activeQuality?.height});
   const listeners = new Set();
-  const notify = () => { for (const listener of listeners) { try { listener(snapshot()); } catch {} } };
+  const notify = () => { persist(); for (const listener of listeners) { try { listener(snapshot()); } catch {} } };
   function fail(code) {
     inspectingNext = activeQuality = null;
     state = {...state, busy:false, phase:'error', code};
@@ -81,6 +105,11 @@ function getYouTubeController(windowId) {
       if (message.type === 'retry') remaining = makeTrackTimer();
       switch (message.type) {
         case 'ready': return;
+        case 'folder':
+          picking=false;
+          state={...state,busy:false,folderError:!!message.error};
+          if (message.path) folder=String(message.path);
+          break;
         case 'openResult': state = {...state, openFailed:!message.ok}; break;
         case 'info':
           if (!Array.isArray(message.choices) || !message.choices.length) { fail('youtubeFailed'); return; }
@@ -122,7 +151,7 @@ function getYouTubeController(windowId) {
     });
     current.onDisconnect.addListener(() => {
       if (port !== current) return;
-      port = null;
+      port = null; picking=false; folder='';
       inspectingNext = activeQuality = null;
       if (!closed && state.phase === 'error') { state = {...state,busy:false}; notify(); }
       else if (!closed) fail(current.error ? 'youtubeHelperUnavailable' : 'youtubeDisconnected');
@@ -130,6 +159,38 @@ function getYouTubeController(windowId) {
     return current;
   }
   const controller = {
+    refresh() { notify(); },
+    remember(enable, restore=false) {
+      if (privateWindow || closed || (queueOwner!==null && queueOwner!==windowId)) return;
+      try {
+        if (!enable) {
+          localStorage.removeItem(queueStorageKey);
+          queueOwner=null;
+        } else {
+          if (stored()) {
+            if (!restore || state.busy || pending.size) return;
+            const rows=JSON.parse(localStorage.getItem(queueStorageKey));
+            if (!Array.isArray(rows) || !rows.length || rows.length>21) throw Error();
+            const validated=rows.map(([url,q])=>{
+              if (!url || videoFinderYouTubeURL(url)!==url || !Number.isInteger(q.height) ||
+                  q.height<1 || q.height>16384 || typeof q.merged!=='boolean') throw Error();
+              return [url,{height:q.height,merged:q.merged}];
+            });
+            for (const [url,q] of validated) pending.set(url,q);
+          }
+          queueOwner=windowId;
+        }
+        storageFailed=false;
+        previous=undefined;
+      } catch { storageFailed=true; }
+      for (const item of youtubeControllers.values()) item.refresh();
+    },
+    chooseFolder() {
+      if (state.busy || closed) return;
+      picking=true; state={...state,busy:true,folderError:false}; notify();
+      try { connect().postMessage({action:'chooseFolder'}); }
+      catch { picking=false;fail('youtubeHelperUnavailable'); }
+    },
     subscribe(listener) { listeners.add(listener); listener(snapshot()); return () => listeners.delete(listener); },
     add(value) {
       const url = videoFinderYouTubeURL(value);
@@ -177,7 +238,7 @@ function getYouTubeController(windowId) {
       return true;
     },
     cancel() {
-      if (!state.busy || !port) return;
+      if (picking || !state.busy || !port) return;
       inspectingNext = activeQuality = null;
       // Keep the terminal saved status if cancellation arrives after commit.
       try { port.postMessage({action:'cancel'}); } catch { fail('youtubeDisconnected'); }
@@ -188,7 +249,9 @@ function getYouTubeController(windowId) {
       catch { state = {...state,openFailed:true}; notify(); return false; }
       return true;
     },
-    close() { closed=true; listeners.clear(); port?.disconnect(); port=null; youtubeControllers.delete(windowId); }
+    close() {
+      if(queueOwner===windowId) queueOwner=null;
+      closed=true; listeners.clear(); port?.disconnect(); port=null; youtubeControllers.delete(windowId); for(const item of youtubeControllers.values()) item.refresh(); }
   };
   youtubeControllers.set(windowId,controller);
   return controller;

@@ -328,5 +328,20 @@
   },
   "repeatVideo": {
     "message": "Already saved. Download again?"
+  },
+  "rememberQueue": {
+    "message": "Remember YouTube queue locally"
+  },
+  "restoreQueue": {
+    "message": "Restore queue"
+  },
+  "clearQueue": {
+    "message": "Delete saved list"
+  },
+  "youtubeFolder": {
+    "message": "Choose YouTube folder"
+  },
+  "askVideoFolder": {
+    "message": "Ask where to save other videos"
   }
 }
