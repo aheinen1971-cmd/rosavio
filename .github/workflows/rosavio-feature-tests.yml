@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
+    branches: [feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
 permissions:
