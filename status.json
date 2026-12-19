@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T01:14:52.415197+00:00",
+  "checkedAt": "2026-12-19T01:15:13.995925+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -130,10 +130,10 @@
     },
     {
       "label": "Weitersehen · GitHub",
-      "state": "green",
-      "version": "0.1.3",
-      "detail": "Öffentlicher Updatekanal erreichbar (kein neuer Funktionstest)",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/rosavio-weitersehen-updates"
+      "state": "gray",
+      "version": "—",
+      "detail": "Updatekanal nicht überprüfbar",
+      "url": ""
     },
     {
       "label": "Weitersehen · Mozilla-Katalog",
