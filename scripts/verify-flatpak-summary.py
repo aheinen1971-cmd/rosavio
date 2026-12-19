@@ -1,15 +1,25 @@
 """Verify every Flatpak summary signature using the pinned export before installation."""
+import hashlib
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from gi.repository import GLib
 
-def verify(repository, keyring, fingerprint):
+def verify(repository, keyring, fingerprint, commit=None):
+    targets = [('summary', 'summary.sig'), ('summary.idx', 'summary.idx.sig')]
+    if commit is not None:
+        if not re.fullmatch('[a-f0-9]{64}', commit):
+            raise ValueError('Invalid commit')
+        name = f'objects/{commit[:2]}/{commit[2:]}.commit'
+        if hashlib.sha256((repository / name).read_bytes()).hexdigest() != commit:
+            raise ValueError('Flatpak commit digest mismatch')
+        targets.append((name, name + 'meta'))
     with tempfile.TemporaryDirectory() as home:
-        for name in ('summary', 'summary.idx'):
+        for name, signature in targets:
             payload = repository / name
-            detached = repository / (name + '.sig')
+            detached = repository / signature
             if name == 'summary.idx' and not payload.exists() and not detached.exists():
                 continue
             if not payload.is_file() or payload.is_symlink() or detached.is_symlink():
@@ -30,4 +40,4 @@ def verify(repository, keyring, fingerprint):
             print('Verified Flatpak ' + name, flush=True)
 
 if __name__ == '__main__':
-    verify(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+    verify(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4])

@@ -112,29 +112,36 @@ with tempfile.TemporaryDirectory(prefix='rosavio-flatpak-test-key-') as keydir:
         run('flatpak','build-finish','--command=rosavio',*permissions,build)
         # Sign commits on export. Generate and sign the final summary only once.
         run('flatpak','build-export','--no-update-summary','--gpg-homedir='+keydir,'--gpg-sign='+fingerprint,REPO,build,BRANCH)
+        revision=output('ostree','--repo='+str(REPO),'rev-parse','app/'+APP+'/x86_64/'+BRANCH)
         run('flatpak','build-update-repo','--no-summary-index','--gpg-homedir='+keydir,'--gpg-sign='+fingerprint,REPO)
         if PRODUCTION:
-            run('/usr/bin/python3',ROOT/'scripts/verify-flatpak-summary.py',REPO,public,fingerprint)
+            run('/usr/bin/python3',ROOT/'scripts/verify-flatpak-summary.py',REPO,public,fingerprint,revision)
+        return revision
     package(baseline,'flatpak-old-build')
     if PRODUCTION:
         run('tar','-cJf',OUT/'repository-baseline.tar.xz','-C',REPO,'.')
-    run('flatpak','remote-add','--user','--gpg-import='+str(public),'rosavio-isolated-test',REPO.as_uri())
-    run('flatpak','install','--user','--noninteractive','rosavio-isolated-test',APP)
+    # Give the client a clean GnuPG environment distinct from the signing agent.
+    # Flatpak still imports and enforces the pinned repository key on every pull.
+    verifier=pathlib.Path(keydir)/'client'
+    verifier.mkdir(mode=0o700)
+    client_env=dict(os.environ, GNUPGHOME=str(verifier), LC_ALL='C.UTF-8')
+    run('flatpak','remote-add','--user','--gpg-import='+str(public),'rosavio-isolated-test',REPO.as_uri(),env=client_env)
+    run('flatpak','install','--user','--noninteractive','rosavio-isolated-test',APP,env=client_env)
     # This CI-only wrapper exposes only the isolated profile-test folder for automation.
     wrapper=ROOT/'flatpak-test-launcher';wrapper.write_text('#!/bin/sh\nexec flatpak run --user --filesystem="'+str(PROFILE)+'" '+APP+' "$@"\n');wrapper.chmod(0o755)
     run('node','scripts/check-flatpak.cjs',wrapper,PROFILE,'seed',oldid)
     oldcommit=output('flatpak','info','--user','--show-commit',APP)
-    package(candidate,'flatpak-new-build')
+    verifiedcommit=package(candidate,'flatpak-new-build')
     expectedcommit=output('ostree','--repo='+str(REPO),'rev-parse','app/'+APP+'/x86_64/'+BRANCH)
-    if not re.fullmatch(r'[0-9a-f]{64}',expectedcommit) or expectedcommit==oldcommit:
+    if not re.fullmatch(r'[0-9a-f]{64}',expectedcommit) or expectedcommit==oldcommit or expectedcommit!=verifiedcommit:
         raise SystemExit('A distinct exported candidate revision is required')
     # This file-backed preparation repository has an explicitly selected signed
     # candidate. Install that revision rather than relying on cached ref discovery.
     # The separate public trial still requires the ordinary automatic update path.
-    run('flatpak','update','--user','--noninteractive','--commit='+expectedcommit,APP)
+    run('flatpak','update','--user','--noninteractive','--commit='+expectedcommit,APP,env=client_env)
     require_public_revision(expectedcommit,
         lambda:output('flatpak','info','--user','--show-commit',APP),
-        lambda:run('flatpak','update','--user','--noninteractive','--commit='+expectedcommit,APP),
+        lambda:run('flatpak','update','--user','--noninteractive','--commit='+expectedcommit,APP,env=client_env),
         phase='isolated-preparation',attempts=3)
     newcommit=output('flatpak','info','--user','--show-commit',APP)
     if newcommit!=expectedcommit:raise SystemExit('Flatpak revision does not match the exported candidate')
