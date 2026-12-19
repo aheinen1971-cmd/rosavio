@@ -110,8 +110,11 @@ with tempfile.TemporaryDirectory(prefix='rosavio-flatpak-test-key-') as keydir:
         run('desktop-file-validate',apps/(APP+'.desktop'))
         permissions=['--share=network','--share=ipc','--socket=wayland','--socket=fallback-x11','--socket=pulseaudio','--device=dri','--filesystem=xdg-download','--talk-name=org.freedesktop.Notifications']
         run('flatpak','build-finish','--command=rosavio',*permissions,build)
-        run('flatpak','build-export','--gpg-homedir='+keydir,'--gpg-sign='+fingerprint,REPO,build,BRANCH)
-        run('flatpak','build-update-repo','--gpg-homedir='+keydir,'--gpg-sign='+fingerprint,REPO)
+        # Sign commits on export. Generate and sign the final summary only once.
+        run('flatpak','build-export','--no-update-summary','--gpg-homedir='+keydir,'--gpg-sign='+fingerprint,REPO,build,BRANCH)
+        run('flatpak','build-update-repo','--no-summary-index','--gpg-homedir='+keydir,'--gpg-sign='+fingerprint,REPO)
+        if PRODUCTION:
+            run('/usr/bin/python3',ROOT/'scripts/verify-flatpak-summary.py',REPO,public,fingerprint)
     package(baseline,'flatpak-old-build')
     if PRODUCTION:
         run('tar','-cJf',OUT/'repository-baseline.tar.xz','-C',REPO,'.')
