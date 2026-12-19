@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 78">
+  <defs>
+    <linearGradient id="sage" x2="1" y2="1">
+      <stop stop-color="#9aae78"/><stop offset="1" stop-color="#315448"/>
+    </linearGradient>
+  </defs>
+  <path d="M25 34C22 45 32 55 17 75" fill="none" stroke="#416545" stroke-width="2.1" stroke-linecap="round"/>
+  <path fill="url(#sage)" d="M25 54Q8 54 5 38Q24 38 25 54M24 63Q26 46 45 44Q43 60 24 63"/>
+  <path fill="none" stroke="#d4dab0" stroke-width=".9" d="M24 53L8 40M17 47L16 43M16 47L11 46M25 62L42 47M33 55L34 50M33 55L39 54"/>
+</svg>
