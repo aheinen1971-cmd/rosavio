@@ -47,7 +47,18 @@
 }
 #rosavio-actions > label { color: var(--rose) !important; text-decoration: underline; }
 #rosavio-actions > button { margin: 0; }
-#rosavio-transfer { accent-color: var(--rose); margin-top: 6px; width: 100%; }
+#rosavio-transfer { margin-top: 6px; width: 100%; }
+@media (forced-colors: none) {
+  #rosavio-transfer[value] {
+    appearance: none;
+    accent-color: #8b1538;
+    background-color: #f6dce4;
+    border: 0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  #rosavio-transfer[value]::-moz-progress-bar { background-color: #8b1538; }
+}
 #detailsBox:not(:has(#updateIcon.downloading)) #rosavio-transfer,
 #detailsBox:not(:has(#updateIcon.noUpdatesFound)) #rosavio-actions > button { display: none; }
 #aboutDialog #bottomBox { background: #b34a720e; border-top: 1px solid #bd597b44; }
