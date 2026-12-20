@@ -1,11 +1,15 @@
 """Add read-only Rosavio information pages with a narrowly scoped IPC bridge."""
 from pathlib import Path
 import sys,re
+from edition_notes import bundle
 
 source = Path(sys.argv[1])
 assets = Path(__file__).with_name('rosavio-pages')
 for name in ('rosavio-details.html', 'rosavio-details.css', 'rosavio-l10n.js', 'rosavio-details.js'):
-    (source / 'browser/base/content' / name).write_text((assets / name).read_text(encoding='utf-8'), encoding='utf-8')
+    text = (assets / name).read_text(encoding='utf-8')
+    if name == 'rosavio-details.js':
+        text = bundle(text, assets, (source / 'browser/config/version.txt').read_text().strip())
+    (source / 'browser/base/content' / name).write_text(text, encoding='utf-8')
 for name in ('RosavioDetailsParent.sys.mjs', 'RosavioDetailsChild.sys.mjs'):
     (source / 'browser/actors' / name).write_text((assets / name).read_text(encoding='utf-8'), encoding='utf-8')
     build = source / 'browser/actors/moz.build'

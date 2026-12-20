@@ -4,6 +4,11 @@ const pick = (de, en) => l10n.text(en);
 document.documentElement.lang = l10n.locale;
 document.documentElement.dir = l10n.dir;
 const privacy = location.href === 'about:rosavio-privacy';
+const edition = null /* packaged edition */;
+if (!privacy) {
+  document.documentElement.classList.add('edition');
+  document.getElementById('updates-link').setAttribute('aria-current','page');
+}
 const title = pick(privacy ? 'Datenschutz im Überblick' : 'Neues in Rosavio', privacy ? 'Privacy at a glance' : 'What’s new in Rosavio');
 document.title = title + ' · Rosavio';
 document.getElementById('title').textContent = title;
@@ -51,16 +56,47 @@ function render(s) {
       pick('Berücksichtigt die Datenfreigabe und ob diese Rosavio-Ausgabe technische Nutzungsdaten übermitteln kann. Andere Netzwerkverbindungen, etwa Webseiten, Updates, Sicherheitslisten und Erweiterungen, haben eigene Regeln.', 'Accounts for data-submission settings and whether this Rosavio build can submit technical usage data. Other connections, including websites, updates, security lists and extensions, follow their own rules.'), privacyHref);
     const note = element('section', null, 'note'); note.append(element('h2', pick('Deine Entscheidungen bleiben bei dir', 'Your choices stay with you')), element('p', pick('Ein privates Fenster löscht nach dem Schließen bestimmte lokale Spuren, macht dich im Internet aber nicht anonym. Erweiterungen können je nach erteilten Berechtigungen auf Webseiten zugreifen. Prüfe deshalb auch ihre Berechtigungen.', 'A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.')), link(pick('Erweiterungen verwalten', 'Manage extensions'), 'about:addons')); content.append(note);
   } else {
-    const section = element('section', null, 'note');
-    section.append(element('h2', pick('Neu in dieser Ausgabe', 'New in this edition')));
-    const list = element('ul');
-    for (const text of [l10n.text('Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.'), pick('Datenschutz im Überblick: aktive Schutzoptionen und verständliche Erklärungen an einem Ort.', 'Privacy at a glance: active protections and clear explanations in one place.'), pick('Versionshinweise direkt in Rosavio, ohne eine externe Seite laden zu müssen.', 'Release notes inside Rosavio, without loading an external page.'), pick('Schnelle Wege zu den bestehenden Datenschutz- und Erweiterungseinstellungen.', 'Quick links to the existing privacy and extension settings.')]) list.append(element('li', text));
-    const workspaceText=RosavioWorkspaceL10n.forLocale(navigator.language).text;
-    for(const key of ['Webseite als QR-Code','Meine Notizen','Meine Startseite','Lesemodus ein/aus','Zwei Webseiten nebeneinander','Später hier weiterlesen','Rosenpfad'])list.append(element('li',workspaceText(key)));
-    section.append(list, element('p', pick('Vorhandene Einstellungen werden durch diese Seiten nicht zurückgesetzt.', 'These pages do not reset your existing settings.'))); content.append(section);
+    const matches = edition?.version === s.version;
+    const notes = matches && edition.notes[l10n.locale];
+    const previous = matches && edition.archive[l10n.locale];
+    const headline = element('h2', 'Rosavio ' + s.version, 'version');
+    headline.dir = 'ltr';
+    const build = element('bdi','Build ' + s.buildID);
+    headline.append(build);
+    headline.id='build';
+    content.append(headline);
+    const workspaceText = RosavioWorkspaceL10n.forLocale(l10n.locale).text;
+    if (notes) {
+      content.append(element('h2',pick('Neu in dieser Ausgabe','New in this edition')));
+      const grid = element('div',null,'cards');
+      for (const [i,name] of ['Video Finder',workspaceText('Rosenpfad')].entries()) {
+        const card = element('section',null,'note highlight');
+        card.append(element('small','0'+(i+1)),element('h3',name),element('p',notes[i]));
+        grid.append(card);
+      }
+      content.append(grid);
+    }
+    if (previous) {
+      const details=element('details',null,'archive');
+      const date=new Intl.DateTimeFormat(l10n.locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(previous[0]));
+      details.append(element('summary',title+' · '+date), element('p',previous[1]));
+      content.append(details);
+    }
+    const sources = element('div',null,'sources');
+    if (matches && edition.links[l10n.locale]) {
+      sources.append(link(title+' ↗',edition.links[l10n.locale]));
+    }
+    content.append(sources);
+    if (/^[0-9]+(?:[.][0-9]+){1,3}$/.test(s.version)) {
+      const release=link('Firefox '+s.version+' ↗','https://www.mozilla.org/'+l10n.locale+'/firefox/'+s.version+'/releasenotes/');
+      release.dir='ltr';
+      sources.append(release);
+    }
     const update = element('section', null, 'note'); update.append(element('h2', pick('So kommen Updates zu dir', 'How updates reach you')), element('p', s.updateAllowed ? pick('Rosavio prüft über seinen eigenen Update-Kanal auf neue Ausgaben. Im Menü Hilfe → Über Rosavio kannst du die Prüfung öffnen. Diese Hinweise beschreiben die installierte Ausgabe. Neuere Veröffentlichungen findest du über den Link unten.', 'Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.') : pick('Der eingebaute Updater wird durch eine Richtlinie verwaltet. Bei Flatpak kommen Updates über die Softwareverwaltung oder „flatpak update“. In anderen verwalteten Installationen frage die zuständige Administration.', 'The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.')), link(pick('Alle veröffentlichten Versionen auf GitHub', 'All published releases on GitHub'), 'https://github.com/aheinen1971-cmd/rosavio/releases')); content.append(update);
   }
-  const meta = element('p', pick('Diese Installation: Rosavio ', 'This installation: Rosavio ').trimEnd() + ' ' + s.version + ' · Build ' + s.buildID, 'meta'); meta.id = 'build'; content.append(meta);
+  if (privacy) {
+    const meta = element('p', pick('Diese Installation: Rosavio ', 'This installation: Rosavio ').trimEnd() + ' ' + s.version + ' · Build ' + s.buildID, 'meta'); meta.id = 'build'; content.append(meta);
+  }
   status.textContent = pick('Aktueller Stand aus diesem Browser. Nach Änderungen kannst du die Anzeige aktualisieren.', 'Current values from this browser. Refresh the overview after changing settings.');
   document.documentElement.dataset.ready = 'true';
 }

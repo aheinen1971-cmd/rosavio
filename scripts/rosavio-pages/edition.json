@@ -1,0 +1,85 @@
+{
+  "version": "162.0.1",
+  "notes": {
+    "de": [
+      "Vor jedem Download prüft der Video Finder den freien Speicherplatz. Für die Warteschlange schätzt er Größe und Restzeit anhand des aktuellen Videos.",
+      "Bevor du eine Sicherung lädst, siehst du, welche Stellen hinzukommen, entfallen oder sich ändern."
+    ],
+    "en-US": [
+      "Video Finder checks free space before each download. It estimates queue size and remaining time from the current video.",
+      "Before restoring a backup, see which passages will be added, removed or changed."
+    ],
+    "fr": [
+      "Video Finder vérifie l’espace libre avant chaque téléchargement. Il estime la taille de la file et le temps restant à partir de la vidéo en cours.",
+      "Avant de restaurer une sauvegarde, vérifiez les passages ajoutés, supprimés ou modifiés."
+    ],
+    "es-ES": [
+      "Video Finder comprueba el espacio libre antes de cada descarga. Estima el tamaño de la cola y el tiempo restante a partir del vídeo actual.",
+      "Antes de restaurar una copia, puedes ver qué pasajes se añadirán, eliminarán o modificarán."
+    ],
+    "nl": [
+      "Video Finder controleert vóór elke download de vrije ruimte. De huidige video dient als basis voor de geschatte wachtrijgrootte en resterende tijd.",
+      "Bekijk vóór het herstellen van een back-up welke passages erbij komen, vervallen of veranderen."
+    ],
+    "it": [
+      "Video Finder controlla lo spazio libero prima di ogni download. Stima le dimensioni della coda e il tempo residuo in base al video corrente.",
+      "Prima di ripristinare un backup puoi vedere quali passaggi verranno aggiunti, rimossi o modificati."
+    ],
+    "pt-PT": [
+      "O Video Finder verifica o espaço livre antes de cada transferência. Estima o tamanho da fila e o tempo restante com base no vídeo atual.",
+      "Antes de restaurar uma cópia de segurança, veja que passagens serão adicionadas, removidas ou alteradas."
+    ],
+    "pl": [
+      "Video Finder sprawdza wolne miejsce przed każdym pobraniem. Na podstawie bieżącego filmu szacuje rozmiar kolejki i pozostały czas.",
+      "Przed przywróceniem kopii sprawdź, które fragmenty zostaną dodane, usunięte lub zmienione."
+    ],
+    "cs": [
+      "Video Finder před každým stažením zkontroluje volné místo. Podle aktuálního videa odhadne velikost fronty a zbývající čas.",
+      "Před obnovením zálohy uvidíte, které pasáže se přidají, odeberou nebo změní."
+    ],
+    "da": [
+      "Video Finder tjekker ledig plads før hver download. Køens størrelse og den resterende tid anslås ud fra den aktuelle video.",
+      "Se, hvilke passager der tilføjes, fjernes eller ændres, før du gendanner en sikkerhedskopi."
+    ],
+    "sv-SE": [
+      "Video Finder kontrollerar ledigt utrymme före varje nedladdning. Köns storlek och återstående tid uppskattas utifrån den aktuella videon.",
+      "Se vilka avsnitt som läggs till, tas bort eller ändras innan du återställer en säkerhetskopia."
+    ],
+    "nb-NO": [
+      "Video Finder sjekker ledig plass før hver nedlasting. Størrelsen på køen og gjenstående tid anslås ut fra gjeldende video.",
+      "Se hvilke avsnitt som legges til, fjernes eller endres før du gjenoppretter en sikkerhetskopi."
+    ],
+    "fi": [
+      "Video Finder tarkistaa vapaan tilan ennen jokaista latausta. Se arvioi jonon koon ja jäljellä olevan ajan nykyisen videon perusteella.",
+      "Ennen varmuuskopion palauttamista näet, mitkä kohdat lisätään, poistetaan tai muutetaan."
+    ],
+    "tr": [
+      "Video Finder her indirmeden önce boş alanı kontrol eder. Kuyruğun boyutunu ve kalan süreyi geçerli videoya göre tahmin eder.",
+      "Yedeği geri yüklemeden önce hangi bölümlerin ekleneceğini, kaldırılacağını veya değişeceğini görün."
+    ],
+    "uk": [
+      "Video Finder перевіряє вільне місце перед кожним завантаженням. За поточним відео він оцінює розмір черги й час до завершення.",
+      "Перед відновленням резервної копії можна побачити, які уривки буде додано, вилучено або змінено."
+    ],
+    "el": [
+      "Το Video Finder ελέγχει τον ελεύθερο χώρο πριν από κάθε λήψη. Εκτιμά το μέγεθος της ουράς και τον χρόνο που απομένει με βάση το τρέχον βίντεο.",
+      "Πριν από την επαναφορά αντιγράφου ασφαλείας, δείτε ποια αποσπάσματα θα προστεθούν, θα αφαιρεθούν ή θα αλλάξουν."
+    ],
+    "ja": [
+      "Video Finder はダウンロードの前に毎回空き容量を確認します。現在の動画をもとにキュー全体のサイズと残り時間を見積もります。",
+      "バックアップを復元する前に、追加・削除・変更される箇所を確認できます。"
+    ],
+    "ko": [
+      "Video Finder는 다운로드할 때마다 여유 공간을 확인합니다. 현재 동영상을 기준으로 대기열 크기와 남은 시간을 추정합니다.",
+      "백업을 복원하기 전에 추가, 삭제 또는 변경될 구절을 확인할 수 있습니다."
+    ],
+    "ar": [
+      "يتحقق Video Finder من المساحة المتاحة قبل كل تنزيل ويقدّر حجم قائمة الانتظار والوقت المتبقي بناءً على الفيديو الحالي.",
+      "قبل استعادة النسخة الاحتياطية، يمكنك معرفة المقاطع التي ستُضاف أو تُحذف أو تتغير."
+    ],
+    "he": [
+      "לפני כל הורדה Video Finder בודק את המקום הפנוי ומעריך את גודל התור ואת הזמן שנותר לפי הסרטון הנוכחי.",
+      "לפני שחזור גיבוי אפשר לראות אילו קטעים יתווספו, יוסרו או ישתנו."
+    ]
+  }
+}
