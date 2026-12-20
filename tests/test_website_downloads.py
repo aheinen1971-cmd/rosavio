@@ -54,3 +54,25 @@ class WebsiteTests(unittest.TestCase):
   with self.assertRaises(ValueError):m.show_news_version('<h3>Rosavio 159.0</h3>',versions)
   with self.assertRaises(ValueError):m.show_news_version('<section id="rosavio-news"><h3>Rosavio 1.0</h3><h3>Rosavio 2.0</h3></section>',versions)
 if __name__=='__main__':unittest.main()
+
+class ReleaseNewsTests(unittest.TestCase):
+ def test_all_pages_and_partial_release(self):
+  import json
+  project=pathlib.Path(__file__).parents[1]
+  notes=json.loads((project/'scripts/rosavio-pages/edition.json').read_bytes())['notes']
+  pages=list((project/'docs').glob('*.html'))
+  self.assertEqual(len(pages),20)
+  for page in pages:
+   original=page.read_text(encoding='utf8')
+   self.assertEqual(m.localized_news(original,None),original)
+   edition=('2026-12-21',notes)
+   updated=m.localized_news(original,edition)
+   self.assertEqual(updated,m.localized_news(updated,edition))
+   self.assertIn('2026-12-21',updated)
+   self.assertEqual(original.split('</article>')[-1],updated.split('</article>')[-1])
+  win={'tag_name':'v162.0.1-rosavio.123'}
+  self.assertIsNone(m.published_edition(None,win,{'url':'old'}, {},'old'))
+  tag='v162.0.1-rosavio-linux-x64.123'
+  linux={'url':m.BASE+tag+'/Rosavio-Linux-x64.tar.xz','build':'20261220000000'}
+  self.assertIsNone(m.published_edition(None,win,linux,{'newNativeRelease':'old'},'old'))
+  self.assertIsNone(m.published_edition(None,win,linux,{'newNativeRelease':tag},'old'))

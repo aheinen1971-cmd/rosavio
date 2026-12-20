@@ -25,7 +25,25 @@ module.exports=async function checkPageLocales(session,locale,root,options={}){
    if(view.placeholder!==words['For example: translator'])throw Error('Search placeholder untranslated');
   }else{
    if(view.ready!=='true'||!view.text.includes(words['Refresh overview']))throw Error('Native page not initialized in '+locale);
-   if(page==='updates'&&!view.text.includes(words['Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.']))throw Error('Localized release note missing');
+   if(page==='updates'&&!options.runtimeOverlay){
+    const edition=require('./rosavio-pages/edition.json');
+    const info=await session.script(`return {
+     build:document.getElementById('build')?.textContent,
+     notes:[...document.querySelectorAll('.highlight p')].map(p=>p.textContent),
+     rose:document.querySelector('.bloom')?.getBoundingClientRect().width>0,
+     links:[...document.querySelectorAll('.sources a')].map(a=>a.getAttribute('href'))
+    };`);
+    await session.command('Marionette:SetContext',{value:'chrome'});
+    const app=await session.script('return {version:Services.appinfo.version,id:Services.appinfo.appBuildID};');
+    const slug=({'en-US':'en','es-ES':'es',de:'index'})[locale]||locale;
+    const expected=app.version===edition.version?edition.notes[locale]:[];
+    if(!info.rose||!info.build?.includes('Rosavio '+app.version)||!info.build.includes('Build '+app.id)||
+       !info.links.includes('https://aheinen1971-cmd.github.io/rosavio/'+slug+'.html#rosavio-news')||
+       !info.links.includes('https://www.mozilla.org/'+locale+'/firefox/'+app.version+'/releasenotes/')||
+       JSON.stringify(info.notes)!==JSON.stringify(expected))throw Error('Incorrect edition in '+locale+': '+JSON.stringify(info));
+    view.editionVerified=true;
+    await session.command('Marionette:SetContext',{value:'content'});
+   }
   }
   if(root&&['de','fr','ja','ar','he'].includes(locale)){
    fs.mkdirSync(root,{recursive:true});const shot=await session.command('WebDriver:TakeScreenshot',{id:null,highlights:[],full:true});fs.writeFileSync(path.join(root,locale+'-'+page+'.png'),Buffer.from(shot.value,'base64'));

@@ -1,4 +1,4 @@
-"""Isolated Windows prototype. No browser configuration, cookies or native registration."""
+"""Isolated Video Finder helper. No browser configuration, cookies or native registration."""
 import json
 import os
 from pathlib import Path
@@ -164,7 +164,7 @@ def check_capacity(folder, target, size):
 
 def choices(info):
     if info.get('is_live') or info.get('_type') in ('playlist', 'multi_video'):
-        raise ValueError('Laufende Livestreams und Wiedergabelisten werden im Prototyp nicht unterstützt.')
+        raise ValueError('Laufende Livestreams und Wiedergabelisten werden nicht unterstützt.')
     result = []
     formats = info.get('formats') or []
     audio = [f for f in formats if f.get('acodec') not in (None, 'none') and f.get('vcodec') == 'none' and not f.get('has_drm')]

@@ -41,14 +41,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Ein privates Fenster löscht nach dem Schließen bestimmte lokale Spuren, macht dich im Internet aber nicht anonym. Erweiterungen können je nach erteilten Berechtigungen auf Webseiten zugreifen. Prüfe deshalb auch ihre Berechtigungen.",
     "Manage extensions": "Erweiterungen verwalten",
     "New in this edition": "Neu in dieser Ausgabe",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Datenschutz im Überblick: aktive Schutzoptionen und verständliche Erklärungen an einem Ort.",
-    "Release notes inside Rosavio, without loading an external page.": "Versionshinweise direkt in Rosavio, ohne eine externe Seite laden zu müssen.",
-    "Quick links to the existing privacy and extension settings.": "Schnelle Wege zu den bestehenden Datenschutz- und Erweiterungseinstellungen.",
-    "These pages do not reset your existing settings.": "Vorhandene Einstellungen werden durch diese Seiten nicht zurückgesetzt.",
     "How updates reach you": "So kommen Updates zu dir",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio prüft über seinen eigenen Update-Kanal auf neue Ausgaben. Im Menü Hilfe → Über Rosavio kannst du die Prüfung öffnen. Diese Hinweise beschreiben die installierte Ausgabe. Neuere Veröffentlichungen findest du über den Link unten.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Der eingebaute Updater wird durch eine Richtlinie verwaltet. Bei Flatpak kommen Updates über die Softwareverwaltung oder „flatpak update“. In anderen verwalteten Installationen frage die zuständige Administration.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS-Ausgaben sind nicht von Apple notarisiert. macOS kann den ersten Start blockieren oder eine persönliche Freigabe verlangen.",
     "All published releases on GitHub": "Alle veröffentlichten Versionen auf GitHub",
     "This installation: Rosavio ": "Diese Installation: Rosavio ",
     "Current values from this browser. Refresh the overview after changing settings.": "Aktueller Stand aus diesem Browser. Nach Änderungen kannst du die Anzeige aktualisieren.",
@@ -68,7 +63,7 @@
     "Open installation page": "Installationsseite öffnen",
     "Search results": "Suchergebnisse",
     "Results: {count}": "Ergebnisse: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Datenschutzübersicht, Versionshinweise und die Oberfläche des Erweiterungskatalogs sind in allen 20 Rosavio-Sprachen verfügbar."
+    "DEB packages receive updates through the signed APT repository.": "DEB-Pakete erhalten Updates über die signierte APT-Quelle."
   },
   "en-US": {
     "Privacy at a glance": "Privacy at a glance",
@@ -112,14 +107,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.",
     "Manage extensions": "Manage extensions",
     "New in this edition": "New in this edition",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Privacy at a glance: active protections and clear explanations in one place.",
-    "Release notes inside Rosavio, without loading an external page.": "Release notes inside Rosavio, without loading an external page.",
-    "Quick links to the existing privacy and extension settings.": "Quick links to the existing privacy and extension settings.",
-    "These pages do not reset your existing settings.": "These pages do not reset your existing settings.",
     "How updates reach you": "How updates reach you",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.",
     "All published releases on GitHub": "All published releases on GitHub",
     "This installation: Rosavio ": "This installation: Rosavio ",
     "Current values from this browser. Refresh the overview after changing settings.": "Current values from this browser. Refresh the overview after changing settings.",
@@ -139,7 +129,7 @@
     "Open installation page": "Open installation page",
     "Search results": "Search results",
     "Results: {count}": "Results: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages."
+    "DEB packages receive updates through the signed APT repository.": "DEB packages receive updates through the signed APT repository."
   },
   "fr": {
     "Privacy at a glance": "La confidentialité en un coup d’œil",
@@ -183,14 +173,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Une fenêtre privée efface certaines traces locales après la fermeture, mais ne vous rend pas anonyme en ligne. Les extensions peuvent accéder aux sites en fonction des autorisations qui leur sont accordées. Vérifiez également leurs autorisations.",
     "Manage extensions": "Gérer les extensions",
     "New in this edition": "Nouveau dans cette édition",
-    "Privacy at a glance: active protections and clear explanations in one place.": "La confidentialité en un coup d'œil : protections actives et explications claires en un seul endroit.",
-    "Release notes inside Rosavio, without loading an external page.": "Notes de version dans Rosavio, sans charger de page externe.",
-    "Quick links to the existing privacy and extension settings.": "Liens rapides vers les paramètres de confidentialité et d’extension existants.",
-    "These pages do not reset your existing settings.": "Ces pages ne réinitialisent pas vos paramètres existants.",
     "How updates reach you": "Comment les mises à jour vous parviennent",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio vérifie son propre canal de mise à jour pour les nouvelles éditions. Ouvrez Aide → À propos de Rosavio pour vérifier. Ces notes décrivent l'édition installée. Trouvez les versions publiées les plus récentes en utilisant le lien ci-dessous.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Le programme de mise à jour intégré est géré par une stratégie. Les mises à jour Flatpak arrivent via le gestionnaire de logiciels ou « flatpak update ». Pour les autres installations gérées, demandez à votre administrateur.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Les versions macOS ne bénéficient pas de la notarisation Apple. macOS peut bloquer le premier démarrage ou demander votre autorisation.",
     "All published releases on GitHub": "Toutes les versions publiées sur GitHub",
     "This installation: Rosavio ": "Cette installation : Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Valeurs actuelles de ce navigateur. Actualisez l'aperçu après avoir modifié les paramètres.",
@@ -210,7 +195,7 @@
     "Open installation page": "Ouvrir la page d'installation",
     "Search results": "Résultats de la recherche",
     "Results: {count}": "Résultats : {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "L'aperçu de la confidentialité, les notes de version et l'interface du catalogue d'extensions sont disponibles dans les 20 langues de Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Les paquets DEB sont mis à jour via le dépôt APT signé."
   },
   "es-ES": {
     "Privacy at a glance": "Privacidad de un vistazo",
@@ -254,14 +239,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Una ventana privada borra ciertos rastros locales después de cerrarse, pero no te hace anónimo en línea. Las extensiones pueden acceder a sitios según los permisos otorgados. Revise también sus permisos.",
     "Manage extensions": "Administrar extensiones",
     "New in this edition": "Nuevo en esta edición",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Privacidad de un vistazo: protecciones activas y explicaciones claras en un solo lugar.",
-    "Release notes inside Rosavio, without loading an external page.": "Notas de lanzamiento dentro de Rosavio, sin cargar una página externa.",
-    "Quick links to the existing privacy and extension settings.": "Enlaces rápidos a la configuración de extensión y privacidad existente.",
-    "These pages do not reset your existing settings.": "Estas páginas no restablecen su configuración existente.",
     "How updates reach you": "Cómo te llegan las actualizaciones",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio consulta su propio canal de actualización para ver nuevas ediciones. Abra Ayuda → Acerca de Rosavio para verificar. Estas notas describen la edición instalada. Encuentre lanzamientos publicados más recientes utilizando el siguiente enlace.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "El actualizador integrado se gestiona mediante políticas. Las actualizaciones de Flatpak llegan a través del administrador de software o “actualización de Flatpak”. Para otras instalaciones administradas, consulte a su administrador.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Las versiones para macOS no han pasado el proceso de notarización de Apple. macOS puede bloquear el primer inicio o pedir tu autorización.",
     "All published releases on GitHub": "Todos los lanzamientos publicados en GitHub",
     "This installation: Rosavio ": "Esta instalación: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Valores actuales de este navegador. Actualice la descripción general después de cambiar la configuración.",
@@ -281,7 +261,7 @@
     "Open installation page": "Abrir página de instalación",
     "Search results": "Resultados de la búsqueda",
     "Results: {count}": "Resultados: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "La descripción general de privacidad, las notas de la versión y la interfaz del catálogo de extensiones están disponibles en los 20 idiomas de Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Los paquetes DEB se actualizan desde el repositorio APT firmado."
   },
   "nl": {
     "Privacy at a glance": "Privacy in één oogopslag",
@@ -325,14 +305,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Een privévenster wist na het sluiten bepaalde lokale sporen, maar maakt u online niet anoniem. Extensies hebben toegang tot sites op basis van de toegekende machtigingen. Controleer ook hun machtigingen.",
     "Manage extensions": "Beheer extensies",
     "New in this edition": "Nieuw in deze editie",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Privacy in één oogopslag: actieve bescherming en duidelijke uitleg op één plek.",
-    "Release notes inside Rosavio, without loading an external page.": "Versie-informatie rechtstreeks in Rosavio, zonder een externe pagina te laden.",
-    "Quick links to the existing privacy and extension settings.": "Snelle links naar de bestaande privacy- en extensie-instellingen.",
-    "These pages do not reset your existing settings.": "Deze pagina's resetten uw bestaande instellingen niet.",
     "How updates reach you": "Hoe updates u bereiken",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio controleert zijn eigen updatekanaal op nieuwe edities. Open Help → Over Rosavio om dit te controleren. Deze opmerkingen beschrijven de geïnstalleerde editie. Vind nieuwere gepubliceerde releases via de onderstaande link.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "De ingebouwde updater wordt beheerd door beleid. Flatpak-updates komen binnen via de softwaremanager of “flatpak-update”. Voor andere beheerde installaties kunt u contact opnemen met uw beheerder.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "De macOS-versies hebben geen Apple-notarisatie. macOS kan de eerste start blokkeren of om je toestemming vragen.",
     "All published releases on GitHub": "Alle gepubliceerde releases op GitHub",
     "This installation: Rosavio ": "Deze installatie: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Huidige waarden van deze browser. Vernieuw het overzicht na het wijzigen van instellingen.",
@@ -352,7 +327,7 @@
     "Open installation page": "Installatiepagina openen",
     "Search results": "Zoekresultaten",
     "Results: {count}": "Resultaten: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Privacyoverzicht, release-opmerkingen en de interface van de extensiecatalogus zijn beschikbaar in alle 20 Rosavio-talen."
+    "DEB packages receive updates through the signed APT repository.": "DEB-pakketten worden bijgewerkt via de ondertekende APT-pakketbron."
   },
   "it": {
     "Privacy at a glance": "La privacy in breve",
@@ -396,14 +371,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Una finestra privata cancella alcune tracce locali dopo la chiusura, ma non ti rende anonimo online. Le estensioni possono accedere ai siti in base alle autorizzazioni concesse. Controlla anche le loro autorizzazioni.",
     "Manage extensions": "Gestisci estensioni",
     "New in this edition": "Novità in questa edizione",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Privacy in sintesi: tutele attive e spiegazioni chiare in un unico posto.",
-    "Release notes inside Rosavio, without loading an external page.": "Note di rilascio all'interno di Rosavio, senza caricare una pagina esterna.",
-    "Quick links to the existing privacy and extension settings.": "Collegamenti rapidi alle impostazioni esistenti sulla privacy e sulle estensioni.",
-    "These pages do not reset your existing settings.": "Queste pagine non ripristinano le impostazioni esistenti.",
     "How updates reach you": "Come ti arrivano gli aggiornamenti",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio controlla il proprio canale di aggiornamento per le nuove edizioni. Apri Aiuto → Informazioni su Rosavio per controllare. Queste note descrivono l'edizione installata. Trova le versioni pubblicate più recenti utilizzando il collegamento sottostante.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Il programma di aggiornamento integrato è gestito da criteri. Gli aggiornamenti Flatpak arrivano tramite il gestore software o “aggiornamento flatpak”. Per altre installazioni gestite, chiedi al tuo amministratore.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Le edizioni macOS non sono autenticate da Apple. macOS potrebbe bloccare il primo avvio o richiedere la tua approvazione.",
     "All published releases on GitHub": "Tutte le versioni pubblicate su GitHub",
     "This installation: Rosavio ": "Questa installazione: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Valori correnti da questo browser. Aggiorna la panoramica dopo aver modificato le impostazioni.",
@@ -423,7 +393,7 @@
     "Open installation page": "Apri la pagina di installazione",
     "Search results": "Risultati della ricerca",
     "Results: {count}": "Risultati: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "La panoramica sulla privacy, le note sulla versione e l'interfaccia del catalogo delle estensioni sono disponibili in tutte le 20 lingue Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "I pacchetti DEB si aggiornano dal repository APT firmato."
   },
   "pt-PT": {
     "Privacy at a glance": "Privacidade num relance",
@@ -467,14 +437,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Uma janela privada limpa certos rastos locais após o fecho, mas não o torna anónimo online. As extensões podem aceder aos sites de acordo com as permissões concedidas. Reveja também as suas permissões.",
     "Manage extensions": "Gerir extensões",
     "New in this edition": "Novidade nesta edição",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Visão geral da privacidade: proteções ativas e explicações claras num só lugar.",
-    "Release notes inside Rosavio, without loading an external page.": "Notas de versão diretamente no Rosavio, sem carregar uma página externa.",
-    "Quick links to the existing privacy and extension settings.": "Links rápidos para as definições de privacidade e extensão existentes.",
-    "These pages do not reset your existing settings.": "Estas páginas não reiniciam as definições existentes.",
     "How updates reach you": "Como as atualizações chegam até si",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio verifica o seu próprio canal de atualização para novas edições. Abra Ajuda → Sobre o Rosavio para verificar. Estas notas descrevem a edição instalada. Encontre os lançamentos publicados mais recentes através do link abaixo.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "O atualizador integrado é gerido por política. As atualizações do Flatpak chegam através do gestor de software ou “atualização do flatpak”. Para outras instalações geridas, pergunte ao seu administrador.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "As edições macOS não são autenticadas pela Apple. O macOS pode bloquear o primeiro arranque ou exigir a sua aprovação.",
     "All published releases on GitHub": "Todos os lançamentos publicados no GitHub",
     "This installation: Rosavio ": "Esta instalação: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Valores atuais deste browser. Atualize a visão geral após alterar as definições.",
@@ -494,7 +459,7 @@
     "Open installation page": "Abrir página de instalação",
     "Search results": "Resultados da pesquisa",
     "Results: {count}": "Resultados: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "A visão geral da privacidade, as notas de lançamento e a interface do catálogo de extensões estão disponíveis em todos os 20 idiomas do Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Os pacotes DEB são atualizados através do repositório APT assinado."
   },
   "pl": {
     "Privacy at a glance": "Prywatność w skrócie",
@@ -538,14 +503,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Prywatne okno po zamknięciu usuwa pewne lokalne ślady, ale nie zapewnia anonimowości w Internecie. Rozszerzenia mogą uzyskiwać dostęp do witryn zgodnie z przyznanymi uprawnieniami. Przejrzyj także ich uprawnienia.",
     "Manage extensions": "Zarządzaj rozszerzeniami",
     "New in this edition": "Nowość w tym wydaniu",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Prywatność w skrócie: aktywne zabezpieczenia i jasne wyjaśnienia w jednym miejscu.",
-    "Release notes inside Rosavio, without loading an external page.": "Informacje o wydaniu bezpośrednio w Rosavio, bez wczytywania zewnętrznej strony.",
-    "Quick links to the existing privacy and extension settings.": "Szybkie łącza do istniejących ustawień prywatności i rozszerzeń.",
-    "These pages do not reset your existing settings.": "Strony te nie resetują istniejących ustawień.",
     "How updates reach you": "Jak docierają do Ciebie aktualizacje",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio sprawdza swój własny kanał aktualizacji pod kątem nowych wydań. Otwórz Pomoc → O Rosavio, aby sprawdzić. Te uwagi opisują zainstalowaną edycję. Znajdź nowsze opublikowane wydania, korzystając z łącza poniżej.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Wbudowany aktualizator jest zarządzany przez zasady. Aktualizacje Flatpak docierają za pośrednictwem menedżera oprogramowania lub „aktualizacji flatpak”. W przypadku innych instalacji zarządzanych zapytaj administratora.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Wersje dla macOS nie przeszły notaryzacji Apple. macOS może zablokować pierwsze uruchomienie lub poprosić o Twoją zgodę.",
     "All published releases on GitHub": "Wszystkie opublikowane wydania na GitHubie",
     "This installation: Rosavio ": "Ta instalacja: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Aktualne wartości z tej przeglądarki. Odśwież przegląd po zmianie ustawień.",
@@ -565,7 +525,7 @@
     "Open installation page": "Otwórz stronę instalacyjną",
     "Search results": "Wyniki wyszukiwania",
     "Results: {count}": "Wyniki: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Przegląd prywatności, informacje o wersji i interfejs katalogu rozszerzeń są dostępne we wszystkich 20 językach Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Pakiety DEB są aktualizowane z podpisanego repozytorium APT."
   },
   "cs": {
     "Privacy at a glance": "Přehled soukromí",
@@ -609,14 +569,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Soukromé okno po zavření vymaže určité místní stopy, ale neučiní vás anonymní online. Rozšíření mohou přistupovat k webům podle udělených oprávnění. Zkontrolujte také jejich oprávnění.",
     "Manage extensions": "Správa rozšíření",
     "New in this edition": "Novinka v tomto vydání",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Soukromí na první pohled: aktivní ochrana a jasná vysvětlení na jednom místě.",
-    "Release notes inside Rosavio, without loading an external page.": "Poznámky k vydání uvnitř Rosavia, bez načítání externí stránky.",
-    "Quick links to the existing privacy and extension settings.": "Rychlé odkazy na stávající nastavení ochrany osobních údajů a rozšíření.",
-    "These pages do not reset your existing settings.": "Tyto stránky neresetují vaše stávající nastavení.",
     "How updates reach you": "Jak se k vám dostanou aktualizace",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio kontroluje svůj vlastní aktualizační kanál pro nové edice. Otevřete Nápověda → O Rosaviu a zkontrolujte. Tyto poznámky popisují nainstalovanou edici. Najděte novější publikované verze pomocí odkazu níže.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Vestavěný aktualizátor je spravován zásadami. Aktualizace Flatpak přicházejí prostřednictvím správce softwaru nebo „aktualizace Flatpak“. V případě jiných spravovaných instalací se zeptejte správce.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Verze pro macOS neprošly notarizací Apple. macOS může zablokovat první spuštění nebo vyžadovat váš souhlas.",
     "All published releases on GitHub": "Všechna zveřejněná vydání na GitHubu",
     "This installation: Rosavio ": "Tato instalace: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Aktuální hodnoty z tohoto prohlížeče. Po změně nastavení aktualizujte přehled.",
@@ -636,7 +591,7 @@
     "Open installation page": "Otevřete instalační stránku",
     "Search results": "Výsledky vyhledávání",
     "Results: {count}": "Výsledky: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Přehled ochrany osobních údajů, poznámky k verzi a rozhraní katalogu rozšíření jsou k dispozici ve všech 20 jazycích Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Balíčky DEB se aktualizují z podepsaného repozitáře APT."
   },
   "da": {
     "Privacy at a glance": "Overblik over privatliv",
@@ -680,14 +635,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Et privat vindue rydder visse lokale spor efter lukning, men gør dig ikke anonym online. Udvidelser kan få adgang til websteder i henhold til deres tildelte tilladelser. Gennemgå også deres tilladelser.",
     "Manage extensions": "Administrer udvidelser",
     "New in this edition": "Ny i denne udgave",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Privatliv med et blik: Aktiv beskyttelse og klare forklaringer på ét sted.",
-    "Release notes inside Rosavio, without loading an external page.": "Udgivelsesbemærkninger inde i Rosavio, uden at indlæse en ekstern side.",
-    "Quick links to the existing privacy and extension settings.": "Hurtige links til de eksisterende privatlivs- og udvidelsesindstillinger.",
-    "These pages do not reset your existing settings.": "Disse sider nulstiller ikke dine eksisterende indstillinger.",
     "How updates reach you": "Sådan når opdateringer dig",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio tjekker sin egen opdateringskanal for nye udgaver. Åbn Hjælp → Om Rosavio for at tjekke. Disse bemærkninger beskriver den installerede udgave. Find nyere publicerede udgivelser ved at bruge linket nedenfor.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Den indbyggede opdatering styres af politik. Flatpak-opdateringer ankommer gennem softwaremanageren eller \"flatpak-opdatering\". Spørg din administrator for andre administrerede installationer.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS-udgaver er ikke notariseret af Apple. macOS blokerer muligvis den første lancering eller kræver din godkendelse.",
     "All published releases on GitHub": "Alle offentliggjorte udgivelser på GitHub",
     "This installation: Rosavio ": "Denne installation: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Aktuelle værdier fra denne browser. Opdater oversigten efter ændring af indstillinger.",
@@ -707,7 +657,7 @@
     "Open installation page": "Åbn installationssiden",
     "Search results": "Søgeresultater",
     "Results: {count}": "Resultater: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Privatlivsoversigt, release notes og udvidelseskataloggrænsefladen er tilgængelige på alle 20 Rosavio-sprog."
+    "DEB packages receive updates through the signed APT repository.": "DEB-pakker opdateres via det signerede APT-arkiv."
   },
   "sv-SE": {
     "Privacy at a glance": "Integritet i korthet",
@@ -751,14 +701,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Ett privat fönster rensar vissa lokala spår efter stängning, men gör dig inte anonym online. Tillägg kan komma åt webbplatser enligt deras beviljade behörigheter. Granska deras behörigheter också.",
     "Manage extensions": "Hantera tillägg",
     "New in this edition": "Nytt i denna upplaga",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Sekretess i ett ögonkast: aktiva skydd och tydliga förklaringar på ett ställe.",
-    "Release notes inside Rosavio, without loading an external page.": "Versionsinformation direkt i Rosavio, utan att ladda en extern sida.",
-    "Quick links to the existing privacy and extension settings.": "Snabblänkar till befintliga sekretess- och tilläggsinställningar.",
-    "These pages do not reset your existing settings.": "Dessa sidor återställer inte dina befintliga inställningar.",
     "How updates reach you": "Hur uppdateringar når dig",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio kontrollerar sin egen uppdateringskanal för nya upplagor. Öppna Hjälp → Om Rosavio för att kontrollera. Dessa anteckningar beskriver den installerade utgåvan. Hitta nyare publicerade utgåvor med hjälp av länken nedan.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Den inbyggda uppdateringen hanteras av policy. Flatpak-uppdateringar kommer via mjukvaruhanteraren eller \"flatpak-uppdatering\". För andra hanterade installationer, fråga din administratör.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS-utgåvor är inte attesterade av Apple. macOS kan blockera den första lanseringen eller kräva ditt godkännande.",
     "All published releases on GitHub": "Alla publicerade utgåvor på GitHub",
     "This installation: Rosavio ": "Denna installation: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Aktuella värden från den här webbläsaren. Uppdatera översikten efter att ha ändrat inställningar.",
@@ -778,7 +723,7 @@
     "Open installation page": "Öppna installationssidan",
     "Search results": "Sökresultat",
     "Results: {count}": "Resultat: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Sekretessöversikt, utgåvan och gränssnittet för tilläggskatalogen är tillgängliga på alla Rosavios 20 språk."
+    "DEB packages receive updates through the signed APT repository.": "DEB-paket uppdateras via det signerade APT-förrådet."
   },
   "nb-NO": {
     "Privacy at a glance": "Personvern i korte trekk",
@@ -822,14 +767,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Et privat vindu sletter visse lokale spor etter lukking, men gjør deg ikke anonym på nett. Utvidelser kan få tilgang til nettsteder i henhold til deres gitte tillatelser. Se også deres tillatelser.",
     "Manage extensions": "Administrer utvidelser",
     "New in this edition": "Nytt i denne utgaven",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Personvern på et øyeblikk: aktiv beskyttelse og klare forklaringer på ett sted.",
-    "Release notes inside Rosavio, without loading an external page.": "Utgivelsesnotater inne i Rosavio, uten å laste inn en ekstern side.",
-    "Quick links to the existing privacy and extension settings.": "Hurtigkoblinger til eksisterende personvern- og utvidelsesinnstillinger.",
-    "These pages do not reset your existing settings.": "Disse sidene tilbakestiller ikke de eksisterende innstillingene dine.",
     "How updates reach you": "Hvordan oppdateringer når deg",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio sjekker sin egen oppdateringskanal for nye utgaver. Åpne Hjelp → Om Rosavio for å sjekke. Disse merknadene beskriver den installerte utgaven. Finn nyere publiserte utgivelser ved å bruke lenken nedenfor.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Den innebygde oppdateringen administreres av policy. Flatpak-oppdateringer kommer gjennom programvarebehandleren eller \"flatpak-oppdatering\". Spør administratoren for andre administrerte installasjoner.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS-utgaver er ikke notarisert av Apple. macOS kan blokkere den første lanseringen eller kreve din godkjenning.",
     "All published releases on GitHub": "Alle publiserte utgivelser på GitHub",
     "This installation: Rosavio ": "Denne installasjonen: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Gjeldende verdier fra denne nettleseren. Oppdater oversikten etter endring av innstillinger.",
@@ -849,7 +789,7 @@
     "Open installation page": "Åpne installasjonssiden",
     "Search results": "Søkeresultater",
     "Results: {count}": "Resultater: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Personvernoversikt, utgivelsesnotater og utvidelseskataloggrensesnittet er tilgjengelig på alle de 20 Rosavio-språkene."
+    "DEB packages receive updates through the signed APT repository.": "DEB-pakker oppdateres via det signerte APT-arkivet."
   },
   "fi": {
     "Privacy at a glance": "Tietosuoja yhdellä silmäyksellä",
@@ -893,14 +833,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Yksityinen ikkuna poistaa tietyt paikalliset jäljet sulkemisen jälkeen, mutta ei tee sinusta anonyymiä verkossa. Laajennukset voivat käyttää sivustoja niille myönnettyjen lupien mukaisesti. Tarkista myös heidän käyttöoikeutensa.",
     "Manage extensions": "Hallinnoi laajennuksia",
     "New in this edition": "Uutta tässä painoksessa",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Yksityisyys yhdellä silmäyksellä: aktiiviset suojaukset ja selkeät selitykset yhdessä paikassa.",
-    "Release notes inside Rosavio, without loading an external page.": "Julkaisutiedot Rosavion sisällä lataamatta ulkoista sivua.",
-    "Quick links to the existing privacy and extension settings.": "Pikalinkit olemassa oleviin tietosuoja- ja laajennusasetuksiin.",
-    "These pages do not reset your existing settings.": "Nämä sivut eivät nollaa olemassa olevia asetuksiasi.",
     "How updates reach you": "Miten päivitykset tavoittavat sinut",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio tarkistaa omalta päivityskanavaltaan uusia versioita. Tarkista avaamalla Ohje → Tietoja Rosaviosta. Nämä huomautukset kuvaavat asennettua versiota. Löydä uudemmat julkaistut julkaisut alla olevasta linkistä.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Sisäänrakennettua päivitysohjelmaa hallitaan käytännöillä. Flatpak-päivitykset saapuvat ohjelmistohallinnan tai \"flatpak-päivityksen\" kautta. Pyydä järjestelmänvalvojaltasi muita hallittuja asennuksia.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS-versioilla ei ole Applen notarisaatiota. macOS voi estää ensimmäisen käynnistyksen tai pyytää hyväksyntääsi.",
     "All published releases on GitHub": "Kaikki julkaistut julkaisut GitHubissa",
     "This installation: Rosavio ": "Tämä asennus: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Nykyiset arvot tästä selaimesta. Päivitä yleiskatsaus asetusten muuttamisen jälkeen.",
@@ -920,7 +855,7 @@
     "Open installation page": "Avaa asennussivu",
     "Search results": "Hakutulokset",
     "Results: {count}": "Tulokset: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Yksityisyyden yleiskatsaus, julkaisutiedot ja laajennusluettelon käyttöliittymä ovat saatavilla kaikilla 20 Rosavion kielellä."
+    "DEB packages receive updates through the signed APT repository.": "DEB-paketit päivitetään allekirjoitetusta APT-pakettivarastosta."
   },
   "tr": {
     "Privacy at a glance": "Bir bakışta gizlilik",
@@ -964,14 +899,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Özel bir pencere kapatıldıktan sonra belirli yerel izleri temizler ancak sizi çevrimiçi ortamda anonim yapmaz. Uzantılar sitelere kendilerine verilen izinlere göre erişebilir. İzinlerini de inceleyin.",
     "Manage extensions": "Uzantıları yönet",
     "New in this edition": "Bu baskıdaki yenilikler",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Bir bakışta gizlilik: tek bir yerde aktif korumalar ve net açıklamalar.",
-    "Release notes inside Rosavio, without loading an external page.": "Harici bir sayfa yüklemeden, doğrudan Rosavio içinde sürüm notları.",
-    "Quick links to the existing privacy and extension settings.": "Mevcut gizlilik ve uzantı ayarlarına hızlı bağlantılar.",
-    "These pages do not reset your existing settings.": "Bu sayfalar mevcut ayarlarınızı sıfırlamaz.",
     "How updates reach you": "Güncellemeler size nasıl ulaşır?",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio yeni basımlar için kendi güncelleme kanalını kontrol ediyor. Kontrol etmek için Yardım → Rosavio Hakkında'yı açın. Bu notlar yüklü sürümü açıklamaktadır. Aşağıdaki bağlantıyı kullanarak daha yeni yayınlanan sürümleri bulun.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Yerleşik güncelleyici politika tarafından yönetilir. Flatpak güncellemeleri yazılım yöneticisi veya \"flatpak güncellemesi\" aracılığıyla gelir. Diğer yönetilen kurulumlar için yöneticinize danışın.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS sürümleri Apple’ın noter onayı (notarization) sürecinden geçmemiştir. macOS ilk açılışı engelleyebilir veya onayınızı isteyebilir.",
     "All published releases on GitHub": "GitHub'da yayınlanan tüm sürümler",
     "This installation: Rosavio ": "Bu kurulum: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Bu tarayıcıdaki mevcut değerler. Ayarları değiştirdikten sonra genel bakışı yenileyin.",
@@ -991,7 +921,7 @@
     "Open installation page": "Kurulum sayfasını aç",
     "Search results": "Arama sonuçları",
     "Results: {count}": "Sonuçlar: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Gizliliğe genel bakış, sürüm notları ve uzantı kataloğu arayüzü 20 Rosavio dilinin tamamında mevcuttur."
+    "DEB packages receive updates through the signed APT repository.": "DEB paketleri imzalı APT deposundan güncellenir."
   },
   "uk": {
     "Privacy at a glance": "Огляд конфіденційності",
@@ -1035,14 +965,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Приватне вікно видаляє певні локальні сліди після закриття, але не робить вас анонімними в Інтернеті. Розширення можуть отримувати доступ до сайтів відповідно до наданих їм дозволів. Перегляньте також їхні дозволи.",
     "Manage extensions": "Керувати розширеннями",
     "New in this edition": "Нове в цьому випуску",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Конфіденційність з першого погляду: активний захист і чіткі пояснення в одному місці.",
-    "Release notes inside Rosavio, without loading an external page.": "Примітки до випуску всередині Rosavio, без завантаження зовнішньої сторінки.",
-    "Quick links to the existing privacy and extension settings.": "Швидкі посилання на наявні налаштування конфіденційності та розширення.",
-    "These pages do not reset your existing settings.": "Ці сторінки не скидають ваші існуючі налаштування.",
     "How updates reach you": "Як оновлення потрапляють до вас",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio перевіряє власний канал оновлень на наявність нових версій. Щоб перевірити, відкрийте Довідка → Про Rosavio. Ці примітки описують встановлену версію. Знайдіть новіші опубліковані випуски за посиланням нижче.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Вбудований засіб оновлення керується політикою. Оновлення Flatpak надходять через менеджер програмного забезпечення або «оновлення Flatpak». Для інших керованих установок зверніться до адміністратора.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Версії macOS не завірені Apple. macOS може заблокувати перший запуск або вимагати вашого дозволу.",
     "All published releases on GitHub": "Усі опубліковані випуски на GitHub",
     "This installation: Rosavio ": "Ця установка: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Поточні значення з цього браузера. Оновіть огляд після зміни налаштувань.",
@@ -1062,7 +987,7 @@
     "Open installation page": "Відкрити сторінку встановлення",
     "Search results": "Результати пошуку",
     "Results: {count}": "Результати: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Огляд конфіденційності, примітки до випуску та інтерфейс каталогу розширень доступні всіма 20 мовами Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Пакунки DEB оновлюються з підписаного сховища APT."
   },
   "el": {
     "Privacy at a glance": "Το απόρρητο με μια ματιά",
@@ -1106,14 +1031,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "Ένα ιδιωτικό παράθυρο διαγράφει ορισμένα τοπικά ίχνη μετά το κλείσιμο, αλλά δεν σας καθιστά ανώνυμους στο διαδίκτυο. Οι επεκτάσεις ενδέχεται να έχουν πρόσβαση σε ιστότοπους σύμφωνα με τις άδειες που τους έχουν χορηγηθεί. Ελέγξτε επίσης τις άδειές τους.",
     "Manage extensions": "Διαχείριση επεκτάσεων",
     "New in this edition": "Νέο σε αυτή την έκδοση",
-    "Privacy at a glance: active protections and clear explanations in one place.": "Απόρρητο με μια ματιά: ενεργές προστασίες και σαφείς εξηγήσεις σε ένα μέρος.",
-    "Release notes inside Rosavio, without loading an external page.": "Σημειώσεις έκδοσης απευθείας στο Rosavio, χωρίς φόρτωση εξωτερικής σελίδας.",
-    "Quick links to the existing privacy and extension settings.": "Γρήγοροι σύνδεσμοι προς τις υπάρχουσες ρυθμίσεις απορρήτου και επέκτασης.",
-    "These pages do not reset your existing settings.": "Αυτές οι σελίδες δεν επαναφέρουν τις υπάρχουσες ρυθμίσεις σας.",
     "How updates reach you": "Πώς σας φτάνουν οι ενημερώσεις",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Η Rosavio ελέγχει το δικό της κανάλι ενημέρωσης για νέες εκδόσεις. Ανοίξτε τη Βοήθεια → About Rosavio για έλεγχο. Αυτές οι σημειώσεις περιγράφουν την εγκατεστημένη έκδοση. Βρείτε νεότερες δημοσιευμένες εκδόσεις χρησιμοποιώντας τον παρακάτω σύνδεσμο.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "Η διαχείριση του ενσωματωμένου προγράμματος ενημέρωσης γίνεται από πολιτική. Οι ενημερώσεις Flatpak φτάνουν μέσω του λογισμικού διαχείρισης ή της \"ενημέρωσης flatpak\". Για άλλες διαχειριζόμενες εγκαταστάσεις, ρωτήστε τον διαχειριστή σας.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "Οι εκδόσεις για macOS δεν έχουν περάσει τον έλεγχο notarization της Apple. Το macOS μπορεί να αποκλείσει την πρώτη εκκίνηση ή να ζητήσει την έγκρισή σας.",
     "All published releases on GitHub": "Όλες οι δημοσιευμένες εκδόσεις στο GitHub",
     "This installation: Rosavio ": "Αυτή η εγκατάσταση: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "Τρέχουσες τιμές από αυτό το πρόγραμμα περιήγησης. Ανανεώστε την επισκόπηση αφού αλλάξετε τις ρυθμίσεις.",
@@ -1133,7 +1053,7 @@
     "Open installation page": "Ανοίξτε τη σελίδα εγκατάστασης",
     "Search results": "Αποτελέσματα αναζήτησης",
     "Results: {count}": "Αποτελέσματα: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "Η επισκόπηση απορρήτου, οι σημειώσεις έκδοσης και η διεπαφή καταλόγου επεκτάσεων είναι διαθέσιμα και στις 20 γλώσσες της Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "Τα πακέτα DEB ενημερώνονται από το υπογεγραμμένο αποθετήριο APT."
   },
   "ja": {
     "Privacy at a glance": "プライバシーの概要",
@@ -1177,14 +1097,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "プライベート ウィンドウは閉じた後に特定のローカル トレースをクリアしますが、オンラインでは匿名になりません。拡張機能は、付与された権限に従ってサイトにアクセスできます。権限も確認してください。",
     "Manage extensions": "拡張機能の管理",
     "New in this edition": "この版の新機能",
-    "Privacy at a glance: active protections and clear explanations in one place.": "プライバシーの概要: アクティブな保護と明確な説明が 1 か所にまとめられています。",
-    "Release notes inside Rosavio, without loading an external page.": "外部ページを開かずに、Rosavio 内でリリースノートを確認できます。",
-    "Quick links to the existing privacy and extension settings.": "既存のプライバシーおよび拡張機能の設定へのクイック リンク。",
-    "These pages do not reset your existing settings.": "これらのページでは、既存の設定はリセットされません。",
     "How updates reach you": "アップデートが届く仕組み",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio は、新しいエディションについて独自の更新チャネルをチェックします。 「ヘルプ」→「Rosavio について」を開いて確認してください。これらのメモは、インストールされているエディションについて説明しています。以下のリンクを使用して、より新しい公開リリースを検索してください。",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "組み込みアップデータはポリシーによって管理されます。 Flatpak アップデートは、ソフトウェア マネージャーまたは「フラットパック アップデート」を通じて届きます。その他の管理対象インストールについては、管理者に問い合わせてください。",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS エディションは Apple によって公証されていません。 macOS は最初の起動をブロックするか、ユーザーの承認を必要とする場合があります。",
     "All published releases on GitHub": "GitHub で公開されているすべてのリリース",
     "This installation: Rosavio ": "今回のインスタレーション：ロサヴィオ",
     "Current values from this browser. Refresh the overview after changing settings.": "このブラウザからの現在の値。設定を変更した後、概要を更新します。",
@@ -1204,7 +1119,7 @@
     "Open installation page": "インストールページを開く",
     "Search results": "検索結果",
     "Results: {count}": "結果: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "プライバシーの概要、リリース ノート、拡張機能カタログ インターフェイスは、Rosavio の 20 言語すべてで利用できます。"
+    "DEB packages receive updates through the signed APT repository.": "DEB パッケージは署名付き APT リポジトリから更新されます。"
   },
   "ko": {
     "Privacy at a glance": "개인정보 보호 개요",
@@ -1248,14 +1163,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "비공개 창은 닫은 후 특정 로컬 흔적을 지우지만 온라인에서 익명을 보장하지는 않습니다. 확장 프로그램은 부여된 권한에 따라 사이트에 액세스할 수 있습니다. 권한도 검토하세요.",
     "Manage extensions": "확장 관리",
     "New in this edition": "이번 버전의 새로운 기능",
-    "Privacy at a glance: active protections and clear explanations in one place.": "개인정보 보호 개요: 적극적인 보호와 명확한 설명이 한곳에 있습니다.",
-    "Release notes inside Rosavio, without loading an external page.": "외부 페이지를 열지 않고 Rosavio 안에서 릴리스 정보를 확인할 수 있습니다.",
-    "Quick links to the existing privacy and extension settings.": "기존 개인 정보 보호 및 확장 설정에 대한 빠른 링크입니다.",
-    "These pages do not reset your existing settings.": "이 페이지는 기존 설정을 재설정하지 않습니다.",
     "How updates reach you": "업데이트가 귀하에게 전달되는 방법",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio는 새 버전에 대한 자체 업데이트 채널을 확인합니다. 도움말 → Rosavio 정보를 열어 확인하세요. 이 참고 사항은 설치된 버전에 대해 설명합니다. 아래 링크를 사용하여 최신 출판물을 찾아보세요.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "내장된 업데이트 프로그램은 정책에 따라 관리됩니다. Flatpak 업데이트는 소프트웨어 관리자 또는 \"Flatpak 업데이트\"를 통해 도착합니다. 다른 관리 설치에 대해서는 관리자에게 문의하세요.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "macOS 버전은 Apple에서 공증을 받지 않습니다. macOS는 첫 번째 실행을 차단하거나 승인이 필요할 수 있습니다.",
     "All published releases on GitHub": "GitHub에 게시된 모든 릴리스",
     "This installation: Rosavio ": "이번 설치: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "이 브라우저의 현재 값입니다. 설정을 변경한 후 개요를 새로 고칩니다.",
@@ -1275,7 +1185,7 @@
     "Open installation page": "설치 페이지 열기",
     "Search results": "검색결과",
     "Results: {count}": "결과: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "개인 정보 보호 개요, 릴리스 정보 및 확장 카탈로그 인터페이스는 Rosavio의 20개 언어로 모두 제공됩니다."
+    "DEB packages receive updates through the signed APT repository.": "DEB 패키지는 서명된 APT 저장소를 통해 업데이트됩니다."
   },
   "ar": {
     "Privacy at a glance": "نظرة عامة على الخصوصية",
@@ -1319,14 +1229,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "تقوم النافذة الخاصة بمسح بعض الآثار المحلية بعد إغلاقها، ولكنها لا تجعلك مجهول الهوية عبر الإنترنت. يمكن للملحقات الوصول إلى المواقع وفقًا للأذونات الممنوحة لها. قم بمراجعة أذوناتهم أيضًا.",
     "Manage extensions": "إدارة الإضافات",
     "New in this edition": "الجديد في هذا الإصدار",
-    "Privacy at a glance: active protections and clear explanations in one place.": "الخصوصية في لمحة: الحماية النشطة والتفسيرات الواضحة في مكان واحد.",
-    "Release notes inside Rosavio, without loading an external page.": "ملاحظات الإصدار داخل Rosavio مباشرةً، دون تحميل صفحة خارجية.",
-    "Quick links to the existing privacy and extension settings.": "روابط سريعة لإعدادات الخصوصية والإضافات الحالية.",
-    "These pages do not reset your existing settings.": "لا تقوم هذه الصفحات بإعادة ضبط إعداداتك الحالية.",
     "How updates reach you": "كيف تصلك التحديثات",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "تقوم Rosavio بالتحقق من قناة التحديث الخاصة بها بحثًا عن الإصدارات الجديدة. افتح التعليمات → حول Rosavio للتحقق. تصف هذه الملاحظات الإصدار المثبت. ابحث عن أحدث الإصدارات المنشورة باستخدام الرابط أدناه.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "تتم إدارة المحدث المدمج من خلال السياسة. تصل تحديثات Flatpak من خلال مدير البرامج أو \"تحديث flatpak\". بالنسبة لعمليات التثبيت المُدارة الأخرى، اسأل المسؤول.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "لم تخضع إصدارات macOS لعملية اعتماد التطبيقات (notarization) من Apple. قد يمنع macOS التشغيل الأول أو يطلب موافقتك.",
     "All published releases on GitHub": "جميع الإصدارات المنشورة على جيثب",
     "This installation: Rosavio ": "هذا التثبيت: Rosavio ",
     "Current values from this browser. Refresh the overview after changing settings.": "القيم الحالية من هذا المتصفح. قم بتحديث النظرة العامة بعد تغيير الإعدادات.",
@@ -1346,7 +1251,7 @@
     "Open installation page": "فتح صفحة التثبيت",
     "Search results": "نتائج البحث",
     "Results: {count}": "النتائج: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "نظرة عامة على الخصوصية وملاحظات الإصدار وواجهة كتالوج الإضافات متاحة بجميع لغات Rosavio العشرين."
+    "DEB packages receive updates through the signed APT repository.": "تتلقى حزم DEB التحديثات عبر مستودع APT الموقّع."
   },
   "he": {
     "Privacy at a glance": "סקירת פרטיות",
@@ -1390,14 +1295,9 @@
     "A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.": "חלון פרטי מנקה עקבות מקומיות מסוימות לאחר הסגירה, אך אינו הופך אותך לאנונימי באינטרנט. תוספים עשויים לגשת לאתרים בהתאם להרשאות הניתנות להם. בדוק גם את ההרשאות שלהם.",
     "Manage extensions": "ניהול הרחבות",
     "New in this edition": "חדש במהדורה זו",
-    "Privacy at a glance: active protections and clear explanations in one place.": "פרטיות במבט חטוף: הגנות אקטיביות והסברים ברורים במקום אחד.",
-    "Release notes inside Rosavio, without loading an external page.": "מידע על הגרסה ישירות בתוך Rosavio, ללא טעינת דף חיצוני.",
-    "Quick links to the existing privacy and extension settings.": "קישורים מהירים להגדרות הפרטיות והתוספות הקיימות.",
-    "These pages do not reset your existing settings.": "דפים אלה אינם מאפסים את ההגדרות הקיימות שלך.",
     "How updates reach you": "איך מגיעים אליך עדכונים",
     "Rosavio checks its own update channel for new editions. Open Help → About Rosavio to check. These notes describe the installed edition. Find newer published releases using the link below.": "Rosavio בודקת את ערוץ העדכונים שלה עבור מהדורות חדשות. פתח את עזרה ← אודות Rosavio כדי לבדוק. הערות אלה מתארות את המהדורה המותקנת. מצא מהדורות חדשות יותר שפורסמו באמצעות הקישור למטה.",
     "The built-in updater is managed by policy. Flatpak updates arrive through the software manager or “flatpak update”. For other managed installations, ask your administrator.": "העדכון המובנה מנוהל לפי מדיניות. עדכוני Flatpak מגיעים דרך מנהל התוכנה או \"עדכון flatpak\". עבור התקנות מנוהלות אחרות, שאל את מנהל המערכת.",
-    "macOS editions are not notarized by Apple. macOS may block the first launch or require your approval.": "גרסאות macOS לא עברו את תהליך אימות היישומים (notarization) של Apple. macOS עשויה לחסום את ההפעלה הראשונה או לבקש את אישורך.",
     "All published releases on GitHub": "כל המהדורות שפורסמו ב-GitHub",
     "This installation: Rosavio ": "התקנה זו: Rosavio",
     "Current values from this browser. Refresh the overview after changing settings.": "ערכים נוכחיים מדפדפן זה. רענן את הסקירה לאחר שינוי ההגדרות.",
@@ -1417,6 +1317,6 @@
     "Open installation page": "פתח את דף ההתקנה",
     "Search results": "תוצאות חיפוש",
     "Results: {count}": "תוצאות: {count}",
-    "Privacy overview, release notes and the extension catalogue interface are available in all 20 Rosavio languages.": "סקירת פרטיות, הערות שחרור וממשק קטלוג ההרחבות זמינים בכל 20 השפות של Rosavio."
+    "DEB packages receive updates through the signed APT repository.": "חבילות DEB מתעדכנות דרך מאגר APT חתום."
   }
 }

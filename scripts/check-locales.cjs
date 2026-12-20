@@ -23,7 +23,7 @@ async function verifyLocale(locale, label, profile) {
   if (process.env.ROSAVIO_CHECK_ABOUT === '1') {
    result.aboutPackage = await require('./check-about-package.cjs')(session, locale);
   }
-  if (process.argv.includes('--rosavio-pages')) {
+  if (process.argv.includes('--rosavio-pages') || process.env.ROSAVIO_CHECK_ABOUT === '1') {
    result.rosavioPages = await require('./check-page-locales.cjs')(session, locale, path.join(root, 'pages'));
   }
   if (process.argv.includes('--workspace')) {

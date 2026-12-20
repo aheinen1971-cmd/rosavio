@@ -70,6 +70,58 @@ def rewrite(source,targets,builds):
         return new['url'] if new['build']>old else m[0]
     return PATTERN.sub(replace,source)
 
+def published_edition(api,win,linux,flatpak,deb_url):
+    """Require the same approved product on all four public channels."""
+    import base64,datetime
+    from zoneinfo import ZoneInfo
+    tag=win['tag_name']
+    version=version_of(tag)
+    number=tag.rsplit('.',1)[1]
+    expected=f'v{version}-rosavio-linux-x64.{number}'
+    if (linux['url']!=BASE+expected+'/Rosavio-Linux-x64.tar.xz'
+            or flatpak['newNativeRelease']!=expected
+            or not deb_url.endswith(f"/rosavio_{version}-{linux['build']}_amd64.deb")):
+        return None
+    edition=json.loads(pathlib.Path('scripts/rosavio-pages/edition.json').read_bytes())
+    if edition['version']!=version:
+        return None
+    approval=json.loads(pathlib.Path('.github/rosavio-approved.json').read_bytes())
+    if approval.get('publish') is not True or not re.fullmatch('[a-f0-9]{40}',approval['sha']):
+        return None
+    run=api('actions/runs/'+number)
+    if run['path']!='.github/workflows/video-finder-publish.yml' or run['conclusion']!='success':
+        return None
+    source=api('contents/.github/rosavio-approved.json?ref='+run['head_sha'])
+    if json.loads(base64.b64decode(source['content']))!=approval:
+        return None
+    approved=api('contents/scripts/rosavio-pages/edition.json?ref='+approval['sha'])
+    if json.loads(base64.b64decode(approved['content']))!=edition:
+        return None
+    date=datetime.datetime.fromisoformat(win['published_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
+    return date,edition['notes']
+
+
+def localized_news(source,edition):
+    import html
+    if not edition:
+        return source
+    date,notes=edition
+    lang=re.search(r'<html\b[^>]*\blang="([^"]+)"',source)[1]
+    locale={'en':'en-US','es':'es-ES'}.get(lang,lang)
+    video,trail=notes[locale]
+    block=NEWS_BLOCK.search(source)
+    article=re.search(r'<article>.*?</article>',block[0],re.S)
+    if 'Rosavio ' not in article[0]:
+        raise ValueError('Missing Rosavio article')
+    start=block.start()+article.start()
+    text=html.escape(video+' '+trail)
+    updated,n=re.subn(r'<p><time datetime="[\d-]+">[\d-]+</time></p><p class="video-finder-news">.*?</p>',
+        lambda _:f'<p><time datetime="{date}">{date}</time></p><p class="video-finder-news">{text}</p>',article[0],flags=re.S)
+    if n!=1:
+        raise ValueError('Missing news text '+lang)
+    return source[:start]+updated+source[start+len(article[0]):]
+
+
 def main():
     from pdf_website_release import verified_pdf,rewrite_pdf_news
     pdf_release=json.loads(run_gh(['gh','api','repos/aheinen1971-cmd/pdf-digital/releases/latest']).stdout)
@@ -102,6 +154,7 @@ def main():
     pending=[]
     from deb_website import verified_link,rewrite_deb
     deb_url=verified_link(api('releases/tags/rosavio-deb-apt'),read_url)
+    edition=published_edition(api,win,targets['linux-x64'],flatpak,deb_url)
     for page in pages:
         source=page.read_text(encoding='utf-8-sig')
         if 'Rosavio.dmg' in source:raise ValueError('Retired Mac download must not be promoted')
@@ -110,7 +163,7 @@ def main():
                 release=api('releases/tags/'+m[1]);platform=next(p for p in targets if f'-rosavio-{p}.' in m[1])
                 builds[m[1]]=verified(release,report(m[1]),platform)
         updated=rewrite_pdf_news(show_news_version(show_versions(rewrite(source,targets,builds),versions),versions),pdf_version)
-        updated=rewrite_deb(updated,deb_url)
+        updated=localized_news(rewrite_deb(updated,deb_url),edition)
         if source!=updated:pending.append((page,updated))
     # Validate every page before writing any; all other content remains intact.
     for page,updated in pending:page.write_text(updated,encoding='utf-8')
