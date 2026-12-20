@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Diğer videoların kaydedileceği yeri sor"
+  },
+  "queueEstimate": {
+    "message": "Aynı boyutta {count} video için tahmin · ≈ {size} · ⏱ ≈ {time}"
   }
 }

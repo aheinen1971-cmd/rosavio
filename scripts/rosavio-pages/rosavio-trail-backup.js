@@ -33,5 +33,18 @@ var RosavioTrailBackup = (() => {
   parse(text);
   return text;
  }
- return {limit,parse,stringify};
+ function changes(before,after) {
+  const prior=new Map(before.steps.map((s,i)=>[s.url,{...s,i}]));
+  const rows=[];
+  const describe=(sign,s)=>sign+' '+s.quote.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ').slice(0,55);
+  after.steps.forEach((s,i)=>{
+   const old=prior.get(s.url);
+   if(!old)rows.push(describe('+',s));
+   else if(old.note!==s.note||old.quote!==s.quote||old.i!==i)rows.push(describe('↔',s));
+   prior.delete(s.url);
+  });
+  for(const s of prior.values())rows.push(describe('−',s));
+  return rows;
+ }
+ return {limit,parse,stringify,changes};
 })();

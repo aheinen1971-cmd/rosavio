@@ -15,6 +15,23 @@ import engine
 import host
 
 class NativeTests(unittest.TestCase):
+    def test_capacity_and_metadata(self):
+        from types import SimpleNamespace
+        video=dict(format_id='401',vcodec='av1',acodec='none',filesize=1000,height=2160)
+        audio=dict(format_id='140',vcodec='none',acodec='aac',filesize_approx=90)
+        self.assertEqual(engine.choices(dict(formats=[video,audio]))[0]['estimatedBytes'],1090)
+        self.assertEqual(engine.track_size({'tbr':8},2),2000)
+        self.assertEqual(engine.track_size({},None),0)
+        with tempfile.TemporaryDirectory() as td:
+            with patch.object(engine.shutil,'disk_usage',return_value=SimpleNamespace(free=20*1024**2)):
+                engine.check_capacity(td,td,1024)
+                with self.assertRaises(OSError) as exc:
+                    engine.check_capacity(td,td,2*1024**2)
+                self.assertEqual(exc.exception.errno,engine.errno.ENOSPC)
+            with patch.object(engine.shutil,'disk_usage',side_effect=[SimpleNamespace(free=10**10),SimpleNamespace(free=0)]):
+                with self.assertRaises(OSError):
+                    engine.check_capacity(td,td,0)
+
     def test_native_framing_keeps_track_changes_and_retry_resume(self):
         class Fake:
             busy=False

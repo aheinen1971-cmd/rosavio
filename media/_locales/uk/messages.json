@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Запитувати, куди зберегти інші відео"
+  },
+  "queueEstimate": {
+    "message": "Оцінка для відео однакового розміру ({count}) · ≈ {size} · ⏱ ≈ {time}"
   }
 }

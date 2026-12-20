@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Demander où enregistrer les autres vidéos"
+  },
+  "queueEstimate": {
+    "message": "Estimation pour {count} vidéos de même taille · ≈ {size} · ⏱ ≈ {time}"
   }
 }

@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "다른 동영상의 저장 위치 묻기"
+  },
+  "queueEstimate": {
+    "message": "같은 크기의 동영상 {count}개 예상치 · ≈ {size} · ⏱ ≈ {time}"
   }
 }

@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Vragen waar andere video's moeten worden opgeslagen"
+  },
+  "queueEstimate": {
+    "message": "Raming voor {count} even grote video's · ≈ {size} · ⏱ ≈ {time}"
   }
 }

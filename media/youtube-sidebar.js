@@ -16,6 +16,23 @@
   let state = {phase:'idle',busy:false,choices:[]};
   let choicesKey = '';
   const actions=document.createElement('div');status.after(actions);
+  const estimate = document.createElement('div');
+  actions.before(estimate);
+  function showEstimate() {
+    estimate.textContent = '';
+    if (!['detected','downloading','waiting','retrying'].includes(state.phase)) return;
+    const active = state.phase !== 'detected';
+    const size = state.choices.find(x=>x.selector===(active?state.selected:select.value))?.estimatedBytes;
+    const count = 1+(state.queue?.length||0);
+    if (!Number.isSafeInteger(size) || size<=0) return;
+    const left = size*count-(active?state.receivedBytes:0);
+    const seconds = state.phase==='downloading' && state.speed>0 && state.projectedRate>0 && left>0
+      ? Math.ceil(left/state.projectedRate) : 0;
+    estimate.textContent = mediaText('queueEstimate',{count:mediaNumber(count),
+      size:mediaNumber(size*count/1048576,{maximumFractionDigits:1})+' MiB',
+      time:seconds ? formatDuration(seconds) : '—'});
+  }
+  select.addEventListener('change',showEstimate);
   const waiting = document.createElement('div');
   actions.after(waiting);
   const options=document.createElement('div');
@@ -100,6 +117,7 @@
       const combined = state.choices.find(c => !c.merged);
       if (combined) select.value = combined.selector;
     }
+    showEstimate();
     progress.hidden = !state.busy;
     if (state.phase === 'downloading' && Number.isFinite(state.percent)) progress.value = state.percent;
     else progress.removeAttribute('value');

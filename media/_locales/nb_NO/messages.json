@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Spør hvor andre videoer skal lagres"
+  },
+  "queueEstimate": {
+    "message": "Anslag for {count} like store videoer · ≈ {size} · ⏱ ≈ {time}"
   }
 }

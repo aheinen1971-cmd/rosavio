@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Ptát se na umístění ostatních videí"
+  },
+  "queueEstimate": {
+    "message": "Odhad pro stejně velká videa ({count}) · ≈ {size} · ⏱ ≈ {time}"
   }
 }

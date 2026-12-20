@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "他の動画の保存先を毎回確認"
+  },
+  "queueEstimate": {
+    "message": "同じサイズの動画{count}本の概算 · ≈ {size} · ⏱ ≈ {time}"
   }
 }

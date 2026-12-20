@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 for(const locale of require('../scripts/requested-languages.json').locales)test('YouTube sidebar states in '+locale,async()=>{
  const messages=JSON.parse(fs.readFileSync(path.join(__dirname,'../media/_locales',locale.replaceAll('-','_'),'messages.json'),'utf8'));
  const nodes=new Map();
- const node=()=>({hidden:false,disabled:false,textContent:'',value:'',children:[],after(){},append(...children){this.children.push(...children);},addEventListener(){},removeEventListener(){},removeAttribute(k){delete this[k];},replaceChildren(...children){this.children=children;}});
+ const node=()=>({hidden:false,disabled:false,textContent:'',value:'',children:[],after(){},before(item){nodes.set("#estimate",item);},append(...children){this.children.push(...children);},addEventListener(){},removeEventListener(){},removeAttribute(k){delete this[k];},replaceChildren(...children){this.children=children;}});
  const document={documentElement:{},querySelectorAll:()=>[],querySelector(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node};
  let update,toolbarClick;let canReadURL=false;const calls=[];
  const controller={subscribe(fn){update=fn;fn({phase:'idle',busy:false,choices:[]});return()=>{};},inspect(url){calls.push(url);},download(){},cancel(){}};
@@ -30,6 +30,11 @@ for(const locale of require('../scripts/requested-languages.json').locales)test(
  }
  // A completed video track is not a completed file: audio restarts its own counter.
  vm.runInContext(fs.readFileSync(path.join(__dirname,'../media/time.js'),'utf8'),ctx);
+ update({phase:'downloading',busy:true,queue:['next'],choices:[{selector:'x',estimatedBytes:104857600}],selected:'x',receivedBytes:52428800,speed:1048576,projectedRate:1048576});
+ assert.match(nodes.get('#estimate').textContent,/2:30/);
+ assert.ok(nodes.get('#estimate').textContent.includes(new Intl.NumberFormat(locale).format(200)+' MiB'));
+ update({phase:'downloading',busy:true,choices:[]});
+ assert.equal(nodes.get('#estimate').textContent,'');
  for(const [track,key] of [['video','youtubeDownloadingVideo'],['audio','youtubeDownloadingAudio'],['combined','youtubeDownloadingCombined'],['unknown','youtubeDownloading']]){
   update({phase:'downloading',busy:true,choices:[],track,percent:37});
   assert.ok(nodes.get('#youtube-status').textContent.startsWith(messages[key].message));

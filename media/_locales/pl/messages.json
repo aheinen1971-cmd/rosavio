@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Pytaj, gdzie zapisać inne filmy"
+  },
+  "queueEstimate": {
+    "message": "Szacunek dla filmów tej samej wielkości ({count}) · ≈ {size} · ⏱ ≈ {time}"
   }
 }

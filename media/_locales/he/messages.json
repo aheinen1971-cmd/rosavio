@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "לשאול היכן לשמור סרטונים אחרים"
+  },
+  "queueEstimate": {
+    "message": "הערכה לסרטונים בגודל זהה ({count}) · ≈ {size} · ⏱ ≈ {time}"
   }
 }

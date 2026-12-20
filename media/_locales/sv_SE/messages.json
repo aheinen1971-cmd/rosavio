@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Fråga var andra videor ska sparas"
+  },
+  "queueEstimate": {
+    "message": "Uppskattning för {count} lika stora videor · ≈ {size} · ⏱ ≈ {time}"
   }
 }

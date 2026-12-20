@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Ερώτηση για την αποθήκευση άλλων βίντεο"
+  },
+  "queueEstimate": {
+    "message": "Εκτίμηση για {count} βίντεο ίδιου μεγέθους · ≈ {size} · ⏱ ≈ {time}"
   }
 }

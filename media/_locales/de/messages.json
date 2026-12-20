@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Speicherort für andere Videos abfragen"
+  },
+  "queueEstimate": {
+    "message": "Hochrechnung für {count} Videos gleicher Größe · ≈ {size} · ⏱ ≈ {time}"
   }
 }

@@ -7,7 +7,7 @@ import subprocess
 import gc
 import re
 from pathlib import Path
-from engine import ROOT, BIN_ROOT, choices
+from engine import ROOT, BIN_ROOT, choices, check_capacity
 import yt_dlp
 from errors import error_code
 
@@ -82,6 +82,9 @@ def validate_media(file, info, selector):
 def download_complete(req, info):
     selectors = [req['selector']] + equivalent_selectors(info, req['selector'])
     for index, selector in enumerate(selectors):
+        if req.get('target'):
+            size = next((x['estimatedBytes'] for x in choices(info) if x['selector'] == selector), 0)
+            check_capacity(req['folder'], req['target'], size)
         # Never merge files or partial fragments from different attempts.
         with tempfile.TemporaryDirectory(prefix='attempt-', dir=req['folder']) as folder:
             opts = options(folder)

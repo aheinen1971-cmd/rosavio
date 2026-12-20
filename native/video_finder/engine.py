@@ -136,6 +136,32 @@ def normalize_url(value):
     return 'https://www.youtube.com/watch?v=' + ident
 
 
+def track_size(track, duration):
+    for key in ('filesize', 'filesize_approx'):
+        size = track.get(key)
+        if type(size) in (float, int) and 0 < size < 2**50:
+            return int(size)
+    rate = track.get('tbr')
+    if all(type(x) in (float, int) and 0 < x < 10**6 for x in (rate, duration)):
+        return int(rate * 125 * duration)
+    return 0
+
+
+def check_capacity(folder, target, size):
+    # Both the source streams and the muxed file can coexist until publication.
+    target = Path(target)
+    while not target.exists() and target.parent != target:
+        target = target.parent
+    same = os.stat(folder).st_dev == target.stat().st_dev
+    for path, copies in ((folder, 3 if same else 2), (target, 1)):
+        try:
+            free = shutil.disk_usage(path).free
+        except OSError:
+            continue  # Some document portals expose no filesystem statistics.
+        if free < size * copies + 16 * 1024**2:
+            raise OSError(errno.ENOSPC, 'Not enough disk space')
+
+
 def choices(info):
     if info.get('is_live') or info.get('_type') in ('playlist', 'multi_video'):
         raise ValueError('Laufende Livestreams und Wiedergabelisten werden im Prototyp nicht unterstützt.')
@@ -151,7 +177,11 @@ def choices(info):
             continue
         selector = fid + ('+bestaudio' if separate else '')
         height = f.get('height') or 0
-        result.append({'selector': selector, 'height': height, 'label': f"{height or '?'}p · {'MKV' if separate else f.get('ext', '?').upper()} · {f.get('fps') or '?'} FPS · {'Bild + Ton zusammenführen' if separate else 'Bild und Ton'} · {fid}"})
+        size = track_size(f, info.get('duration'))
+        if separate:
+            sound = track_size(audio[-1], info.get('duration'))
+            size = size + sound if size and sound else 0
+        result.append({'selector': selector, 'estimatedBytes': size, 'height': height, 'label': f"{height or '?'}p · {'MKV' if separate else f.get('ext', '?').upper()} · {f.get('fps') or '?'} FPS · {'Bild + Ton zusammenführen' if separate else 'Bild und Ton'} · {fid}"})
     return sorted(result, key=lambda x: x['height'], reverse=True)
 
 
@@ -227,7 +257,7 @@ class Operation:
         metadata = False
         try:
             staging = Path(tempfile.mkdtemp(prefix='rosavio-video-finder-'))
-            request = {'mode': mode, 'url': url, 'selector': selector, 'folder': str(staging)}
+            request = {'mode': mode, 'url': url, 'selector': selector, 'folder': str(staging), 'target': str(self.output)}
             req = staging / 'request.json'
             req.write_text(json.dumps(request), encoding='utf-8')
             with self.lock:

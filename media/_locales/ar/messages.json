@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "السؤال عن مكان حفظ مقاطع الفيديو الأخرى"
+  },
+  "queueEstimate": {
+    "message": "تقدير لمقاطع متساوية الحجم ({count}) · ≈ {size} · ⏱ ≈ {time}"
   }
 }

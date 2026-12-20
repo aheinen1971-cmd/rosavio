@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Kysy muiden videoiden tallennuspaikka"
+  },
+  "queueEstimate": {
+    "message": "Arvio samankokoisille videoille ({count}) · ≈ {size} · ⏱ ≈ {time}"
   }
 }

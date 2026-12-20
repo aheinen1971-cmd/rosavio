@@ -343,5 +343,8 @@
   },
   "askVideoFolder": {
     "message": "Spørg, hvor andre videoer skal gemmes"
+  },
+  "queueEstimate": {
+    "message": "Skøn for {count} lige store videoer · ≈ {size} · ⏱ ≈ {time}"
   }
 }

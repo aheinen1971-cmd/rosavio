@@ -247,6 +247,15 @@ $('trail-export').addEventListener('click',()=>{
   setTimeout(()=>URL.revokeObjectURL(url),60000);
  }catch{$('trail-backup-status').textContent=t('Sicherung konnte nicht verarbeitet werden.');}
 });
+function confirmTrail(trail){
+  const rows=RosavioTrailBackup.changes(data.trail,trail);
+  const preview=[t('Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.'),
+   t('+ Neu · − Entfällt · ↔ Geändert oder verschoben'),
+   ...['+','−','↔'].map(sign=>sign+' '+rows.filter(r=>r.startsWith(sign)).length),
+   ...rows.slice(0,6)];
+  if(rows.length>6)preview.push('… +'+(rows.length-6));
+  return confirm(preview.join('\n'));
+}
 $('trail-import').addEventListener('click',()=>{if(!busy && data)$('trail-file').click();});
 $('trail-file').addEventListener('change',async()=>{
  const file=$('trail-file').files[0];$('trail-file').value='';
@@ -255,7 +264,7 @@ $('trail-file').addEventListener('change',async()=>{
  try{
   if(file.size>RosavioTrailBackup.limit)throw Error('Backup too large');
   const trail=RosavioTrailBackup.parse(await file.text());
-  if(!confirm(t('Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.')))return;
+  if(!confirmTrail(trail))return;
   data.trail=trail;render();changed();
   $('trail-backup-status').textContent=t('Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.');
  }catch{$('trail-backup-status').textContent=t('Sicherung konnte nicht verarbeitet werden.');}
@@ -276,7 +285,7 @@ document.addEventListener('RosavioWorkspaceResult',event=>{
    button.dir = 'auto';
    button.textContent = [t('Sicherung öffnen'),new Date(at).toLocaleString(l10n.locale),trail.name,trail.steps.length].join(' · ');
    button.onclick = () => {
-     if (busy || !confirm(t('Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.'))) return;
+     if (busy || !confirmTrail(trail)) return;
      data.trail = structuredClone(trail);
      render(); changed();
      $('trail-backup-status').textContent = t('Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.');

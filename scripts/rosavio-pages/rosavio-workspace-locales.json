@@ -59,7 +59,8 @@
     "Doppelte Tabs": "Doppelte Tabs",
     "Zum nächsten doppelten Tab wechseln": "Zum nächsten doppelten Tab wechseln",
     "Häufig geöffnet": "Häufig geöffnet",
-    "Identische Stellen zusammenführen": "Identische Stellen zusammenführen"
+    "Identische Stellen zusammenführen": "Identische Stellen zusammenführen",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Neu · − Entfällt · ↔ Geändert oder verschoben"
   },
   "en-US": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Enter a website name and a valid HTTP/HTTPS address (up to 24 websites).",
@@ -121,7 +122,8 @@
     "Doppelte Tabs": "Duplicate tabs",
     "Zum nächsten doppelten Tab wechseln": "Switch to the next duplicate tab",
     "Häufig geöffnet": "Frequently opened",
-    "Identische Stellen zusammenführen": "Merge identical entries"
+    "Identische Stellen zusammenführen": "Merge identical entries",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Added · − Removed · ↔ Changed or moved"
   },
   "fr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Veuillez saisir votre nom et une adresse HTTP/HTTPS valide (maximum 24 sites Web).",
@@ -183,7 +185,8 @@
     "Doppelte Tabs": "Onglets en double",
     "Zum nächsten doppelten Tab wechseln": "Passer au prochain onglet en double",
     "Häufig geöffnet": "Souvent ouverts",
-    "Identische Stellen zusammenführen": "Fusionner les passages identiques"
+    "Identische Stellen zusammenführen": "Fusionner les passages identiques",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Ajouté · − Supprimé · ↔ Modifié ou déplacé"
   },
   "es-ES": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Ingrese su nombre y dirección HTTP/HTTPS válida (máximo 24 sitios web).",
@@ -245,7 +248,8 @@
     "Doppelte Tabs": "Pestañas duplicadas",
     "Zum nächsten doppelten Tab wechseln": "Ir a la siguiente pestaña duplicada",
     "Häufig geöffnet": "Abiertos con frecuencia",
-    "Identische Stellen zusammenführen": "Combinar entradas idénticas"
+    "Identische Stellen zusammenführen": "Combinar entradas idénticas",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nuevo · − Se elimina · ↔ Modificado o movido"
   },
   "nl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Voer uw naam en een geldig HTTP/HTTPS-adres in (maximaal 24 websites).",
@@ -307,7 +311,8 @@
     "Doppelte Tabs": "Dubbele tabbladen",
     "Zum nächsten doppelten Tab wechseln": "Naar het volgende dubbele tabblad",
     "Häufig geöffnet": "Vaak geopend",
-    "Identische Stellen zusammenführen": "Identieke vermeldingen samenvoegen"
+    "Identische Stellen zusammenführen": "Identieke vermeldingen samenvoegen",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nieuw · − Vervalt · ↔ Gewijzigd of verplaatst"
   },
   "it": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Inserisci il tuo nome e un indirizzo HTTP/HTTPS valido (massimo 24 siti web).",
@@ -369,7 +374,8 @@
     "Doppelte Tabs": "Schede duplicate",
     "Zum nächsten doppelten Tab wechseln": "Passa alla scheda duplicata successiva",
     "Häufig geöffnet": "Aperti spesso",
-    "Identische Stellen zusammenführen": "Unisci voci identiche"
+    "Identische Stellen zusammenführen": "Unisci voci identiche",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Aggiunti · − Rimossi · ↔ Modificati o spostati"
   },
   "pt-PT": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Insira seu nome e endereço HTTP/HTTPS válido (máximo de 24 sites).",
@@ -431,7 +437,8 @@
     "Doppelte Tabs": "Separadores duplicados",
     "Zum nächsten doppelten Tab wechseln": "Ir para o próximo separador duplicado",
     "Häufig geöffnet": "Abertos frequentemente",
-    "Identische Stellen zusammenführen": "Unir entradas idênticas"
+    "Identische Stellen zusammenführen": "Unir entradas idênticas",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Novo · − Removido · ↔ Alterado ou movido"
   },
   "pl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Proszę podać swoje imię i nazwisko oraz prawidłowy adres HTTP/HTTPS (maksymalnie 24 strony internetowe).",
@@ -493,7 +500,8 @@
     "Doppelte Tabs": "Powielone karty",
     "Zum nächsten doppelten Tab wechseln": "Przejdź do następnej powielonej karty",
     "Häufig geöffnet": "Często otwierane",
-    "Identische Stellen zusammenführen": "Scal identyczne wpisy"
+    "Identische Stellen zusammenführen": "Scal identyczne wpisy",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Dodane · − Usunięte · ↔ Zmienione lub przeniesione"
   },
   "cs": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Zadejte prosím své jméno a platnou adresu HTTP/HTTPS (maximálně 24 webových stránek).",
@@ -555,7 +563,8 @@
     "Doppelte Tabs": "Duplicitní panely",
     "Zum nächsten doppelten Tab wechseln": "Přejít na další duplicitní panel",
     "Häufig geöffnet": "Často otevírané",
-    "Identische Stellen zusammenführen": "Sloučit stejné položky"
+    "Identische Stellen zusammenführen": "Sloučit stejné položky",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nové · − Odebrané · ↔ Změněné nebo přesunuté"
   },
   "da": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Indtast venligst dit navn og gyldig HTTP/HTTPS-adresse (maks. 24 websteder).",
@@ -617,7 +626,8 @@
     "Doppelte Tabs": "Dublerede faner",
     "Zum nächsten doppelten Tab wechseln": "Gå til næste dublerede fane",
     "Häufig geöffnet": "Ofte åbnet",
-    "Identische Stellen zusammenführen": "Flet identiske poster"
+    "Identische Stellen zusammenführen": "Flet identiske poster",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nye · − Fjernes · ↔ Ændret eller flyttet"
   },
   "sv-SE": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vänligen ange ditt namn och giltig HTTP/HTTPS-adress (max 24 webbplatser).",
@@ -679,7 +689,8 @@
     "Doppelte Tabs": "Dubbla flikar",
     "Zum nächsten doppelten Tab wechseln": "Gå till nästa dubbla flik",
     "Häufig geöffnet": "Ofta öppnade",
-    "Identische Stellen zusammenführen": "Slå ihop identiska poster"
+    "Identische Stellen zusammenführen": "Slå ihop identiska poster",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nya · − Tas bort · ↔ Ändrade eller flyttade"
   },
   "nb-NO": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vennligst skriv inn navnet ditt og gyldig HTTP/HTTPS-adresse (maksimalt 24 nettsteder).",
@@ -741,7 +752,8 @@
     "Doppelte Tabs": "Dupliserte faner",
     "Zum nächsten doppelten Tab wechseln": "Gå til neste dupliserte fane",
     "Häufig geöffnet": "Ofte åpnet",
-    "Identische Stellen zusammenführen": "Slå sammen identiske oppføringer"
+    "Identische Stellen zusammenführen": "Slå sammen identiske oppføringer",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nye · − Fjernes · ↔ Endret eller flyttet"
   },
   "fi": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Anna nimesi ja kelvollinen HTTP/HTTPS-osoite (enintään 24 verkkosivustoa).",
@@ -803,7 +815,8 @@
     "Doppelte Tabs": "Päällekkäiset välilehdet",
     "Zum nächsten doppelten Tab wechseln": "Siirry seuraavaan päällekkäiseen välilehteen",
     "Häufig geöffnet": "Usein avatut",
-    "Identische Stellen zusammenführen": "Yhdistä identtiset kohdat"
+    "Identische Stellen zusammenführen": "Yhdistä identtiset kohdat",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Uudet · − Poistuvat · ↔ Muutetut tai siirretyt"
   },
   "tr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Lütfen adınızı ve geçerli HTTP/HTTPS adresinizi girin (en fazla 24 web sitesi).",
@@ -865,7 +878,8 @@
     "Doppelte Tabs": "Yinelenen sekmeler",
     "Zum nächsten doppelten Tab wechseln": "Sonraki yinelenen sekmeye geç",
     "Häufig geöffnet": "Sık açılanlar",
-    "Identische Stellen zusammenführen": "Aynı kayıtları birleştir"
+    "Identische Stellen zusammenführen": "Aynı kayıtları birleştir",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Yeni · − Kaldırılan · ↔ Değişen veya taşınan"
   },
   "uk": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Введіть своє ім’я та дійсну адресу HTTP/HTTPS (максимум 24 веб-сайти).",
@@ -927,7 +941,8 @@
     "Doppelte Tabs": "Дублікати вкладок",
     "Zum nächsten doppelten Tab wechseln": "Перейти до наступної дубльованої вкладки",
     "Häufig geöffnet": "Часто відкривані",
-    "Identische Stellen zusammenführen": "Об’єднати однакові записи"
+    "Identische Stellen zusammenführen": "Об’єднати однакові записи",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Додано · − Вилучено · ↔ Змінено або переміщено"
   },
   "el": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Εισαγάγετε το όνομά σας και την έγκυρη διεύθυνση HTTP/HTTPS (μέγιστο 24 ιστότοποι).",
@@ -989,7 +1004,8 @@
     "Doppelte Tabs": "Διπλές καρτέλες",
     "Zum nächsten doppelten Tab wechseln": "Μετάβαση στην επόμενη διπλή καρτέλα",
     "Häufig geöffnet": "Συχνά ανοιγμένα",
-    "Identische Stellen zusammenführen": "Συγχώνευση ίδιων καταχωρίσεων"
+    "Identische Stellen zusammenführen": "Συγχώνευση ίδιων καταχωρίσεων",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Νέα · − Αφαιρούνται · ↔ Αλλαγμένα ή μετακινημένα"
   },
   "ja": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "名前と有効な HTTP/HTTPS アドレス (最大 24 の Web サイト) を入力してください。",
@@ -1051,7 +1067,8 @@
     "Doppelte Tabs": "重複したタブ",
     "Zum nächsten doppelten Tab wechseln": "次の重複したタブに移動",
     "Häufig geöffnet": "よく開く項目",
-    "Identische Stellen zusammenführen": "同一の項目を統合"
+    "Identische Stellen zusammenführen": "同一の項目を統合",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ 追加 · − 削除 · ↔ 変更または移動"
   },
   "ko": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "귀하의 이름과 유효한 HTTP/HTTPS 주소(최대 24개 웹사이트)를 입력하세요.",
@@ -1113,7 +1130,8 @@
     "Doppelte Tabs": "중복 탭",
     "Zum nächsten doppelten Tab wechseln": "다음 중복 탭으로 이동",
     "Häufig geöffnet": "자주 연 항목",
-    "Identische Stellen zusammenführen": "동일한 항목 병합"
+    "Identische Stellen zusammenführen": "동일한 항목 병합",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ 추가 · − 삭제 · ↔ 변경 또는 이동"
   },
   "ar": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "الرجاء إدخال اسمك وعنوان HTTP/HTTPS الصحيح (بحد أقصى 24 موقعًا).",
@@ -1175,7 +1193,8 @@
     "Doppelte Tabs": "الألسنة المكررة",
     "Zum nächsten doppelten Tab wechseln": "انتقل إلى اللسان المكرر التالي",
     "Häufig geöffnet": "الأكثر فتحًا",
-    "Identische Stellen zusammenführen": "دمج الإدخالات المتطابقة"
+    "Identische Stellen zusammenführen": "دمج الإدخالات المتطابقة",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ جديد · − سيُحذف · ↔ تعديل أو نقل"
   },
   "he": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "אנא הזן את שמך וכתובת HTTP/HTTPS חוקית (מקסימום 24 אתרים).",
@@ -1237,6 +1256,7 @@
     "Doppelte Tabs": "לשוניות כפולות",
     "Zum nächsten doppelten Tab wechseln": "מעבר ללשונית הכפולה הבאה",
     "Häufig geöffnet": "נפתחו לעיתים קרובות",
-    "Identische Stellen zusammenführen": "מיזוג רשומות זהות"
+    "Identische Stellen zusammenführen": "מיזוג רשומות זהות",
+    "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ חדש · − יוסר · ↔ שונה או הועבר"
   }
 }

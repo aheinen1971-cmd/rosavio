@@ -25,7 +25,15 @@ test('all twenty locales contain all backup labels and matching runtime translat
  const words=JSON.parse(fs.readFileSync(path.join(root,'rosavio-workspace-locales.json'),'utf8'));
  const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'rosavio-workspace-l10n.js'),'utf8'),c);
  assert.equal(Object.keys(words).length,20);
- for(const [locale,texts] of Object.entries(words))for(const key of ['Rosenpfad sichern','Sicherung öffnen','Die Datei enthält deinen gespeicherten Rosenpfad mit Zitaten und Notizen. Bewahre sie privat auf.','Sicherung konnte nicht verarbeitet werden.','Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.','Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.']){
+ for(const [locale,texts] of Object.entries(words))for(const key of ['+ Neu · − Entfällt · ↔ Geändert oder verschoben','Rosenpfad sichern','Sicherung öffnen','Die Datei enthält deinen gespeicherten Rosenpfad mit Zitaten und Notizen. Bewahre sie privat auf.','Sicherung konnte nicht verarbeitet werden.','Rosenpfad im Entwurf ersetzen? Erst „Speichern“ übernimmt die Sicherung.','Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.']){
   assert.ok(texts[key],locale+': '+key);assert.equal(c.RosavioWorkspaceL10n.forLocale(locale).text(key),texts[key]);
  }
+});
+
+test('draft diff keeps both trails and reports added, removed and edited notes',()=>{
+ const before={steps:[step,{...step,url:'old'}]},after={steps:[{...step,note:'edited'},{...step,url:'new'}]};
+ const original=JSON.stringify([before,after]);
+ assert.deepEqual(plain(backup.changes(before,after)).map(s=>s[0]),['↔','+','−']);
+ assert.equal(JSON.stringify([before,after]),original);
+ assert.equal(backup.changes(before,before).length,0);
 });

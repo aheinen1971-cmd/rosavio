@@ -86,7 +86,9 @@ function getYouTubeController(windowId, privateWindow=true) {
       storageFailed=false;
     } catch { storageFailed=true; }
   }
-  const snapshot = () => ({...state, folder, picking, remembered:queueOwner===windowId,
+  const received = new Map();
+  let projectedRate = 0;
+  const snapshot = () => ({...state, receivedBytes:[...received.values()].reduce((a,b)=>a+b,0), projectedRate, folder, picking, remembered:queueOwner===windowId,
     restorable:stored(), storageFailed, ownedElsewhere:queueOwner!==null && queueOwner!==windowId, queue:[...pending.keys()], queueHeight:activeQuality?.height});
   const listeners = new Set();
   const notify = () => { persist(); for (const listener of listeners) { try { listener(snapshot()); } catch {} } };
@@ -115,12 +117,16 @@ function getYouTubeController(windowId, privateWindow=true) {
           if (!Array.isArray(message.choices) || !message.choices.length) { fail('youtubeFailed'); return; }
           state = {...state, title:String(message.title), choices:message.choices, phase:'detected'}; break;
         case 'progress':
+          if (Number.isSafeInteger(message.bytes) && message.bytes >= 0)
+            received.set(message.track, message.bytes);
+          if (message.phase === 'downloading' && Number.isFinite(message.speed) && message.speed > 0)
+            projectedRate = projectedRate ? .85 * projectedRate + .15 * message.speed : message.speed;
           state = {...state, phase:message.phase === 'finished' ? 'waiting' : 'downloading',
             track:['video','audio','combined'].includes(message.track) ? message.track : 'unknown',
             speed:message.phase === 'downloading' && Number.isFinite(message.speed) && message.speed > 0 ? message.speed : null,
             eta:remaining(message),
             percent:message.phase === 'downloading' && Number.isFinite(message.percent) ? Math.max(0,Math.min(100,message.percent)) : null}; break;
-        case 'retry': state = {...state,phase:'retrying',percent:null}; break;
+        case 'retry': received.clear(); projectedRate=0; state = {...state,phase:'retrying',percent:null}; break;
         case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
         case 'saved':
           if(downloadKey){
@@ -229,10 +235,11 @@ function getYouTubeController(windowId, privateWindow=true) {
     download(selector) {
       if (state.busy || !state.choices.some(c => c.selector === selector)) return false;
       remaining = makeTrackTimer();
+      received.clear(); projectedRate=0;
       const choice = state.choices.find(c => c.selector === selector);
       activeQuality = {height:choice.height, merged:!!choice.merged};
       downloadKey=JSON.stringify([state.url,selector]);
-      state = {...state,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
+      state = {...state,selected:selector,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;
       try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle}); } catch { fail('youtubeHelperUnavailable'); }
       return true;

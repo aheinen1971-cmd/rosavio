@@ -119,7 +119,8 @@ def serve(input_stream, output_stream, operation=None):
                 event = {'type': 'error', 'code': code if isinstance(code, str) and code in ERROR_CODES else error_code(event.get('message', ''))}
             if kind == 'info':
                 event = {'type':'info', 'title':str(event.get('title', ''))[:500], 'choices':[
-                    {'selector': x['selector'], 'height': x['height'], 'merged': '+bestaudio' in x['selector']}
+                    {'selector': x['selector'], 'height': x['height'], 'merged': '+bestaudio' in x['selector'],
+                     'estimatedBytes': x.get('estimatedBytes', 0)}
                     for x in event['choices'][:100]]}
             if kind == 'progress':
                 now = time.monotonic()
