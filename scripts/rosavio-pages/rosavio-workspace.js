@@ -11,6 +11,7 @@ const $ = id => document.getElementById(id);
 let data=null, savedData=null, pendingTrailDraft=null, dirty=false, busy=false;
 const trailDirty=()=>['trail','trash'].some(k=>JSON.stringify(data?.[k])!==JSON.stringify(savedData?.[k]));
 const isNotes=location.href==='about:rosavio-notes';
+document.querySelector(isNotes?'nav a[href="about:rosavio-notes"]':'nav a[href="about:rosavio-home"]').setAttribute('aria-current','page');
 $('title').textContent=document.title=isNotes?t("Meine Notizen · Rosavio"):t("Meine Startseite · Rosavio");
 $(isNotes?'notes-panel':'home-panel').hidden=false;
 function controls(enabled){for(const id of ['notes','link-title','link-url','add','save','reload'])$(id).disabled=!enabled;for(const button of document.querySelectorAll('#links button,#reading-places button,#rose-path button,#rose-path input,#rose-path textarea'))button.disabled=!enabled || button.dataset.unavailable==='true';$('trail-save').disabled=!enabled||!trailDirty();$('trail-export').disabled=!enabled||!savedData?.trail;}

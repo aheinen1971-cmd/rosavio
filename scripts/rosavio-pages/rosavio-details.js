@@ -5,8 +5,10 @@ document.documentElement.lang = l10n.locale;
 document.documentElement.dir = l10n.dir;
 const privacy = location.href === 'about:rosavio-privacy';
 const edition = null /* packaged edition */;
-if (!privacy) {
-  document.documentElement.classList.add('edition');
+document.documentElement.classList.add('edition');
+if (privacy) {
+  document.getElementById('privacy-link').setAttribute('aria-current','page');
+} else {
   document.getElementById('updates-link').setAttribute('aria-current','page');
 }
 const title = pick(privacy ? 'Datenschutz im Überblick' : 'Neues in Rosavio', privacy ? 'Privacy at a glance' : 'What’s new in Rosavio');

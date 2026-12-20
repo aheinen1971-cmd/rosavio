@@ -3,83 +3,83 @@
   "notes": {
     "de": [
       "Vor jedem Download prüft der Video Finder den freien Speicherplatz. Für die Warteschlange schätzt er Größe und Restzeit anhand des aktuellen Videos.",
-      "Bevor du eine Sicherung lädst, siehst du, welche Stellen hinzukommen, entfallen oder sich ändern."
+      "Bevor du eine Sicherung lädst, siehst du, welche Stellen hinzukommen, entfallen oder sich ändern. Das Hauptmenü, die Startseite, Notizen, Datenschutz und Neuerungen erscheinen im einheitlichen Rosendesign."
     ],
     "en-US": [
       "Video Finder checks free space before each download. It estimates queue size and remaining time from the current video.",
-      "Before restoring a backup, see which passages will be added, removed or changed."
+      "Before restoring a backup, see which passages will be added, removed or changed. The main menu, home page, notes, privacy overview and release notes now share the same rose theme."
     ],
     "fr": [
       "Video Finder vérifie l’espace libre avant chaque téléchargement. Il estime la taille de la file et le temps restant à partir de la vidéo en cours.",
-      "Avant de restaurer une sauvegarde, vérifiez les passages ajoutés, supprimés ou modifiés."
+      "Avant de restaurer une sauvegarde, vérifiez les passages ajoutés, supprimés ou modifiés. Le menu principal, l’accueil, les notes, la confidentialité et les nouveautés partagent désormais un même thème floral."
     ],
     "es-ES": [
       "Video Finder comprueba el espacio libre antes de cada descarga. Estima el tamaño de la cola y el tiempo restante a partir del vídeo actual.",
-      "Antes de restaurar una copia, puedes ver qué pasajes se añadirán, eliminarán o modificarán."
+      "Antes de restaurar una copia, puedes ver qué pasajes se añadirán, eliminarán o modificarán. El menú principal, la página de inicio, las notas, la privacidad y las novedades comparten ahora el mismo diseño de rosas."
     ],
     "nl": [
       "Video Finder controleert vóór elke download de vrije ruimte. De huidige video dient als basis voor de geschatte wachtrijgrootte en resterende tijd.",
-      "Bekijk vóór het herstellen van een back-up welke passages erbij komen, vervallen of veranderen."
+      "Bekijk vóór het herstellen van een back-up welke passages erbij komen, vervallen of veranderen. Het hoofdmenu, de startpagina, notities, privacy en het nieuwsoverzicht hebben nu hetzelfde rozenthema."
     ],
     "it": [
       "Video Finder controlla lo spazio libero prima di ogni download. Stima le dimensioni della coda e il tempo residuo in base al video corrente.",
-      "Prima di ripristinare un backup puoi vedere quali passaggi verranno aggiunti, rimossi o modificati."
+      "Prima di ripristinare un backup puoi vedere quali passaggi verranno aggiunti, rimossi o modificati. Il menu principale, la pagina iniziale, le note, la privacy e le novità hanno ora lo stesso tema a rose."
     ],
     "pt-PT": [
       "O Video Finder verifica o espaço livre antes de cada transferência. Estima o tamanho da fila e o tempo restante com base no vídeo atual.",
-      "Antes de restaurar uma cópia de segurança, veja que passagens serão adicionadas, removidas ou alteradas."
+      "Antes de restaurar uma cópia de segurança, veja que passagens serão adicionadas, removidas ou alteradas. O menu principal, a página inicial, as notas, a privacidade e as novidades partilham agora o mesmo tema de rosas."
     ],
     "pl": [
       "Video Finder sprawdza wolne miejsce przed każdym pobraniem. Na podstawie bieżącego filmu szacuje rozmiar kolejki i pozostały czas.",
-      "Przed przywróceniem kopii sprawdź, które fragmenty zostaną dodane, usunięte lub zmienione."
+      "Przed przywróceniem kopii sprawdź, które fragmenty zostaną dodane, usunięte lub zmienione. Menu główne, strona startowa, notatki, przegląd prywatności i nowości mają teraz wspólny motyw róż."
     ],
     "cs": [
       "Video Finder před každým stažením zkontroluje volné místo. Podle aktuálního videa odhadne velikost fronty a zbývající čas.",
-      "Před obnovením zálohy uvidíte, které pasáže se přidají, odeberou nebo změní."
+      "Před obnovením zálohy uvidíte, které pasáže se přidají, odeberou nebo změní. Hlavní nabídka, domovská stránka, poznámky, přehled soukromí a novinky mají nyní jednotný motiv růží."
     ],
     "da": [
       "Video Finder tjekker ledig plads før hver download. Køens størrelse og den resterende tid anslås ud fra den aktuelle video.",
-      "Se, hvilke passager der tilføjes, fjernes eller ændres, før du gendanner en sikkerhedskopi."
+      "Se, hvilke passager der tilføjes, fjernes eller ændres, før du gendanner en sikkerhedskopi. Hovedmenuen, startsiden, noter, privatlivsoversigten og nyhederne har nu samme rosentema."
     ],
     "sv-SE": [
       "Video Finder kontrollerar ledigt utrymme före varje nedladdning. Köns storlek och återstående tid uppskattas utifrån den aktuella videon.",
-      "Se vilka avsnitt som läggs till, tas bort eller ändras innan du återställer en säkerhetskopia."
+      "Se vilka avsnitt som läggs till, tas bort eller ändras innan du återställer en säkerhetskopia. Huvudmenyn, startsidan, anteckningar, integritetsöversikten och nyheterna har nu samma rostema."
     ],
     "nb-NO": [
       "Video Finder sjekker ledig plass før hver nedlasting. Størrelsen på køen og gjenstående tid anslås ut fra gjeldende video.",
-      "Se hvilke avsnitt som legges til, fjernes eller endres før du gjenoppretter en sikkerhetskopi."
+      "Se hvilke avsnitt som legges til, fjernes eller endres før du gjenoppretter en sikkerhetskopi. Hovedmenyen, startsiden, notater, personvernoversikten og nyhetene har nå samme rosetema."
     ],
     "fi": [
       "Video Finder tarkistaa vapaan tilan ennen jokaista latausta. Se arvioi jonon koon ja jäljellä olevan ajan nykyisen videon perusteella.",
-      "Ennen varmuuskopion palauttamista näet, mitkä kohdat lisätään, poistetaan tai muutetaan."
+      "Ennen varmuuskopion palauttamista näet, mitkä kohdat lisätään, poistetaan tai muutetaan. Päävalikossa, aloitussivulla, muistiinpanoissa, tietosuojan yleiskatsauksessa ja julkaisutiedoissa on nyt sama ruusuteema."
     ],
     "tr": [
       "Video Finder her indirmeden önce boş alanı kontrol eder. Kuyruğun boyutunu ve kalan süreyi geçerli videoya göre tahmin eder.",
-      "Yedeği geri yüklemeden önce hangi bölümlerin ekleneceğini, kaldırılacağını veya değişeceğini görün."
+      "Yedeği geri yüklemeden önce hangi bölümlerin ekleneceğini, kaldırılacağını veya değişeceğini görün. Ana menü, başlangıç sayfası, notlar, gizlilik özeti ve yenilikler artık aynı gül temasını kullanıyor."
     ],
     "uk": [
       "Video Finder перевіряє вільне місце перед кожним завантаженням. За поточним відео він оцінює розмір черги й час до завершення.",
-      "Перед відновленням резервної копії можна побачити, які уривки буде додано, вилучено або змінено."
+      "Перед відновленням резервної копії можна побачити, які уривки буде додано, вилучено або змінено. Головне меню, домашня сторінка, нотатки, огляд приватності й новини тепер мають спільне оформлення з трояндами."
     ],
     "el": [
       "Το Video Finder ελέγχει τον ελεύθερο χώρο πριν από κάθε λήψη. Εκτιμά το μέγεθος της ουράς και τον χρόνο που απομένει με βάση το τρέχον βίντεο.",
-      "Πριν από την επαναφορά αντιγράφου ασφαλείας, δείτε ποια αποσπάσματα θα προστεθούν, θα αφαιρεθούν ή θα αλλάξουν."
+      "Πριν από την επαναφορά αντιγράφου ασφαλείας, δείτε ποια αποσπάσματα θα προστεθούν, θα αφαιρεθούν ή θα αλλάξουν. Το κύριο μενού, η αρχική σελίδα, οι σημειώσεις, η επισκόπηση απορρήτου και τα νέα έχουν πλέον κοινό θέμα με τριαντάφυλλα."
     ],
     "ja": [
       "Video Finder はダウンロードの前に毎回空き容量を確認します。現在の動画をもとにキュー全体のサイズと残り時間を見積もります。",
-      "バックアップを復元する前に、追加・削除・変更される箇所を確認できます。"
+      "バックアップを復元する前に、追加・削除・変更される箇所を確認できます。 メインメニュー、ホームページ、メモ、プライバシーの概要、新機能のページをバラのデザインで統一しました。"
     ],
     "ko": [
       "Video Finder는 다운로드할 때마다 여유 공간을 확인합니다. 현재 동영상을 기준으로 대기열 크기와 남은 시간을 추정합니다.",
-      "백업을 복원하기 전에 추가, 삭제 또는 변경될 구절을 확인할 수 있습니다."
+      "백업을 복원하기 전에 추가, 삭제 또는 변경될 구절을 확인할 수 있습니다. 기본 메뉴, 홈 페이지, 메모, 개인정보 보호 개요 및 새 소식에 같은 장미 테마를 적용했습니다."
     ],
     "ar": [
       "يتحقق Video Finder من المساحة المتاحة قبل كل تنزيل ويقدّر حجم قائمة الانتظار والوقت المتبقي بناءً على الفيديو الحالي.",
-      "قبل استعادة النسخة الاحتياطية، يمكنك معرفة المقاطع التي ستُضاف أو تُحذف أو تتغير."
+      "قبل استعادة النسخة الاحتياطية، يمكنك معرفة المقاطع التي ستُضاف أو تُحذف أو تتغير. أصبحت القائمة الرئيسية وصفحة البداية والملاحظات ونظرة عامة على الخصوصية والمستجدات تتشارك تصميماً موحّداً مستوحى من الورود."
     ],
     "he": [
       "לפני כל הורדה Video Finder בודק את המקום הפנוי ומעריך את גודל התור ואת הזמן שנותר לפי הסרטון הנוכחי.",
-      "לפני שחזור גיבוי אפשר לראות אילו קטעים יתווספו, יוסרו או ישתנו."
+      "לפני שחזור גיבוי אפשר לראות אילו קטעים יתווספו, יוסרו או ישתנו. לתפריט הראשי, לדף הבית, להערות, לסקירת הפרטיות ולחידושים יש כעת עיצוב ורדים אחיד."
     ]
   }
 }

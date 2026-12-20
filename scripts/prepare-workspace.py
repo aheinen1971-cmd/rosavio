@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,re
 
 source=Path(sys.argv[1]);assets=Path(__file__).with_name('rosavio-pages')
-files=['rosavio-workspace-l10n.js','rosavio-trail-backup.js','rosavio-workspace.html','rosavio-workspace.css','rosavio-workspace.js','rosavio-tools-menu.js']
+files=['rosavio-appmenu.css','rosavio-workspace-l10n.js','rosavio-trail-backup.js','rosavio-workspace.html','rosavio-workspace.css','rosavio-workspace.js','rosavio-tools-menu.js']
 for name in files:
     (source/'browser/base/content'/name).write_text((assets/name).read_text(encoding='utf-8'),encoding='utf-8')
 for name in ['RosavioReadAloudChild.sys.mjs','RosavioWorkspaceParent.sys.mjs','RosavioWorkspaceChild.sys.mjs']:
@@ -54,6 +54,12 @@ for name in files:
     if line not in s:s+='\n'+line+'\n'
 p.write_text(s,encoding='utf-8')
 p=source/'browser/base/content/browser.xhtml';s=p.read_text(encoding='utf-8')
+menu_sheet='<link rel="stylesheet" href="chrome://browser/content/rosavio-appmenu.css" />'
+if menu_sheet not in s:
+    anchor='</head>'
+    if s.count(anchor)!=1:raise SystemExit('Browser stylesheet anchor changed')
+    s=s.replace(anchor,menu_sheet+'\n'+anchor,1)
+    p.write_text(s,encoding='utf-8')
 if 'chrome://browser/content/rosavio-tools-menu.js' not in s:
     anchor='<script src="chrome://browser/content/browser-main.js"></script>'
     if anchor not in s:raise SystemExit('Browser script anchor changed')

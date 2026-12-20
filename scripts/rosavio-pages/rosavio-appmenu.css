@@ -1,0 +1,29 @@
+/* Scope to the entire application menu, including dynamically opened subviews. */
+@media (forced-colors:none) {
+  #appMenu-popup {
+    --rosavio-ink: light-dark(#40202a,#f9e9ef);
+    --rosavio-rose: light-dark(#941e40,#ffa7c2);
+    --rosavio-wash: light-dark(#fbe6ed,#50303f);
+    --panel-background: light-dark(#fff9fa,#30252b);
+    --panel-color: var(--rosavio-ink);
+    --panel-separator-color: light-dark(#e4c6cf,#65505a);
+    --panel-item-hover-bgcolor: var(--rosavio-wash);
+    --panel-item-active-bgcolor: light-dark(#f5d4df,#66354c);
+  }
+  #appMenu-popup panelview {
+    background-color: var(--panel-background);
+    color: var(--rosavio-ink);
+  }
+  #appMenu-popup :is(.panel-header,#appMenu-fxa-status2) {
+    background: linear-gradient(110deg,var(--panel-background),var(--rosavio-wash));
+    color: var(--rosavio-rose);
+  }
+  #appMenu-popup toolbarbutton:not([disabled]):hover {
+    background-color: var(--rosavio-wash);
+    color: var(--rosavio-rose);
+  }
+  #appMenu-popup toolbarbutton:focus-visible {
+    outline: 2px solid var(--rosavio-rose);
+    outline-offset: -2px;
+  }
+}
