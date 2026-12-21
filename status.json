@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-21T16:27:09.525313+00:00",
+  "checkedAt": "2026-12-21T16:30:26.544617+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -93,18 +93,17 @@
     },
     {
       "label": "Flatpak",
-      "state": "yellow",
+      "state": "red",
       "version": "162.0.1",
-      "detail": "Bau / Prüfungen laufen",
+      "detail": "Letzter Auftrag: failure; siehe Laufdetails",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50845577814",
       "progress": {
         "percent": 50,
         "note": "1 von 2 Phasen abgeschlossen",
         "steps": [
           "success",
-          "in_progress"
-        ],
-        "startedAt": "2026-12-21T16:24:55Z"
+          "failure"
+        ]
       },
       "available": {
         "version": "162.0.1",
@@ -118,16 +117,16 @@
       "roseChange": {
         "key": [
           true,
-          "yellow",
-          "Bau / Prüfungen laufen",
+          "red",
+          "Letzter Auftrag: failure; siehe Laufdetails",
           null,
           [
             "success",
-            "in_progress"
+            "failure"
           ],
           "50788887959"
         ],
-        "at": "2026-12-21T16:24:55Z"
+        "at": "2026-12-21T16:30:26.544617+00:00"
       }
     },
     {
@@ -200,7 +199,7 @@
     },
     {
       "label": "Fehlerübersicht",
-      "state": "neutral",
+      "state": "red",
       "version": "—",
       "detail": "Siehe rote Zeilen. Laufstatus und öffentliche Metadaten können nicht alle Browserfehler erkennen.",
       "url": ""
