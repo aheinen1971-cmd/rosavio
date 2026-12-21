@@ -38,6 +38,13 @@ module.exports = async function checkPreferences(session, locale) {
         if (nav.id !== "category-home") button.click();
         await until(() => button.hasAttribute("selected") && list("setting-pane").length && !checked.some(row => row.hash === location.hash), nav.id);
         await wait(100);
+        const rose = "chrome://branding/content/icon32.png";
+        if (["#about","#moreFromMozilla"].includes(location.hash)) {
+          await until(() => nav.iconSrc === rose && list("moz-page-header").some(h=>h.iconSrc===rose), "Wrong Rosavio navigation icon");
+        }
+        if (["#home","#languages","#appearance"].includes(location.hash) &&
+            list("moz-fieldset").some(f=>/(?:window-)?firefox[.]svg/.test(f.iconSrc||"")))
+          throw Error("Obsolete icon "+location.hash);
         if (nav.id === "category-more-from-mozilla") {
           const [relay] = await document.l10n.formatMessages([{id:"more-from-moz-firefox-relay-card"}]);
           const relayLabel = relay?.attributes?.find(a => a.name === "label")?.value;

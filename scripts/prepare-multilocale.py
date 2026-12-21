@@ -3,6 +3,7 @@ import json,pathlib,re,subprocess,sys
 source=pathlib.Path(sys.argv[1]).resolve(); l10n=pathlib.Path(sys.argv[2]).resolve()
 pins=json.loads((source/'browser/locales/l10n-changesets.json').read_text())
 import runpy
+settings_copy = runpy.run_path(str(pathlib.Path(__file__).with_name('settings_copy.py')))
 mobile = runpy.run_path(str(pathlib.Path(__file__).with_name('rosavio_mobile_card.py')))
 for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'nb-NO', 'fi', 'tr', 'uk', 'el', 'ja', 'ko', 'ar', 'he'):
  revision=pins[locale]['revision']
@@ -16,6 +17,7 @@ for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'n
   text=re.sub(r'(?m)^-vendor-short-name = .*$', '-vendor-short-name = Rosavio',text)
   text = mobile['mobile_references'](file.name, text)
   text = mobile['classic_menu_text'](file.name, text, locale)
+  text = settings_copy['localize'](file.name, text, locale)
   if file.name == 'moreFromMozilla.ftl':
       text = mobile['mobile_label'](text, locale)
   file.write_text(text,encoding='utf-8',newline='\n')

@@ -74,7 +74,12 @@ for tag in ('<link rel="stylesheet" href="chrome://browser/content/rosavio-prefe
         s=s.replace('</head>',tag+'\n</head>',1)
 p.write_text(s,encoding='utf-8')
 import runpy
+settings_copy = runpy.run_path(str(Path(__file__).with_name('settings_copy.py')))
 mobile=runpy.run_path(str(Path(__file__).with_name('rosavio_mobile_card.py')))
+for relative in ('preferences.xhtml','preferences.js','config/appearance.mjs','config/languages.mjs','config/home-startup.mjs'):
+    p=source/'browser/components/preferences'/relative
+    if p.is_file():
+        p.write_text(settings_copy['icons'](p.read_text(encoding='utf-8')),encoding='utf-8')
 for relative, transform in [
     ('components/preferences/config/moreFromMozilla.mjs', mobile['mobile_icon']),
     ('locales/en-US/browser/preferences/moreFromMozilla.ftl', lambda text: mobile['mobile_label'](text, 'en-US')),
@@ -85,10 +90,11 @@ for relative, transform in [
 for base in [source/'browser/locales/en-US', source/'browser/extensions/newtab/locales/en-US',
              source/'browser/components/newtab/locales/en-US', source/'devtools/client/locales/en-US']:
     for file in base.rglob('*.ftl'):
-        if file.name in mobile['MOBILE_MESSAGES'] or file.name == 'default-bookmarks.ftl':
+        if file.name in settings_copy['FILES'] or file.name in mobile['MOBILE_MESSAGES'] or file.name == 'default-bookmarks.ftl':
             original=file.read_text(encoding='utf-8')
             updated=mobile['mobile_references'](file.name, original)
             updated=mobile['classic_menu_text'](file.name,updated,'en-US')
+            updated=settings_copy['localize'](file.name,updated,'en-US')
             if updated != original:
                 file.write_text(updated,encoding='utf-8')
 print('Workspace prototype prepared; native and packaged qualification still required.')

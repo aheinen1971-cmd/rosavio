@@ -20,6 +20,7 @@ async function verifyLocale(locale, label, profile) {
       (label ? result.about !== label : (!result.about || !result.about.includes('Rosavio') || result.about === 'About Rosavio'))) {
    throw Error('Language verification failed for ' + locale + ': ' + JSON.stringify(result));
   }
+  result.settingsTexts = await require('./check-settings-copy.cjs')(session, locale);
   result.classicMenus = await require('./check-classic-menus.cjs')(session, locale);
   if (process.env.ROSAVIO_CHECK_ABOUT === '1') {
    result.aboutPackage = await require('./check-about-package.cjs')(session, locale);
@@ -32,6 +33,7 @@ async function verifyLocale(locale, label, profile) {
    result.downloadErrorActions = await require('./check-media-error-locales.cjs')(session, locale);
   }
   result.preferences = await require('./check-preferences-package.cjs')(session, locale);
+  result.settingsModes = await require("./check-settings-modes.cjs")(session);
   return result;
  } finally {
   if (session) await session.close();
