@@ -20,6 +20,9 @@ for file in (localizations / 'de').rglob('*'):
         continue
     lines = file.read_text(encoding='utf-8').splitlines(keepends=True)
     text = ''.join(line if line.lstrip().startswith(('#', '<!--')) else line.replace('Mozilla Firefox', 'Rosavio').replace('Firefox', 'Rosavio') for line in lines)
+    if file.name == 'moreFromMozilla.ftl':
+        import runpy
+        text = runpy.run_path(str(pathlib.Path(__file__).with_name('rosavio_mobile_card.py')))['mobile_label'](text, 'de')
     file.write_text(text, encoding='utf-8', newline='\n')
 branding = localizations / 'de/browser/branding/official'
 for name in ('brand.ftl', 'brand.properties'):

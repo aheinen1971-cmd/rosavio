@@ -73,4 +73,12 @@ for tag in ('<link rel="stylesheet" href="chrome://browser/content/rosavio-prefe
             raise SystemExit('Preferences document changed')
         s=s.replace('</head>',tag+'\n</head>',1)
 p.write_text(s,encoding='utf-8')
+import runpy
+mobile=runpy.run_path(str(Path(__file__).with_name('rosavio_mobile_card.py')))
+for relative, transform in [
+    ('components/preferences/config/moreFromMozilla.mjs', mobile['mobile_icon']),
+    ('locales/en-US/browser/preferences/moreFromMozilla.ftl', lambda text: mobile['mobile_label'](text, 'en-US')),
+]:
+    p=source/'browser'/relative
+    p.write_text(transform(p.read_text(encoding='utf-8')),encoding='utf-8')
 print('Workspace prototype prepared; native and packaged qualification still required.')
