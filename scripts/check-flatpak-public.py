@@ -1,6 +1,6 @@
 """Install/update from the actual public HTTPS Flatpak ref; retain only test data."""
 import base64,configparser,hashlib,json,os,pathlib,shlex,subprocess,sys,time,urllib.request
-from flatpak_public_revision import require_public_revision
+from flatpak_public_revision import require_public_revision, public_transfer
 ROOT=pathlib.Path.cwd();DATA=ROOT/'flatpak-public-profiles';DATA.mkdir(exist_ok=True)
 if os.environ.get('GITHUB_ACTIONS')!='true':raise SystemExit('Isolated GitHub test runner required')
 # Hosted CI has no desktop user-directory configuration. Supply the same
@@ -18,27 +18,28 @@ URL='https://aheinen1971-cmd.github.io/rosavio/flatpak/Rosavio.flatpakref'
 def run(*args,**kw):return subprocess.run([str(x) for x in args],check=True,**kw)
 def output(*args):return subprocess.check_output([str(x) for x in args],text=True).strip()
 run('flatpak','remote-add','--user','--if-not-exists','flathub','https://flathub.org/repo/flathub.flatpakrepo')
+def transfer(*args):
+ def attempt():
+  result=run('flatpak',*args,env=dict(os.environ,LC_ALL='C'),stderr=subprocess.PIPE,text=True)
+  if result.stderr:print(result.stderr,file=sys.stderr,flush=True)
+ return public_transfer(attempt)
+def descriptor_text():
+ with urllib.request.urlopen(URL,timeout=60) as response:return response.read().decode('utf-8')
 if mode=='seed':
  config=json.loads((ROOT/'flatpak-signing.json').read_text())
- with urllib.request.urlopen(URL,timeout=60) as response:descriptor=response.read().decode('utf-8')
+ descriptor=public_transfer(descriptor_text)
  ref=configparser.ConfigParser(interpolation=None);ref.read_string(descriptor)
  if ref['Flatpak Ref']['Url']!=config['repositoryURL'] or ref['Flatpak Ref']['Name']!=APP:raise SystemExit('Unexpected public installation descriptor')
  key=DATA/'pinned-public-key.gpg';key.write_bytes(base64.b64decode(ref['Flatpak Ref']['GPGKey'],validate=True))
  publickeys=output('gpg','--batch','--with-colons','--show-keys',key)
  if not any(line.startswith('fpr:') and line.split(':')[9]==config['fingerprint'] for line in publickeys.splitlines()):raise SystemExit('Public Flatpak signing identity mismatch')
- for attempt in range(3):
-  try:
-   run('flatpak','install','--user','--noninteractive',URL)
-   break
-  except subprocess.CalledProcessError:
-   if attempt==2:raise
-   time.sleep(10)
+ transfer('install','--user','--noninteractive',URL)
 else:
- run('flatpak','update','--user','--noninteractive',APP)
+ transfer('update','--user','--noninteractive',APP)
 expected=r['oldCommit'] if mode=='seed' else r['newCommit']
 require_public_revision(expected,
  lambda:output('flatpak','info','--user','--show-commit',APP),
- lambda:run('flatpak','update','--user','--noninteractive',APP),phase=mode)
+ lambda:transfer('update','--user','--noninteractive',APP),phase=mode)
 remotes=output('flatpak','remotes','--user','--show-details')
 if 'https://aheinen1971-cmd.github.io/rosavio/flatpak/' not in remotes:raise SystemExit('Public repository was not used')
 if any('aheinen1971-cmd.github.io/rosavio/flatpak/' in line and 'no-gpg-verify' in line for line in remotes.splitlines()):raise SystemExit('Public GPG verification disabled')

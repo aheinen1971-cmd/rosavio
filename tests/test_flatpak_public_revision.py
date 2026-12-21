@@ -1,7 +1,7 @@
 import pathlib,subprocess,sys,unittest
 from unittest.mock import Mock
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from flatpak_public_revision import require_public_revision
+from flatpak_public_revision import require_public_revision, public_transfer
 
 
 class PublicRevisionTests(unittest.TestCase):
@@ -55,5 +55,35 @@ class PublicRevisionTests(unittest.TestCase):
     def test_no_checks_rejected(self):
         with self.assertRaises(ValueError):self.check([],attempts=0)
 
+
+
+class PublicTransferTests(unittest.TestCase):
+    def failure(self,code,extra=""):
+        return subprocess.CalledProcessError(1,["flatpak"],stderr=extra+"Error: Failed to install: Server returned HTTP "+str(code))
+
+    def test_observed_errors_then_success(self):
+        op=Mock(side_effect=[self.failure(i) for i in [404,503,503]]+["ok"])
+        pauses=[]
+        self.assertEqual(public_transfer(op,sleep=pauses.append,log=Mock()),"ok")
+        self.assertEqual(pauses,[15,30,45])
+
+    def test_bounded_failure(self):
+        pauses=[]
+        with self.assertRaises(subprocess.CalledProcessError):
+            public_transfer(Mock(side_effect=self.failure(503)),sleep=pauses.append,log=Mock())
+        self.assertEqual(sum(pauses),720)
+
+    def test_hard_errors_are_fatal(self):
+        for error in [self.failure(403), self.failure(401),self.failure(503,"GPG signature failed\n"),
+                      self.failure(404,"TLS certificate failed\n"),subprocess.CalledProcessError(1,["flatpak"])]:
+            op=Mock(side_effect=error)
+            with self.assertRaises(subprocess.CalledProcessError):
+                public_transfer(op,sleep=Mock(),log=Mock())
+            op.assert_called_once()
+
+    def test_descriptor(self):
+        from urllib.error import HTTPError
+        op=Mock(side_effect=[HTTPError("url",502,"bad gateway",{},None),"data"])
+        self.assertEqual(public_transfer(op,sleep=Mock(),log=Mock()),"data")
 
 if __name__=='__main__':unittest.main()
