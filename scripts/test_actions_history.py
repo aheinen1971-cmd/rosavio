@@ -6,7 +6,7 @@ from unittest.mock import patch, call
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actions_history as h
 
-CUTOFF = h.week(dt.datetime(2026, 12, 18, tzinfo=dt.timezone.utc))
+CUTOFF = h.day_start(dt.datetime(2026, 12, 18, tzinfo=dt.timezone.utc))
 BASE = dict(path=".github/workflows/rosavio-status.yml", id=11, status="completed",
             run_attempt=1, head_sha="abc", head_branch="main", conclusion="success")
 
@@ -26,7 +26,7 @@ class History(unittest.TestCase):
                 "actions/artifacts": [{"workflow_run": {"id": 1}}]}
         env = dict(GITHUB_ACTIONS="true", GITHUB_REPOSITORY=h.REPO,
                    GITHUB_REF="refs/heads/main", GITHUB_EVENT_NAME="schedule", DRY_RUN="false")
-        with patch.dict(h.os.environ, env), patch.object(h, "week", return_value=CUTOFF), \
+        with patch.dict(h.os.environ, env), patch.object(h, "day_start", return_value=CUTOFF), \
                 patch.object(h, "pages", side_effect=lambda path, *args: data[path]), \
                 patch.object(h, "protected", return_value={"2"}), \
                 patch.object(h.test_package_retention, "clean"), patch.object(Path, "write_text"), \
@@ -38,8 +38,14 @@ class History(unittest.TestCase):
         for result, days in h.DAYS.items():
             self.assertFalse(self.choose(row(days-1, conclusion=result)))
             self.assertTrue(self.choose(row(days+1, conclusion=result)))
-        self.assertEqual(CUTOFF.day, 13)
-        self.assertEqual(h.week(dt.datetime(2026, 7, 5, tzinfo=dt.timezone.utc)).hour, 0)
+        self.assertEqual(CUTOFF.day, 18)
+        self.assertEqual(h.day_start(dt.datetime(2026, 7, 5, tzinfo=dt.timezone.utc)).hour, 0)
+
+    def test_berlin_midnight(self):
+        for month, hour in [(1, 23), (7, 22)]:
+            now = dt.datetime(2026, month, 5, hour, tzinfo=dt.timezone.utc)
+            self.assertEqual(h.day_start(now), now)
+            self.assertEqual(h.day_start(now - dt.timedelta(seconds=1)).day, 5)
 
     def test_protected(self):
         for key in ["pages", "feature-tests", "flatpak-automatic", "build", "deb",

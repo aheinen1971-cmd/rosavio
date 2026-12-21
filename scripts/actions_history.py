@@ -1,4 +1,4 @@
-"""Weekly retention cutoffs, applied in bounded batches by the existing cleanup job."""
+"""Daily retention cutoffs, applied in bounded batches by the existing cleanup job."""
 import datetime as dt
 import json
 import os
@@ -18,10 +18,9 @@ ROUTINE = {".github/workflows/rosavio-" + key + ".yml"
 LIMIT = 500
 
 
-def week(now):
+def day_start(now):
     local = now.astimezone(ZoneInfo("Europe/Berlin"))
-    return (local - dt.timedelta(days=(local.weekday()+1) % 7)).replace(
-        hour=0, minute=0, second=0, microsecond=0)
+    return local.replace(hour=0, minute=0, second=0, microsecond=0)
 
 
 def protected(releases):
@@ -100,7 +99,7 @@ def main():
             or os.getenv("GITHUB_REF") != "refs/heads/main"):
         raise SystemExit("Only Rosavio main")
     dry = os.getenv("GITHUB_EVENT_NAME") != "schedule" or os.getenv("DRY_RUN") != "false"
-    cutoff = week(dt.datetime.now(dt.timezone.utc))
+    cutoff = day_start(dt.datetime.now(dt.timezone.utc))
     keep = protected(list(pages("releases")))
     runs = {r["id"]: r for r in pages("actions/runs", "workflow_runs")}
     # Exclude non-main and artifact owners before batching so they cannot block the queue.
@@ -113,7 +112,7 @@ def main():
     routine = [r for r in runs.values() if r["head_branch"] == "main"]
     selected = list(candidates(routine, keep, cutoff))
     report = dict(dryRun=dry, cutoff=cutoff.isoformat(), scanned=len(runs),
-                  eligibleBeforeArtifactCheck=len(selected), results=[])
+                  eligibleBeforeArtifactCheck=len(selected), batchLimit=LIMIT, results=[])
     try:
         test_package_retention.clean(artifacts, runs, references, dt.datetime.now(dt.timezone.utc),
                                      dry, api, report.setdefault("testPackages", {}))

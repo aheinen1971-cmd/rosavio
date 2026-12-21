@@ -1,7 +1,7 @@
 name: Video Finder browser package qualification
 on:
   push:
-    branches: [feature/video-finder-youtube-20261125, feature/video-finder-names-20261128, feature/download-actions-20261130, feature/video-finder-progress-20261201, feature/video-finder-errors-20261201]
+    branches: [feature/video-finder-youtube-20261125, feature/video-finder-errors-20261201]
     paths: [native/package-qualification.json]
 permissions:
   contents: read
