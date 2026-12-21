@@ -5,6 +5,14 @@ const required = ['#home','#sync','#search','#privacy','#passwordsAutofill','#ap
   '#experimental','#about','#moreFromMozilla'];
 module.exports = async function checkPreferences(session, locale) {
   try {
+    // More uses BrowserUtils to omit Relay, notably in the isolated
+    // Windows test copy with the DisableAppUpdate enterprise policy.
+    await session.command("Marionette:SetContext", {value:"chrome"});
+    const showRelay = await session.script(`
+      const {BrowserUtils} = ChromeUtils.importESModule("resource://gre/modules/BrowserUtils.sys.mjs");
+      return BrowserUtils.shouldShowPromo(BrowserUtils.PromoType.RELAY);
+    `);
+    if (typeof showRelay !== "boolean") throw Error("Cannot determine Relay visibility " + locale);
     await require("./select-test-content.cjs")(session);
     await session.command("WebDriver:Navigate", {url: "about:preferences#home"});
     const report = await session.script(`
@@ -31,11 +39,15 @@ module.exports = async function checkPreferences(session, locale) {
         await until(() => button.hasAttribute("selected") && list("setting-pane").length && !checked.some(row => row.hash === location.hash), nav.id);
         await wait(100);
         if (nav.id === "category-more-from-mozilla") {
+          const [relay] = await document.l10n.formatMessages([{id:"more-from-moz-firefox-relay-card"}]);
+          const relayLabel = relay?.attributes?.find(a => a.name === "label")?.value;
+          if (!relayLabel?.includes("Firefox Relay") || relayLabel.includes("Rosavio"))
+            throw Error("Wrong packaged Relay attribution");
           await until(() => {
             const fields = list("moz-fieldset");
             const card = fields.find(f => f.iconSrc === "chrome://branding/content/icon32.png");
             const labels = fields.map(f => f.label || "");
-            return card?.label?.includes("Firefox") && labels.some(l => l.includes("Firefox Relay")) &&
+            return card?.label?.includes("Firefox") && labels.includes(relayLabel) === ${showRelay} &&
               labels.some(l => l.includes("Firefox Enterprise")) && !labels.some(label => label.includes("Rosavio"));
           }, "Wrong More page rose or attribution");
         }
@@ -54,7 +66,7 @@ module.exports = async function checkPreferences(session, locale) {
         }
         checked.push({hash: location.hash, folds});
       }
-      return {locale:root.lang, dir:getComputedStyle(root).direction, checked};
+      return {relayVisible:${showRelay}, locale:root.lang, dir:getComputedStyle(root).direction, checked};
     `);
     if (report?.locale !== locale || report.dir !== (["ar","he"].includes(locale) ? "rtl" : "ltr") ||
         !required.every(hash => report.checked.some(row => row.hash === hash)) || report.checked[0].hash !== "#home" || !report.checked[0].folds ||
