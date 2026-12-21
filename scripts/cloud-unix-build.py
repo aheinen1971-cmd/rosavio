@@ -1,4 +1,5 @@
 """Native Linux/macOS builds and isolated update baselines; no publication here."""
+from linux_ui_copy import ui_binary
 import argparse, datetime, hashlib, json, os, pathlib, platform, shutil, subprocess, tarfile, urllib.request
 
 p=argparse.ArgumentParser();p.add_argument('--platform',choices=['linux-x64','macos-x64','macos-arm64'],required=True);a=p.parse_args()
@@ -91,12 +92,13 @@ if a.platform.startswith('macos'):
 else:package=dist/'rosavio';binary=package/'rosavio'
 if not binary.is_file():raise SystemExit(f'Native binary missing: {binary}')
 run(python,project/'scripts/verify-video-finder-package.py',package)
-run('node',project/'scripts/check-locales.cjs',binary,out/'locale-check','--rosavio-pages','--workspace')
-run('node',project/'scripts/check-unix-native.cjs',binary,out/'native-check',a.platform)
-run('node',project/'scripts/check-extensions.cjs',binary,out/'extensions-check')
-run('node',project/'scripts/check-translations.cjs',binary,out/'translations-check')
-run('node',project/'scripts/check-browser-pages.cjs',binary,out/'browser-pages-check')
-run('node',project/'scripts/check-workspace.cjs',binary,out/'workspace-check')
+with ui_binary(binary,a.platform,root) as probe:
+    run('node',project/'scripts/check-locales.cjs',probe,out/'locale-check','--rosavio-pages','--workspace')
+    run('node',project/'scripts/check-unix-native.cjs',probe,out/'native-check',a.platform)
+    run('node',project/'scripts/check-extensions.cjs',probe,out/'extensions-check')
+    run('node',project/'scripts/check-translations.cjs',probe,out/'translations-check')
+    run('node',project/'scripts/check-browser-pages.cjs',probe,out/'browser-pages-check')
+    run('node',project/'scripts/check-workspace.cjs',probe,out/'workspace-check')
 # Keep a genuine older application in a separate writable test installation.
 baseline=root/'baseline'/package.name
 baseline.parent.mkdir(parents=True,exist_ok=True)
@@ -107,8 +109,9 @@ if new_build<=old_build:raise SystemExit('Second genuine build needs a later Bui
 os.environ['MOZ_BUILD_DATE']=new_build
 for command in ['configure','build','package']:run(python,'mach','--no-interactive',command,cwd=source)
 run(python,'mach','--no-interactive','package-multi-locale','--locales',*translations,cwd=source)
-run('node',project/'scripts/check-locales.cjs',binary,out/'updated-locale-check','--rosavio-pages','--workspace')
-run('node',project/'scripts/check-unix-native.cjs',binary,out/'native-check',a.platform)
+with ui_binary(binary,a.platform,root) as probe:
+    run('node',project/'scripts/check-locales.cjs',probe,out/'updated-locale-check','--rosavio-pages','--workspace')
+    run('node',project/'scripts/check-unix-native.cjs',probe,out/'native-check',a.platform)
 (out/'paths.json').write_text(json.dumps({'source':str(source),'package':str(package),'baseline':str(baseline),'platform':a.platform},indent=2))
 
 for pattern in ('*.dmg','*.tar.xz','*.tar.bz2'):
