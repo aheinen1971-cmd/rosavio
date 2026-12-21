@@ -38,7 +38,9 @@
       "sourceStatusRun": "49585393785"
     },
     "162.0.2/Windows": {
-      "firstSeen": 1797862188.593014
+      "firstSeen": 1797862188.593014,
+      "dispatchAt": 1797862580.921514,
+      "sourceStatusRun": "50819986043"
     },
     "162.0.2/Linux": {
       "firstSeen": 1797862188.593014
