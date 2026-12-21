@@ -27,6 +27,16 @@ module.exports = async function start(binary, profile, port=2844, options={}) {
   await receive();
   await command('WebDriver:NewSession',{capabilities:{alwaysMatch:{acceptInsecureCerts:false}}});
   await command('Marionette:SetContext',{value:'chrome'});
+  if (process.platform==='win32' && process.env.ROSAVIO_UI_EXPECTED_BUILD) {
+    const actual=(await command('WebDriver:ExecuteScript',{script:`
+      return {id:Services.appinfo.appBuildID, profile:Services.dirsvc.get("ProfD",Ci.nsIFile).path,
+        exe:Services.dirsvc.get("XREExeF",Ci.nsIFile).path,
+        locked:!Services.policies.isAllowed("appUpdate")};`,args:[]})).value;
+    const canonical=p=>fs.realpathSync.native(p).toLowerCase();
+    if (!actual?.locked || actual.id!==process.env.ROSAVIO_UI_EXPECTED_BUILD ||
+        canonical(actual.profile)!==canonical(profile) || canonical(actual.exe)!==canonical(binary))
+      throw Error('Unexpected Windows UI session: '+JSON.stringify(actual));
+  }
   // A Flatpak PID belongs to its private namespace, not the host /proc tree.
   let desktopPID=options.desktopEntry&&!options.pidNamespace?(await command('WebDriver:ExecuteScript',{script:'return Services.appinfo.processID;',args:[]})).value:null;
   if(options.desktopEntry&&options.pidNamespace){const rows=execFileSync('flatpak',['ps','--columns=application,pid'],{encoding:'utf8'}).trim().split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>x[0]==='io.github.aheinen1971_cmd.Rosavio');if(rows.length!==1||!/^\d+$/.test(rows[0][1]))throw Error('Cannot identify isolated Flatpak host process');desktopPID=Number(rows[0][1]);}

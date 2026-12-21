@@ -138,11 +138,30 @@ $env:ROSAVIO_PYTHON = $rosavioPython
 $env:ROSAVIO_NODE = (Get-Command node).Source.Replace('\','/')
 $env:ROSAVIO_RELEASE_DIR = $rosavioReleaseDir
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/verify-video-finder-package.py" "$rosavioPackage" }
-Invoke-Checked { node "$rosavioProject/scripts/check-locales.cjs" "$rosavioPackage/rosavio.exe" "$rosavioReleaseDir/locale-check" --rosavio-pages --workspace }
-Invoke-Checked { node "$rosavioProject/scripts/check-extensions.cjs" "$rosavioPackage/rosavio.exe" "$rosavioReleaseDir/extensions-check" }
-Invoke-Checked { node "$rosavioProject/scripts/check-translations.cjs" "$rosavioPackage/rosavio.exe" "$rosavioReleaseDir/translations-check" }
-Invoke-Checked { node "$rosavioProject/scripts/check-browser-pages.cjs" "$rosavioPackage/rosavio.exe" "$rosavioReleaseDir/browser-pages-check" }
-Invoke-Checked { node "$rosavioProject/scripts/check-workspace.cjs" "$rosavioPackage/rosavio.exe" "$rosavioReleaseDir/workspace-check" }
+# UI probes restart the same installation repeatedly. Keep live updates away
+# from this disposable copy. The signed package and update tests use the original.
+$uiPackage = "$rosavioRoot/ui-$($rosavioState.buildID)"
+if (Test-Path -LiteralPath $uiPackage) { throw 'UI directory already exists' }
+Copy-Item -LiteralPath $rosavioPackage -Destination $uiPackage -Recurse
+$policyFile = Join-Path $uiPackage 'distribution/policies.json'
+New-Item -ItemType Directory -Force -Path (Split-Path $policyFile) | Out-Null
+$policyDoc = if (Test-Path -LiteralPath $policyFile) {
+    Get-Content -Raw -LiteralPath $policyFile | ConvertFrom-Json -AsHashtable
+} else { @{ policies = @{} } }
+$policyDoc.policies['DisableAppUpdate'] = $true
+$policyDoc | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $policyFile -Encoding utf8NoBOM
+$env:ROSAVIO_UI_EXPECTED_BUILD = [string]$rosavioState.buildID
+if ($env:ROSAVIO_UI_EXPECTED_BUILD -notmatch '^[0-9]{14}$') { throw 'Missing expected Windows build' }
+try {
+    Invoke-Checked { node "$rosavioProject/scripts/check-locales.cjs" "$uiPackage/rosavio.exe" "$rosavioReleaseDir/locale-check" --rosavio-pages --workspace }
+    Invoke-Checked { node "$rosavioProject/scripts/check-extensions.cjs" "$uiPackage/rosavio.exe" "$rosavioReleaseDir/extensions-check" }
+    Invoke-Checked { node "$rosavioProject/scripts/check-translations.cjs" "$uiPackage/rosavio.exe" "$rosavioReleaseDir/translations-check" }
+    Invoke-Checked { node "$rosavioProject/scripts/check-browser-pages.cjs" "$uiPackage/rosavio.exe" "$rosavioReleaseDir/browser-pages-check" }
+    Invoke-Checked { node "$rosavioProject/scripts/check-workspace.cjs" "$uiPackage/rosavio.exe" "$rosavioReleaseDir/workspace-check" }
+} finally {
+    Remove-Item Env:ROSAVIO_UI_EXPECTED_BUILD
+}
+if ((Get-Content -LiteralPath "$rosavioPackage/application.ini") -notcontains "BuildID=$($rosavioState.buildID)") { throw 'Original Windows build changed' }
 Invoke-Checked { node --test "$rosavioProject/tests/workspace-security.test.cjs" }
 Invoke-Checked { node --test "$rosavioProject/tests/*.test.mjs" }
 Invoke-Checked { & $rosavioPython "$rosavioProject/tests/test_signing.py" }
