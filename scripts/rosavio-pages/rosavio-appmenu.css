@@ -27,3 +27,38 @@
     outline-offset: -2px;
   }
 }
+
+/* Classic menu bar, including nested popups. Keep native dimensions and RTL. */
+#main-menubar #menu_FileRestartItem { display: none !important; }
+@media (forced-colors: none) {
+  #main-menubar {
+    --rv-menu-accent: light-dark(#941e40, #ffa7c2);
+    --rv-menu-wash: light-dark(#fbe6ed, #50303f);
+    --rv-menu-ink: light-dark(#40202a, #f9e9ef);
+    --rv-menu-surface: light-dark(#fff9fa, #30252b);
+    --rv-menu-line: light-dark(#e4c6cf, #65505a);
+  }
+  #main-menubar > menu {
+    color: var(--rv-menu-ink) !important;
+    background-color: var(--rv-menu-surface) !important;
+    border-radius: 5px;
+  }
+  #main-menubar menupopup {
+    --panel-background: var(--rv-menu-surface);
+    --panel-color: var(--rv-menu-ink);
+    --panel-border-color: var(--rv-menu-line);
+    --panel-separator-color: var(--rv-menu-line);
+    --panel-item-hover-bgcolor: var(--rv-menu-wash);
+    --panel-item-active-bgcolor: var(--rv-menu-wash);
+    color: var(--rv-menu-ink);
+  }
+  #main-menubar menuseparator { border-color: var(--rv-menu-line) !important; }
+  #main-menubar :is(menu,menuitem):not([disabled="true"]):is([_moz-menuactive="true"],[open="true"],:hover) {
+    background-color: var(--rv-menu-wash) !important;
+    color: var(--rv-menu-accent) !important;
+    border-radius: 5px;
+  }
+  #main-menubar > menu[open="true"] {
+    box-shadow: inset 0 -2px var(--rv-menu-accent);
+  }
+}

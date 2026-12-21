@@ -64,3 +64,18 @@ def mobile_references(name, text):
         block = re.sub(r'\{\s*-brand-(?:product|short|shorter)-name(?:\([^}]*\))?\s*\}', 'Firefox', block)
         return block.replace('Rosavio', 'Firefox')
     return re.sub(r'(?m)^(?:'+'|'.join(keys)+r')[ \t]*=[^\n]*(?:\n[ \t]+[^\n]*)*', fix, text)
+
+
+def classic_menu_text(name, text, locale):
+    """Only change the built-in desktop view and fresh-profile bookmarks."""
+    if name == 'default-bookmarks.ftl' and locale == 'en-US':
+        return re.sub(r'(?m)^(default-bookmarks-firefox-heading = )Mozilla Firefox$',
+                      r'\1Rosavio', text)
+    if name == 'firefoxView.ftl' and locale in ('cs', 'pl', 'en-US'):
+        label = {'cs': 'Přehled Rosavio', 'pl': 'Przegląd Rosavio',
+                 'en-US': 'Rosavio View'}[locale]
+        text, count = re.subn(r'(?m)^(menu-tools-firefox-view\s*=\s*\.label\s*=\s*)(?:\{ -firefoxview-brand-name \}|'
+                              + re.escape(label) + r')$', lambda m: m[1]+label, text)
+        if count != 1:
+            raise ValueError('Check desktop View menu translation: '+locale)
+    return text

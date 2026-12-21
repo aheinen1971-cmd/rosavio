@@ -7,6 +7,7 @@ function verify(names) {
   return check({
     async command() {},
     async script(code) {
+      if(code.includes('shouldShowPromo')) return false;
       if(code.includes('NavigableManager')) return 'test-tab';
       return {locale:'de',dir:'ltr',checked:names.map(name=>({hash:'#'+name,folds:1}))};
     }

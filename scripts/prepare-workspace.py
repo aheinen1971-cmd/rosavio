@@ -85,9 +85,10 @@ for relative, transform in [
 for base in [source/'browser/locales/en-US', source/'browser/extensions/newtab/locales/en-US',
              source/'browser/components/newtab/locales/en-US', source/'devtools/client/locales/en-US']:
     for file in base.rglob('*.ftl'):
-        if file.name in mobile['MOBILE_MESSAGES']:
+        if file.name in mobile['MOBILE_MESSAGES'] or file.name == 'default-bookmarks.ftl':
             original=file.read_text(encoding='utf-8')
             updated=mobile['mobile_references'](file.name, original)
+            updated=mobile['classic_menu_text'](file.name,updated,'en-US')
             if updated != original:
                 file.write_text(updated,encoding='utf-8')
 print('Workspace prototype prepared; native and packaged qualification still required.')

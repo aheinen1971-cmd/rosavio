@@ -15,6 +15,7 @@ for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'n
   text=''.join(line if line.lstrip().startswith(('#','<!--')) else line.replace('Mozilla Firefox','Rosavio').replace('Firefox','Rosavio') for line in lines)
   text=re.sub(r'(?m)^-vendor-short-name = .*$', '-vendor-short-name = Rosavio',text)
   text = mobile['mobile_references'](file.name, text)
+  text = mobile['classic_menu_text'](file.name, text, locale)
   if file.name == 'moreFromMozilla.ftl':
       text = mobile['mobile_label'](text, locale)
   file.write_text(text,encoding='utf-8',newline='\n')
