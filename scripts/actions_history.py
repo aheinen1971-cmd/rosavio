@@ -15,7 +15,7 @@ BASE = f"https://api.github.com/repos/{REPO}/"
 DAYS = {"success": 14, "failure": 30, "timed_out": 30, "cancelled": 7, "skipped": 3}
 ROUTINE = {".github/workflows/rosavio-" + key + ".yml"
            for key in ("status", "cloud", "website-links")}
-LIMIT = 160
+LIMIT = 500
 
 
 def week(now):

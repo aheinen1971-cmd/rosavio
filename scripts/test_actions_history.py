@@ -19,6 +19,21 @@ class History(unittest.TestCase):
     def choose(self, run, keep=()):
         return list(h.candidates([run, row(0, id=22, path=run["path"])], keep, CUTOFF))
 
+    def test_daily_bound(self):
+        rows = [row(id=i) for i in range(510)] + [row(0, id=550)]
+        rows[0]["status"] = "in_progress"
+        data = {"actions/runs": rows, "releases": [],
+                "actions/artifacts": [{"workflow_run": {"id": 1}}]}
+        env = dict(GITHUB_ACTIONS="true", GITHUB_REPOSITORY=h.REPO,
+                   GITHUB_REF="refs/heads/main", GITHUB_EVENT_NAME="schedule", DRY_RUN="false")
+        with patch.dict(h.os.environ, env), patch.object(h, "week", return_value=CUTOFF), \
+                patch.object(h, "pages", side_effect=lambda path, *args: data[path]), \
+                patch.object(h, "protected", return_value={"2"}), \
+                patch.object(h.test_package_retention, "clean"), patch.object(Path, "write_text"), \
+                patch.object(h, "process", return_value="deleted") as process, patch.object(h.time, "sleep"):
+            h.main()
+        self.assertEqual(process.call_args_list, [call(rows[i], False) for i in range(3, 503)])
+
     def test_retention(self):
         for result, days in h.DAYS.items():
             self.assertFalse(self.choose(row(days-1, conclusion=result)))
