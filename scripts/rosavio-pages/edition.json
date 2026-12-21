@@ -1,85 +1,85 @@
 {
-  "version": "162.0.1",
+  "version": "162.0.2",
   "notes": {
     "de": [
-      "Vor jedem Download prüft der Video Finder den freien Speicherplatz. Für die Warteschlange schätzt er Größe und Restzeit anhand des aktuellen Videos.",
-      "Bevor du eine Sicherung lädst, siehst du, welche Stellen hinzukommen, entfallen oder sich ändern. Das Hauptmenü, die Startseite, Notizen, Datenschutz und Neuerungen erscheinen im einheitlichen Rosendesign. Die Einstellungen erscheinen im Rosendesign. Karten lassen sich mit Plus und Minus auf- und zuklappen. „Mehr von Rosavio“ kennzeichnet Angebote von Firefox und Mozilla."
+      "Die acht Menüs von „Datei“ bis „Hilfe“ erscheinen im Rosendesign.",
+      "Die Einstellungen erklären die Browser-Sprache und den Datenschutz verständlicher und unterscheiden Rosavio am Computer von Firefox auf dem Smartphone."
     ],
     "en-US": [
-      "Video Finder checks free space before each download. It estimates queue size and remaining time from the current video.",
-      "Before restoring a backup, see which passages will be added, removed or changed. The main menu, home page, notes, privacy overview and release notes now share the same rose theme. Settings now use the rose design. Expand or collapse cards with plus and minus. “More from Rosavio” identifies Firefox and Mozilla offerings."
+      "All eight menus from File to Help now use the rose design.",
+      "Settings explain browser language and privacy more clearly and distinguish Rosavio on computers from Firefox on phones."
     ],
     "fr": [
-      "Video Finder vérifie l’espace libre avant chaque téléchargement. Il estime la taille de la file et le temps restant à partir de la vidéo en cours.",
-      "Avant de restaurer une sauvegarde, vérifiez les passages ajoutés, supprimés ou modifiés. Le menu principal, l’accueil, les notes, la confidentialité et les nouveautés partagent désormais un même thème floral. Les paramètres adoptent le thème rose. Les boutons + et − permettent de déplier ou replier les cartes. « Plus de Rosavio » indique les offres de Firefox et de Mozilla."
+      "Les huit menus de Fichier à Aide reprennent le thème des roses.",
+      "Les paramètres expliquent mieux la langue du navigateur et la confidentialité et distinguent Rosavio sur ordinateur de Firefox sur mobile."
     ],
     "es-ES": [
-      "Video Finder comprueba el espacio libre antes de cada descarga. Estima el tamaño de la cola y el tiempo restante a partir del vídeo actual.",
-      "Antes de restaurar una copia, puedes ver qué pasajes se añadirán, eliminarán o modificarán. El menú principal, la página de inicio, las notas, la privacidad y las novedades comparten ahora el mismo diseño de rosas. Los ajustes estrenan un diseño con rosas. Usa + y − para desplegar o plegar las tarjetas. «Más de Rosavio» identifica las ofertas de Firefox y Mozilla."
+      "Los ocho menús de Archivo a Ayuda adoptan el diseño de rosas.",
+      "Los ajustes explican mejor el idioma del navegador y la privacidad y distinguen Rosavio para ordenador de Firefox para móviles."
     ],
     "nl": [
-      "Video Finder controleert vóór elke download de vrije ruimte. De huidige video dient als basis voor de geschatte wachtrijgrootte en resterende tijd.",
-      "Bekijk vóór het herstellen van een back-up welke passages erbij komen, vervallen of veranderen. Het hoofdmenu, de startpagina, notities, privacy en het nieuwsoverzicht hebben nu hetzelfde rozenthema. De instellingen hebben nu het rozenontwerp. Met + en − klap je kaarten open en dicht. ‘Meer van Rosavio’ vermeldt welke producten van Firefox en Mozilla zijn."
+      "Alle acht menu’s van Bestand tot Help hebben nu het rozenontwerp.",
+      "De instellingen geven meer uitleg over browsertaal en privacy en onderscheiden Rosavio op de computer van Firefox op de telefoon."
     ],
     "it": [
-      "Video Finder controlla lo spazio libero prima di ogni download. Stima le dimensioni della coda e il tempo residuo in base al video corrente.",
-      "Prima di ripristinare un backup puoi vedere quali passaggi verranno aggiunti, rimossi o modificati. Il menu principale, la pagina iniziale, le note, la privacy e le novità hanno ora lo stesso tema a rose. Le impostazioni hanno un nuovo tema a rose. Usa + e − per espandere o comprimere le schede. «Altro da Rosavio» indica i prodotti di Firefox e Mozilla."
+      "Gli otto menu da File ad Aiuto adottano il tema delle rose.",
+      "Le impostazioni chiariscono la lingua del browser e la privacy e distinguono Rosavio sul computer da Firefox sul telefono."
     ],
     "pt-PT": [
-      "O Video Finder verifica o espaço livre antes de cada transferência. Estima o tamanho da fila e o tempo restante com base no vídeo atual.",
-      "Antes de restaurar uma cópia de segurança, veja que passagens serão adicionadas, removidas ou alteradas. O menu principal, a página inicial, as notas, a privacidade e as novidades partilham agora o mesmo tema de rosas. As definições têm um novo tema de rosas. Use + e − para expandir ou recolher os cartões. «Mais do Rosavio» identifica as ofertas do Firefox e da Mozilla."
+      "Os oito menus de Ficheiro a Ajuda adotam o tema das rosas.",
+      "As definições explicam melhor o idioma do navegador e a privacidade e distinguem o Rosavio no computador do Firefox no telemóvel."
     ],
     "pl": [
-      "Video Finder sprawdza wolne miejsce przed każdym pobraniem. Na podstawie bieżącego filmu szacuje rozmiar kolejki i pozostały czas.",
-      "Przed przywróceniem kopii sprawdź, które fragmenty zostaną dodane, usunięte lub zmienione. Menu główne, strona startowa, notatki, przegląd prywatności i nowości mają teraz wspólny motyw róż. Ustawienia mają teraz motyw róż. Przyciski + i − rozwijają i zwijają karty. Sekcja „Więcej od Rosavio” wskazuje produkty Firefoksa i Mozilli."
+      "Wszystkie osiem menu od Plik do Pomoc ma teraz motyw róż.",
+      "Ustawienia lepiej objaśniają język przeglądarki i prywatność oraz rozróżniają Rosavio na komputerze i Firefox na telefonie."
     ],
     "cs": [
-      "Video Finder před každým stažením zkontroluje volné místo. Podle aktuálního videa odhadne velikost fronty a zbývající čas.",
-      "Před obnovením zálohy uvidíte, které pasáže se přidají, odeberou nebo změní. Hlavní nabídka, domovská stránka, poznámky, přehled soukromí a novinky mají nyní jednotný motiv růží. Nastavení má nyní motiv růží. Tlačítky + a − rozbalíte a sbalíte karty. V části „Více od Rosavio“ jsou označeny nabídky Firefoxu a Mozilly."
+      "Všech osm nabídek od Souboru po Nápovědu nyní používá motiv růží.",
+      "Nastavení lépe vysvětluje jazyk prohlížeče a soukromí a rozlišuje Rosavio na počítači a Firefox na telefonu."
     ],
     "da": [
-      "Video Finder tjekker ledig plads før hver download. Køens størrelse og den resterende tid anslås ud fra den aktuelle video.",
-      "Se, hvilke passager der tilføjes, fjernes eller ændres, før du gendanner en sikkerhedskopi. Hovedmenuen, startsiden, noter, privatlivsoversigten og nyhederne har nu samme rosentema. Indstillingerne har nu et rosendesign. Brug + og − til at åbne og lukke kortene. »Mere fra Rosavio« viser, hvilke tilbud der kommer fra Firefox og Mozilla."
+      "Alle otte menuer fra Filer til Hjælp har nu rosendesignet.",
+      "Indstillingerne forklarer browsersprog og privatliv tydeligere og skelner mellem Rosavio på computeren og Firefox på mobilen."
     ],
     "sv-SE": [
-      "Video Finder kontrollerar ledigt utrymme före varje nedladdning. Köns storlek och återstående tid uppskattas utifrån den aktuella videon.",
-      "Se vilka avsnitt som läggs till, tas bort eller ändras innan du återställer en säkerhetskopia. Huvudmenyn, startsidan, anteckningar, integritetsöversikten och nyheterna har nu samma rostema. Inställningarna har nu ett rostema. Med + och − fäller du ut och ihop korten. ”Mer från Rosavio” visar vilka erbjudanden som kommer från Firefox och Mozilla."
+      "Alla åtta menyer från Arkiv till Hjälp har nu rostemat.",
+      "Inställningarna förklarar webbläsarens språk och integritet tydligare och skiljer mellan Rosavio på datorn och Firefox på mobilen."
     ],
     "nb-NO": [
-      "Video Finder sjekker ledig plass før hver nedlasting. Størrelsen på køen og gjenstående tid anslås ut fra gjeldende video.",
-      "Se hvilke avsnitt som legges til, fjernes eller endres før du gjenoppretter en sikkerhetskopi. Hovedmenyen, startsiden, notater, personvernoversikten og nyhetene har nå samme rosetema. Innstillingene har fått et rosetema. Bruk + og − for å utvide eller skjule kortene. «Mer fra Rosavio» viser hvilke tilbud som kommer fra Firefox og Mozilla."
+      "Alle de åtte menyene fra Fil til Hjelp har nå rosedesignet.",
+      "Innstillingene forklarer nettleserspråk og personvern tydeligere og skiller mellom Rosavio på datamaskinen og Firefox på mobilen."
     ],
     "fi": [
-      "Video Finder tarkistaa vapaan tilan ennen jokaista latausta. Se arvioi jonon koon ja jäljellä olevan ajan nykyisen videon perusteella.",
-      "Ennen varmuuskopion palauttamista näet, mitkä kohdat lisätään, poistetaan tai muutetaan. Päävalikossa, aloitussivulla, muistiinpanoissa, tietosuojan yleiskatsauksessa ja julkaisutiedoissa on nyt sama ruusuteema. Asetuksissa on nyt ruusuteema. Avaa ja sulje kortit painikkeilla + ja −. Lisää Rosaviolta -osiossa näkyy, mitkä tuotteet ovat Firefoxilta ja Mozillalta."
+      "Kaikissa kahdeksassa valikossa Tiedostosta Ohjeeseen on nyt ruusuteema.",
+      "Asetukset selittävät selaimen kielen ja tietosuojan selkeämmin ja erottavat tietokoneen Rosavion puhelimen Firefoxista."
     ],
     "tr": [
-      "Video Finder her indirmeden önce boş alanı kontrol eder. Kuyruğun boyutunu ve kalan süreyi geçerli videoya göre tahmin eder.",
-      "Yedeği geri yüklemeden önce hangi bölümlerin ekleneceğini, kaldırılacağını veya değişeceğini görün. Ana menü, başlangıç sayfası, notlar, gizlilik özeti ve yenilikler artık aynı gül temasını kullanıyor. Ayarlar artık gül temalı. Kartları + ve − ile açıp kapatabilirsiniz. “Rosavio’dan daha fazlası” bölümünde Firefox ve Mozilla ürünleri belirtilir."
+      "Dosya’dan Yardım’a kadar sekiz menünün tamamı artık gül tasarımını kullanıyor.",
+      "Ayarlar, tarayıcı dilini ve gizliliği daha açık anlatıyor ve bilgisayardaki Rosavio ile telefondaki Firefox arasındaki farkı belirtiyor."
     ],
     "uk": [
-      "Video Finder перевіряє вільне місце перед кожним завантаженням. За поточним відео він оцінює розмір черги й час до завершення.",
-      "Перед відновленням резервної копії можна побачити, які уривки буде додано, вилучено або змінено. Головне меню, домашня сторінка, нотатки, огляд приватності й новини тепер мають спільне оформлення з трояндами. Налаштування отримали оформлення з трояндами. Кнопки + і − розгортають і згортають картки. У розділі «Більше від Rosavio» позначено пропозиції Firefox і Mozilla."
+      "Усі вісім меню від «Файл» до «Довідка» тепер оформлено в стилі троянд.",
+      "Налаштування зрозуміліше пояснюють мову браузера й приватність і розрізняють Rosavio на комп’ютері та Firefox на телефоні."
     ],
     "el": [
-      "Το Video Finder ελέγχει τον ελεύθερο χώρο πριν από κάθε λήψη. Εκτιμά το μέγεθος της ουράς και τον χρόνο που απομένει με βάση το τρέχον βίντεο.",
-      "Πριν από την επαναφορά αντιγράφου ασφαλείας, δείτε ποια αποσπάσματα θα προστεθούν, θα αφαιρεθούν ή θα αλλάξουν. Το κύριο μενού, η αρχική σελίδα, οι σημειώσεις, η επισκόπηση απορρήτου και τα νέα έχουν πλέον κοινό θέμα με τριαντάφυλλα. Οι ρυθμίσεις έχουν πλέον θέμα με τριαντάφυλλα. Με τα + και − αναπτύσσετε και συμπτύσσετε τις κάρτες. Στην ενότητα «Περισσότερα από το Rosavio» επισημαίνονται οι προσφορές του Firefox και της Mozilla."
+      "Και τα οκτώ μενού από το Αρχείο έως τη Βοήθεια έχουν πλέον το θέμα με τα τριαντάφυλλα.",
+      "Οι ρυθμίσεις εξηγούν σαφέστερα τη γλώσσα και το απόρρητο και διακρίνουν το Rosavio στον υπολογιστή από το Firefox στο κινητό."
     ],
     "ja": [
-      "Video Finder はダウンロードの前に毎回空き容量を確認します。現在の動画をもとにキュー全体のサイズと残り時間を見積もります。",
-      "バックアップを復元する前に、追加・削除・変更される箇所を確認できます。 メインメニュー、ホームページ、メモ、プライバシーの概要、新機能のページをバラのデザインで統一しました。 設定画面がバラのデザインになりました。＋と−でカードを開閉できます。「Rosavio からのおすすめ」では Firefox と Mozilla のサービスを明示します。"
+      "「ファイル」から「ヘルプ」までの8つのメニューにバラのデザインを取り入れました。",
+      "設定ではブラウザーの言語とプライバシーの説明を分かりやすくし、パソコンの Rosavio とスマートフォンの Firefox を明確に区別しました。"
     ],
     "ko": [
-      "Video Finder는 다운로드할 때마다 여유 공간을 확인합니다. 현재 동영상을 기준으로 대기열 크기와 남은 시간을 추정합니다.",
-      "백업을 복원하기 전에 추가, 삭제 또는 변경될 구절을 확인할 수 있습니다. 기본 메뉴, 홈 페이지, 메모, 개인정보 보호 개요 및 새 소식에 같은 장미 테마를 적용했습니다. 설정에 장미 테마를 적용했습니다. +와 −로 카드를 펼치거나 접을 수 있습니다. ‘Rosavio 더 보기’에서 Firefox와 Mozilla가 제공하는 서비스를 표시합니다."
+      "파일부터 도움말까지 여덟 개 메뉴에 장미 디자인을 적용했습니다.",
+      "설정에서 브라우저 언어와 개인 정보 보호를 더 쉽게 설명하고 컴퓨터용 Rosavio와 스마트폰용 Firefox를 명확히 구분합니다."
     ],
     "ar": [
-      "يتحقق Video Finder من المساحة المتاحة قبل كل تنزيل ويقدّر حجم قائمة الانتظار والوقت المتبقي بناءً على الفيديو الحالي.",
-      "قبل استعادة النسخة الاحتياطية، يمكنك معرفة المقاطع التي ستُضاف أو تُحذف أو تتغير. أصبحت القائمة الرئيسية وصفحة البداية والملاحظات ونظرة عامة على الخصوصية والمستجدات تتشارك تصميماً موحّداً مستوحى من الورود. تظهر الإعدادات الآن بتصميم الورود. يمكنك توسيع البطاقات وطيّها باستخدام علامتي الجمع والطرح. يوضّح قسم «المزيد من Rosavio» العروض المقدّمة من Firefox وMozilla."
+      "أصبحت القوائم الثماني من «ملف» إلى «مساعدة» بتصميم الورود.",
+      "تشرح الإعدادات لغة المتصفح والخصوصية بوضوح أكبر وتفرّق بين Rosavio على الحاسوب وFirefox على الهاتف."
     ],
     "he": [
-      "לפני כל הורדה Video Finder בודק את המקום הפנוי ומעריך את גודל התור ואת הזמן שנותר לפי הסרטון הנוכחי.",
-      "לפני שחזור גיבוי אפשר לראות אילו קטעים יתווספו, יוסרו או ישתנו. לתפריט הראשי, לדף הבית, להערות, לסקירת הפרטיות ולחידושים יש כעת עיצוב ורדים אחיד. ההגדרות קיבלו עיצוב ורדים. אפשר להרחיב ולכווץ כרטיסים בעזרת פלוס ומינוס. באזור ״עוד מ־Rosavio״ מסומנים המוצרים של Firefox ושל Mozilla."
+      "כל שמונת התפריטים מקובץ ועד עזרה קיבלו את עיצוב הוורדים.",
+      "ההגדרות מסבירות בצורה ברורה יותר את שפת הדפדפן והפרטיות ומבחינות בין Rosavio במחשב לבין Firefox בטלפון."
     ]
   }
 }
