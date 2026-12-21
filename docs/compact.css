@@ -74,7 +74,7 @@ header .brand img,.hero .browser-content>img{
 .faq-list details[open]{background:#fff;border-color:#da96ae;padding-bottom:16px}
 .faq-list details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;min-height:52px;font:700 1rem/1.45 system-ui,sans-serif;color:#321523}
 .faq-list summary:hover,.faq-list details[open] summary{color:#761233}
-.faq-list details :is(p,li,ol,ul,dd,dt){color:#30262b}
+.faq-list details :is(p,li,ol,ul,dd,dt){color:#171316;line-height:1.65}
 .faq-list details summary::after{flex:none;display:grid;place-items:center;width:26px;height:26px;background:#fbe4ec;color:#9c1b42;border-radius:50%;font:500 19px/1 system-ui,sans-serif}
 .faq-list details p,.faq-list details li{font-size:15px;line-height:1.65}
 @media(max-width:850px){.wrap .faq{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:25px}.faq-list details{padding-inline:13px}.faq-list details summary{font-size:15px}}
@@ -153,3 +153,8 @@ body::after{right:0;transform:scaleX(-1);background-position:center 32px}
 .hero .browser-content{background:radial-gradient(ellipse at 86% 96%,#f4afc2,transparent 71%),linear-gradient(130deg,#fffafb,#ffedf3)}
 .hero .shortcuts span{background:#fff4f7;border-color:#dc91a6;color:#881638}
 @media print{.hero .quick .button{color:var(--wine);background:white}}
+
+.faq-list .faq-steps{padding-inline-start:1.5em;margin-block:0.6em 1em}
+.faq-list .faq-steps li+li{margin-block-start:.4em}
+.faq-list .faq-steps li::marker{font-weight:700;color:#761233}
+.faq-list .faq-route{font-weight:700;margin-block:.4em}
