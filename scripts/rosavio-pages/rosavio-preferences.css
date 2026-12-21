@@ -1,0 +1,58 @@
+/* Only the preferences document. Keep native controls, errors and system colors. */
+@media (forced-colors: none) {
+  #preferences-root {
+    --rv-ink: light-dark(#40202a, #faedf2);
+    --rv-rose: light-dark(#92183e, #ffacc6);
+    --rv-wash: light-dark(#fbe5ed, #553042);
+    --rv-line: light-dark(#e8ccd5, #684e59);
+    --rv-paper: light-dark(#fffafb, #261e24);
+    --background-color-canvas: var(--rv-paper);
+    --text-color: var(--rv-ink);
+    --color-accent-primary: var(--rv-rose);
+    --color-accent-primary-hover: light-dark(#771132, #ffc4d7);
+    --color-accent-primary-active: light-dark(#600f27, #ff96b9);
+    --focus-outline-color: var(--rv-rose);
+    --link-color: var(--rv-rose);
+    --link-color-hover: var(--color-accent-primary-hover);
+    --page-nav-button-border-radius: 12px;
+    --page-nav-button-text-color-selected: var(--rv-rose);
+    --page-nav-button-background-color-selected: var(--rv-wash);
+    --page-nav-button-indicator-background-color: var(--rv-rose);
+    --page-nav-button-background-color-hover: color-mix(in srgb, var(--rv-wash) 65%, transparent);
+    background-color: var(--rv-paper);
+    color: var(--rv-ink);
+  }
+  #preferences-root body {
+    background: radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--rv-wash) 65%, transparent), transparent 55%), var(--rv-paper);
+  }
+  #preferences-root setting-pane moz-page-header { color: var(--rv-rose); }
+  #preferences-root setting-group > moz-card {
+    --card-background-color: light-dark(white, #342930);
+    --card-border: 1px solid var(--rv-line);
+    --card-border-radius: 18px;
+    --card-box-shadow: 0 4px 16px light-dark(#65132e09, #0002);
+  }
+  #preferences-root .rv-fold {
+    color: var(--rv-rose);
+    background: var(--rv-wash);
+    border: 1px solid var(--rv-line);
+  }
+  #preferences-root .rv-fold:hover { background: var(--rv-rose); color: var(--rv-paper); }
+}
+#preferences-root setting-group:has(> .rv-fold) { position: relative; }
+#preferences-root .rv-fold {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-end: 14px;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  min-width: 32px;
+  min-height: 32px;
+  font: 600 20px/1 system-ui;
+  cursor: pointer;
+}
+#preferences-root .rv-fold:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#preferences-root .rv-fold ~ moz-card > moz-fieldset { margin-inline-end: 36px; }
+#preferences-root .rv-fold[aria-expanded="false"] ~ moz-card > moz-fieldset > setting-control { display: none !important; }

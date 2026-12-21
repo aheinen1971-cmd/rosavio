@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,re
 
 source=Path(sys.argv[1]);assets=Path(__file__).with_name('rosavio-pages')
-files=['rosavio-appmenu.css','rosavio-workspace-l10n.js','rosavio-trail-backup.js','rosavio-workspace.html','rosavio-workspace.css','rosavio-workspace.js','rosavio-tools-menu.js']
+files=['rosavio-preferences.css','rosavio-preferences.js','rosavio-appmenu.css','rosavio-workspace-l10n.js','rosavio-trail-backup.js','rosavio-workspace.html','rosavio-workspace.css','rosavio-workspace.js','rosavio-tools-menu.js']
 for name in files:
     (source/'browser/base/content'/name).write_text((assets/name).read_text(encoding='utf-8'),encoding='utf-8')
 for name in ['RosavioReadAloudChild.sys.mjs','RosavioWorkspaceParent.sys.mjs','RosavioWorkspaceChild.sys.mjs']:
@@ -64,4 +64,13 @@ if 'chrome://browser/content/rosavio-tools-menu.js' not in s:
     anchor='<script src="chrome://browser/content/browser-main.js"></script>'
     if anchor not in s:raise SystemExit('Browser script anchor changed')
     p.write_text(s.replace(anchor,anchor+'\n<script src="chrome://browser/content/rosavio-tools-menu.js"></script>',1),encoding='utf-8')
+p=source/'browser/components/preferences/preferences.xhtml'
+s=p.read_text(encoding='utf-8')
+for tag in ('<link rel="stylesheet" href="chrome://browser/content/rosavio-preferences.css" />',
+            '<script defer="defer" src="chrome://browser/content/rosavio-preferences.js"></script>'):
+    if tag not in s:
+        if s.count('</head>')!=1 or 'id="preferences-root"' not in s:
+            raise SystemExit('Preferences document changed')
+        s=s.replace('</head>',tag+'\n</head>',1)
+p.write_text(s,encoding='utf-8')
 print('Workspace prototype prepared; native and packaged qualification still required.')
