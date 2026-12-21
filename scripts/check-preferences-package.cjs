@@ -1,5 +1,8 @@
 "use strict";
 // Read only the actual package. No runtime injection or preference writes.
+const required = ['#home','#sync','#search','#privacy','#passwordsAutofill','#appearance',
+  '#downloads','#tabsBrowsing','#accessibility','#languages','#ai','#permissionsData',
+  '#experimental','#about','#moreFromMozilla'];
 module.exports = async function checkPreferences(session, locale) {
   try {
     await require("./select-test-content.cjs")(session);
@@ -54,7 +57,7 @@ module.exports = async function checkPreferences(session, locale) {
       return {locale:root.lang, dir:getComputedStyle(root).direction, checked};
     `);
     if (report?.locale !== locale || report.dir !== (["ar","he"].includes(locale) ? "rtl" : "ltr") ||
-        report.checked.length < 10 || report.checked[0].hash !== "#home" || !report.checked[0].folds ||
+        !required.every(hash => report.checked.some(row => row.hash === hash)) || report.checked[0].hash !== "#home" || !report.checked[0].folds ||
         !["#privacy","#search","#downloads","#appearance"].every(hash => report.checked.some(row => row.hash === hash && row.folds))) {
       throw Error("Packaged preferences failed " + locale + " " + JSON.stringify(report));
     }

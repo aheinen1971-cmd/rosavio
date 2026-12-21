@@ -81,4 +81,13 @@ for relative, transform in [
 ]:
     p=source/'browser'/relative
     p.write_text(transform(p.read_text(encoding='utf-8')),encoding='utf-8')
+# English is the built-in fallback, including bundled new-tab translations.
+for base in [source/'browser/locales/en-US', source/'browser/extensions/newtab/locales/en-US',
+             source/'browser/components/newtab/locales/en-US', source/'devtools/client/locales/en-US']:
+    for file in base.rglob('*.ftl'):
+        if file.name in mobile['MOBILE_MESSAGES']:
+            original=file.read_text(encoding='utf-8')
+            updated=mobile['mobile_references'](file.name, original)
+            if updated != original:
+                file.write_text(updated,encoding='utf-8')
 print('Workspace prototype prepared; native and packaged qualification still required.')

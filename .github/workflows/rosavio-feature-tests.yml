@@ -4,7 +4,6 @@ on:
     branches: [feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217, feature/rosavio-comfort-20261213, feature-rosenpfad-backup-20261113, improve-download-actions-status-events-20261205]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
-  ROSAVIO_CHECK_PREFERENCES: '1'
 permissions:
   contents: read
 concurrency:

@@ -35,3 +35,32 @@ def mobile_icon(text):
     if text.count(old) + text.count(new) != 1 or 'more-from-moz-firefox-mobile' not in text:
         raise ValueError('Review mobile promotion before replacing its icon')
     return text.replace(old, new)
+
+# Only these messages refer to the mobile Firefox app, not the desktop host.
+MOBILE_MESSAGES = {
+    'appmenu.ftl': ['fxa-menu-get-firefox-mobile'],
+    'firefoxView.ftl': ['firefoxview-syncedtabs-adddevice-primarybutton',
+                        'firefoxview-syncedtabs-adddevice-description-3'],
+    'ipProtection.ftl': ['ipprotection-android-promo-callout-description'],
+    'newtab.ftl': ['newtab-download-mobile-highlight-title',
+                   'newtab-download-mobile-highlight-image'],
+    'onboarding.ftl': ['mr2022-onboarding-mobile-download-cta-text',
+                       'mr2022-onboarding-no-mobile-download-cta-text',
+                       'mr2022-onboarding-mobile-download-image-alt',
+                       'desktop-to-mobile-subtitle', 'desktop-to-mobile-qr-code-alt',
+                       'hnt-card-mobile-body'],
+    'aboutdebugging.ftl': ['about-debugging-browser-version-too-old-fennec'],
+}
+
+def mobile_references(name, text):
+    keys = MOBILE_MESSAGES.get(name)
+    if not keys:
+        return text
+    def fix(match):
+        block = match.group()
+        if name == 'aboutdebugging.ftl':
+            # The first browser in this diagnostic is the desktop debugger.
+            return block.replace('Rosavio','Firefox').replace('Firefox','Rosavio',1)
+        block = re.sub(r'\{\s*-brand-(?:product|short|shorter)-name(?:\([^}]*\))?\s*\}', 'Firefox', block)
+        return block.replace('Rosavio', 'Firefox')
+    return re.sub(r'(?m)^(?:'+'|'.join(keys)+r')[ \t]*=[^\n]*(?:\n[ \t]+[^\n]*)*', fix, text)

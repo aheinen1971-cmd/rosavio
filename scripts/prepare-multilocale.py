@@ -2,6 +2,8 @@
 import json,pathlib,re,subprocess,sys
 source=pathlib.Path(sys.argv[1]).resolve(); l10n=pathlib.Path(sys.argv[2]).resolve()
 pins=json.loads((source/'browser/locales/l10n-changesets.json').read_text())
+import runpy
+mobile = runpy.run_path(str(pathlib.Path(__file__).with_name('rosavio_mobile_card.py')))
 for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'nb-NO', 'fi', 'tr', 'uk', 'el', 'ja', 'ko', 'ar', 'he'):
  revision=pins[locale]['revision']
  subprocess.run(['git','-C',str(l10n),'fetch','--depth=1','origin',revision],check=True)
@@ -12,9 +14,9 @@ for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'n
   lines=file.read_text(encoding='utf-8').splitlines(keepends=True)
   text=''.join(line if line.lstrip().startswith(('#','<!--')) else line.replace('Mozilla Firefox','Rosavio').replace('Firefox','Rosavio') for line in lines)
   text=re.sub(r'(?m)^-vendor-short-name = .*$', '-vendor-short-name = Rosavio',text)
+  text = mobile['mobile_references'](file.name, text)
   if file.name == 'moreFromMozilla.ftl':
-      import runpy
-      text = runpy.run_path(str(pathlib.Path(__file__).with_name('rosavio_mobile_card.py')))['mobile_label'](text, locale)
+      text = mobile['mobile_label'](text, locale)
   file.write_text(text,encoding='utf-8',newline='\n')
 # Default remains German; users can select any packaged language in Settings.
 prefs=source/'browser/app/profile/firefox.js'
