@@ -72,8 +72,9 @@ header .brand img,.hero .browser-content>img{
 .faq .faq-list{border-top:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .faq-list details{padding:0 18px;background:#fffafb;border:1px solid #efd0db;border-radius:16px;overflow-wrap:anywhere}
 .faq-list details[open]{background:#fff;border-color:#da96ae;padding-bottom:16px}
-.faq-list details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;min-height:52px;font:600 1rem/1.45 system-ui,sans-serif;color:#462433}
-.faq-list summary:hover,.faq-list details[open] summary{color:#a5193e}
+.faq-list details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;min-height:52px;font:700 1rem/1.45 system-ui,sans-serif;color:#321523}
+.faq-list summary:hover,.faq-list details[open] summary{color:#761233}
+.faq-list details :is(p,li,ol,ul,dd,dt){color:#30262b}
 .faq-list details summary::after{flex:none;display:grid;place-items:center;width:26px;height:26px;background:#fbe4ec;color:#9c1b42;border-radius:50%;font:500 19px/1 system-ui,sans-serif}
 .faq-list details p,.faq-list details li{font-size:15px;line-height:1.65}
 @media(max-width:850px){.wrap .faq{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:25px}.faq-list details{padding-inline:13px}.faq-list details summary{font-size:15px}}
