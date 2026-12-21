@@ -27,6 +27,15 @@ module.exports = async function checkPreferences(session, locale) {
         if (nav.id !== "category-home") button.click();
         await until(() => button.hasAttribute("selected") && list("setting-pane").length && !checked.some(row => row.hash === location.hash), nav.id);
         await wait(100);
+        if (nav.id === "category-more-from-mozilla") {
+          await until(() => {
+            const fields = list("moz-fieldset");
+            const card = fields.find(f => f.iconSrc === "chrome://branding/content/icon32.png");
+            const labels = fields.map(f => f.label || "");
+            return card?.label?.includes("Firefox") && labels.some(l => l.includes("Firefox Relay")) &&
+              labels.some(l => l.includes("Firefox Enterprise")) && !labels.some(label => label.includes("Rosavio"));
+          }, "Wrong More page rose or attribution");
+        }
         let folds = 0;
         for (const toggle of list(".rv-fold")) {
           const controls = [...toggle.parentElement.querySelectorAll("setting-control")].filter(visible);
