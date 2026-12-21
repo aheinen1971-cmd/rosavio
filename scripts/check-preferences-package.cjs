@@ -1,0 +1,56 @@
+"use strict";
+// Read only the actual package. No runtime injection or preference writes.
+module.exports = async function checkPreferences(session, locale) {
+  try {
+    await require("./select-test-content.cjs")(session);
+    await session.command("WebDriver:Navigate", {url: "about:preferences#home"});
+    const report = await session.script(`
+      const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+      async function until(fn, label) {
+        for (let i=0; i<80; i++) {
+          if (fn()) return;
+          await wait(50);
+        }
+        throw Error(label + " " + location.hash);
+      }
+      await document.l10n.ready;
+      const root = document.documentElement;
+      const visible = el => el.getClientRects().length > 0;
+      const list = selector => [...document.querySelectorAll(selector)].filter(visible);
+      await until(() => list(".rv-fold").length && list("#category-home").length, "Home cards missing");
+      if (!Array.from(document.styleSheets).some(sheet => sheet.href === "chrome://browser/content/rosavio-preferences.css"))
+        throw Error("No packaged rose stylesheet");
+      const pages = list("moz-page-nav-button[id^='category-']").sort((a,b) => Number(b.id==="category-home") - Number(a.id==="category-home"));
+      const checked = [];
+      for (const nav of pages) {
+        const button = nav.shadowRoot.querySelector("button");
+        if (nav.id !== "category-home") button.click();
+        await until(() => button.hasAttribute("selected") && list("setting-pane").length && !checked.some(row => row.hash === location.hash), nav.id);
+        await wait(100);
+        let folds = 0;
+        for (const toggle of list(".rv-fold")) {
+          const controls = [...toggle.parentElement.querySelectorAll("setting-control")].filter(visible);
+          if (!controls.length) continue;
+          if (!toggle.getAttribute("aria-label") || getComputedStyle(toggle).position !== "absolute") throw Error("Unstyled or unlabelled card");
+          const values = () => JSON.stringify(controls.map(c => [c.id, c.setting?.value]));
+          const before = values();
+          toggle.click();
+          if (controls.some(visible) || toggle.getAttribute("aria-expanded") !== "false") throw Error("Cannot collapse " + nav.id);
+          toggle.click();
+          if (!controls.every(visible) || toggle.getAttribute("aria-expanded") !== "true" || before !== values()) throw Error("Cannot restore " + nav.id);
+          folds++;
+        }
+        checked.push({hash: location.hash, folds});
+      }
+      return {locale:root.lang, dir:getComputedStyle(root).direction, checked};
+    `);
+    if (report?.locale !== locale || report.dir !== (["ar","he"].includes(locale) ? "rtl" : "ltr") ||
+        report.checked.length < 10 || report.checked[0].hash !== "#home" || !report.checked[0].folds ||
+        !["#privacy","#search","#downloads","#appearance"].every(hash => report.checked.some(row => row.hash === hash && row.folds))) {
+      throw Error("Packaged preferences failed " + locale + " " + JSON.stringify(report));
+    }
+    return {passed:true,...report};
+  } finally {
+    await session.command("Marionette:SetContext", {value:"chrome"});
+  }
+};

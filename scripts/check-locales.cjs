@@ -30,6 +30,9 @@ async function verifyLocale(locale, label, profile) {
    result.workspace = await require('./check-workspace-locales.cjs')(session, locale);
    result.downloadErrorActions = await require('./check-media-error-locales.cjs')(session, locale);
   }
+  if (process.env.ROSAVIO_CHECK_PREFERENCES === '1') {
+   result.preferences = await require('./check-preferences-package.cjs')(session, locale);
+  }
   return result;
  } finally {
   if (session) await session.close();
