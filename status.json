@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-21T16:30:26.544617+00:00",
+  "checkedAt": "2026-12-21T17:09:29.839740+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -93,17 +93,18 @@
     },
     {
       "label": "Flatpak",
-      "state": "red",
+      "state": "yellow",
       "version": "162.0.1",
-      "detail": "Letzter Auftrag: failure; siehe Laufdetails",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50845577814",
+      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50847598182",
       "progress": {
         "percent": 50,
         "note": "1 von 2 Phasen abgeschlossen",
         "steps": [
           "success",
-          "failure"
-        ]
+          "in_progress"
+        ],
+        "startedAt": "2026-12-21T16:35:05Z"
       },
       "available": {
         "version": "162.0.1",
@@ -117,16 +118,16 @@
       "roseChange": {
         "key": [
           true,
-          "red",
-          "Letzter Auftrag: failure; siehe Laufdetails",
+          "yellow",
+          "Bau / Prüfungen laufen",
           null,
           [
             "success",
-            "failure"
+            "in_progress"
           ],
           "50788887959"
         ],
-        "at": "2026-12-21T16:30:26.544617+00:00"
+        "at": "2026-12-21T16:35:05Z"
       }
     },
     {
@@ -151,8 +152,8 @@
       },
       "filename": "rosavio_162.0.2-20261221155647_amd64.deb",
       "downloads": {
-        "current": 0,
-        "total": 8
+        "current": 1,
+        "total": 9
       }
     },
     {
@@ -179,7 +180,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "85",
+      "version": "91",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -199,7 +200,7 @@
     },
     {
       "label": "Fehlerübersicht",
-      "state": "red",
+      "state": "neutral",
       "version": "—",
       "detail": "Siehe rote Zeilen. Laufstatus und öffentliche Metadaten können nicht alle Browserfehler erkennen.",
       "url": ""
@@ -298,8 +299,8 @@
     },
     {
       "date": "2026-12-21",
-      "rosavio": 85,
-      "deb": 8,
+      "rosavio": 91,
+      "deb": 9,
       "pdf": 295
     }
   ]
