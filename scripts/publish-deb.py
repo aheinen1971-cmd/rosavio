@@ -76,6 +76,24 @@ def decide():
     check(v+'-'+b==version,'Linux report differs from update channel')
     Path('plan.json').write_text(json.dumps(dict(linux=linux,build=b,version=v,name=name,digest=digest)))
     with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('publish=true',file=f)
+def check_deb_ui(app, build):
+    env={k:os.environ[k] for k in ('PATH','LANG','LC_ALL','TZ') if k in os.environ}
+    with tempfile.TemporaryDirectory() as home:
+        env['HOME']=home
+        env['ROSAVIO_UI_EXPECTED_BUILD']=str(build)
+        out=Path(home)/'locales'
+        sp.run(['node',ROOT/'scripts/check-locales.cjs',app/'rosavio',out,
+                '--rosavio-pages','--workspace'],env=env,check=True)
+        report=json.loads((out/'report.json').read_text())
+        rows=report['languages']
+        expected=set(json.loads((ROOT/'scripts/settings-copy.json').read_text()))
+        check(report['passed'] and len(rows)==len(expected)==20 and
+              {r['preferences']['locale'] for r in rows}==expected,'Incomplete DEB locales')
+        for r in rows:
+            check(r['preferences']['passed'] and r['classicMenus']['passed'] and
+                  r['settingsTexts']>0 and len(r['settingsModes'])==3,'Incomplete DEB settings')
+        print('DEB settings, menus and display modes passed:',sorted(expected))
+
 def prepare(plan):
     directory=Path('repo')
     directory.mkdir()
@@ -105,6 +123,7 @@ def prepare(plan):
     for tool in ('rosavio','gfxtest','video-finder/ffmpeg','video-finder/ffprobe','video-finder/node','video-finder/video-finder-host'):
         check(os.access(root/'usr/lib/rosavio'/tool,os.X_OK),'Missing executable '+tool)
     sp.run(['apt-get','-s','--no-install-recommends','install',pkg.resolve()],check=True)
+    check_deb_ui(root/'usr/lib/rosavio',plan['build'])
     with (directory/'Packages').open('wb') as f:
         sp.run(['apt-ftparchive','packages','.'],cwd=directory,stdout=f,check=True)
     (directory/'Packages.gz').write_bytes(gzip.compress((directory/'Packages').read_bytes(),mtime=0))

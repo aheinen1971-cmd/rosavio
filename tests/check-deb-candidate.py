@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory() as temp:
     run('apt-get', '-s', '--no-install-recommends', 'install', deb.resolve())
     app = tree/'usr/lib/rosavio'
     run('python', 'tests/check_video_finder_bundle.py', app/'video-finder')
-    run('node','scripts/check-locales.cjs',app/'rosavio',root/'locales','--rosavio-pages')
+    run('node','scripts/check-locales.cjs',app/'rosavio',root/'locales','--rosavio-pages','--workspace')
     languages = json.loads((root/'locales/report.json').read_text())
     check(languages['passed'] and len(languages['languages']) == 20, 'Missing DEB languages')
     with deb.open('rb') as stream:
