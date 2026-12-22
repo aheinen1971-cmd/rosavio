@@ -114,15 +114,19 @@
   function binding() {
     $("binding").textContent = keys[index] || words.keys + " —";
   }
+  function mayDiscard() {
+    return !busy && (!unsaved() || confirm(text("Ungespeicherte Änderungen verwerfen?")));
+  }
+  // Prompt only before changing slots or reloading. A successful read or save
+  // has already been accepted and must finish resetting the editor.
   function show(next) {
-    if (busy || (unsaved() && !confirm(text("Ungespeicherte Änderungen verwerfen?")))) return;
     index = next;
     dirty = false;
     $("slots").replaceChildren();
     state.slots.forEach((item, i) => {
       const label = item?.name || words.empty;
       const node = button("Rosavio " + (i + 1) + " · " + label, "", () => {
-        if (index !== i) { show(i); $("name").focus(); }
+        if (index !== i && mayDiscard()) { show(i); $("name").focus(); }
       });
       const number = document.createElement("b"), name = document.createElement("span");
       number.textContent = i + 1;
@@ -192,7 +196,7 @@
     if (confirm(words.remove + "\n" + state.slots[index].name)) save(null);
   };
   $("reload").onclick = () => {
-    if (!unsaved() || confirm(text("Ungespeicherte Änderungen verwerfen?"))) send("Read");
+    if (mayDiscard()) send("Read");
   };
   $("keyboard").onclick = () => request("Keyboard");
   window.addEventListener("focus", () => { if (state) request("Keys"); });

@@ -25,9 +25,19 @@ Die Oberfläche ergänzt deutsche und englische Texte. Alle anderen Sprachen ver
 
 ## Prüfung vor der Freigabe
 
-- Mit Node ab Version 22 im Projektverzeichnis `node --test tests/control.test.mjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs` ausführen. Die Host-Tests verwenden simulierte Fenster.
+- Mit Node ab Version 22 im Projektverzeichnis `node --test tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs` ausführen. Die Host-Tests verwenden simulierte Fenster.
 - Mit `python -m unittest discover -s beta -p "test_*.py"` die Vorbereitung des Quellbaums und die Kanaltrennung offline prüfen. Der Test für das Schaltzentrum erzeugt die Menüeinträge, Kürzel und Befehle in einem temporären Verzeichnis.
 - Die installierte Windows-Beta mit `beta/check.cjs` und das entpackte Linux-Archiv mit `scripts/linux-beta-check.cjs` jeweils im Wegwerfprofil prüfen. Beide verwenden `scripts/check-quick-actions.cjs` mit 32 Plätzen. Der Test öffnet beide internen Adressen, wählt Platz 32, prüft die Aktionsleiste und die Zuordnung aller Menüeinträge. Strg + Umschalt + F8 muss über den ersten Befehl genau einen neuen Notizen-Tab öffnen.
 - In einer echten Beta zusätzlich Gesten, Rechtsklick bei markiertem Text, helle und dunkle Darstellung, schmale Fenster, Tastaturnavigation, Container, private Fenster, Sicherungsdownload und Timer-Abbruch testen. Startzeit und Speicherverbrauch bei leeren sowie voll belegten Plätzen mit dem vorherigen Stand vergleichen.
 
 Dieser Entwicklungszweig wartet noch auf die Browser-Builds und die Tests unter Windows und Linux.
+
+## Startzeit und Speicher in der Beta prüfen
+
+Nur auf einem isolierten Testrechner mit einer entbehrlichen Beta-Kopie und per Richtlinie deaktivierten Updates ausführen. Das Skript verlangt die passende Build-ID, einen Beta-Dateinamen und den Beta-Kanal der jeweiligen Plattform. Es legt für jeden Start ein leeres Testprofil oder ein Profil mit 32 Schaltflächen und je zwölf Schritten an. Es führt keine dieser Aktionen aus.
+
+```sh
+node beta/control/measure.cjs "<Pfad zur rosaviobeta oder rosaviobeta.exe>" "<14-stellige Build-ID>"
+```
+
+Nach zwei Aufwärmstarts folgen fünf Messpaare in wechselnder Reihenfolge. Die JSON-Ausgabe enthält Einzelwerte und Mediane. `readyMs` misst den Start bis zur Bereitschaft der getesteten Oberfläche einschließlich der Verbindung zur Teststeuerung. `parentBytes` ist der residente Speicher des Hauptprozesses zwei Sekunden danach. Weitere Prozesse und die Zeit bis zur ersten sichtbaren Darstellung sind darin nicht erfasst. Der Vergleich zeigt den Unterschied zwischen leerer und voller Belegung innerhalb derselben Beta.

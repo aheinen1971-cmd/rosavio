@@ -79,15 +79,41 @@ test("origin rules include port, reject credentials, lookalikes, subdomains and 
   assert.equal(ran,1);
 });
 
-test("preview does not write or run, stale layouts cannot execute reassigned macros", async () => {
-  let disk = legacy(), writes = 0, calls = 0;
-  const Parent = vm.runInNewContext(read("scripts/rosavio-pages/RosavioActionsParent.sys.mjs")
+function parentWithStorage(readJSON, writeJSON) {
+  return vm.runInNewContext(read("scripts/rosavio-pages/RosavioActionsParent.sys.mjs")
     .replace(/^import .*;$/gm,"").replace("export class","class") + "\nRosavioActionsParent", {
     ...engine, Control, TextEncoder, JSWindowActorParent:class {},
     PrivateBrowsingUtils:{isWindowPrivate:w=>w.private}, Services:{obs:{notifyObservers(){}}},
     PathUtils:{join:()=>"actions"}, IOUtils:{exists:async()=>true,stat:async()=>({size:512}),
-      readJSON:async()=>structuredClone(disk), writeJSON:async(_,next)=>{disk=structuredClone(next); writes++;}}
+      readJSON, writeJSON}
   });
+}
+
+test("all windows share one read of the 32-slot layout without caching the macro steps", async () => {
+  const full = sample();
+  full.slots = Array.from({length:32}, (_, i) => ({
+    ...full.slots[2], name:"Action " + i,
+    steps:Array.from({length:12}, () => ({action:"openTab", url:"https://example.org/private/"}))
+  }));
+  let reads = 0;
+  const Parent = parentWithStorage(async () => { reads++; return structuredClone(full); },
+    () => assert.fail("reading should never write to the profile"));
+  const windows = Array.from({length:10}, () => ({gBrowser:{}}));
+  const results = await Promise.all(windows.map(async w => Promise.all([Parent.names(w), Parent.layout(w)])));
+  assert.equal(reads, 1);
+  for (const [names, layout] of results) {
+    assert.equal(names[31], "Action 31");
+    assert.equal(layout, results[0][1]);
+    assert.ok(Object.isFrozen(layout.slots[31]));
+    assert.doesNotMatch(JSON.stringify(layout), /steps|example\.org/);
+  }
+  assert.throws(() => Parent.layout({gBrowser:{}, private:true}));
+});
+
+test("preview does not write or run, stale layouts cannot execute reassigned macros", async () => {
+  let disk = legacy(), writes = 0, calls = 0;
+  const Parent = parentWithStorage(async()=>structuredClone(disk),
+    async(_,next)=>{disk=structuredClone(next); writes++;});
   const actor = new Parent();
   actor.manager = {documentURI:{spec:"about:rosavio-control"}};
   const browser = {currentURI:{spec:"about:rosavio-control"}};

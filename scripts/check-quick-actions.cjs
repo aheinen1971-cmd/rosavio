@@ -57,7 +57,13 @@ module.exports = async function checkQuickActions(session, locale, slots = 8) {
   assert.equal(await session.script(`
     const name = document.getElementById("name");
     if (name.value && name.value !== "Rosavio QA") return false;
-    if (${slots} === 32) document.getElementById("toolbar").checked = true;
+    if (${slots} === 32) {
+      document.getElementById("toolbar").checked = true;
+      const accent = document.getElementById("accent");
+      accent.value = "teal";
+      accent.dispatchEvent(new Event("input", {bubbles:true}));
+      if (document.getElementById("apply").disabled) return false;
+    }
     name.value = "Rosavio QA";
     name.dispatchEvent(new Event("input"));
     const op = document.querySelector("#steps select");
@@ -71,8 +77,12 @@ module.exports = async function checkQuickActions(session, locale, slots = 8) {
   await session.command("WebDriver:Refresh");
   await wait("return document.getElementById('name')?.value === 'Rosavio QA';");
   if (slots === 32) {
+    assert.equal(await session.script(`
+      return document.getElementById("accent").value === "teal" &&
+        document.getElementById("apply").disabled && !document.getElementById("editor").disabled;
+    `), true);
     await chrome();
-    await wait(`return !!document.querySelector('#rosavio-control-bar:not([hidden]) toolbarbutton[aria-label="Rosavio QA"]');`);
+    await wait(`return !!document.querySelector('#rosavio-control-bar[accent="teal"]:not([hidden]) toolbarbutton[aria-label="Rosavio QA"]');`);
   }
   await navigate("about:keyboard");
   await wait(`return document.querySelectorAll('[data-id^="key_rosavioAction"]').length === ${slots};`);
