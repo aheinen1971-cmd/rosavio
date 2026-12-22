@@ -30,6 +30,7 @@ async function verifyLocale(locale, label, profile) {
   }
   if (process.argv.includes('--workspace')) {
    result.workspace = await require('./check-workspace-locales.cjs')(session, locale);
+   result.quickActions = await require('./check-quick-actions.cjs')(session, locale);
    result.downloadErrorActions = await require('./check-media-error-locales.cjs')(session, locale);
   }
   result.preferences = await require('./check-preferences-package.cjs')(session, locale);

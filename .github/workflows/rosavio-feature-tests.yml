@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
+    branches: [feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
   RECOVER_509: ${{ github.ref == 'refs/heads/feature/linux-recovery-50910291383' }}

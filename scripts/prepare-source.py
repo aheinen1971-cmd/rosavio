@@ -139,5 +139,6 @@ subprocess.run([sys.executable, str(project / "scripts/prepare-media.py"), str(s
 subprocess.run([sys.executable, str(project / 'scripts/prepare-video-finder.py'), str(source), str(project / 'build/video-finder')], check=True)
 subprocess.run([sys.executable, str(project / 'scripts/prepare-browser-pages.py'), str(source)], check=True)
 subprocess.run([sys.executable, str(project / 'scripts/prepare-workspace.py'), str(source)], check=True)
+subprocess.run([sys.executable, str(project / 'scripts/prepare-actions.py'), str(source)], check=True)
 subprocess.run([sys.executable, str(project / 'scripts/prepare-about.py'), str(source)], check=True)
 print(f'Rosavio overlay applied to Firefox {version}. Update origin: {origin}')
