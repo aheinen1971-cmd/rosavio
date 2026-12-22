@@ -1,0 +1,222 @@
+const betaLabels = {
+  "de": [
+    "Teste neue Funktionen mit eigenem Profil und separaten Updates. Für den Alltag empfehlen wir die stabile Version.",
+    "Download nach erfolgreicher Prüfung",
+    "Bau läuft",
+    "Prüfung fehlgeschlagen",
+    "Freigabe nicht bestätigt",
+    "Beta herunterladen",
+    "Downloads",
+    "Prüfschritte",
+    "Das Installationsprogramm hat keine Windows-Herausgebersignatur."
+  ],
+  "en": [
+    "Try new features with a separate profile and updates. We recommend the stable version for everyday use.",
+    "Download available after checks pass",
+    "Build in progress",
+    "Checks failed",
+    "Release unconfirmed",
+    "Download Beta",
+    "Downloads",
+    "Checks",
+    "The installer has no Windows publisher signature."
+  ],
+  "fr": [
+    "Testez les nouveautés avec un profil et des mises à jour distincts. Pour un usage quotidien, préférez la version stable.",
+    "Téléchargement après validation",
+    "Compilation en cours",
+    "Échec des tests",
+    "Publication non confirmée",
+    "Télécharger la bêta",
+    "Téléchargements",
+    "Étapes",
+    "Le programme d’installation ne porte pas de signature d’éditeur Windows."
+  ],
+  "es": [
+    "Prueba las novedades con un perfil y actualizaciones independientes. Para el uso diario recomendamos la versión estable.",
+    "Descarga tras superar las pruebas",
+    "Compilación en curso",
+    "Pruebas fallidas",
+    "Publicación sin confirmar",
+    "Descargar la beta",
+    "Descargas",
+    "Pruebas",
+    "El instalador no tiene firma de editor de Windows."
+  ],
+  "nl": [
+    "Probeer nieuwe functies met een apart profiel en eigen updates. Gebruik voor dagelijks gebruik de stabiele versie.",
+    "Download na geslaagde controles",
+    "Bouw bezig",
+    "Controles mislukt",
+    "Uitgave niet bevestigd",
+    "Bèta downloaden",
+    "Downloads",
+    "Controles",
+    "Het installatieprogramma heeft geen Windows-uitgevershandtekening."
+  ],
+  "it": [
+    "Prova le novità con un profilo e aggiornamenti separati. Per l’uso quotidiano consigliamo la versione stabile.",
+    "Download dopo il superamento dei test",
+    "Compilazione in corso",
+    "Test non superati",
+    "Pubblicazione non confermata",
+    "Scarica la beta",
+    "Download",
+    "Verifiche",
+    "Il programma di installazione non ha una firma dell’editore Windows."
+  ],
+  "pt-PT": [
+    "Experimente as novidades com um perfil e atualizações separados. Para o uso diário recomendamos a versão estável.",
+    "Transferência após aprovação nos testes",
+    "Compilação em curso",
+    "Falha nos testes",
+    "Publicação não confirmada",
+    "Transferir a beta",
+    "Transferências",
+    "Verificações",
+    "O instalador não tem assinatura de fabricante do Windows."
+  ],
+  "pl": [
+    "Wypróbuj nowości z osobnym profilem i niezależnymi aktualizacjami. Na co dzień polecamy wersję stabilną.",
+    "Pobieranie po pomyślnych testach",
+    "Trwa kompilacja",
+    "Testy nieudane",
+    "Wydanie niepotwierdzone",
+    "Pobierz wersję beta",
+    "Pobrania",
+    "Etapy testów",
+    "Instalator nie ma podpisu wydawcy systemu Windows."
+  ],
+  "cs": [
+    "Vyzkoušejte novinky se samostatným profilem a aktualizacemi. Pro běžnou práci doporučujeme stabilní verzi.",
+    "Stažení po úspěšných testech",
+    "Probíhá sestavení",
+    "Testy selhaly",
+    "Vydání nepotvrzeno",
+    "Stáhnout betu",
+    "Stažení",
+    "Kontroly",
+    "Instalační program nemá podpis vydavatele pro Windows."
+  ],
+  "da": [
+    "Prøv nye funktioner med egen profil og separate opdateringer. Til daglig anbefaler vi den stabile version.",
+    "Kan hentes efter godkendte test",
+    "Bygger",
+    "Test mislykkedes",
+    "Udgivelse ikke bekræftet",
+    "Hent beta",
+    "Downloads",
+    "Kontroller",
+    "Installationsprogrammet mangler en Windows-udgiversignatur."
+  ],
+  "sv-SE": [
+    "Prova nyheter med egen profil och separata uppdateringar. Vi rekommenderar den stabila versionen för dagligt bruk.",
+    "Kan hämtas efter godkända tester",
+    "Bygge pågår",
+    "Testerna misslyckades",
+    "Utgåvan är inte bekräftad",
+    "Hämta betaversionen",
+    "Hämtningar",
+    "Kontroller",
+    "Installationsprogrammet saknar utgivarsignatur för Windows."
+  ],
+  "nb-NO": [
+    "Prøv nyheter med egen profil og separate oppdateringer. Vi anbefaler den stabile versjonen til daglig bruk.",
+    "Kan lastes ned etter godkjente tester",
+    "Bygging pågår",
+    "Testene mislyktes",
+    "Utgivelsen er ikke bekreftet",
+    "Last ned beta",
+    "Nedlastinger",
+    "Kontroller",
+    "Installasjonsprogrammet mangler utgiversignatur for Windows."
+  ],
+  "fi": [
+    "Kokeile uutuuksia erillisellä profiililla ja omilla päivityksillä. Suosittelemme arkikäyttöön vakaata versiota.",
+    "Lataus onnistuu tarkistusten jälkeen",
+    "Koonti käynnissä",
+    "Testit epäonnistuivat",
+    "Julkaisua ei vahvistettu",
+    "Lataa beta",
+    "Lataukset",
+    "Tarkistukset",
+    "Asennusohjelmasta puuttuu Windows-julkaisijan allekirjoitus."
+  ],
+  "tr": [
+    "Yeni özellikleri ayrı bir profil ve bağımsız güncellemelerle deneyin. Günlük kullanım için kararlı sürümü öneririz.",
+    "Testler geçildikten sonra indirilebilir",
+    "Derleniyor",
+    "Testler başarısız",
+    "Yayın doğrulanamadı",
+    "Betayı indir",
+    "İndirmeler",
+    "Kontroller",
+    "Yükleyicide Windows yayımcı imzası yoktur."
+  ],
+  "uk": [
+    "Спробуйте нові функції з окремим профілем і незалежними оновленнями. Для щоденного використання радимо стабільну версію.",
+    "Завантаження після успішних перевірок",
+    "Триває збирання",
+    "Перевірки не пройдено",
+    "Випуск не підтверджено",
+    "Завантажити бета-версію",
+    "Завантаження",
+    "Перевірки",
+    "Інсталятор не має підпису видавця Windows."
+  ],
+  "el": [
+    "Δοκιμάστε νέες λειτουργίες με ξεχωριστό προφίλ και ενημερώσεις. Για καθημερινή χρήση προτείνουμε τη σταθερή έκδοση.",
+    "Λήψη μετά από επιτυχείς ελέγχους",
+    "Μεταγλώττιση σε εξέλιξη",
+    "Οι έλεγχοι απέτυχαν",
+    "Μη επιβεβαιωμένη κυκλοφορία",
+    "Λήψη beta",
+    "Λήψεις",
+    "Έλεγχοι",
+    "Το πρόγραμμα εγκατάστασης δεν έχει υπογραφή εκδότη Windows."
+  ],
+  "ja": [
+    "専用プロファイルと独立した更新で新機能を試せます。普段は安定版をおすすめします。",
+    "検証合格後にダウンロード可能",
+    "ビルド中",
+    "検証失敗",
+    "公開を確認できません",
+    "ベータ版をダウンロード",
+    "ダウンロード数",
+    "検証項目",
+    "インストーラーに Windows の発行元署名はありません。"
+  ],
+  "ko": [
+    "별도 프로필과 독립적인 업데이트로 새 기능을 사용해 보세요. 평소에는 안정 버전을 권장합니다.",
+    "검증 통과 후 다운로드 가능",
+    "빌드 중",
+    "검증 실패",
+    "출시 확인 불가",
+    "베타 다운로드",
+    "다운로드 수",
+    "검증 단계",
+    "설치 프로그램에 Windows 게시자 서명이 없습니다."
+  ],
+  "ar": [
+    "جرّب الميزات الجديدة بملف شخصي وتحديثات منفصلة. ننصح بالإصدار المستقر للاستخدام اليومي.",
+    "يتاح التنزيل بعد اجتياز الاختبارات",
+    "جارٍ البناء",
+    "فشلت الاختبارات",
+    "لم يتأكد الإصدار",
+    "تنزيل النسخة التجريبية",
+    "التنزيلات",
+    "الفحوصات",
+    "لا يحمل برنامج التثبيت توقيع ناشر Windows."
+  ],
+  "he": [
+    "אפשר לנסות תכונות חדשות עם פרופיל ועדכונים נפרדים. לשימוש יומיומי מומלצת הגרסה היציבה.",
+    "ההורדה תתאפשר לאחר הצלחה בבדיקות",
+    "הבנייה מתבצעת",
+    "הבדיקות נכשלו",
+    "הפרסום לא אומת",
+    "הורדת גרסת בטא",
+    "הורדות",
+    "בדיקות",
+    "תוכנית ההתקנה אינה נושאת חתימת מפרסם של Windows."
+  ]
+};

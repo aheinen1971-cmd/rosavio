@@ -1,6 +1,8 @@
 "use strict";
 const STATUS_LOCALES = {
   "de": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Alle Prüfungen grün",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Aktueller Status",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUS",
@@ -101,6 +103,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Vergleich nur für diese Sitzung verfügbar."
   },
   "en": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "All checks passed",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Current status",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUS",
@@ -201,6 +205,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Comparison is available for this session only."
   },
   "fr": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Tous les contrôles sont au vert",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Situation actuelle",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUT",
@@ -301,6 +307,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Comparaison disponible uniquement pour cette session."
   },
   "es": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Todas las comprobaciones correctas",
     "{done} von {total} Phasen abgeschlossen": "Fases completadas: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Última ejecución: {result}; consulta los detalles",
@@ -401,6 +409,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "La comparación solo está disponible durante esta sesión."
   },
   "nl": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Alle controles geslaagd",
     "Rosavio · Aktueller Status": "Rosavio & PDF Digital · Huidige status",
     "ROSAVIO · STATUS": "ROSAVIO & PDF DIGITAL · STATUS",
@@ -501,6 +511,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Vergelijking is alleen beschikbaar tijdens deze sessie."
   },
   "it": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Tutti i controlli superati",
     "{done} von {total} Phasen abgeschlossen": "Fasi completate: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Ultima esecuzione: {result}; vedi i dettagli",
@@ -601,6 +613,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Confronto disponibile solo per questa sessione."
   },
   "pt-PT": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Todas as verificações passaram",
     "{done} von {total} Phasen abgeschlossen": "Fases concluídas: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Última execução: {result}; consulte os detalhes",
@@ -701,6 +715,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Comparação disponível apenas nesta sessão."
   },
   "pl": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Wszystkie kontrole zakończone pomyślnie",
     "{done} von {total} Phasen abgeschlossen": "Ukończone etapy: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Ostatnie uruchomienie: {result}; zobacz szczegóły",
@@ -801,6 +817,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Porównanie jest dostępne tylko w tej sesji."
   },
   "cs": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Všechny kontroly proběhly úspěšně",
     "{done} von {total} Phasen abgeschlossen": "Dokončené fáze: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Poslední běh: {result}; viz podrobnosti",
@@ -901,6 +919,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Porovnání je dostupné pouze v této relaci."
   },
   "da": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Alle kontroller er bestået",
     "{done} von {total} Phasen abgeschlossen": "Afsluttede faser: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Seneste kørsel: {result}; se detaljer",
@@ -1001,6 +1021,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Sammenligning er kun tilgængelig i denne session."
   },
   "sv-SE": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Alla kontroller godkända",
     "{done} von {total} Phasen abgeschlossen": "Slutförda faser: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Senaste körning: {result}; se detaljer",
@@ -1101,6 +1123,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Jämförelsen är bara tillgänglig under denna session."
   },
   "nb-NO": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Alle kontroller er godkjent",
     "{done} von {total} Phasen abgeschlossen": "Fullførte faser: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Siste kjøring: {result}; se detaljer",
@@ -1201,6 +1225,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Sammenligning er bare tilgjengelig i denne økten."
   },
   "fi": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Kaikki tarkistukset läpäisty",
     "{done} von {total} Phasen abgeschlossen": "Valmiit vaiheet: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Viimeisin ajo: {result}; katso lisätiedot",
@@ -1301,6 +1327,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Vertailu on käytettävissä vain tämän istunnon ajan."
   },
   "tr": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Tüm kontroller başarılı",
     "{done} von {total} Phasen abgeschlossen": "Tamamlanan aşamalar: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Son çalıştırma: {result}; ayrıntılara bakın",
@@ -1401,6 +1429,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Karşılaştırma yalnızca bu oturumda kullanılabilir."
   },
   "uk": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Усі перевірки пройдено",
     "{done} von {total} Phasen abgeschlossen": "Завершені етапи: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Останній запуск: {result}; див. подробиці",
@@ -1501,6 +1531,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Порівняння доступне лише в цьому сеансі."
   },
   "el": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "Όλοι οι έλεγχοι ολοκληρώθηκαν επιτυχώς",
     "{done} von {total} Phasen abgeschlossen": "Ολοκληρωμένες φάσεις: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "Τελευταία εκτέλεση: {result}· δείτε λεπτομέρειες",
@@ -1601,6 +1633,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "Η σύγκριση είναι διαθέσιμη μόνο για αυτήν τη συνεδρία."
   },
   "ja": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "すべてのチェックに合格しました",
     "{done} von {total} Phasen abgeschlossen": "完了した段階: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "最後の実行: {result}。詳細を確認してください",
@@ -1701,6 +1735,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "比較はこのセッション中のみ利用できます。"
   },
   "ko": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "모든 검사 통과",
     "{done} von {total} Phasen abgeschlossen": "완료된 단계: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "마지막 실행: {result}; 세부정보 확인",
@@ -1801,6 +1837,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "비교는 현재 세션에서만 사용할 수 있습니다."
   },
   "ar": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "نجحت جميع عمليات التحقق",
     "{done} von {total} Phasen abgeschlossen": "المراحل المكتملة: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "آخر تشغيل: {result}؛ راجع التفاصيل",
@@ -1901,6 +1939,8 @@ const STATUS_LOCALES = {
     "Vergleich nur für diese Sitzung verfügbar.": "المقارنة متاحة لهذه الجلسة فقط."
   },
   "he": {
+    "Rosavio Beta": "Rosavio Beta",
+    "Windows x64": "Windows x64",
     "Alle Prüfungen grün": "כל הבדיקות עברו בהצלחה",
     "{done} von {total} Phasen abgeschlossen": "שלבים שהושלמו: {done} / {total}",
     "Letzter Auftrag: {result}; siehe Laufdetails": "הריצה האחרונה: {result}; ראו פרטים",

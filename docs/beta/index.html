@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
   <title>Rosavio Beta – Die blaue Rose für Windows</title>
   <meta name="description" content="Teste neue Funktionen von Rosavio für Windows 64 Bit mit eigenem Profil und separaten Beta-Updates.">
   <link rel="icon" href="rose.png">
   <link rel="stylesheet" href="beta.css">
-  <script defer src="download.js"></script>
+  <script defer src="labels.js"></script><script defer src="download.js?v=22b"></script>
 </head>
 <body>
   <header>
@@ -24,7 +24,7 @@
         <p class="lead">Teste neue Funktionen und behalte deinen gewohnten Browser. An der blauen Rose erkennst du die Testversion.</p>
         <div class="actions" aria-live="polite">
           <p id="status">Hier erscheint der Download, sobald die erste Beta freigegeben ist.</p>
-          <a id="download" hidden>Beta für Windows herunterladen ↓</a>
+          <small id="beta-warning" hidden></small><a id="download" hidden>Beta für Windows herunterladen ↓</a>
           <a id="release" hidden>Versionshinweise und Prüfsummen ↗</a>
         </div>
         <noscript>Für die automatische Downloadprüfung wird JavaScript benötigt.</noscript>
