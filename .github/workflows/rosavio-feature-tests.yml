@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
+    branches: [feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
   RECOVER_509: ${{ github.ref == 'refs/heads/feature/linux-recovery-50910291383' }}
@@ -25,6 +25,8 @@ jobs:
         run: node --test tests/pdf-release-redirect.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/video-finder-bridge.test.cjs
       - name: Check native picker cancellation and reject external paths
         run: python -m unittest discover -s tests -p test_video_finder_picker.py
+      - name: Verify the internal pages before compilation
+        run: node --test tests/browser-pages.test.mjs
       - name: Build or verify the pinned Windows archive
         shell: pwsh
         env:
@@ -59,7 +61,7 @@ jobs:
       contents: read
       actions: read
     env:
-      REUSE_UNIX: ${{ github.ref == 'refs/heads/feature/windows-recovery-50679375758' }}
+      REUSE_UNIX: ${{ github.ref == 'refs/heads/feature/windows-recovery-51040168624' || github.ref == 'refs/heads/feature/windows-recovery-50679375758' }}
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -75,7 +77,11 @@ jobs:
         run: |
           test "$GITHUB_ACTIONS" = true && test "$GITHUB_REPOSITORY" = aheinen1971-cmd/rosavio
           if [[ "$REUSE_UNIX" == true ]]; then
-            python3 scripts/verify-unix-recovery.py
+            if [[ "$GITHUB_REF" == refs/heads/feature/windows-recovery-51040168624 ]]; then
+              python3 scripts/verify-comfort-unix.py
+            else
+              python3 scripts/verify-unix-recovery.py
+            fi
             exit 0
           fi
           if [[ "$RECOVER_509" == true ]]; then
