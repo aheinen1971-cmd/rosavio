@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T10:35:46.598672+00:00",
+  "checkedAt": "2026-12-22T11:06:41.584555+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -123,9 +123,9 @@
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "gray",
-      "version": "—",
-      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
+      "state": "green",
+      "version": "20 Seiten",
+      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -152,9 +152,9 @@
     {
       "label": "PDF Digital · Windows",
       "state": "green",
-      "version": "1.108.0",
+      "version": "1.109.0",
       "detail": "Windows-Veröffentlichung und Projektsignatur vorhanden; kein neuer Funktionstest.",
-      "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases/tag/v1.108.0"
+      "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases/tag/v1.109.0"
     },
     {
       "label": "PDF Digital · Downloads",
