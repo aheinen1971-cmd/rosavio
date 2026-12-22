@@ -93,15 +93,70 @@
     return step?.status === "in_progress" ? "running" : "waiting";
   }
 
-  function stepsFor(run, result) {
+  function stepsFor(run, result, target = platform) {
     if (!Array.isArray(result.jobs) || result.total_count !== result.jobs.length ||
         result.jobs.some(job => job.run_id !== run.id || job.head_sha !== run.head_sha ||
           job.run_attempt !== run.run_attempt)) throw Error("Inconsistent run");
-    return names.map((name, i) => {
-      const job = result.jobs.find(j => j.name === platform.job(i));
+    return target.phases.map((name, i) => {
+      const job = result.jobs.find(j => j.name === target.job(i));
       const step = job?.steps?.find(s => s.name === name);
       return {job, step, state:stepState(step, run.status === "completed" || job?.status === "completed")};
     });
+  }
+
+  const otherKey = linux ? "windows" : "linux";
+  const other = betaPlatforms.platform(otherKey);
+  const completed = new Map();
+
+  // Finished jobs are immutable within a run attempt. Always recheck the branch.
+  async function jobsFor(run) {
+    const cacheKey = [run.id, run.run_attempt, run.updated_at, run.conclusion].join("/");
+    if (completed.has(cacheKey)) return completed.get(cacheKey);
+    const jobs = await get(api + "/" + run.id + "/jobs?per_page=100");
+    if (run.status === "completed" && jobs.jobs?.length &&
+        jobs.jobs.every(j => j.status === "completed" && j.run_id === run.id &&
+          j.run_attempt === run.run_attempt && j.head_sha === run.head_sha)) {
+      if (completed.size >= 4) completed.clear();
+      completed.set(cacheKey, jobs);
+    }
+    return jobs;
+  }
+
+  function overview(which, run, steps = []) {
+    const track = id(which).querySelector(".track");
+    const states = steps.map(s => s.state);
+    const done = states.filter(s => s === "success").length;
+    const active = states.indexOf("running");
+    const failed = states.indexOf("failed");
+    const phase = ["Vorprüfung", "Build", "Praxistest", "Signierung",
+      which === "linux" ? "Signaturprüfung" : "Vorgängerversion", "Update-Test", "Veröffentlichung"];
+    const bars = phase.map((_, i) => {
+      const bar = document.createElement("i");
+      bar.dataset.state = states[i] || "missing";
+      return bar;
+    });
+    track.replaceChildren(...bars);
+    id(which + "-count").textContent = run ? done + " von 7 erfolgreich" : "";
+    let message = "Stand nicht abrufbar";
+    if (run) {
+      if (failed >= 0) message = phase[failed] + " fehlgeschlagen";
+      else if (run.status === "completed") {
+        message = run.conclusion === "success" ? (done === 7 ? "Alle Prüfungen bestanden" : "Prüfungen unvollständig")
+          : run.conclusion === "cancelled" ? "Lauf abgebrochen"
+          : run.conclusion === "skipped" ? "Lauf übersprungen" : "Lauf fehlgeschlagen";
+      } else if (active >= 0) message = "Schritt " + (active + 1) + " · " + phase[active] + " läuft";
+      else message = run.status === "in_progress" ? "Lauf aktiv" : "In der Warteschlange";
+    }
+    id(which + "-state").textContent = message;
+  }
+
+  async function refreshOther() {
+    try {
+      if (retryAt > Date.now()) throw Error("Rate limit");
+      const [run] = await other.runs(get);
+      if (!run) throw Error("No run");
+      overview(otherKey, run, stepsFor(run, await jobsFor(run), other));
+    } catch { overview(otherKey, null); }
   }
 
   // A later failure does not invalidate an older published version. No installer
@@ -126,6 +181,7 @@
   function render(run, result) {
     const finished = run.status === "completed";
     const steps = stepsFor(run, result);
+    overview(key, run, steps);
     const states = steps.map(s => s.state);
     const done = states.filter(s => s === "success").length;
     const current = states.indexOf("running");
@@ -191,12 +247,13 @@
     lastRequest = Date.now();
     id("refresh").disabled = true;
     releaseMessage("Freigabe wird geprüft …");
+    const secondary = refreshOther();
     try {
       if (retryAt > Date.now()) throw Error("Rate limit");
       const runs = await platform.runs(get);
       const run = runs[0];
       if (!run) throw Error("No run");
-      const jobs = await get(api + "/" + run.id + "/jobs?per_page=100");
+      const jobs = await jobsFor(run);
       render(run, jobs);
       try {
         await published(runs, jobs);
@@ -205,6 +262,7 @@
       }
     } catch {
       releaseMessage("Freigabe derzeit nicht überprüfbar.");
+      overview(key, null);
       id("headline").textContent = lastSuccess ? "Letzter bekannter Stand" : "Status derzeit nicht abrufbar";
       id("headline").dataset.state = "missing";
       id("detail").textContent = "";
@@ -219,6 +277,7 @@
         }
       });
     } finally {
+      await secondary;
       busy = false;
       id("refresh").disabled = false;
     }
