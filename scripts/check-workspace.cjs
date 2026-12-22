@@ -1,6 +1,38 @@
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const select=require('./select-test-content.cjs');
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function waitForPdfRelease(s){
+ for(let attempt=0;attempt<2;attempt++){
+  const result=await s.script(`
+   const home=gBrowser.tabs.find(t=>t.linkedBrowser.currentURI.spec==='about:rosavio-home');
+   if(!home)throw Error('Rosavio home tab was not preserved');
+   const base='https://github.com/aheinen1971-cmd/pdf-digital/releases/';
+   const deadline=Date.now()+20000;
+   while(Date.now()<deadline){
+    const target=gBrowser.tabs.find(t=>{
+     const url=t.linkedBrowser.currentURI.spec;
+     return url.startsWith(base+'tag/v')&&/^[0-9]+(?:[.][0-9]+){1,3}$/.test(url.slice((base+'tag/v').length));
+    });
+    if(target){
+     const url=target.linkedBrowser.currentURI.spec;
+     gBrowser.removeTab(target);
+     gBrowser.selectedTab=home;
+     return url;
+    }
+    await new Promise(resolve=>setTimeout(resolve,250));
+   }
+   const pending=gBrowser.tabs.filter(t=>t.linkedBrowser.currentURI.spec===base+'latest');
+   if(${attempt}===0&&pending.length===1){
+    pending[0].linkedBrowser.reload();
+    return 'retry-latest';
+   }
+   throw Error('PDF Digital release did not open. Pending redirects: '+pending.length);
+  `);
+  if(result==='retry-latest'&&attempt===0)continue;
+  if(typeof result!=='string')throw Error(result?.error||'PDF Digital release check failed');
+  return result;
+ }
+}
 async function checkWorkspace(s,root,options={}){
  fs.mkdirSync(root,{recursive:true});
  async function wait(script){let r;for(let i=0;i<50;i++){r=await s.script(script);if(r===true)return;await pause(100);}throw Error(JSON.stringify(r));}
@@ -21,22 +53,7 @@ async function checkWorkspace(s,root,options={}){
  const tileElement=(tile.value||tile)['element-6066-11e4-a52e-4f735466cecf'];
  await s.command('WebDriver:ElementClick',{id:tileElement});
  await s.command('Marionette:SetContext',{value:'chrome'});
- const pdfDigitalRelease=await s.script(`
-  const startPage=gBrowser.tabs.find(tab=>tab.linkedBrowser.currentURI.spec==='about:rosavio-home');
-  if(!startPage)throw Error('Rosavio home tab was not preserved');
-  const deadline=Date.now()+20000;
-  while(Date.now()<deadline){
-   const downloadTab=gBrowser.tabs.find(tab=>/^https:\\/\\/github\\.com\\/aheinen1971-cmd\\/pdf-digital\\/releases\\/tag\\/v[0-9.]+$/.test(tab.linkedBrowser.currentURI.spec));
-   if(downloadTab){
-    const url=downloadTab.linkedBrowser.currentURI.spec;
-    gBrowser.removeTab(downloadTab);
-    gBrowser.selectedTab=startPage;
-    return url;
-   }
-   await new Promise(resolve=>setTimeout(resolve,250));
-  }
-  throw Error('PDF Digital release did not open: '+gBrowser.tabs.map(tab=>tab.linkedBrowser.currentURI.spec).join(', '));
- `);
+ const pdfDigitalRelease=await waitForPdfRelease(s);
  assert.match(pdfDigitalRelease,/^https:\/\/github\.com\/aheinen1971-cmd\/pdf-digital\/releases\/tag\/v[0-9.]+$/);
  await select(s);
  await s.script(`document.getElementById('link-title').value='Example';document.getElementById('link-url').value='https://example.com/';document.getElementById('add').click();document.getElementById('save').click();return true;`);
