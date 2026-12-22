@@ -2,16 +2,10 @@
 (() => {
   const repo = "aheinen1971-cmd/rosavio";
   const api = "https://api.github.com/repos/" + repo + "/actions/runs";
-  const path = ".github/workflows/rosavio-windows-beta.yml";
-  const names = [
-    "Check release boundaries and quick actions",
-    "Build Windows Beta from verified Firefox source",
-    "Test setup, browser, profile location, shortcuts and uninstall",
-    "Sign only a validated Rosavio Beta MAR",
-    "Get the previous verified Beta for upgrade testing",
-    "Verify the native signature and test upgrade from the previous Beta",
-    "Publish only a Beta prerelease and advance the separate Beta feed"
-  ];
+  const linux = new URLSearchParams(location.search).get("platform") === "linux";
+  const key = linux ? "linux" : "windows";
+  const platform = betaPlatforms.platform(key);
+  const names = platform.phases;
   const labels = {
     success: "Erfolgreich", running: "Läuft gerade", waiting: "Ausstehend",
     failed: "Fehlgeschlagen", cancelled: "Abgebrochen", skipped: "Übersprungen",
@@ -19,6 +13,26 @@
   };
   const id = name => document.getElementById(name);
   const items = Array.from(document.querySelectorAll("#phases li"));
+  id(key).setAttribute("aria-current","page");
+  document.title = "Beta-Status · Rosavio für " + platform.label;
+  id("source").href = "https://github.com/" + repo + "/tree/" + platform.branch;
+  id("run").href = "https://github.com/" + repo + "/actions?query=branch%3A" + encodeURIComponent(platform.branch);
+  id("latest").textContent = platform.label + " · Neuester Lauf";
+  if (linux) {
+    const phases = [
+      ["Vorprüfung", "Öffentliche Linux-Stable und Update-Test bestätigen"],
+      ["Linux-Build", "Browser aus geprüftem Firefox-Quellcode bauen"],
+      ["Praxistest", "Archiv, Profil, blaue Rose und Tastenkürzel testen"],
+      ["Signierung", "Linux-Update digital signieren"],
+      ["Signaturprüfung", "Verändertes Paket muss abgewiesen werden"],
+      ["Update-Test", "Lokal aktualisieren, neu starten und Profil prüfen"],
+      ["Veröffentlichung", "Linux-Vorabversion und eigenen Update-Kanal freigeben"]
+    ];
+    items.forEach((item,i) => {
+      item.querySelector("h3").textContent = phases[i][0];
+      item.querySelector("p").textContent = phases[i][1];
+    });
+  }
   const titles = items.map(item => item.querySelector("h3").textContent);
   const fields = items.map((item, index) => {
     const row = document.createElement("div");
@@ -69,14 +83,6 @@
     return response.json();
   }
 
-  function valid(run) {
-    return run.path === path && run.head_branch === "beta/windows" &&
-      ["push","workflow_dispatch"].includes(run.event) && run.head_repository?.full_name === repo &&
-      Number.isSafeInteger(run.id) && Number.isSafeInteger(run.run_number) &&
-      Number.isSafeInteger(run.run_attempt) && /^[a-f0-9]{40}$/.test(run.head_sha) &&
-      Number.isFinite(Date.parse(run.run_started_at || run.created_at));
-  }
-
   function stepState(step, finished) {
     if (step?.conclusion === "success") return "success";
     if (step?.conclusion === "skipped") return "skipped";
@@ -92,7 +98,7 @@
         result.jobs.some(job => job.run_id !== run.id || job.head_sha !== run.head_sha ||
           job.run_attempt !== run.run_attempt)) throw Error("Inconsistent run");
     return names.map((name, i) => {
-      const job = result.jobs.find(j => j.name === (i === 6 ? "prerelease" : "windows"));
+      const job = result.jobs.find(j => j.name === platform.job(i));
       const step = job?.steps?.find(s => s.name === name);
       return {job, step, state:stepState(step, run.status === "completed" || job?.status === "completed")};
     });
@@ -106,45 +112,14 @@
     id("release").removeAttribute("href");
   }
 
-  async function published(runs, latest, latestJobs) {
-    const successes = runs.filter(r => r.status === "completed" && r.conclusion === "success");
-    if (!successes.length) {
-      releaseMessage("Noch keine bestätigte Windows-Beta.");
+  async function published(runs, latestJobs) {
+    const result = await platform.verified(runs, latestJobs, get);
+    if (!result) {
+      releaseMessage("Noch keine bestätigte " + platform.label + "-Beta.");
       return;
     }
-    const response = await fetch("https://raw.githubusercontent.com/" + repo +
-      "/rosavio-beta-feed/rosavio-beta-win64.xml", {
-      credentials:"omit", cache:"no-store", redirect:"error", signal:AbortSignal.timeout(12000)
-    });
-    if (!response.ok) throw Error("Feed");
-    const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
-    const update = xml.querySelector("updates > update");
-    const build = update?.getAttribute("buildID");
-    const version = update?.getAttribute("appVersion");
-    const patch = update?.querySelector("patch");
-    const tag = "rosavio-beta-win64-" + build;
-    const root = "https://github.com/" + repo + "/releases/";
-    const base = root + "download/" + tag + "/";
-    if (xml.documentElement.nodeName !== "updates" || xml.documentElement.children.length !== 1 ||
-        !/^\d{14}$/.test(build) || !/^\d+\.\d+(\.\d+)?$/.test(version) ||
-        update.children.length !== 1 || patch?.getAttribute("type") !== "complete" ||
-        patch.getAttribute("URL") !== base + "rosavio-beta-win64.mar" ||
-        patch.getAttribute("hashFunction") !== "sha512" ||
-        !/^[a-f0-9]{128}$/.test(patch.getAttribute("hashValue"))) throw Error("Unconfirmed feed");
-    const rel = await get("https://api.github.com/repos/" + repo + "/releases/tags/" + tag);
-    const assets = ["Rosavio-Beta-Setup.exe","rosavio-beta-win64.mar","rosavio-beta-win64.xml","SHA256SUMS.txt","upstream.json"];
-    const timestamp = Date.parse(rel.published_at);
-    const run = successes.find(r => r.head_sha === rel.target_commitish &&
-      Date.parse(r.run_started_at) <= timestamp && timestamp <= Date.parse(r.updated_at));
-    if (!run || rel.tag_name !== tag || rel.prerelease !== true || rel.draft !== false ||
-        rel.assets.length !== assets.length || !assets.every(name => rel.assets.some(a =>
-          a.name === name && a.state === "uploaded" && a.size > 0 && a.browser_download_url === base + name &&
-          /^sha256:[a-f0-9]{64}$/.test(a.digest)))) throw Error("Unconfirmed release");
-    const proof = run.id === latest.id ? latestJobs : await get(api + "/" + run.id + "/jobs?per_page=100");
-    if (!stepsFor(run,proof).every(s => s.state === "success") ||
-        !proof.jobs.every(job => job.conclusion === "success")) throw Error("Incomplete checks");
-    id("version").textContent = "Beta " + version + " · " + date.format(timestamp) + " Uhr";
-    id("release").href = root + "tag/" + tag;
+    id("version").textContent = "Beta " + result.version + " · " + date.format(result.timestamp) + " Uhr";
+    id("release").href = result.release;
     id("release").hidden = false;
   }
 
@@ -178,7 +153,7 @@
       }
     } else if (run.status === "in_progress") {
       state = "running";
-      heading = current === 1 ? "Windows-Build läuft" : current === 6 ? "Veröffentlichung läuft" : "Beta-Lauf aktiv";
+      heading = current === 1 ? platform.label + "-Build läuft" : current === 6 ? "Veröffentlichung läuft" : "Beta-Lauf aktiv";
       detail = current >= 0 ? "Schritt " + (current + 1) + " · " + titles[current] : "GitHub verarbeitet den Lauf.";
     }
     id("headline").textContent = heading;
@@ -218,14 +193,13 @@
     releaseMessage("Freigabe wird geprüft …");
     try {
       if (retryAt > Date.now()) throw Error("Rate limit");
-      const data = await get(api + "?branch=beta%2Fwindows&per_page=100");
-      const runs = data.workflow_runs.filter(valid).sort((a,b) => b.run_number - a.run_number);
+      const runs = await platform.runs(get);
       const run = runs[0];
       if (!run) throw Error("No run");
       const jobs = await get(api + "/" + run.id + "/jobs?per_page=100");
       render(run, jobs);
       try {
-        await published(runs, run, jobs);
+        await published(runs, jobs);
       } catch {
         releaseMessage("Freigabe derzeit nicht überprüfbar.");
       }

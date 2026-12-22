@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
-  <title>Beta-Status · Rosavio für Windows</title>
-  <meta name="description" content="Verfolge die sieben Schritte der Windows-Beta von Rosavio und sieh, welche Version zuletzt freigegeben wurde.">
+  <title>Beta-Status · Rosavio für Windows und Linux</title>
+  <meta name="description" content="Verfolge die sieben Schritte der Windows- und Linux-Beta von Rosavio und sieh, welche Version zuletzt freigegeben wurde.">
   <link rel="icon" href="../rose.png?v=stem1">
   <link rel="stylesheet" href="../beta.css?v=bluevine1">
   <link rel="stylesheet" href="status.css?v=rose2">
-  <script defer src="status.js?v=rose2"></script>
+  <link rel="stylesheet" href="../platforms.css?v=1">
+  <script defer src="../platforms.js?v=1"></script>
+  <script defer src="status.js?v=linux1"></script>
 </head>
 <body>
   <header>
@@ -20,10 +22,10 @@
   <main>
     <div class="mast">
       <h1>Beta-Status</h1>
-      <span class="platform">
-        <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M0 0h7.4v7.4H0zm8.6 0H16v7.4H8.6zM0 8.6h7.4V16H0zm8.6 0H16V16H8.6z"/></svg>
-        Windows · 64 Bit
-      </span>
+      <nav class="chooser" aria-label="Plattform">
+        <a id="windows" href="./">Windows x64</a>
+        <a id="linux" href="?platform=linux">Linux x86_64</a>
+      </nav>
       <button id="refresh" type="button" disabled>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg>
         Aktualisieren
@@ -68,15 +70,15 @@
           <h2 id="published">Letzte Freigabe</h2>
           <p id="version" role="status">Freigabe wird geprüft …</p>
           <a id="release" hidden>Versionshinweise und Prüfsummen ↗</a>
-          <a href="../" id="home">Zur Beta-Startseite →</a>
+          <a href="../#downloads" id="home">Zu den Beta-Downloads →</a>
         </div>
       </section>
     </div>
     <div class="meta"><span id="stamp"></span><span>Automatische Aktualisierung alle 5 Minuten bei sichtbarer Seite</span></div>
   </main>
   <footer>
-    <span>Rosavio Beta · Windows</span>
-    <a href="https://github.com/aheinen1971-cmd/rosavio/tree/beta/windows">Quellcode auf GitHub ↗</a>
+    <span>Rosavio Beta · 64 Bit</span>
+    <a id="source" href="https://github.com/aheinen1971-cmd/rosavio/tree/beta/windows">Quellcode auf GitHub ↗</a>
   </footer>
 </body>
 </html>

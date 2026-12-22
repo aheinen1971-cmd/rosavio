@@ -1,0 +1,17 @@
+.chooser { display:flex; flex-wrap:wrap; gap:.3rem; padding:.25rem; border:1px solid #335784; background:#0b1c38; border-radius:.85rem }
+.chooser a { color:#bcd9fc; font-weight:600; font-size:.85rem; padding:.45rem .8rem; border-radius:.6rem; text-decoration:none }
+.chooser a[aria-current] { background:#98dcff; color:#081b47 }
+.chooser a:hover { text-decoration:underline }
+.intro { padding-block:clamp(1rem,3vw,2.7rem) }
+.intro .rose { max-width:19rem }
+#downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; scroll-margin-top:1rem }
+#downloads article { background:linear-gradient(145deg,#10294d,#0b172e); border:1px solid #335784; border-radius:1.25rem; padding:clamp(1rem,3vw,1.65rem); font-size:.92rem; overflow-wrap:anywhere }
+#downloads .label { margin-top:1.25rem; font-size:.72rem }
+#downloads p:last-child { font-size:.87rem; margin-bottom:0 }
+[data-role=download]:not([hidden]) { display:block; width:fit-content; margin:.8rem 0; background:#94e3ff; color:#081b47; font-weight:700; border-radius:.65rem; padding:.7rem 1rem }
+[data-role=sum]:not([hidden]) { display:block; margin:.65rem 0; font-size:.79rem; color:#deedff; word-break:break-all }
+@media(max-width:740px) {
+  #downloads { grid-template-columns:minmax(0,1fr) }
+  .chooser { grid-row:3; grid-column:1/-1; margin-top:.6rem; justify-content:space-evenly }
+  .chooser a { text-align:center; flex:auto; font-size:.78rem; padding:.4rem }
+}
