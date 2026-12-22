@@ -8,7 +8,8 @@ env:
 permissions:
   contents: read
 concurrency:
-  group: rosavio-feature-qualification
+  # A separate pending slot prevents quick-action checks from superseding release recovery.
+  group: ${{ github.ref == 'refs/heads/feature/quick-actions-phase1' && 'rosavio-quick-actions-phase1' || 'rosavio-feature-qualification' }}
   cancel-in-progress: false
 jobs:
   windows:

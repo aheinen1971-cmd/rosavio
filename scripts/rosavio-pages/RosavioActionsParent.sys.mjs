@@ -6,6 +6,10 @@ import { SLOTS, cleanState, executeAction } from "resource:///actors/RosavioActi
 
 let pending = Promise.resolve();
 const active = new WeakSet();
+// Share only menu labels between normal windows. Never cache URLs or executable
+// steps. Saving refreshes the cache, running a command always revalidates disk.
+let menuNames;
+const namesFor = state => Object.freeze(state.slots.map(item => item?.name || ""));
 function queue(task) {
   const result = pending.then(task);
   pending = result.catch(() => {});
@@ -31,7 +35,10 @@ async function read() {
 export class RosavioActionsParent extends JSWindowActorParent {
   static names(win) {
     allowed(win);
-    return queue(async () => (await read()).slots.map(item => item?.name || ""));
+    return queue(async () => {
+      menuNames ??= namesFor(await read());
+      return menuNames;
+    });
   }
 
   // Called exclusively from browser chrome. No IPC message executes an action.
@@ -87,6 +94,7 @@ export class RosavioActionsParent extends JSWindowActorParent {
       next.revision++;
       const path = file();
       await IOUtils.writeJSON(path, next, {tmpPath:path + ".tmp", backupFile:path + ".bak"});
+      menuNames = namesFor(next);
       Services.obs.notifyObservers(null, "rosavio-actions-changed");
       return next;
     });

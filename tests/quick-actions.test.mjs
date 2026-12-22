@@ -23,7 +23,7 @@ function fixture() {
   source.documentGlobal = win;
   const context = source.browsingContext = {currentWindowGlobal:page,
     originAttributes:{userContextId:7},embedderElement:source};
-  const disk = {state:null, writes:0};
+  const disk = {state:null, writes:0, probes:0};
   const Parent = vm.runInNewContext(read("RosavioActionsParent.sys.mjs")
     .replace(/^import .*;$/gm,"").replace("export class","class") + "\nRosavioActionsParent", {
       ...engine, JSWindowActorParent:class {},
@@ -31,7 +31,7 @@ function fixture() {
       Services:{obs:{notifyObservers:(_, topic) => assert.equal(topic,"rosavio-actions-changed")}},
       PathUtils:{join:(...parts) => parts.join("/"),profileDir:"profile"},
       IOUtils:{
-        exists:async () => !!disk.state, stat:async () => ({size:JSON.stringify(disk.state).length}),
+        exists:async () => { disk.probes++; return !!disk.state; }, stat:async () => ({size:JSON.stringify(disk.state).length}),
         readJSON:async () => structuredClone(disk.state),
         writeJSON:async (path, data, options) => {
           assert.equal(path,"profile/rosavio-actions.json");
@@ -151,4 +151,25 @@ test("all packaged languages have complete labels and the editor loads only loca
     for (const [,key] of html.matchAll(/data-text="([^"]+)"/g)) assert.ok(dict[key],locale+" "+key);
     for (const [,key] of html.matchAll(/data-word="([^"]+)"/g)) assert.ok(translated[key]);
   }
+});
+
+test("only the first normal window reads labels, saving refreshes all windows", async () => {
+  const {Parent,win,disk,query} = fixture();
+  const other = {...win};
+  assert.throws(() => Parent.names({...win,private:true}));
+  assert.equal(disk.probes,0);
+  await Promise.all([Parent.names(win), Parent.names(other)]);
+  assert.equal(disk.probes,1);
+  const state = empty();
+  state.slots[2] = item(web());
+  await query("Save",state);
+  const probes = disk.probes;
+  const labels = await Parent.names(other);
+  assert.ok(Object.isFrozen(labels));
+  assert.equal(labels[2],"Morgen");
+  assert.ok(!JSON.stringify(labels).includes("example.org"));
+  assert.equal(disk.probes,probes);
+  disk.state.slots[2] = item("exec");
+  await assert.rejects(Parent.run(win,2));
+  assert.ok(disk.probes > probes);
 });
