@@ -2,7 +2,7 @@
 // names, URLs, profile paths, or write operations are accepted from content.
 import { AppConstants } from 'resource://gre/modules/AppConstants.sys.mjs';
 export class RosavioDetailsParent extends JSWindowActorParent {
-  receiveMessage(message) {
+  async receiveMessage(message) {
     const uri = this.manager.documentURI?.spec;
     if (!['about:rosavio-privacy', 'about:rosavio-updates'].includes(uri) ||
         this.browsingContext.parent) {
@@ -22,8 +22,22 @@ export class RosavioDetailsParent extends JSWindowActorParent {
     }
     if (message.name !== 'Rosavio:Summary') throw new Error('Rosavio summary request denied');
     const bool = name => Services.prefs.getBoolPref(name, false);
+    const installed = [];
+    if (uri === "about:rosavio-updates") {
+      try {
+        const manager = Cc["@mozilla.org/updates/update-manager;1"].getService(Ci.nsIUpdateManager);
+        for (const update of await manager.getHistory()) {
+          if (update.state !== "succeeded" || !/^[0-9.]+$/.test(update.appVersion) ||
+              !Number.isSafeInteger(update.installDate) || update.installDate <= 0 ||
+              update.installDate > Date.now()) continue;
+          installed.push({version:update.appVersion, at:update.installDate});
+        }
+        installed.sort((a,b)=>b.at-a.at);
+      } catch { /* OS-managed installations may not expose browser history. */ }
+    }
     const text = name => Services.prefs.getStringPref(name, '');
     return {
+      installed: installed.slice(0,20),
       version: Services.appinfo.version,
       buildID: Services.appinfo.appBuildID,
       locale: Services.locale.appLocaleAsBCP47,

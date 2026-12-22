@@ -56,3 +56,7 @@
 #preferences-root .rv-fold:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 #preferences-root .rv-fold ~ moz-card > moz-fieldset { margin-inline-end: 36px; }
 #preferences-root .rv-fold[aria-expanded="false"] ~ moz-card > moz-fieldset > setting-control { display: none !important; }
+
+#rv-shortcuts:empty {display:none}
+#rv-shortcuts button {margin:4px;padding:7px 12px;border:1px solid currentColor;border-radius:20px;color:light-dark(#92163c,#ffb1cb);background:transparent;cursor:pointer}
+#rv-shortcuts button:hover {background:color-mix(in srgb,currentColor 10%,transparent)}

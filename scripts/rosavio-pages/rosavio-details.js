@@ -84,6 +84,17 @@ function render(s) {
       details.append(element('summary',title+' · '+date), element('p',previous[1]));
       content.append(details);
     }
+    const history=element('details',null,'archive');
+    history.id='installed-updates';
+    history.append(element('summary',workspaceText('Installierte Updates')));
+    const dates=new Intl.DateTimeFormat(l10n.locale,{dateStyle:'long',timeStyle:'short'});
+    if (!s.installed?.length) history.append(element('p',workspaceText('Kein lokaler Verlauf verfügbar')));
+    for (const entry of s.installed || []) {
+      const row=element('p');
+      row.append(element('bdi','Rosavio '+entry.version),' · ',dates.format(entry.at));
+      history.append(row);
+    }
+    content.append(history);
     const sources = element('div',null,'sources');
     if (matches && edition.links[l10n.locale]) {
       sources.append(link(title+' ↗',edition.links[l10n.locale]));

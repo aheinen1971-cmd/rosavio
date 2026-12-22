@@ -23,15 +23,21 @@ const template=read('rosavio-details.html').replace(/<meta http-equiv[^>]+>|<lin
    await page.setViewportSize({width,height:820});
    await page.emulateMedia({colorScheme:width===320?'dark':'light'});
    const info=await page.evaluate(({version,width})=>{
-    const summary={version,buildID:'20261220180000',updateAllowed:width===960};
+    const summary={version,buildID:'20261220180000',installed:width===960?[{version:'161.0.1',at:1700000000000}]:[],updateAllowed:width===960};
     document.addEventListener('RosavioSummaryRequest',()=>document.dispatchEvent(new CustomEvent('RosavioSummary',{detail:summary})),{once:true});
     document.getElementById('refresh').click();
+    document.querySelector('#installed-updates').open=true;
     const d=document.querySelector('details');
     if(d)d.open=true;
     const h=document.documentElement;
     return [h.lang,h.dir,h.scrollWidth,document.querySelector('#build')?.textContent,
      [...document.querySelectorAll('.highlight p')].map(p=>p.textContent),d?.innerText,document.querySelector('.bloom').getBoundingClientRect().width];
    },{version,width});
+   const words=JSON.parse(read('rosavio-workspace-locales.json'))[locale];
+   assert.equal(await page.locator('#installed-updates summary').textContent(),words['Installierte Updates']);
+   const entry=await page.locator('#installed-updates p').textContent();
+   if(width===960)assert.ok(entry.includes('161.0.1'));
+   else assert.equal(entry,words['Kein lokaler Verlauf verfügbar']);
    assert.equal(await page.locator('.sources a').count(),2);
    assert.ok((await page.locator('.sources a').last().getAttribute('href')).includes('/'+version+'/'));
    assert.deepEqual(errors,[]);
@@ -53,7 +59,8 @@ const template=read('rosavio-details.html').replace(/<meta http-equiv[^>]+>|<lin
     await page.addScriptTag({content:script.replace("location.href === 'about:rosavio-privacy'","true")});
     await page.evaluate(()=>document.dispatchEvent(new CustomEvent('RosavioSummary',{detail:{version:'162.0.1',buildID:'test'}})));
     assert.deepEqual(errors,[]);
-    assert.equal(await page.locator('.bloom').isVisible(),false);
+    assert.equal(await page.locator('.bloom').isVisible(),true);
+    assert.equal(await page.locator('#installed-updates').count(),0);
     assert.ok(await page.locator('#tracking').isVisible());
     assert.equal(await page.locator('.sources').count(),0);
   }

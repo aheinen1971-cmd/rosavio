@@ -16,7 +16,43 @@ var RosavioTools = {
     }
     return [...groups.values()].filter(group=>group.length>1).flat();
   },
+  reviewGroups(now=Date.now()) {
+    const duplicates=this.duplicateTabs();
+    const idle=gBrowser.visibleTabs.filter(tab=>{
+      const last=tab.lastAccessed;
+      return !tab.selected && !tab.pinned && !tab.closing && !tab.hasAttribute("soundplaying") &&
+        !tab.hasAttribute("sharing") && /^https?:/.test(tab.linkedBrowser?.currentURI?.spec) &&
+        Number.isFinite(last) && last>0 && now-last>=7*86400000 && !duplicates.includes(tab);
+    });
+    return [["Doppelte Tabs", duplicates],["Seit mindestens 7 Tagen inaktiv",idle]];
+  },
+  showReview(){
+    const popup=document.createXULElement("menupopup");
+    popup.id="rosavio-tab-review";
+    for(const [key,tabs] of this.reviewGroups()){
+      if(!tabs.length) continue;
+      const title=document.createXULElement("menuitem");
+      title.setAttribute("label",rosavioToolText(key)+" ("+tabs.length+")");
+      title.disabled=true;
+      popup.append(title);
+      for(const tab of tabs){
+        const item=document.createXULElement("menuitem");
+        const uri=tab.linkedBrowser.currentURI;
+        const host=uri.schemeIs("http") || uri.schemeIs("https") ? uri.displayHost : "";
+        item.setAttribute("label",[host,tab.label.slice(0,90)].filter(Boolean).join(" · "));
+        item.addEventListener("command",()=>{
+          if(!tab.closing && gBrowser.visibleTabs.includes(tab))gBrowser.selectedTab=tab;
+        });
+        popup.append(item);
+      }
+    }
+    if(!popup.childElementCount)return;
+    document.getElementById("mainPopupSet").append(popup);
+    popup.addEventListener("popuphidden",()=>popup.remove(),{once:true});
+    popup.openPopup(document.getElementById("PanelUI-menu-button"),"after_end");
+  },
   async execute(action) {
+    if(action==="review"){this.showReview();return;}
     if(action==='duplicates'){
       const tabs=this.duplicateTabs();
       if(tabs.length)gBrowser.selectedTab=tabs[(tabs.indexOf(gBrowser.selectedTab)+1)%tabs.length];
@@ -93,7 +129,18 @@ var RosavioTools = {
     const view=PanelUI.mainView,browser=gBrowser.selectedBrowser,tab=gBrowser.selectedTab;
     for(const [id,label] of [['qr','Webseite als QR-Code'],['notes','Meine Notizen'],['home','Meine Startseite'],['reader','Lesemodus ein/aus']])view.querySelector('#appMenu-rosavio-'+id).setAttribute('label',rosavioToolText(label));
     const duplicates=view.querySelector('#appMenu-rosavio-duplicates');
-    const count=this.duplicateTabs().length;
+    let review=view.querySelector("#appMenu-rosavio-review");
+    if(!review){
+      review=document.createXULElement("toolbarbutton");
+      review.id="appMenu-rosavio-review";
+      review.className="subviewbutton";
+      duplicates.after(review);
+    }
+    const groups=this.reviewGroups();
+    const count=groups[0][1].length;
+    const total=count+groups[1][1].length;
+    review.disabled=!total;
+    review.setAttribute("label",rosavioToolText("Tabs aufräumen")+" ("+total+")");
     duplicates.disabled=!count;
     duplicates.setAttribute('label',rosavioToolText('Doppelte Tabs')+' ('+count+')');
     duplicates.setAttribute('tooltiptext',rosavioToolText('Zum nächsten doppelten Tab wechseln'));
@@ -107,7 +154,7 @@ var RosavioTools = {
   }
 };
 document.addEventListener('command',event=>{
- const match=/^appMenu-rosavio-(qr|notes|home|reader|split|speak|duplicates)$/.exec(event.target.id);
+ const match=/^appMenu-rosavio-(qr|notes|home|reader|split|speak|duplicates|review)$/.exec(event.target.id);
  if(event.isTrusted && match && PanelUI.mainView.querySelector('#'+event.target.id)===event.target && !event.target.disabled){PanelUI.hide();RosavioTools.execute(match[1]).catch(error=>Cu.reportError(error));}
 });
 window.addEventListener('load',async()=>{await PanelUI.ensureReady();PanelUI.mainView.addEventListener('ViewShowing',()=>RosavioTools.refresh());},{once:true});

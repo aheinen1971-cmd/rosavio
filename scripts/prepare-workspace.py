@@ -67,6 +67,7 @@ if 'chrome://browser/content/rosavio-tools-menu.js' not in s:
 p=source/'browser/components/preferences/preferences.xhtml'
 s=p.read_text(encoding='utf-8')
 for tag in ('<link rel="stylesheet" href="chrome://browser/content/rosavio-preferences.css" />',
+            '<script defer="defer" src="chrome://browser/content/rosavio-workspace-l10n.js"></script>',
             '<script defer="defer" src="chrome://browser/content/rosavio-preferences.js"></script>'):
     if tag not in s:
         if s.count('</head>')!=1 or 'id="preferences-root"' not in s:

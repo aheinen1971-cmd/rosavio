@@ -61,7 +61,15 @@
     "Häufig geöffnet": "Häufig geöffnet",
     "Identische Stellen zusammenführen": "Identische Stellen zusammenführen",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Neu · − Entfällt · ↔ Geändert oder verschoben",
-    "PDF bearbeiten": "PDF bearbeiten"
+    "PDF bearbeiten": "PDF bearbeiten",
+    "Schrift größer": "Schrift größer",
+    "Startseite ändern": "Startseite ändern",
+    "Downloads speichern": "Downloads speichern",
+    "Passwörter verwalten": "Passwörter verwalten",
+    "Tabs aufräumen": "Tabs aufräumen",
+    "Seit mindestens 7 Tagen inaktiv": "Seit mindestens 7 Tagen inaktiv",
+    "Installierte Updates": "Installierte Updates",
+    "Kein lokaler Verlauf verfügbar": "Kein lokaler Verlauf verfügbar"
   },
   "en-US": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Enter a website name and a valid HTTP/HTTPS address (up to 24 websites).",
@@ -125,7 +133,15 @@
     "Häufig geöffnet": "Frequently opened",
     "Identische Stellen zusammenführen": "Merge identical entries",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Added · − Removed · ↔ Changed or moved",
-    "PDF bearbeiten": "Edit PDF"
+    "PDF bearbeiten": "Edit PDF",
+    "Schrift größer": "Larger text",
+    "Startseite ändern": "Change homepage",
+    "Downloads speichern": "Save downloads",
+    "Passwörter verwalten": "Manage passwords",
+    "Tabs aufräumen": "Review tabs",
+    "Seit mindestens 7 Tagen inaktiv": "Inactive for at least 7 days",
+    "Installierte Updates": "Installed updates",
+    "Kein lokaler Verlauf verfügbar": "No local history available"
   },
   "fr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Veuillez saisir votre nom et une adresse HTTP/HTTPS valide (maximum 24 sites Web).",
@@ -189,7 +205,15 @@
     "Häufig geöffnet": "Souvent ouverts",
     "Identische Stellen zusammenführen": "Fusionner les passages identiques",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Ajouté · − Supprimé · ↔ Modifié ou déplacé",
-    "PDF bearbeiten": "Modifier le PDF"
+    "PDF bearbeiten": "Modifier le PDF",
+    "Schrift größer": "Agrandir le texte",
+    "Startseite ändern": "Changer la page d’accueil",
+    "Downloads speichern": "Enregistrer les téléchargements",
+    "Passwörter verwalten": "Gérer les mots de passe",
+    "Tabs aufräumen": "Trier les onglets",
+    "Seit mindestens 7 Tagen inaktiv": "Inactifs depuis au moins 7 jours",
+    "Installierte Updates": "Mises à jour installées",
+    "Kein lokaler Verlauf verfügbar": "Aucun historique local disponible"
   },
   "es-ES": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Ingrese su nombre y dirección HTTP/HTTPS válida (máximo 24 sitios web).",
@@ -253,7 +277,15 @@
     "Häufig geöffnet": "Abiertos con frecuencia",
     "Identische Stellen zusammenführen": "Combinar entradas idénticas",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nuevo · − Se elimina · ↔ Modificado o movido",
-    "PDF bearbeiten": "Editar PDF"
+    "PDF bearbeiten": "Editar PDF",
+    "Schrift größer": "Letra más grande",
+    "Startseite ändern": "Cambiar página de inicio",
+    "Downloads speichern": "Guardar descargas",
+    "Passwörter verwalten": "Gestionar contraseñas",
+    "Tabs aufräumen": "Organizar pestañas",
+    "Seit mindestens 7 Tagen inaktiv": "Inactivas durante al menos 7 días",
+    "Installierte Updates": "Actualizaciones instaladas",
+    "Kein lokaler Verlauf verfügbar": "Sin historial local disponible"
   },
   "nl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Voer uw naam en een geldig HTTP/HTTPS-adres in (maximaal 24 websites).",
@@ -317,7 +349,15 @@
     "Häufig geöffnet": "Vaak geopend",
     "Identische Stellen zusammenführen": "Identieke vermeldingen samenvoegen",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nieuw · − Vervalt · ↔ Gewijzigd of verplaatst",
-    "PDF bearbeiten": "PDF bewerken"
+    "PDF bearbeiten": "PDF bewerken",
+    "Schrift größer": "Grotere tekst",
+    "Startseite ändern": "Startpagina wijzigen",
+    "Downloads speichern": "Downloads opslaan",
+    "Passwörter verwalten": "Wachtwoorden beheren",
+    "Tabs aufräumen": "Tabbladen opruimen",
+    "Seit mindestens 7 Tagen inaktiv": "Minstens 7 dagen inactief",
+    "Installierte Updates": "Geïnstalleerde updates",
+    "Kein lokaler Verlauf verfügbar": "Geen lokale geschiedenis beschikbaar"
   },
   "it": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Inserisci il tuo nome e un indirizzo HTTP/HTTPS valido (massimo 24 siti web).",
@@ -381,7 +421,15 @@
     "Häufig geöffnet": "Aperti spesso",
     "Identische Stellen zusammenführen": "Unisci voci identiche",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Aggiunti · − Rimossi · ↔ Modificati o spostati",
-    "PDF bearbeiten": "Modifica PDF"
+    "PDF bearbeiten": "Modifica PDF",
+    "Schrift größer": "Testo più grande",
+    "Startseite ändern": "Cambia pagina iniziale",
+    "Downloads speichern": "Salva download",
+    "Passwörter verwalten": "Gestisci password",
+    "Tabs aufräumen": "Riordina schede",
+    "Seit mindestens 7 Tagen inaktiv": "Inattive da almeno 7 giorni",
+    "Installierte Updates": "Aggiornamenti installati",
+    "Kein lokaler Verlauf verfügbar": "Cronologia locale non disponibile"
   },
   "pt-PT": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Insira seu nome e endereço HTTP/HTTPS válido (máximo de 24 sites).",
@@ -445,7 +493,15 @@
     "Häufig geöffnet": "Abertos frequentemente",
     "Identische Stellen zusammenführen": "Unir entradas idênticas",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Novo · − Removido · ↔ Alterado ou movido",
-    "PDF bearbeiten": "Editar PDF"
+    "PDF bearbeiten": "Editar PDF",
+    "Schrift größer": "Texto maior",
+    "Startseite ändern": "Alterar página inicial",
+    "Downloads speichern": "Guardar transferências",
+    "Passwörter verwalten": "Gerir palavras-passe",
+    "Tabs aufräumen": "Organizar separadores",
+    "Seit mindestens 7 Tagen inaktiv": "Inativos há pelo menos 7 dias",
+    "Installierte Updates": "Atualizações instaladas",
+    "Kein lokaler Verlauf verfügbar": "Sem histórico local disponível"
   },
   "pl": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Proszę podać swoje imię i nazwisko oraz prawidłowy adres HTTP/HTTPS (maksymalnie 24 strony internetowe).",
@@ -509,7 +565,15 @@
     "Häufig geöffnet": "Często otwierane",
     "Identische Stellen zusammenführen": "Scal identyczne wpisy",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Dodane · − Usunięte · ↔ Zmienione lub przeniesione",
-    "PDF bearbeiten": "Edytuj PDF"
+    "PDF bearbeiten": "Edytuj PDF",
+    "Schrift größer": "Większy tekst",
+    "Startseite ändern": "Zmień stronę startową",
+    "Downloads speichern": "Zapisz pobrane pliki",
+    "Passwörter verwalten": "Zarządzaj hasłami",
+    "Tabs aufräumen": "Uporządkuj karty",
+    "Seit mindestens 7 Tagen inaktiv": "Nieaktywne od co najmniej 7 dni",
+    "Installierte Updates": "Zainstalowane aktualizacje",
+    "Kein lokaler Verlauf verfügbar": "Brak lokalnej historii"
   },
   "cs": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Zadejte prosím své jméno a platnou adresu HTTP/HTTPS (maximálně 24 webových stránek).",
@@ -573,7 +637,15 @@
     "Häufig geöffnet": "Často otevírané",
     "Identische Stellen zusammenführen": "Sloučit stejné položky",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nové · − Odebrané · ↔ Změněné nebo přesunuté",
-    "PDF bearbeiten": "Upravit PDF"
+    "PDF bearbeiten": "Upravit PDF",
+    "Schrift größer": "Větší text",
+    "Startseite ändern": "Změnit domovskou stránku",
+    "Downloads speichern": "Uložit stažené soubory",
+    "Passwörter verwalten": "Spravovat hesla",
+    "Tabs aufräumen": "Uspořádat panely",
+    "Seit mindestens 7 Tagen inaktiv": "Neaktivní alespoň 7 dní",
+    "Installierte Updates": "Nainstalované aktualizace",
+    "Kein lokaler Verlauf verfügbar": "Místní historie není dostupná"
   },
   "da": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Indtast venligst dit navn og gyldig HTTP/HTTPS-adresse (maks. 24 websteder).",
@@ -637,7 +709,15 @@
     "Häufig geöffnet": "Ofte åbnet",
     "Identische Stellen zusammenführen": "Flet identiske poster",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nye · − Fjernes · ↔ Ændret eller flyttet",
-    "PDF bearbeiten": "Rediger PDF"
+    "PDF bearbeiten": "Rediger PDF",
+    "Schrift größer": "Større tekst",
+    "Startseite ändern": "Skift startside",
+    "Downloads speichern": "Gem downloads",
+    "Passwörter verwalten": "Administrer adgangskoder",
+    "Tabs aufräumen": "Ryd op i faneblade",
+    "Seit mindestens 7 Tagen inaktiv": "Inaktive i mindst 7 dage",
+    "Installierte Updates": "Installerede opdateringer",
+    "Kein lokaler Verlauf verfügbar": "Ingen lokal historik tilgængelig"
   },
   "sv-SE": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vänligen ange ditt namn och giltig HTTP/HTTPS-adress (max 24 webbplatser).",
@@ -701,7 +781,15 @@
     "Häufig geöffnet": "Ofta öppnade",
     "Identische Stellen zusammenführen": "Slå ihop identiska poster",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nya · − Tas bort · ↔ Ändrade eller flyttade",
-    "PDF bearbeiten": "Redigera PDF"
+    "PDF bearbeiten": "Redigera PDF",
+    "Schrift größer": "Större text",
+    "Startseite ändern": "Ändra startsida",
+    "Downloads speichern": "Spara hämtningar",
+    "Passwörter verwalten": "Hantera lösenord",
+    "Tabs aufräumen": "Ordna flikar",
+    "Seit mindestens 7 Tagen inaktiv": "Inaktiva i minst 7 dagar",
+    "Installierte Updates": "Installerade uppdateringar",
+    "Kein lokaler Verlauf verfügbar": "Ingen lokal historik tillgänglig"
   },
   "nb-NO": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Vennligst skriv inn navnet ditt og gyldig HTTP/HTTPS-adresse (maksimalt 24 nettsteder).",
@@ -765,7 +853,15 @@
     "Häufig geöffnet": "Ofte åpnet",
     "Identische Stellen zusammenführen": "Slå sammen identiske oppføringer",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Nye · − Fjernes · ↔ Endret eller flyttet",
-    "PDF bearbeiten": "Rediger PDF"
+    "PDF bearbeiten": "Rediger PDF",
+    "Schrift größer": "Større tekst",
+    "Startseite ändern": "Endre startside",
+    "Downloads speichern": "Lagre nedlastinger",
+    "Passwörter verwalten": "Administrer passord",
+    "Tabs aufräumen": "Rydd opp i faner",
+    "Seit mindestens 7 Tagen inaktiv": "Inaktive i minst 7 dager",
+    "Installierte Updates": "Installerte oppdateringer",
+    "Kein lokaler Verlauf verfügbar": "Ingen lokal historikk tilgjengelig"
   },
   "fi": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Anna nimesi ja kelvollinen HTTP/HTTPS-osoite (enintään 24 verkkosivustoa).",
@@ -829,7 +925,15 @@
     "Häufig geöffnet": "Usein avatut",
     "Identische Stellen zusammenführen": "Yhdistä identtiset kohdat",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Uudet · − Poistuvat · ↔ Muutetut tai siirretyt",
-    "PDF bearbeiten": "Muokkaa PDF-tiedostoa"
+    "PDF bearbeiten": "Muokkaa PDF-tiedostoa",
+    "Schrift größer": "Suurempi teksti",
+    "Startseite ändern": "Vaihda aloitussivu",
+    "Downloads speichern": "Tallenna lataukset",
+    "Passwörter verwalten": "Hallitse salasanoja",
+    "Tabs aufräumen": "Järjestä välilehdet",
+    "Seit mindestens 7 Tagen inaktiv": "Käyttämättä vähintään 7 päivää",
+    "Installierte Updates": "Asennetut päivitykset",
+    "Kein lokaler Verlauf verfügbar": "Paikallista historiaa ei ole saatavilla"
   },
   "tr": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Lütfen adınızı ve geçerli HTTP/HTTPS adresinizi girin (en fazla 24 web sitesi).",
@@ -893,7 +997,15 @@
     "Häufig geöffnet": "Sık açılanlar",
     "Identische Stellen zusammenführen": "Aynı kayıtları birleştir",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Yeni · − Kaldırılan · ↔ Değişen veya taşınan",
-    "PDF bearbeiten": "PDF’yi düzenle"
+    "PDF bearbeiten": "PDF’yi düzenle",
+    "Schrift größer": "Daha büyük yazı",
+    "Startseite ändern": "Giriş sayfasını değiştir",
+    "Downloads speichern": "İndirilenleri kaydet",
+    "Passwörter verwalten": "Parolaları yönet",
+    "Tabs aufräumen": "Sekmeleri düzenle",
+    "Seit mindestens 7 Tagen inaktiv": "En az 7 gündür etkin değil",
+    "Installierte Updates": "Yüklenen güncellemeler",
+    "Kein lokaler Verlauf verfügbar": "Yerel geçmiş yok"
   },
   "uk": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Введіть своє ім’я та дійсну адресу HTTP/HTTPS (максимум 24 веб-сайти).",
@@ -957,7 +1069,15 @@
     "Häufig geöffnet": "Часто відкривані",
     "Identische Stellen zusammenführen": "Об’єднати однакові записи",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Додано · − Вилучено · ↔ Змінено або переміщено",
-    "PDF bearbeiten": "Редагувати PDF"
+    "PDF bearbeiten": "Редагувати PDF",
+    "Schrift größer": "Збільшити шрифт",
+    "Startseite ändern": "Змінити домашню сторінку",
+    "Downloads speichern": "Зберегти завантаження",
+    "Passwörter verwalten": "Керувати паролями",
+    "Tabs aufräumen": "Упорядкувати вкладки",
+    "Seit mindestens 7 Tagen inaktiv": "Неактивні щонайменше 7 днів",
+    "Installierte Updates": "Встановлені оновлення",
+    "Kein lokaler Verlauf verfügbar": "Локальна історія недоступна"
   },
   "el": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "Εισαγάγετε το όνομά σας και την έγκυρη διεύθυνση HTTP/HTTPS (μέγιστο 24 ιστότοποι).",
@@ -1021,7 +1141,15 @@
     "Häufig geöffnet": "Συχνά ανοιγμένα",
     "Identische Stellen zusammenführen": "Συγχώνευση ίδιων καταχωρίσεων",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ Νέα · − Αφαιρούνται · ↔ Αλλαγμένα ή μετακινημένα",
-    "PDF bearbeiten": "Επεξεργασία PDF"
+    "PDF bearbeiten": "Επεξεργασία PDF",
+    "Schrift größer": "Μεγαλύτερα γράμματα",
+    "Startseite ändern": "Αλλαγή αρχικής σελίδας",
+    "Downloads speichern": "Αποθήκευση λήψεων",
+    "Passwörter verwalten": "Διαχείριση κωδικών",
+    "Tabs aufräumen": "Οργάνωση καρτελών",
+    "Seit mindestens 7 Tagen inaktiv": "Ανενεργές για τουλάχιστον 7 ημέρες",
+    "Installierte Updates": "Εγκατεστημένες ενημερώσεις",
+    "Kein lokaler Verlauf verfügbar": "Δεν υπάρχει τοπικό ιστορικό"
   },
   "ja": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "名前と有効な HTTP/HTTPS アドレス (最大 24 の Web サイト) を入力してください。",
@@ -1085,7 +1213,15 @@
     "Häufig geöffnet": "よく開く項目",
     "Identische Stellen zusammenführen": "同一の項目を統合",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ 追加 · − 削除 · ↔ 変更または移動",
-    "PDF bearbeiten": "PDF を編集"
+    "PDF bearbeiten": "PDF を編集",
+    "Schrift größer": "文字を大きくする",
+    "Startseite ändern": "ホームページを変更",
+    "Downloads speichern": "ダウンロードを保存",
+    "Passwörter verwalten": "パスワードを管理",
+    "Tabs aufräumen": "タブを整理",
+    "Seit mindestens 7 Tagen inaktiv": "7日以上未使用",
+    "Installierte Updates": "インストール済みの更新",
+    "Kein lokaler Verlauf verfügbar": "ローカル履歴はありません"
   },
   "ko": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "귀하의 이름과 유효한 HTTP/HTTPS 주소(최대 24개 웹사이트)를 입력하세요.",
@@ -1149,7 +1285,15 @@
     "Häufig geöffnet": "자주 연 항목",
     "Identische Stellen zusammenführen": "동일한 항목 병합",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ 추가 · − 삭제 · ↔ 변경 또는 이동",
-    "PDF bearbeiten": "PDF 편집"
+    "PDF bearbeiten": "PDF 편집",
+    "Schrift größer": "글자 크게",
+    "Startseite ändern": "홈페이지 변경",
+    "Downloads speichern": "다운로드 저장",
+    "Passwörter verwalten": "비밀번호 관리",
+    "Tabs aufräumen": "탭 정리",
+    "Seit mindestens 7 Tagen inaktiv": "7일 이상 사용하지 않음",
+    "Installierte Updates": "설치된 업데이트",
+    "Kein lokaler Verlauf verfügbar": "로컬 기록 없음"
   },
   "ar": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "الرجاء إدخال اسمك وعنوان HTTP/HTTPS الصحيح (بحد أقصى 24 موقعًا).",
@@ -1213,7 +1357,15 @@
     "Häufig geöffnet": "الأكثر فتحًا",
     "Identische Stellen zusammenführen": "دمج الإدخالات المتطابقة",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ جديد · − سيُحذف · ↔ تعديل أو نقل",
-    "PDF bearbeiten": "تحرير PDF"
+    "PDF bearbeiten": "تحرير PDF",
+    "Schrift größer": "تكبير الخط",
+    "Startseite ändern": "تغيير الصفحة الرئيسية",
+    "Downloads speichern": "حفظ التنزيلات",
+    "Passwörter verwalten": "إدارة كلمات المرور",
+    "Tabs aufräumen": "ترتيب الألسنة",
+    "Seit mindestens 7 Tagen inaktiv": "غير نشطة منذ 7 أيام على الأقل",
+    "Installierte Updates": "التحديثات المثبتة",
+    "Kein lokaler Verlauf verfügbar": "لا يتوفر سجل محلي"
   },
   "he": {
     "Bitte Name und gültige HTTP-/HTTPS-Adresse eingeben (höchstens 24 Webseiten).": "אנא הזן את שמך וכתובת HTTP/HTTPS חוקית (מקסימום 24 אתרים).",
@@ -1277,6 +1429,14 @@
     "Häufig geöffnet": "נפתחו לעיתים קרובות",
     "Identische Stellen zusammenführen": "מיזוג רשומות זהות",
     "+ Neu · − Entfällt · ↔ Geändert oder verschoben": "+ חדש · − יוסר · ↔ שונה או הועבר",
-    "PDF bearbeiten": "עריכת PDF"
+    "PDF bearbeiten": "עריכת PDF",
+    "Schrift größer": "הגדלת הטקסט",
+    "Startseite ändern": "שינוי דף הבית",
+    "Downloads speichern": "שמירת הורדות",
+    "Passwörter verwalten": "ניהול סיסמאות",
+    "Tabs aufräumen": "סידור לשוניות",
+    "Seit mindestens 7 Tagen inaktiv": "ללא פעילות במשך 7 ימים לפחות",
+    "Installierte Updates": "עדכונים שהותקנו",
+    "Kein lokaler Verlauf verfügbar": "אין היסטוריה מקומית זמינה"
   }
 }
