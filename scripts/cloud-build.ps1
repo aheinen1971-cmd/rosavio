@@ -24,6 +24,8 @@ $rosavioVersions = Invoke-RestMethod 'https://product-details.mozilla.org/1.0/fi
 $rosavioVersion = $rosavioVersions.LATEST_FIREFOX_VERSION
 if ($rosavioVersion -notmatch '^\d+\.\d+(\.\d+)?$') { throw 'Invalid stable version' }
 if ($Beta) {
+    # Revalidate the exact source version after runner assignment and before any download.
+    Invoke-Checked { python "$rosavioProject/beta/stable_first.py" --require $rosavioVersion }
     $rosavioPublished = $null
     Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
 } else {

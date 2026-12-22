@@ -10,8 +10,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  windows:
+  admission:
     if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test Stable release gate
+        run: python3 beta/test_stable_first.py
+      - name: Wait for verified Windows Stable
+        run: python3 beta/stable_first.py --wait
+
+  windows:
+    needs: admission
     runs-on: windows-2022
     timeout-minutes: 355
     steps:
