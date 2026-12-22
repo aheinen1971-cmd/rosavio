@@ -57,10 +57,10 @@ def read_job_log():
 
 def main():
     require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
-            and os.environ["GITHUB_REF"]=="refs/heads/feature/shortcut-recovery-51083289794")
+            and os.environ["GITHUB_REF"] in ("refs/heads/feature/shortcut-recovery-51083289794","refs/heads/feature/windows-log-51114260283"))
     diff=api(f"compare/{BASE}...{os.environ['GITHUB_SHA']}")
     allowed={".github/rosavio-approved.json",".github/workflows/rosavio-feature-tests.yml",
-             "scripts/check-quick-actions.cjs","scripts/recover_quick_windows.py","tests/test_quick_recovery.py"}
+             "scripts/verify-quick-unix.py","scripts/check-quick-actions.cjs","scripts/recover_quick_windows.py","tests/test_quick_recovery.py"}
     require(diff["merge_base_commit"]["sha"]==BASE and 0<len(diff["files"])<300 and
             all((x["filename"] in allowed or x["filename"].startswith("docs/")) and x["status"] in ("modified","added") for x in diff["files"]))
     run=api(f"actions/runs/{RUN}")

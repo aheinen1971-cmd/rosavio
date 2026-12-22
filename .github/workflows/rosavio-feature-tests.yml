@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/shortcut-recovery-51083289794, feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
+    branches: [feature/windows-log-51114260283, feature/shortcut-recovery-51083289794, feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
   RECOVER_509: ${{ github.ref == 'refs/heads/feature/linux-recovery-50910291383' }}
@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   # A separate pending slot prevents quick-action checks from superseding release recovery.
-  group: ${{ (github.ref == 'refs/heads/feature/quick-actions-phase1' || github.ref == 'refs/heads/feature/shortcut-recovery-51083289794') && 'rosavio-quick-actions-phase1' || 'rosavio-feature-qualification' }}
+  group: ${{ github.ref == 'refs/heads/feature/windows-log-51114260283' && 'rosavio-windows-log-51114260283' || (github.ref == 'refs/heads/feature/quick-actions-phase1' || github.ref == 'refs/heads/feature/shortcut-recovery-51083289794') && 'rosavio-quick-actions-phase1' || 'rosavio-feature-qualification' }}
   cancel-in-progress: false
 jobs:
   windows:
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ($env:GITHUB_REF -eq 'refs/heads/feature/shortcut-recovery-51083289794') {
+          if ($env:GITHUB_REF -in @('refs/heads/feature/shortcut-recovery-51083289794','refs/heads/feature/windows-log-51114260283')) {
             python -m unittest discover -s tests -p test_quick_recovery.py
             if ($LASTEXITCODE) { exit 1 }
             python scripts/recover_quick_windows.py
@@ -54,7 +54,7 @@ jobs:
           ROSAVIO_UPDATE_KEY: ${{ env.RECOVER_509 != 'true' && steps.candidate.outputs.mode != 'reuse' && secrets.ROSAVIO_UPDATE_KEY || '' }}
           ROSAVIO_SIGNING_PASSWORD: ${{ env.RECOVER_509 != 'true' && steps.candidate.outputs.mode != 'reuse' && secrets.ROSAVIO_SIGNING_PASSWORD || '' }}
         run: |
-          if ($env:GITHUB_REF -eq 'refs/heads/feature/shortcut-recovery-51083289794') {
+          if ($env:GITHUB_REF -in @('refs/heads/feature/shortcut-recovery-51083289794','refs/heads/feature/windows-log-51114260283')) {
             if ($env:CANDIDATE_MODE -eq 'reuse') {
               if (!(Test-Path D:/rv/release/local-update-test.json)) { throw 'Missing Windows evidence' }
             } elseif ($env:CANDIDATE_MODE -eq 'corrected') {
@@ -73,12 +73,16 @@ jobs:
           path: D:/rv/release/
           retention-days: 7
   linux-flatpak:
+    # Wait for the original Linux workflow without occupying a runner.
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/feature/windows-log-51114260283' && 'rosavio-quick-actions-phase1' || github.run_id }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       actions: read
     env:
-      REUSE_UNIX: ${{ github.ref == 'refs/heads/feature/windows-recovery-51040168624' || github.ref == 'refs/heads/feature/windows-recovery-50679375758' }}
+      REUSE_UNIX: ${{ github.ref == 'refs/heads/feature/windows-log-51114260283' || github.ref == 'refs/heads/feature/windows-recovery-51040168624' || github.ref == 'refs/heads/feature/windows-recovery-50679375758' }}
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -94,7 +98,9 @@ jobs:
         run: |
           test "$GITHUB_ACTIONS" = true && test "$GITHUB_REPOSITORY" = aheinen1971-cmd/rosavio
           if [[ "$REUSE_UNIX" == true ]]; then
-            if [[ "$GITHUB_REF" == refs/heads/feature/windows-recovery-51040168624 ]]; then
+            if [[ "$GITHUB_REF" == refs/heads/feature/windows-log-51114260283 ]]; then
+              python3 scripts/verify-quick-unix.py
+            elif [[ "$GITHUB_REF" == refs/heads/feature/windows-recovery-51040168624 ]]; then
               python3 scripts/verify-comfort-unix.py
             else
               python3 scripts/verify-unix-recovery.py
