@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T20:09:26.279161+00:00",
+  "checkedAt": "2026-12-22T20:39:27.459565+00:00",
   "rows": [
     {
       "label": "Windows",
       "state": "green",
       "version": "162.0.2",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio.51002933238",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio.51157171685",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
-        "build": "51002933238"
+        "build": "51157171685"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio.51002933238/Rosavio-Setup-Deutsch.exe"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio.51157171685/Rosavio-Setup-Deutsch.exe"
       },
       "roseChange": {
         "key": [
@@ -28,9 +28,9 @@
           "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "51002933238"
+          "51157171685"
         ],
-        "at": "2026-12-22T07:56:46.768378+00:00"
+        "at": "2026-12-22T20:39:27.459565+00:00"
       }
     },
     {
@@ -38,19 +38,19 @@
       "state": "green",
       "version": "162.0.2",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio-linux-x64.51025952040",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio-linux-x64.51157171685",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
-        "build": "51025952040"
+        "build": "51157171685"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio-linux-x64.51025952040/Rosavio-Linux-x64.tar.xz"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio-linux-x64.51157171685/Rosavio-Linux-x64.tar.xz"
       },
       "roseChange": {
         "key": [
@@ -59,20 +59,25 @@
           "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "51025952040"
+          "51157171685"
         ],
-        "at": "2026-12-22T10:35:46.598672+00:00"
+        "at": "2026-12-22T20:39:27.459565+00:00"
       }
     },
     {
       "label": "Flatpak",
-      "state": "green",
+      "state": "yellow",
       "version": "162.0.2",
-      "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/51146428212",
+      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/51162398314",
       "progress": {
-        "percent": 100,
-        "note": "Geprüft und veröffentlicht"
+        "percent": 50,
+        "note": "1 von 2 Phasen abgeschlossen",
+        "steps": [
+          "success",
+          "in_progress"
+        ],
+        "startedAt": "2026-12-22T20:30:45Z"
       },
       "available": {
         "version": "162.0.2",
@@ -86,20 +91,23 @@
       "roseChange": {
         "key": [
           true,
-          "green",
-          "Öffentliches Update geprüft und veröffentlicht",
+          "yellow",
+          "Bau / Prüfungen laufen",
           null,
-          null,
+          [
+            "success",
+            "in_progress"
+          ],
           "51025952040"
         ],
-        "at": "2026-12-22T19:15:53.277759+00:00"
+        "at": "2026-12-22T20:30:45Z"
       }
     },
     {
       "label": "DEB",
       "available": {
         "version": "162.0.2",
-        "build": "20261222000550"
+        "build": "20261222190619"
       },
       "version": "162.0.2",
       "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/rosavio-deb-apt",
@@ -115,17 +123,17 @@
           "success"
         ]
       },
-      "filename": "rosavio_162.0.2-20261222000550_amd64.deb",
+      "filename": "rosavio_162.0.2-20261222190619_amd64.deb",
       "downloads": {
         "current": 0,
-        "total": 9
+        "total": 10
       }
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "green",
-      "version": "20 Seiten",
-      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
+      "state": "gray",
+      "version": "—",
+      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -145,7 +153,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "86",
+      "version": "88",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -270,8 +278,8 @@
     },
     {
       "date": "2026-12-22",
-      "rosavio": 86,
-      "deb": 9,
+      "rosavio": 88,
+      "deb": 10,
       "pdf": 297
     }
   ]
