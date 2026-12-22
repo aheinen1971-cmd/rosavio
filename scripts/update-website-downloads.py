@@ -77,6 +77,9 @@ def published_edition(api,win,linux,flatpak,deb_url):
     tag=win['tag_name']
     version=version_of(tag)
     number=tag.rsplit('.',1)[1]
+    recovered=tag=='v162.0.2-rosavio.51002933238'
+    if recovered:
+        number='51025952040'
     expected=f'v{version}-rosavio-linux-x64.{number}'
     if (linux['url']!=BASE+expected+'/Rosavio-Linux-x64.tar.xz'
             or flatpak['newNativeRelease']!=expected
@@ -89,7 +92,24 @@ def published_edition(api,win,linux,flatpak,deb_url):
     if approval.get('publish') is not True or not re.fullmatch('[a-f0-9]{40}',approval['sha']):
         return None
     run=api('actions/runs/'+number)
-    if run['path']!='.github/workflows/video-finder-publish.yml' or run['conclusion']!='success':
+    if run['conclusion']!='success':
+        return None
+    if recovered:
+        if (run['path']!='.github/workflows/linux-public-51002933238.yml'
+                or run['head_sha']!='aebb5d7216076bcf646caf9b0639a13e8ad1ca49'
+                or run['run_attempt']!=1 or linux['build']!='20261222000550'
+                or approval.get('run')!=50997841507
+                or approval['sha']!='004b793d01811c7d8f0180dffa4edeb63551f351'):
+            return None
+        original=api('actions/runs/51002933238')
+        if (original['path']!='.github/workflows/video-finder-publish.yml'
+                or original['head_sha']!='2ce45b48a0792e90c69ef5a85f3f49b1af8e0137'
+                or original['run_attempt']!=1):
+            return None
+        passed={j['name'] for j in api('actions/runs/51002933238/jobs')['jobs'] if j['conclusion']=='success'}
+        if not {'approval','verify','windows'}<=passed:
+            return None
+    elif run['path']!='.github/workflows/video-finder-publish.yml':
         return None
     source=api('contents/.github/rosavio-approved.json?ref='+run['head_sha'])
     if json.loads(base64.b64decode(source['content']))!=approval:
@@ -97,7 +117,7 @@ def published_edition(api,win,linux,flatpak,deb_url):
     approved=api('contents/scripts/rosavio-pages/edition.json?ref='+approval['sha'])
     if json.loads(base64.b64decode(approved['content']))!=edition:
         return None
-    date=datetime.datetime.fromisoformat(win['published_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
+    date=datetime.datetime.fromisoformat((run['updated_at'] if recovered else win['published_at']).replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
     return date,edition['notes']
 
 
