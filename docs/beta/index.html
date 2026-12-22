@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <title>Rosavio Beta – Die blaue Rose für Windows</title>
+  <meta name="description" content="Teste neue Funktionen von Rosavio für Windows 64 Bit mit eigenem Profil und separaten Beta-Updates.">
+  <link rel="icon" href="rose.png">
+  <link rel="stylesheet" href="beta.css">
+  <script defer src="download.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="rose.png" alt="" width="34" height="34">Rosavio <span>Beta</span></a>
+    <a href="../">Zum normalen Rosavio ↗</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="label">Windows · 64 Bit</p>
+        <h1>Rosavio <em>Beta</em></h1>
+        <p class="lead">Teste neue Funktionen und behalte deinen gewohnten Browser. An der blauen Rose erkennst du die Testversion.</p>
+        <div class="actions" aria-live="polite">
+          <p id="status">Hier erscheint der Download, sobald die erste Beta freigegeben ist.</p>
+          <a id="download" hidden>Beta für Windows herunterladen ↓</a>
+          <a id="release" hidden>Versionshinweise und Prüfsummen ↗</a>
+        </div>
+        <noscript>Für die automatische Downloadprüfung wird JavaScript benötigt.</noscript>
+      </div>
+      <img class="rose" src="rose.png" width="512" height="512" alt="Blaue Rose von Rosavio Beta">
+    </section>
+    <section class="details" aria-label="So bleibt die Beta getrennt">
+      <div><h2>Eigene Installation</h2><p>Die Beta hat einen eigenen Ordner und eine Verknüpfung mit blauer Rose. Dein Standardbrowser bleibt beim Installieren unverändert.</p></div>
+      <div><h2>Eigenes Profil</h2><p>Du startest mit leeren Lesezeichen, eigener Chronik und eigenen Einstellungen. Verwende für Tests keine persönlichen Profildateien.</p></div>
+      <div><h2>Eigene Updates</h2><p>Die Beta erhält signierte Browser-Updates über ihren eigenen Kanal. Testversionen können noch Fehler enthalten.</p></div>
+    </section>
+    <section class="faq">
+      <h2>Gut zu wissen</h2>
+      <details><summary>Was kann ich ausprobieren?</summary><p>Öffne <code>about:rosavio-actions</code> in der Adressleiste. Dort kannst du Schnellaktionen einrichten und ihnen Tastenkombinationen zuweisen.</p></details>
+      <details><summary>Wie entferne ich die Beta wieder?</summary><p>Schließe die Beta. Wähle in den Windows-Einstellungen unter „Apps“ die „Installierten Apps“ und deinstalliere „Rosavio Beta“. Das Testprofil bleibt dabei erhalten.</p></details>
+      <details><summary>Wie melde ich einen Fehler?</summary><p>Beschreibe die Schritte und die Beta-Version auf <a href="https://github.com/aheinen1971-cmd/rosavio/issues">GitHub</a>. Entferne persönliche Daten aus Bildschirmfotos und Protokollen.</p></details>
+    </section>
+  </main>
+  <footer><span>Rosavio Beta</span><a href="https://github.com/aheinen1971-cmd/rosavio/tree/beta/windows">Quellcode auf GitHub ↗</a></footer>
+</body>
+</html>
