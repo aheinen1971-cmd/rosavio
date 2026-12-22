@@ -60,3 +60,19 @@
 #rv-shortcuts:empty {display:none}
 #rv-shortcuts button {margin:4px;padding:7px 12px;border:1px solid currentColor;border-radius:20px;color:light-dark(#92163c,#ffb1cb);background:transparent;cursor:pointer}
 #rv-shortcuts button:hover {background:color-mix(in srgb,currentColor 10%,transparent)}
+/* A dedicated gutter keeps the channel rose clear of native controls. */
+@media screen and (forced-colors:none) {
+  #preferences-root setting-pane moz-page-header {
+    --stem-width:clamp(28px,5vw,46px);
+    box-sizing:border-box;
+    min-block-size:var(--stem-width);
+    padding-inline-end:calc(var(--stem-width) + 10px);
+    background-image:url("chrome://browser/content/rosavio-stem.png");
+    background-position:right center;
+    background-repeat:no-repeat;
+    background-size:var(--stem-width) var(--stem-width);
+  }
+  #preferences-root setting-pane moz-page-header:dir(rtl) {
+    background-position:left center;
+  }
+}
