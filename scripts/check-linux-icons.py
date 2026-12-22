@@ -3,7 +3,7 @@ import json, pathlib, sys
 from PIL import Image, ImageDraw
 package=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 generator=pathlib.Path(__file__).with_name('create-icons.py').read_text()
-scope={};exec(compile(generator.split('root = pathlib.Path(sys.argv[1])')[0],'<Rosavio icon generator>','exec'),scope)
+scope={'__file__':__file__};exec(compile(generator.split('root = pathlib.Path(sys.argv[1])')[0],'<Rosavio icon generator>','exec'),scope)
 checks=[]
 for size in [16,32,48,64,128]:
     icon=package/f'browser/chrome/icons/default/default{size}.png'

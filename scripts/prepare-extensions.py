@@ -4,10 +4,10 @@ import sys
 
 source=Path(sys.argv[1])
 html='''<!doctype html><html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' chrome:; style-src 'self' chrome:; connect-src https://addons.mozilla.org; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src chrome://browser/content/rosavio-stem.png; script-src 'self' chrome:; style-src 'self' chrome:; connect-src https://addons.mozilla.org; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Rosavio-Erweiterungen</title>
 <link rel="stylesheet" href="chrome://browser/content/rosavio-addons.css"><script src="chrome://browser/content/rosavio-l10n.js" defer></script><script src="chrome://browser/content/rosavio-addons.js" defer></script></head>
-<body><main><header><span class="rose" aria-hidden="true">🌹</span><h1>Rosavio-Erweiterungen</h1><p id="intro">Suche Erweiterungen aus dem offiziellen Mozilla-Katalog.</p></header>
+<body><main><header><img class="rose" width="48" height="48" src="chrome://browser/content/rosavio-stem.png" alt=""><h1>Rosavio-Erweiterungen</h1><p id="intro">Suche Erweiterungen aus dem offiziellen Mozilla-Katalog.</p></header>
 <form id="search"><label for="query" id="query-label">Was möchtest du hinzufügen?</label><div class="searchrow"><input id="query" type="search" maxlength="100" required placeholder="Zum Beispiel: Übersetzer" autocomplete="off"><button id="search-button">Suchen</button></div></form>
 <p id="notice">Zum Installieren öffnest du die offizielle Erweiterungsseite. Rosavio fragt vor der Installation nach deiner Zustimmung.</p>
 <nav><a id="manage" href="about:addons">Installierte Erweiterungen verwalten</a> · <a id="catalog" href="https://addons.mozilla.org/firefox/" rel="noreferrer">Mozilla-Katalog öffnen</a></nav>
