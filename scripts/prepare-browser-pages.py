@@ -84,9 +84,10 @@ window.addEventListener('load', async () => {
   }
 }, {once:true});'''
 (source / 'browser/base/content/rosavio-details-menu.js').write_text(menujs, encoding='utf-8')
+(source / 'browser/base/content/rosavio-stem.png').write_bytes(assets.with_name('rose-channel.png').read_bytes())
 jar = source / 'browser/base/jar.mn'
 s = jar.read_text(encoding='utf-8')
-for name in ('rosavio-details.html', 'rosavio-details.css', 'rosavio-l10n.js', 'rosavio-details.js', 'rosavio-details-menu.js'):
+for name in ('rosavio-details.html', 'rosavio-details.css', 'rosavio-l10n.js', 'rosavio-details.js', 'rosavio-details-menu.js', 'rosavio-stem.png'):
     line = f'        content/browser/{name} (content/{name})'
     if line not in s:
         s += '\n' + line + '\n'

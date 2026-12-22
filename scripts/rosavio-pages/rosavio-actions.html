@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' chrome:; style-src 'self' chrome:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src chrome://browser/content/rosavio-stem.png; script-src 'self' chrome:; style-src 'self' chrome:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Rosavio</title>
   <link rel="stylesheet" href="chrome://browser/content/rosavio-actions.css">
@@ -13,11 +13,7 @@
 <body>
 <main>
   <header>
-    <div><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36">
-      <path fill="#608065" d="M17 33C7 33 3 28 2 22c8 0 13 3 15 11m2 0c1-8 7-11 15-12-3 8-7 11-15 12"/>
-      <path fill="#bc244d" d="M18 28C11 25 3 18 5 10c4-5 8-7 13-6 7-3 13 4 13 9 0 7-7 13-13 15"/>
-      <path fill="#fa9ea9" d="M7 10q11 1 14 12Q14 15 7 10m3-2q12-6 17 2-6 1-8 5-6-4-1-6l4 1Q18 6 10 8"/>
-    </svg>Rosavio</div>
+    <div><div class="brand"><img width="32" height="32" src="chrome://browser/content/rosavio-stem.png" alt="">Rosavio</div>
     <h1 data-word="title"></h1></div>
     <button id="keyboard" data-word="keys" disabled></button>
   </header>

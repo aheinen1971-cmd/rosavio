@@ -72,8 +72,7 @@ def prepare(source):
             raise ValueError(key)
     nsi.write_text(text, encoding="utf-8", newline="\n")
     localize(branding / "locales")
-    subprocess.run([sys.executable, str(ROOT / "scripts/create-icons.py"), str(branding),
-                    str(ROOT / "docs/beta/rose.png")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/create-icons.py"), str(branding)], check=True)
 
     content = browser / "base/content"
     for ext in ("js", "css"):
