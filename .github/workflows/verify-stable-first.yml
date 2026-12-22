@@ -1,0 +1,25 @@
+name: Check Stable priority without building a browser
+on:
+  push:
+    branches: [checks/stable-first-ac32325]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 beta/test_stable_first.py
+      - name: Parse PowerShell and verify the current Windows Stable release
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path scripts/cloud-build.ps1).Path, [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { throw $errors[0] }
+          $version = (Invoke-RestMethod 'https://product-details.mozilla.org/1.0/firefox_versions.json' -TimeoutSec 60).LATEST_FIREFOX_VERSION
+          Write-Host "Checking Firefox $version"
+          python3 beta/stable_first.py --require $version
+          if ($LASTEXITCODE) { exit 1 }
