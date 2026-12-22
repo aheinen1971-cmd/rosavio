@@ -1,0 +1,88 @@
+name: Rosavio Beta Linux x86_64
+on:
+  push:
+    branches: [beta/linux-x64]
+    paths: ['.github/workflows/rosavio-linux-beta.yml']
+permissions:
+  contents: read
+concurrency:
+  group: rosavio-beta-linux-x64
+  cancel-in-progress: false
+
+jobs:
+  admission:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == 'dc61124f8471bf1f61111e0ccacde310c16c726c'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.stable.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify public Linux Stable and test Beta boundaries
+        id: stable
+        run: |
+          python3 beta/test_linux_beta.py
+          node --test tests/quick-actions.test.mjs tests/browser-pages.test.mjs
+          python3 beta/linux_gate.py
+
+  linux:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Linux Beta from verified Firefox source
+        env:
+          STABLE_VERSION: ${{ needs.admission.outputs.version }}
+        run: |
+          sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android
+          sudo apt-get update -qq
+          sudo apt-get install -y autoconf2.13 build-essential curl git nasm pkg-config libgtk-3-dev libdbus-glib-1-dev libxt-dev libasound2-dev libpulse-dev libdrm-dev libx11-xcb-dev libgl1-mesa-dev libnss3-tools python3-venv unzip zip xvfb dbus-x11 desktop-file-utils
+          python -m pip install -r requirements.txt
+          python beta/linux_build.py build
+      - name: Test Linux archive, profile, blue rose and shortcuts
+        run: |
+          python beta/linux_build.py test
+          python beta/linux_release.py package
+      - name: Sign Linux Beta MAR
+        env:
+          ROSAVIO_UPDATE_KEY: ${{ secrets.ROSAVIO_UPDATE_KEY }}
+          ROSAVIO_SIGNING_PASSWORD: ${{ secrets.ROSAVIO_SIGNING_PASSWORD }}
+        run: python scripts/linux-beta-sign.py
+      - name: Verify Linux signature and reject tampering
+        run: python beta/linux_release.py verify
+      - name: Test Linux native update, restart and profile
+        run: python beta/linux_release.py upgrade
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-beta-${{ github.run_id }}-${{ github.sha }}
+          path: linux-out/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  prerelease:
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: linux-beta-${{ github.run_id }}-${{ github.sha }}
+          path: verified
+      - name: Publish Linux Beta prerelease and separate feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 beta/linux_release.py publish

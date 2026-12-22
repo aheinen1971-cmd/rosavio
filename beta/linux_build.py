@@ -1,0 +1,135 @@
+"""MPL-2.0. Linux x86_64 only. Keep both native builds out of the source checkout."""
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+
+from linux_gate import BASE, FEED, XML, URL, check, context, read, require
+import prepare
+from PIL import Image
+
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT / "scripts"))
+from linux_ui_copy import ui_binary
+
+out = PROJECT / "linux-qa"
+dist = PROJECT / "linux-out"
+
+
+def run(*args, cwd=PROJECT):
+    print("Running", *args, flush=True)
+    subprocess.run(args, cwd=cwd, check=True)
+
+
+def script(file, *args):
+    run(sys.executable, PROJECT / "scripts" / file, *args)
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
+
+
+def build():
+    require(platform.system() == "Linux" and platform.machine() == "x86_64", "Wrong host")
+    version = check()
+    require(version == os.environ["STABLE_VERSION"], "Stable changed since admission")
+    root = Path(os.environ["RUNNER_TEMP"]) / "rosavio-beta-linux"
+    root.mkdir()
+    out.mkdir()
+    dist.mkdir()
+    os.environ.update(MOZBUILD_STATE_PATH=str(root / "state"), CARGO_BUILD_JOBS="2", MOZ_BUILD_DATE=now())
+    base = f"https://archive.mozilla.org/pub/firefox/releases/{version}"
+    filename = f"source/firefox-{version}.source.tar.xz"
+    sums = read(base + "/SHA512SUMS").decode().splitlines()
+    expected, = [line.split()[0] for line in sums if line.split() and line.split()[-1].lstrip("*") == filename]
+    archive = root / "source.tar.xz"
+    run("curl", "--fail", "--location", "--retry", "2", "--max-time", "900",
+        "--output", archive, base + "/" + filename)
+    with archive.open("rb") as f:
+        require(hashlib.file_digest(f, "sha512").hexdigest() == expected, "Mozilla SHA512")
+    with tarfile.open(archive) as tf:
+        tf.extractall(root, filter="data")
+    archive.unlink()
+    src = root / ("firefox-" + version)
+    config = PROJECT / "rosavio.config.json"
+    config.write_text(json.dumps({**json.loads(config.read_text()), "upstreamVersion": version}))
+    script("build-video-finder.py")
+    script("prepare-source.py", src, "--github-repo", "aheinen1971-cmd/rosavio", "--platform", "linux-x64")
+    # Reuse the qualified blue artwork, UI, defaults, profile and process identity.
+    prepare.STABLE = BASE + FEED + "/" + XML
+    prepare.FEED = URL
+    prepare.prepare(src)
+    moz = src / "mozconfig"
+    prepare.change(moz, "rosavio-beta", "rosavio-beta-linux", 3)
+    prepare.change(src / "toolkit/mozapps/update/updater/moz.build", '"rosavio-beta"', '"rosavio-beta-linux"')
+    prepare.change(src / "rosavio-build.json", '"rosavio-beta"', '"rosavio-beta-linux"')
+    prepare.change(moz, "MOZ_MAKE_FLAGS=-j8", "MOZ_MAKE_FLAGS=-j2")
+    prepare.change(moz, "ac_add_options --disable-maintenance-service\n", "")
+    with moz.open("a") as f:
+        f.write("\nac_add_options --enable-bootstrap\nac_add_options --disable-debug-symbols\n")
+    run("git", "init", "--quiet", cwd=src)
+    run("git", "add", "--all", cwd=src)
+    run("git", "-c", "user.name=Rosavio", "-c", "user.email=build@rosavio.invalid",
+        "commit", "--quiet", "-m", "Verified Firefox source with Linux Beta overlay", cwd=src)
+    locales = json.loads((PROJECT/"scripts/requested-languages.json").read_text())["locales"]
+    translations = [lang for lang in locales if lang != "en-US"]
+    pins = json.loads((src/"browser/locales/l10n-changesets.json").read_text())
+    l10n = root / "l10n"
+    run("git", "clone", "--filter=blob:none", "--no-checkout", "https://github.com/mozilla-l10n/firefox-l10n", l10n)
+    run("git", "sparse-checkout", "set", *translations, cwd=l10n)
+    run("git", "checkout", "--detach", pins["de"]["revision"], cwd=l10n)
+    script("prepare-german.py", src, l10n)
+    script("prepare-multilocale.py", src, l10n)
+    for lang in translations:
+        prepare.localize(l10n / lang)
+
+    def mach(*args):
+        run(sys.executable, "mach", "--no-interactive", *args, cwd=src)
+
+    mach("bootstrap", "--application-choice", "browser", "--no-system-changes")
+    package = src / "obj-rose/dist/rosaviobeta"
+    baseline = root / "baseline/rosaviobeta"
+    for stage in ("baseline", "candidate"):
+        if stage == "candidate":
+            os.environ["MOZ_BUILD_DATE"] = now()
+        for cmd in ("configure", "build", "package"):
+            mach(cmd)
+        mach("package-multi-locale", "--locales", *translations)
+        require((package / "rosaviobeta").is_file() and not (package / "rosavio").exists(), "Package identity")
+        require(not (package / "distribution/policies.json").exists(), "Unexpected policy")
+        if stage == "baseline":
+            shutil.copytree(package, baseline, symlinks=True)
+    (out/"paths.json").write_text(json.dumps(dict(source=str(src), package=str(package), baseline=str(baseline))))
+    (dist/"upstream.json").write_text(json.dumps(dict(version=version, sourceSHA512=expected,
+        buildID=os.environ["MOZ_BUILD_DATE"], commit=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"])))
+
+
+def test():
+    paths = json.loads((out/"paths.json").read_text())
+    info = json.loads((dist/"upstream.json").read_text())
+    pkg = Path(paths["package"])
+    script("verify-video-finder-package.py", pkg)
+    rose = Image.open(PROJECT/"docs/beta/rose.png").convert("RGBA")
+    for size in (16, 32, 48, 64, 128):
+        with Image.open(pkg / f"browser/chrome/icons/default/default{size}.png") as icon:
+            require(icon.convert("RGBA").tobytes() == rose.resize((size, size), Image.Resampling.LANCZOS).tobytes(), "Blue rose")
+    archive = dist/"Rosavio-Beta-Linux-x64.tar.xz"
+    run("tar", "-cJf", archive, "-C", pkg.parent, pkg.name)
+    unpack = out / "install"
+    with tarfile.open(archive) as tf:
+        tf.extractall(unpack, filter="data")
+    with ui_binary(unpack/"rosaviobeta/rosaviobeta", "linux-x64", out, expected=info["buildID"]) as probe:
+        run("node", "scripts/linux-beta-check.cjs", probe, out/"native-check", URL)
+        for name in ("extensions", "browser-pages", "workspace"):
+            run("node", f"scripts/check-{name}.cjs", probe, out/name)
+
+
+if __name__ == "__main__":
+    context()
+    {"build": build, "test": test}[sys.argv[1]]()
