@@ -57,7 +57,16 @@ module.exports = async function checkQuickActions(session, locale) {
     return key.getAttribute("keycode") === "VK_F8" && command.id === "cmd_rosavioAction1";
   `), true);
   try {
-    await select(session);
+    // Send a real browser shortcut, not a content key sequence to about:keyboard.
+    await chrome();
+    const before = await session.script(`
+      const command = document.getElementById("cmd_rosavioAction1");
+      window.rosavioQACommand = false;
+      command.addEventListener("command", event => {
+        window.rosavioQACommand = event.isTrusted && event.target === command;
+      }, {once:true});
+      return gBrowser.tabs.length;
+    `);
     // Control + Shift + F8 on the project's Windows and Linux test runners.
     const keys = ["\uE009", "\uE008", "\uE038"];
     await session.command("WebDriver:PerformActions", {actions:[{
@@ -67,11 +76,14 @@ module.exports = async function checkQuickActions(session, locale) {
       ]
     }]});
     await chrome();
+    await wait("return window.rosavioQACommand === true;");
     await wait("return gBrowser.selectedBrowser.currentURI.spec === 'about:rosavio-notes';");
+    assert.equal(await session.script("return gBrowser.tabs.length;"), before + 1);
   } finally {
     await chrome();
     assert.equal(await session.script(`
       const { CustomKeys } = ChromeUtils.importESModule("moz-src:///browser/components/customkeys/CustomKeys.sys.mjs");
+      delete window.rosavioQACommand;
       CustomKeys.resetKey("key_rosavioAction1");
       return !document.getElementById("key_rosavioAction1").hasAttribute("keycode");
     `), true);

@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
+    branches: [feature/shortcut-recovery-51083289794, feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
   RECOVER_509: ${{ github.ref == 'refs/heads/feature/linux-recovery-50910291383' }}
@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   # A separate pending slot prevents quick-action checks from superseding release recovery.
-  group: ${{ github.ref == 'refs/heads/feature/quick-actions-phase1' && 'rosavio-quick-actions-phase1' || 'rosavio-feature-qualification' }}
+  group: ${{ (github.ref == 'refs/heads/feature/quick-actions-phase1' || github.ref == 'refs/heads/feature/shortcut-recovery-51083289794') && 'rosavio-quick-actions-phase1' || 'rosavio-feature-qualification' }}
   cancel-in-progress: false
 jobs:
   windows:
@@ -29,11 +29,20 @@ jobs:
       - name: Verify the internal pages before compilation
         run: node --test tests/browser-pages.test.mjs
       - name: Build or verify the pinned Windows archive
+        id: candidate
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ($env:RECOVER_509 -eq 'true') {
+          if ($env:GITHUB_REF -eq 'refs/heads/feature/shortcut-recovery-51083289794') {
+            python -m unittest discover -s tests -p test_quick_recovery.py
+            if ($LASTEXITCODE) { exit 1 }
+            python scripts/recover_quick_windows.py
+            if ($LASTEXITCODE) { exit 1 }
+            if ((Get-Content $env:GITHUB_OUTPUT) -contains 'mode=corrected') {
+              ./scripts/cloud-build.ps1 -Force
+            }
+          } elseif ($env:RECOVER_509 -eq 'true') {
             python scripts/recover-linux-50910291383.py restore windows
           } else {
             ./scripts/cloud-build.ps1 -Force
@@ -41,10 +50,17 @@ jobs:
       - name: Verify Windows qualification or sign and test a new candidate
         shell: pwsh
         env:
-          ROSAVIO_UPDATE_KEY: ${{ env.RECOVER_509 != 'true' && secrets.ROSAVIO_UPDATE_KEY || '' }}
-          ROSAVIO_SIGNING_PASSWORD: ${{ env.RECOVER_509 != 'true' && secrets.ROSAVIO_SIGNING_PASSWORD || '' }}
+          CANDIDATE_MODE: ${{ steps.candidate.outputs.mode }}
+          ROSAVIO_UPDATE_KEY: ${{ env.RECOVER_509 != 'true' && steps.candidate.outputs.mode != 'reuse' && secrets.ROSAVIO_UPDATE_KEY || '' }}
+          ROSAVIO_SIGNING_PASSWORD: ${{ env.RECOVER_509 != 'true' && steps.candidate.outputs.mode != 'reuse' && secrets.ROSAVIO_SIGNING_PASSWORD || '' }}
         run: |
-          if ($env:RECOVER_509 -eq 'true') {
+          if ($env:GITHUB_REF -eq 'refs/heads/feature/shortcut-recovery-51083289794') {
+            if ($env:CANDIDATE_MODE -eq 'reuse') {
+              if (!(Test-Path D:/rv/release/local-update-test.json)) { throw 'Missing Windows evidence' }
+            } elseif ($env:CANDIDATE_MODE -eq 'corrected') {
+              ./scripts/cloud-build.ps1 -Phase Package
+            } else { throw 'No verified recovery decision' }
+          } elseif ($env:RECOVER_509 -eq 'true') {
             python scripts/recover-linux-50910291383.py windows
           } else {
             ./scripts/cloud-build.ps1 -Phase Package
