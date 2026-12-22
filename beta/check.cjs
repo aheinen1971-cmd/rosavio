@@ -50,7 +50,7 @@ async function test() {
   try {
     session = await start(binary, "D:/rv/qa-beta");
     await identity(session, state.buildID);
-    await actions(session, "de");
+    await actions(session, "de", 32);
   } finally {
     if (session) await session.close();
     fs.unlinkSync(policy);

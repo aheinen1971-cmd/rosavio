@@ -31,7 +31,7 @@ const [binary, root, url] = process.argv.slice(2);
     assert.equal(r.locale, "de");
     assert.equal(languages.length, 20);
     for (const lang of languages) assert.ok(r.locales.includes(lang), lang);
-    await actions(b, "de");
-    fs.writeFileSync(path.join(root,"report.json"), JSON.stringify({...r,passed:true}));
+    const quickActions = await actions(b, "de", 32);
+    fs.writeFileSync(path.join(root,"report.json"), JSON.stringify({...r,quickActions,passed:true}));
   } finally { await b.close(); }
 })().catch(err => {console.error(err); process.exitCode = 1;});
