@@ -1,0 +1,115 @@
+"""MPL-2.0. Apply the Windows Beta identity to a fresh Rosavio overlay."""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://aheinen1971-cmd.github.io/rosavio/beta/"
+FEED = "https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/rosavio-beta-feed/rosavio-beta-win64.xml"
+STABLE = "https://github.com/aheinen1971-cmd/rosavio/releases/latest/download/rosavio-win64-update.xml"
+
+
+def change(file, old, new, count=1):
+    text = file.read_text(encoding="utf-8")
+    if text.count(old) != count:
+        raise ValueError(f"Unexpected {old!r} in {file}")
+    file.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
+
+
+def localize(directory):
+    for file in directory.rglob("*"):
+        if file.suffix not in (".ftl", ".properties", ".dtd"):
+            continue
+        text = file.read_text(encoding="utf-8")
+        updated = re.sub(r"\bRosavio\b(?! Beta)", "Rosavio Beta", text)
+        if updated != text:
+            file.write_text(updated, encoding="utf-8", newline="\n")
+
+
+def blue(match):
+    # Reuse the contrast of the red accents on the built-in pages.
+    color = match[1]
+    r, g, b = bytes.fromhex(color[:6])
+    if r > max(b, g) and b >= g - 4:
+        return f"#{g:02x}{(r + b)//2:02x}{r:02x}" + color[6:]
+    return match[0]
+
+
+def prepare(source):
+    browser = source / "browser"
+    branding = browser / "branding/rosavio"
+    config = source / "mozconfig"
+    change(config, "--with-app-name=rosavio\n", "--with-app-name=rosaviobeta\n")
+    change(config, "--with-app-basename=Rosavio\n", "--with-app-basename=RosavioBeta\n")
+    change(config, "MOZ_APP_REMOTINGNAME=rosavio\n", "MOZ_APP_REMOTINGNAME=rosaviobeta\n")
+    change(config, "rosavio-release", "rosavio-beta", 3)
+    change(browser / "moz.configure", '"MOZ_APP_VENDOR", "Rosavio"', '"MOZ_APP_VENDOR", "RosavioBeta"')
+    change(branding / "configure.sh", "MOZ_APP_DISPLAYNAME=Rosavio\n", 'MOZ_APP_DISPLAYNAME="Rosavio Beta"\n')
+    change(branding / "configure.sh", "rosavio.browser", "rosavio.beta.browser")
+    change(source / "toolkit/mozapps/update/updater/moz.build", '"rosavio-release"', '"rosavio-beta"')
+    change(source / "build/application.ini.in", STABLE, FEED)
+    prefs = branding / "pref/firefox-branding.js"
+    change(prefs, STABLE, FEED)
+    change(prefs, "https://github.com/aheinen1971-cmd/rosavio/releases", SITE, 2)
+    with prefs.open("a", encoding="utf-8", newline="\n") as out:
+        out.write('pref("browser.shell.checkDefaultBrowser", false);\n'
+                  'pref("browser.migrate.automigrate.enabled", false);\n'
+                  'pref("identity.fxaccounts.enabled", false);\n')
+    meta = source / "rosavio-build.json"
+    data = json.loads(meta.read_text(encoding="utf-8"))
+    data.update(name="RosavioBeta", updateUrl=FEED, channel="rosavio-beta")
+    meta.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    nsi = branding / "branding.nsi"
+    text = nsi.read_text(encoding="utf-8")
+    for key, value in {"BrandFullNameInternal": "RosavioBeta", "BrandFullName": "Rosavio Beta",
+                       "CompanyName": "RosavioBeta", "Channel": "rosavio-beta",
+                       "URLInfoAbout": SITE, "URLManualDownload": SITE}.items():
+        text, n = re.subn(r'(?m)^(!define ' + key + r'\s+)"[^"]+"', r'\1"' + value + '"', text)
+        if n != 1:
+            raise ValueError(key)
+    nsi.write_text(text, encoding="utf-8", newline="\n")
+    localize(branding / "locales")
+    subprocess.run([sys.executable, str(ROOT / "scripts/create-icons.py"), str(branding),
+                    str(ROOT / "docs/beta/rose.png")], check=True)
+
+    content = browser / "base/content"
+    for ext in ("js", "css"):
+        name = "aboutDialog." + ext
+        file = content / name
+        if not file.exists():
+            file, = [p for p in browser.rglob(name) if "branding" not in p.parts]
+        original, overlay = file.read_text(encoding="utf-8").split("/* Rosavio About */")
+        if ext == "js":
+            overlay = overlay.replace('heading.textContent = "Rosavio";', 'heading.textContent = "Rosavio Beta";')
+            overlay = re.sub(r'news\.setAttribute\("href", .*?\);', f'news.setAttribute("href", "{SITE}");', overlay)
+        else:
+            overlay = re.sub(r"#([0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\b", blue, overlay)
+        file.write_text(original + "/* Rosavio About */" + overlay, encoding="utf-8", newline="\n")
+    for file in content.glob("rosavio-*.js"):
+        text = file.read_text(encoding="utf-8")
+        updated = text.replace(' · Rosavio"', ' · Rosavio Beta"').replace(" · Rosavio'", " · Rosavio Beta'")
+        if text != updated:
+            file.write_text(updated, encoding="utf-8", newline="\n")
+    for file in content.glob("rosavio-*"):
+        if file.suffix not in (".html", ".css"):
+            continue
+        text = file.read_text(encoding="utf-8")
+        text = re.sub(r"#([0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\b", blue, text)
+        text = text.replace(">Rosavio<", ">Rosavio Beta<").replace(">ROSAVIO<", ">ROSAVIO BETA<")
+        file.write_text(text, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--locales", action="store_true")
+    args = parser.parse_args()
+    if args.locales:
+        for language in json.loads((ROOT / "scripts/requested-languages.json").read_text())["locales"]:
+            if language != "en-US":
+                localize(args.directory / language)
+    else:
+        prepare(args.directory)

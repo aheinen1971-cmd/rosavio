@@ -6,9 +6,9 @@ import re
 from mardor.writer import MarWriter
 
 
-def write(work, listing, version, channel):
+def write(work, listing, version, channel, *, beta=False):
     work = Path(work).resolve()
-    if channel != 'rosavio-release' or not re.fullmatch(r'\d+(?:\.\d+){0,3}', version):
+    if channel != ('rosavio-beta' if beta else 'rosavio-release') or not re.fullmatch(r'\d+(?:\.\d+){0,3}', version):
         raise ValueError('Invalid update identity')
     raw = Path(listing).read_bytes()
     if not raw.endswith(b'\0'):

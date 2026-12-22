@@ -1,10 +1,20 @@
 """Generate simple original Rosavio artwork for Windows branding resources."""
+import base64
 import math
 import pathlib
 import sys
 from PIL import Image, ImageDraw
 
+# Optional finished Beta artwork, packaged with the same resource sizes.
+rose = None
+if len(sys.argv) == 3:
+    artwork_path = pathlib.Path(sys.argv[2])
+    rose = Image.open(artwork_path).convert('RGBA')
+    encoded = base64.b64encode(artwork_path.read_bytes()).decode('ascii')
+
 def icon(size):
+    if rose is not None:
+        return rose.resize((size, size), Image.Resampling.LANCZOS)
     scale = 4
     n = size * scale
     im = Image.new('RGBA', (n, n))
@@ -44,9 +54,17 @@ for file in root.rglob('*'):
     elif file.suffix.lower() == '.svg':
         if 'wordmark' in file.name:
             artwork = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60"><text x="0" y="46" fill="#ea557e" font-family="Segoe UI, sans-serif" font-size="52" font-weight="700">Rosavio</text></svg>'
+            if rose is not None:
+                artwork = artwork.replace('52','26').replace('46','40').replace('#ea557e','#368aff').replace('Rosavio','Rosavio Beta')
+        elif rose is not None:
+            artwork = f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image width="512" height="512" href="data:image/png;base64,{encoded}"/></svg>'
         else:
             petals = ''.join(f'<circle cx="{256+122.88*math.cos(i*math.tau/7-math.pi/2):.2f}" cy="{256+122.88*math.sin(i*math.tau/7-math.pi/2):.2f}" r="115.2" fill="{("#f582a2" if i%2 else "#ea557e")}"/>' for i in range(7))
             artwork = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="118" fill="#111b30"/>{petals}<circle cx="256" cy="256" r="76.8" fill="#ffd4a5"/></svg>'
         file.write_text(artwork, encoding='utf-8')
         count += 1
+if rose is not None:
+    # NSIS also needs a classic DIB representation of the installer icon.
+    icon(256).save(root / 'rosavio-beta.ico', format='ICO', bitmap_format='bmp',
+                   sizes=[(n, n) for n in (16, 24, 32, 48, 64, 128, 256)])
 print(f'Generated {count} Rosavio Windows branding images')

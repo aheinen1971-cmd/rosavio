@@ -1,4 +1,4 @@
-param([switch]$Force, [ValidateSet('Build','Package')][string]$Phase='Build')
+param([switch]$Force, [switch]$Beta, [ValidateSet('Build','Package')][string]$Phase='Build')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 function Invoke-Checked([scriptblock]$Command) {
@@ -15,6 +15,7 @@ function Expand-SourceArchive([string]$Archive, [string]$Destination) {
     if ($rosavioExtractor.ExitCode -ne 0) { throw "7-Zip source extraction failed: $Archive (exit $($rosavioExtractor.ExitCode))" }
 }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:GITHUB_REPOSITORY -ne 'aheinen1971-cmd/rosavio') { throw 'Run only on the Rosavio GitHub runner' }
+if ($Beta -and ($Phase -ne 'Build' -or -not $Force -or $env:GITHUB_REF -ne 'refs/heads/beta/windows')) { throw 'Invalid Beta target' }
 $rosavioProject = (Get-Location).Path.Replace('\','/')
 $rosavioRoot = 'D:/rv'
 if ($Phase -eq 'Build') {
@@ -22,6 +23,10 @@ Write-Output 'Phase: check official Firefox release and previous Rosavio release
 $rosavioVersions = Invoke-RestMethod 'https://product-details.mozilla.org/1.0/firefox_versions.json' -TimeoutSec 60
 $rosavioVersion = $rosavioVersions.LATEST_FIREFOX_VERSION
 if ($rosavioVersion -notmatch '^\d+\.\d+(\.\d+)?$') { throw 'Invalid stable version' }
+if ($Beta) {
+    $rosavioPublished = $null
+    Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
+} else {
 if (-not $env:GH_TOKEN) { throw 'Scoped GitHub token required for release metadata' }
 try {
     $rosavioPublishedJson = gh api repos/aheinen1971-cmd/rosavio/releases/latest
@@ -40,6 +45,7 @@ if (-not $Force -and [version]$rosavioVersion -le [version]$rosavioPreviousVersi
     'No new stable Firefox version.' | Out-File $env:GITHUB_STEP_SUMMARY -Append
     'built=false' | Out-File $env:GITHUB_OUTPUT -Append
     exit 0
+}
 }
 $rosavioRoot = 'D:/rv'
 New-Item -ItemType Directory -Path $rosavioRoot -Force | Out-Null
@@ -88,6 +94,7 @@ $rosavioConfig | ConvertTo-Json -Depth 8 | Set-Content "$rosavioProject/rosavio.
 @{version=$rosavioVersion;url="$rosavioBase/$rosavioSourceName";sha512=$rosavioMatch.Groups[1].Value;verified=$true} | ConvertTo-Json | Set-Content "$rosavioProject/upstream.json" -Encoding utf8NoBOM
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/build-video-finder.py" }
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/prepare-source.py" $rosavioSource --github-repo aheinen1971-cmd/rosavio }
+if ($Beta) { Invoke-Checked { & $rosavioPython "$rosavioProject/beta/prepare.py" $rosavioSource } }
 $rosavioMozconfig = [IO.File]::ReadAllText("$rosavioSource/mozconfig").Replace('MOZ_MAKE_FLAGS=-j8','MOZ_MAKE_FLAGS=-j3')
 $rosavioMozconfig += "ac_add_options --disable-debug-symbols`nac_add_options --enable-bootstrap`n"
 [IO.File]::WriteAllText("$rosavioSource/mozconfig",$rosavioMozconfig,[Text.UTF8Encoding]::new($false))
@@ -101,6 +108,7 @@ Invoke-Checked { git -C "$rosavioRoot/l10n" sparse-checkout set de fr es-ES nl i
 Invoke-Checked { git -C "$rosavioRoot/l10n" checkout --detach $rosavioL10nRevision }
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/prepare-german.py" $rosavioSource "$rosavioRoot/l10n" }
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/prepare-multilocale.py" $rosavioSource "$rosavioRoot/l10n" }
+if ($Beta) { Invoke-Checked { & $rosavioPython "$rosavioProject/beta/prepare.py" --locales "$rosavioRoot/l10n" } }
 $rosavioBash = 'C:/mozilla-build/msys2/usr/bin/bash.exe'
 Write-Output 'Phase: bootstrap compiler and build dependencies'
 Invoke-Checked { rustup update stable --no-self-update }
