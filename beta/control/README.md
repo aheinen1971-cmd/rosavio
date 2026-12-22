@@ -1,0 +1,32 @@
+# Rosavio Beta · Schaltzentrum
+
+Dieser Entwicklungsstand erweitert die Schnellaktionen der Beta. Die Menüleiste unter **Extras → Rosavio · Schnellaktionen**, das Hauptmenü und `about:rosavio-control` führen zum Editor. Die bisherige Adresse `about:rosavio-actions` bleibt gültig.
+
+## Erste Schritte
+
+1. Wähle einen der 32 Plätze und gib der Aktion einen Namen.
+2. Stelle bis zu zwölf Schritte zusammen. Für eine Morgenrunde kannst du zwei Webseiten und danach die Notizen öffnen. Bei Aktionen auf der aktuellen Seite bleiben zusätzlich geöffnete Tabs im Hintergrund.
+3. Wähle ein Symbol und aktiviere die Aktionsleiste oder das Rechtsklick-Menü. Die Platznummer bestimmt die Reihenfolge. Eine leere Leiste bleibt ausgeblendet.
+4. Eine optionale HTTPS-Adresse begrenzt die Aktion auf exakt diesen Ursprung einschließlich Port. Unterseiten sind eingeschlossen, Unterdomains ausgeschlossen. Die Regel begrenzt auch Tastenkürzel. Ein Seitenaufruf allein löst keine Aktion aus.
+5. Speichere und weise in der Tastaturverwaltung unter „Rosavio“ ein Kürzel zu. Alternativ kannst du je eine Aktion pro Richtung mit **Alt + rechter Maustaste** auslösen. Ziehe mindestens 60 Pixel in höchstens drei Sekunden. Diagonale Bewegungen werden ignoriert.
+
+## Besondere Aktionen
+
+- **Mehrfachsuche** nutzt zwei bis vier ausgewählte Suchdienste. Bei einem Rechtsklick auf markierten Text wird der Suchbegriff vorausgefüllt. Erst nach Bestätigung wird er an die im Dialog genannten Dienste gesendet. Die Ergebnisse öffnen sich in demselben Tab-Container wie die Ausgangsseite.
+- **Neuladen** öffnet die bestätigte HTTP- oder HTTPS-Adresse im aktiven Tab erneut per GET. Ungespeicherte Eingaben können verloren gehen. Es gibt pro Fenster höchstens einen Timer mit 1, 5, 15 oder 30 Minuten Intervall. Bei fehlendem Fokus, laufendem Ladevorgang oder Ton wird die Runde übersprungen. Der Stoppknopf, Tabwechsel, eine andere Adresse, das Schließen des Tabs oder geänderte Einstellungen beenden den Timer.
+- **Darstellung** bietet drei Farben für die Leiste und eine kompakte Ansicht mit Symbolen. Die zugänglichen Namen und die Hinweise der Schaltflächen bleiben erhalten.
+- **Sicherung** exportiert den gespeicherten Stand im Klartext einschließlich Webadressen. Prüfe den Inhalt einer importierten Datei vor der Bestätigung. Sie ersetzt die Aktionen und Optionen. Die Tastenkürzel verwaltet Firefox separat, sie bleiben an die Platznummer gebunden.
+
+## Technische Grenzen
+
+Der Beta-Schritt in `beta/prepare.py` aktiviert das Modul. Das reguläre Quell-Overlay behält acht Plätze und sechs Schritte. Bisherige Beta-Daten werden beim Lesen auf 32 Plätze erweitert und erst beim Speichern im neuen Format geschrieben. Vor einem Downgrade das Profil sichern. Eine alte Version kann das neue Format nicht lesen.
+
+Die Oberfläche ergänzt deutsche und englische Texte. Alle anderen Sprachen verwenden für die neuen Bedienelemente vorläufig Englisch. Private Fenster sind ausgenommen. Es gibt keine freie Skriptsprache, keinen Start externer Programme, keine automatischen Befehle beim Seitenaufruf und keinen Import von K-Meleon-Dateien. Die Implementierung verwendet Rosavios bestehende Firefox-Integration und steht unter MPL-2.0.
+
+## Prüfung vor der Freigabe
+
+- Mit Node ab Version 22 im Projektverzeichnis `node --test tests/control.test.mjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs` ausführen. Die Host-Tests verwenden simulierte Fenster.
+- Den Beta-Quellbaum vorbereiten und die installierte Beta im Wegwerfprofil mit `beta/check.cjs` testen. Dazu gehören die beiden internen Adressen, die Aktionsleiste und die native Tastaturverwaltung.
+- In einer echten Beta zusätzlich Gesten, Rechtsklick bei markiertem Text, helle und dunkle Darstellung, schmale Fenster, Tastaturnavigation, Container, private Fenster, Sicherungsdownload und Timer-Abbruch testen. Startzeit und Speicherverbrauch bei leeren sowie voll belegten Plätzen mit dem vorherigen Stand vergleichen.
+
+Dieser Zweig ist keine Freigabe. Ein Browser-Build und die Prüfung auf Windows stehen aus.

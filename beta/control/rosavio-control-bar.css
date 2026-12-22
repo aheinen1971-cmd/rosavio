@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#rosavio-control-bar {
+  --rose-tint: #4686df;
+  border-block-end: 2px solid var(--rose-tint);
+  background: color-mix(in srgb, var(--rose-tint) 8%, var(--toolbar-bgcolor));
+  color: var(--toolbar-color);
+  padding: 3px 6px;
+  min-width: 0;
+}
+#rosavio-control-bar[accent="teal"] { --rose-tint: #139187; }
+#rosavio-control-bar[accent="violet"] { --rose-tint: #9266cf; }
+#rosavio-control-bar > hbox { overflow-x:auto; min-width:0; gap:4px; }
+#rosavio-control-bar toolbarbutton { padding:5px 9px; flex:none; border-radius:6px; max-width:18em; }
+#rosavio-control-bar toolbarbutton:is(:hover,:focus-visible) {
+  background:color-mix(in srgb, var(--rose-tint) 22%, transparent);
+}
+:root[rosavio-compact] #rosavio-control-bar { padding-block:0; }
+:root[rosavio-compact] #rosavio-control-bar toolbarbutton { padding:2px 6px; }
+:root[rosavio-compact] #navigator-toolbox { --tab-min-height:30px; --toolbarbutton-inner-padding:5px; }

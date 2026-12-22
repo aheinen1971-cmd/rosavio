@@ -19,6 +19,15 @@
   for (const el of document.querySelectorAll("[data-word]")) el.textContent = words[el.dataset.word];
   $("slots").setAttribute("aria-label", words.title);
   let state, draft, index = 0, dirty = false, busy = false, keys = [];
+  const control = window.RosavioControl?.({
+    locale, changed, status, send, current:() => state, dirty:() => dirty, request, words, text
+  });
+  const limit = control ? 12 : 6;
+  if (control) {
+    Object.assign(titles, control.titles);
+    last.push(...Object.keys(control.titles));
+  }
+  const unsaved = () => dirty || control?.pending();
   function request(op, detail = null) {
     document.dispatchEvent(new CustomEvent("RosavioActions" + op, {detail}));
   }
@@ -29,6 +38,7 @@
     status(text("Noch nicht gespeichert"));
   }
   function controls() {
+    control?.busy(busy || !state);
     $("editor").disabled = busy || !state;
     $("keyboard").disabled = busy || !state;
     for (const button of $("slots").children) button.disabled = busy;
@@ -46,8 +56,8 @@
   function renderSteps(focus) {
     $("steps").replaceChildren();
     const steps = draft.steps;
-    $("count").textContent = steps.length + " / 6";
-    $("add").disabled = steps.length >= 6 || last.includes(steps.at(-1).action);
+    $("count").textContent = steps.length + " / " + limit;
+    $("add").disabled = steps.length >= limit || last.includes(steps.at(-1).action);
     steps.forEach((step, i) => {
       const row = document.createElement("li");
       const select = document.createElement("select");
@@ -105,7 +115,7 @@
     $("binding").textContent = keys[index] || words.keys + " —";
   }
   function show(next) {
-    if (busy || (dirty && !confirm(text("Ungespeicherte Änderungen verwerfen?")))) return;
+    if (busy || (unsaved() && !confirm(text("Ungespeicherte Änderungen verwerfen?")))) return;
     index = next;
     dirty = false;
     $("slots").replaceChildren();
@@ -123,6 +133,7 @@
       $("slots").append(node);
     });
     draft = structuredClone(state.slots[index] || {name:"", steps:[{action:"openTab", url:""}]});
+    control?.show(state, draft, index);
     $("name").value = draft.name;
     $("name").setCustomValidity("");
     $("slot").textContent = "Rosavio " + (index + 1);
@@ -143,6 +154,7 @@
   function save(item) {
     const next = structuredClone(state);
     next.slots[index] = item;
+    if (control && !control.decorate(next, item, index)) return;
     send("Save", next);
   }
   $("name").addEventListener("input", () => {
@@ -180,15 +192,16 @@
     if (confirm(words.remove + "\n" + state.slots[index].name)) save(null);
   };
   $("reload").onclick = () => {
-    if (!dirty || confirm(text("Ungespeicherte Änderungen verwerfen?"))) send("Read");
+    if (!unsaved() || confirm(text("Ungespeicherte Änderungen verwerfen?"))) send("Read");
   };
   $("keyboard").onclick = () => request("Keyboard");
   window.addEventListener("focus", () => { if (state) request("Keys"); });
   window.addEventListener("beforeunload", event => {
-    if (dirty || busy && state) event.preventDefault();
+    if (unsaved() || busy && state) event.preventDefault();
   });
   document.addEventListener("RosavioActionsResult", event => {
     const {op, result} = event.detail;
+    if (op === "Preview") { control?.review(result); return; }
     if (op === "Keys") { keys = result; binding(); return; }
     if (op !== "Read" && op !== "Save") return;
     busy = false;
@@ -205,6 +218,7 @@
     request("Keys");
   });
   document.addEventListener("RosavioActionsError", event => {
+    if (event.detail === "Preview") { control?.invalid(); return; }
     if (event.detail === "Keys") return;
     if (event.detail !== "Keyboard") {
       busy = false;

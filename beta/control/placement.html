@@ -1,0 +1,23 @@
+          <fieldset id="placement">
+            <legend data-de="Wo soll die Aktion erscheinen?" data-en="Where should this action appear?"></legend>
+            <div class="choices">
+              <label><input type="checkbox" id="toolbar"> <span data-de="Aktionsleiste" data-en="Action bar"></span></label>
+              <label><input type="checkbox" id="menu"> <span data-de="Rechtsklick-Menü" data-en="Context menu"></span></label>
+            </div>
+            <div class="pair">
+              <label><span data-de="Symbol" data-en="Icon"></span><select id="icon"></select></label>
+              <label><span data-de="Mausgeste" data-en="Mouse gesture"></span>
+                <select id="gesture">
+                  <option value="" data-de="Aus" data-en="Off"></option>
+                  <option value="left" data-de="← Links" data-en="← Left"></option>
+                  <option value="right" data-de="→ Rechts" data-en="→ Right"></option>
+                  <option value="up" data-de="↑ Hoch" data-en="↑ Up"></option>
+                  <option value="down" data-de="↓ Runter" data-en="↓ Down"></option>
+                </select>
+              </label>
+            </div>
+            <p class="hint" data-de="Alt und rechte Maustaste halten, mindestens 60 Pixel ziehen und die Maustaste loslassen. Jede Richtung ist einmal verfügbar." data-en="Hold Alt and the right mouse button, drag at least 60 pixels and release the button. Each direction can be used once."></p>
+            <label for="site" data-de="Nur auf dieser Website (optional)" data-en="Only on this site (optional)"></label>
+            <input id="site" type="url" maxlength="512" placeholder="https://example.org" dir="ltr">
+            <p class="hint" data-de="Gilt für diese HTTPS-Adresse samt Port, ohne Unterdomains. Die Aktion startet nur auf deinen Befehl." data-en="Matches the exact HTTPS origin including port, without subdomains. Actions only run on your command."></p>
+          </fieldset>
