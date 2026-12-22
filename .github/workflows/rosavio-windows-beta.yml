@@ -1,0 +1,35 @@
+name: Rosavio Beta version watch
+on:
+  workflow_run:
+    workflows: ['Rosavio public status table']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      firefox:
+        type: string
+        required: true
+      source:
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: rosavio-beta-version-watch
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_beta_watch.py
+      - name: Reserve at most one Windows Beta per new stable Firefox
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/beta_watch.py --apply
