@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T09:48:28.101675+00:00",
+  "checkedAt": "2026-12-22T10:35:46.598672+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -38,27 +38,19 @@
       "state": "green",
       "version": "162.0.2",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50820144136",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio-linux-x64.51025952040",
       "progress": {
         "percent": 100,
-        "note": "Geprüft und veröffentlicht",
-        "steps": [
-          "success",
-          "success",
-          "success",
-          "success",
-          "success",
-          "success"
-        ]
+        "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
-        "build": "50820144136"
+        "build": "51025952040"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio-linux-x64.50820144136/Rosavio-Linux-x64.tar.xz"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio-linux-x64.51025952040/Rosavio-Linux-x64.tar.xz"
       },
       "roseChange": {
         "key": [
@@ -66,17 +58,10 @@
           "green",
           "Öffentliches Update geprüft und veröffentlicht",
           null,
-          [
-            "success",
-            "success",
-            "success",
-            "success",
-            "success",
-            "success"
-          ],
-          "50820144136"
+          null,
+          "51025952040"
         ],
-        "at": "2026-12-21T16:24:56.799732+00:00"
+        "at": "2026-12-22T10:35:46.598672+00:00"
       }
     },
     {
@@ -84,14 +69,14 @@
       "state": "green",
       "version": "162.0.2",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50967127905",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/51028831424",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
-        "build": "50820144136"
+        "build": "51025952040"
       },
       "features": {
         "reading": true,
@@ -105,16 +90,16 @@
           "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "50820144136"
+          "51025952040"
         ],
-        "at": "2026-12-22T03:54:17.268462+00:00"
+        "at": "2026-12-22T10:35:46.598672+00:00"
       }
     },
     {
       "label": "DEB",
       "available": {
         "version": "162.0.2",
-        "build": "20261221155647"
+        "build": "20261222000550"
       },
       "version": "162.0.2",
       "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/rosavio-deb-apt",
@@ -130,17 +115,17 @@
           "success"
         ]
       },
-      "filename": "rosavio_162.0.2-20261221155647_amd64.deb",
+      "filename": "rosavio_162.0.2-20261222000550_amd64.deb",
       "downloads": {
-        "current": 1,
+        "current": 0,
         "total": 9
       }
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "green",
-      "version": "20 Seiten",
-      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
+      "state": "gray",
+      "version": "—",
+      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -160,7 +145,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "80",
+      "version": "86",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -285,7 +270,7 @@
     },
     {
       "date": "2026-12-22",
-      "rosavio": 80,
+      "rosavio": 86,
       "deb": 9,
       "pdf": 295
     }
