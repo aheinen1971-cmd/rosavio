@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T20:44:20.303919+00:00",
+  "checkedAt": "2026-12-22T21:12:33.371235+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -66,22 +66,17 @@
     },
     {
       "label": "Flatpak",
-      "state": "yellow",
+      "state": "green",
       "version": "162.0.2",
-      "detail": "Bau / Prüfungen laufen",
+      "detail": "Öffentliches Update geprüft und veröffentlicht",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/51162398314",
       "progress": {
-        "percent": 50,
-        "note": "1 von 2 Phasen abgeschlossen",
-        "steps": [
-          "success",
-          "in_progress"
-        ],
-        "startedAt": "2026-12-22T20:30:45Z"
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
-        "build": "51025952040"
+        "build": "51157171685"
       },
       "features": {
         "reading": true,
@@ -91,16 +86,13 @@
       "roseChange": {
         "key": [
           true,
-          "yellow",
-          "Bau / Prüfungen laufen",
+          "green",
+          "Öffentliches Update geprüft und veröffentlicht",
           null,
-          [
-            "success",
-            "in_progress"
-          ],
-          "51025952040"
+          null,
+          "51157171685"
         ],
-        "at": "2026-12-22T20:30:45Z"
+        "at": "2026-12-22T21:12:33.371235+00:00"
       }
     },
     {
@@ -125,8 +117,8 @@
       },
       "filename": "rosavio_162.0.2-20261222190619_amd64.deb",
       "downloads": {
-        "current": 0,
-        "total": 10
+        "current": 1,
+        "total": 11
       }
     },
     {
@@ -153,7 +145,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "91",
+      "version": "92",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -278,8 +270,8 @@
     },
     {
       "date": "2026-12-22",
-      "rosavio": 91,
-      "deb": 10,
+      "rosavio": 92,
+      "deb": 11,
       "pdf": 297
     }
   ]
