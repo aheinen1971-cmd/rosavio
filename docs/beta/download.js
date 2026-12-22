@@ -23,7 +23,7 @@
     return url === feed ? r.text() : r.json();
   }
   function valid(r) {
-    return r.path === workflow && r.head_branch === "beta/windows" && r.event === "push" &&
+    return r.path === workflow && r.head_branch === "beta/windows" && ["push","workflow_dispatch"].includes(r.event) &&
       r.head_repository?.full_name === repo && Number.isSafeInteger(r.id) && /^[a-f0-9]{40}$/.test(r.head_sha);
   }
   async function jobs(r) {
@@ -44,7 +44,7 @@
     if (busy || document.hidden) return;
     busy=true;
     try {
-      const runs=(await read(api+"actions/runs?branch=beta%2Fwindows&event=push&per_page=100")).workflow_runs.filter(valid);
+      const runs=(await read(api+"actions/runs?branch=beta%2Fwindows&per_page=100")).workflow_runs.filter(valid);
       const latest=runs[0];
       check(latest);
       const list=await jobs(latest);
@@ -74,7 +74,8 @@
         Date.parse(rel.published_at)<=Date.parse(r.updated_at));
       check(run);
       const proof=run.id===latest.id?list:await jobs(run);
-      check(proof.length===2 && proof.every(j=>j.conclusion==="success" && j.head_sha===run.head_sha &&
+      const admission=proof.find(j=>j.name==="admission");
+      check((proof.length===2 && run.event==="push" || proof.length===3 && admission) && proof.every(j=>j.conclusion==="success" && j.head_sha===run.head_sha &&
         j.run_attempt===run.run_attempt) && phases.every((_,i)=>passed(proof,i)));
       const names=["Rosavio-Beta-Setup.exe","rosavio-beta-win64.mar","rosavio-beta-win64.xml","SHA256SUMS.txt","upstream.json"];
       check(rel.assets.length===names.length && names.every(name=>rel.assets.some(a=>a.name===name && a.state==="uploaded" &&
