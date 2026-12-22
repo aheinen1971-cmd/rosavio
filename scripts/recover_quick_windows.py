@@ -29,6 +29,32 @@ def decide(run, job, logs):
             and "check-quick-actions.cjs:70" in text)
     return "corrected"
 
+def read_job_log():
+    # Keep the bearer credential on api.github.com, never print the log or signed URL.
+    from urllib.request import build_opener, HTTPRedirectHandler, Request
+    from urllib.error import HTTPError
+    from urllib.parse import urlsplit
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self,*args): return None
+    client=build_opener(NoRedirect)
+    request=Request(f"https://api.github.com/repos/{REPO}/actions/jobs/{JOB}/logs")
+    request.add_unredirected_header("Authorization","Bearer "+os.environ["GH_TOKEN"])
+    try:
+        try:
+            response=client.open(request,timeout=45)
+        except HTTPError as e:
+            require(e.code==302)
+            location=e.headers["Location"]
+            require(urlsplit(location).scheme=="https")
+            response=client.open(Request(location),timeout=45)
+        with response:
+            require(response.status==200)
+            data=response.read(32*1024*1024+1)
+            require(0<len(data)<=32*1024*1024)
+            return data.decode("utf-8",errors="replace")
+    except Exception:
+        raise ValueError("Windows check log unavailable; no rebuild") from None
+
 def main():
     require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
             and os.environ["GITHUB_REF"]=="refs/heads/feature/shortcut-recovery-51083289794")
@@ -39,7 +65,7 @@ def main():
             all((x["filename"] in allowed or x["filename"].startswith("docs/")) and x["status"] in ("modified","added") for x in diff["files"]))
     run=api(f"actions/runs/{RUN}")
     job=api(f"actions/jobs/{JOB}")
-    mode=decide(run,job,lambda:sp.check_output(["gh","api",f"repos/{REPO}/actions/jobs/{JOB}/logs"]).decode(errors="replace"))
+    mode=decide(run,job,read_job_log)
     if mode=="reuse":
         data=api(f"actions/runs/{RUN}/artifacts?per_page=100")
         require(data["total_count"]==len(data["artifacts"]))

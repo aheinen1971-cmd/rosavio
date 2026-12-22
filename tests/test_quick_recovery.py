@@ -26,3 +26,20 @@ class Decisions(unittest.TestCase):
     def test_other_commit(self):
         self.r["head_sha"]="other"
         with self.assertRaises(ValueError):self.decision()
+    def test_log_is_data(self):
+        import io,os
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        data=io.BytesIO(("\x1b[31m"+self.log+"\x1b[0m").encode())
+        data.status=200
+        redirect=HTTPError("https://api.github.com/",302,"",{"Location":"https://example.org/log"},None)
+        with patch.dict(os.environ,GH_TOKEN="fixture"),patch("urllib.request.build_opener") as client:
+            client.return_value.open.side_effect=[redirect,data]
+            self.assertEqual(q.decide(self.r,self.j,q.read_job_log),"corrected")
+            self.assertFalse(client.return_value.open.call_args.args[0].has_header("Authorization"))
+    def test_unavailable_log_blocks_build(self):
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ,GH_TOKEN="fixture"),patch("urllib.request.build_opener") as client:
+            client.return_value.open.side_effect=TimeoutError()
+            with self.assertRaises(ValueError):q.decide(self.r,self.j,q.read_job_log)
