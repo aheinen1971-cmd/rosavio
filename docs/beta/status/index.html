@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Beta-Status · Rosavio für Windows</title>
+  <meta name="description" content="Verfolge den Windows-Build von Rosavio Beta von der ersten Prüfung bis zur Veröffentlichung auf GitHub.">
+  <link rel="icon" href="../rose.png">
+  <link rel="stylesheet" href="../beta.css">
+  <link rel="stylesheet" href="status.css">
+  <script defer src="status.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../rose.png" alt="" width="34" height="34">Rosavio <span>Beta</span></a>
+    <a href="../">← Zur Beta-Startseite</a>
+  </header>
+  <main>
+    <div class="mast">
+      <img src="../rose.png" width="116" height="116" alt="">
+      <div>
+        <p class="label">Windows · 64 Bit</p>
+        <h1>Beta-Status</h1>
+      </div>
+    </div>
+    <section class="summary" aria-labelledby="headline">
+      <div class="line" aria-live="polite">
+        <h2 id="headline">Status wird abgerufen …</h2>
+        <strong id="count"></strong>
+      </div>
+      <progress id="meter" aria-label="Erfolgreiche Schritte" max="7" value="0" hidden></progress>
+      <p id="detail"></p>
+      <p id="notice" role="status" hidden></p>
+      <noscript>Für die Statusabfrage wird JavaScript benötigt. Über den GitHub-Link kannst du den Lauf direkt öffnen.</noscript>
+      <div class="line meta">
+        <a id="run" href="https://github.com/aheinen1971-cmd/rosavio/actions?query=branch%3Abeta%2Fwindows">Beta-Läufe auf GitHub ↗</a>
+        <span id="when"></span>
+      </div>
+    </section>
+    <section aria-labelledby="steps">
+      <div class="line tools">
+        <h2 id="steps">Von der Prüfung bis zur Freigabe</h2>
+        <button id="refresh" type="button" disabled>Jetzt aktualisieren</button>
+      </div>
+      <ol id="phases">
+        <li>Freigaberegeln und Schnellaktionen prüfen</li>
+        <li>Rosavio Beta für Windows bauen</li>
+        <li>Installation, Profil und Tastenkürzel testen</li>
+        <li>Update-Paket signieren</li>
+        <li>Nach einer früheren Beta für den Test suchen</li>
+        <li>Signatur prüfen und Update testen, falls eine Vorgängerversion vorliegt</li>
+        <li>Beta veröffentlichen und Update-Kanal aktualisieren</li>
+      </ol>
+      <p class="meta" id="stamp"></p>
+      <p class="meta">Die Seite fragt GitHub alle fünf Minuten ab, solange sie sichtbar ist. Die Schritte dauern unterschiedlich lange. Der Zähler zeigt, wie viele erfolgreich abgeschlossen sind.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="../">Rosavio Beta und Download</a>
+    <a href="../../status/">Rosavio-Gesamtstatus ↗</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+main, header, footer { width: min(920px, 91%) }
+.mast, .line { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
+.mast { margin: 2rem 0; gap: 1.3rem }
+.mast img { width: clamp(68px, 13vw, 116px); height: auto; filter: drop-shadow(0 6px 16px #0178ff54) }
+h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4rem); letter-spacing: -.05em }
+.label { margin: 0 0 .25rem }
+.line { justify-content: space-between }
+.summary { padding: clamp(1rem, 4vw, 1.65rem); background: linear-gradient(115deg,#112954,#0b1c3c); border: 1px solid #2e5084; border-radius: 1rem }
+#count { font-variant-numeric: tabular-nums; color: #a7eaff }
+#notice, [data-state="cancelled"] { color: #ffda8b }
+#detail { margin: .6rem 0 }
+#detail:empty, #stamp:empty { display: none }
+.meta { color: #adbedc; font-size: .88rem }
+progress { display: block; width: 100%; margin-top: 1rem; height: .65rem; background: #294067; border: 0; border-radius: 1rem; overflow: hidden; appearance: none }
+progress[hidden] { display: none }
+progress::-webkit-progress-bar { background: #294067 }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #3286ff, #69eaff) }
+progress::-moz-progress-bar { background: linear-gradient(90deg, #3286ff, #69eaff) }
+.tools { margin: 2rem 0 .7rem }
+button { font: inherit; font-size: .9rem; font-weight: 600; border: 1px solid #4076b0; color: #b6e8ff; background: #102647; padding: .5rem .85rem; border-radius: .65rem; cursor: pointer }
+button:hover { background: #183966 }
+button:disabled { opacity: .7; cursor: wait }
+ol { padding: 0; margin: 0 0 1.2rem; counter-reset: step; list-style: none }
+li { counter-increment: step; display: grid; grid-template-columns: auto 1fr auto; gap: .85rem; align-items: center; padding: .84rem .55rem; border-bottom: 1px solid #243855; line-height: 1.4 }
+li::before { content: counter(step); display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border-radius: 50%; color: #adc8e9; background: #182b47; font-size: .88rem; font-weight: bold }
+li span { font-size: .9rem; font-weight: 600; color: #a9bad6 }
+li[data-state="running"] { background: #103061; border-radius: .5rem }
+li[data-state="running"]::before { color: #071935; background: #74ddff }
+[data-state="running"] span, #headline[data-state="running"] { color: #83e3ff }
+[data-state="success"] span, #headline[data-state="success"] { color: #84e7bf }
+[data-state="failed"] span, #headline[data-state="failed"] { color: #ffadb6 }
+li[data-state="cancelled"] span { color: #ffda8b }
+footer { margin-top: 2rem; border-top: 1px solid #263858 }
+@media (max-width: 580px) {
+  .mast { gap: .8rem; margin: 1.35rem 0 }
+  li { grid-template-columns: auto 1fr; gap: .22rem .7rem; font-size: .95rem }
+  li::before { grid-row: span 2 }
+  li span { grid-column: 2 }
+  h2 { font-size: 1.12rem }
+  .summary .line { gap: .3rem }
+  header { gap: .8rem }
+}
