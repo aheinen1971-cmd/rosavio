@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T11:06:41.584555+00:00",
+  "checkedAt": "2026-12-22T11:29:34.678056+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -69,7 +69,7 @@
       "state": "green",
       "version": "162.0.2",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/51028831424",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/51046086729",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
@@ -159,7 +159,7 @@
     {
       "label": "PDF Digital · Downloads",
       "state": "neutral",
-      "version": "295",
+      "version": "297",
       "detail": "Windows-Paketabrufe aller Versionen inklusive Tests; keine Nutzerzahl.",
       "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases"
     },
@@ -272,7 +272,7 @@
       "date": "2026-12-22",
       "rosavio": 86,
       "deb": 9,
-      "pdf": 295
+      "pdf": 297
     }
   ]
 }
