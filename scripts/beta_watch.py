@@ -40,7 +40,10 @@ def inventory(c, target):
         return "reserved",head
     refs = {r["ref"].split("/")[-1] for r in c.pages("git/matching-refs/tags/"+PREFIX)}
     releases = [r for r in c.pages("releases") if r["tag_name"].startswith(PREFIX)]
-    if tag not in refs or refs!={r["tag_name"] for r in releases}:
+    # Retention keeps the Git tags of retired, older Beta packages.
+    present = {r["tag_name"] for r in releases}
+    if tag not in present or not present.issubset(refs) or any(
+            not re.fullmatch(PREFIX + r"[0-9]{14}", t) or t >= tag for t in refs - present):
         raise ValueError("Beta tags and releases disagree")
     for r in releases:
         m=re.fullmatch(r"Rosavio Beta ([0-9.]+) · Windows x64 · ([0-9]{14})",r["name"])
