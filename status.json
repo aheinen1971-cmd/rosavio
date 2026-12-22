@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T03:53:51.908466+00:00",
+  "checkedAt": "2026-12-22T03:54:17.268462+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -92,17 +92,13 @@
     },
     {
       "label": "Flatpak",
-      "state": "yellow",
+      "state": "green",
       "version": "162.0.2",
-      "detail": "Bau / Prüfungen laufen",
+      "detail": "Öffentliches Update geprüft und veröffentlicht",
       "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/50967127905",
       "progress": {
-        "percent": 99,
-        "note": "2 von 2 Phasen abgeschlossen",
-        "steps": [
-          "success",
-          "success"
-        ]
+        "percent": 100,
+        "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
@@ -116,16 +112,13 @@
       "roseChange": {
         "key": [
           true,
-          "yellow",
-          "Bau / Prüfungen laufen",
+          "green",
+          "Öffentliches Update geprüft und veröffentlicht",
           null,
-          [
-            "success",
-            "success"
-          ],
+          null,
           "50820144136"
         ],
-        "at": "2026-12-22T03:53:51.908466+00:00"
+        "at": "2026-12-22T03:54:17.268462+00:00"
       }
     },
     {
@@ -178,7 +171,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "92",
+      "version": "90",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -303,7 +296,7 @@
     },
     {
       "date": "2026-12-22",
-      "rosavio": 92,
+      "rosavio": 90,
       "deb": 9,
       "pdf": 295
     }
