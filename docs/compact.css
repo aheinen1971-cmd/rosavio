@@ -158,3 +158,5 @@ body::after{right:0;transform:scaleX(-1);background-position:center 32px}
 .faq-list .faq-steps li+li{margin-block-start:.4em}
 .faq-list .faq-steps li::marker{font-weight:700;color:#761233}
 .faq-list .faq-route{font-weight:700;margin-block:.4em}
+
+header .brand img,.hero .browser-content>img{border-radius:0;box-shadow:none;filter:drop-shadow(0 3px 6px #91113038)}

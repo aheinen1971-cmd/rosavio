@@ -76,14 +76,10 @@ main .summary>*{min-width:0;overflow-wrap:anywhere}
 /* Use the homepage vine, with a single bloom beside the title. */
 .rose{
   width:1em;height:1.625em;top:14px;
-  background:url("rose-stem.svg") center / contain no-repeat;
+  background:url("../rose-stable.png") center / contain no-repeat;
   filter:drop-shadow(0 2px 3px rgba(125,12,48,.18));
 }
-.rose::before{
-  content:"";display:block;width:1em;height:1em;
-  mask-image:radial-gradient(circle at 52% 50%,black 48%,transparent 60%);
-  background:url("../rose-vine.svg") center -0.08em / 100% auto no-repeat;
-}
+
 main{position:relative;z-index:1}
 body::before,body::after{
   content:"";position:fixed;inset-block:-6px;pointer-events:none;
