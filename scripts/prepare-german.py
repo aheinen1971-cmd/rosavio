@@ -16,13 +16,14 @@ actual = subprocess.check_output(['git', '-C', str(localizations), 'rev-parse', 
 if actual != revision:
     raise SystemExit(f'Expected German translations at {revision}, found {actual}')
 import runpy
+from locale_brand import brand_text
 settings_copy = runpy.run_path(str(pathlib.Path(__file__).with_name('settings_copy.py')))
 mobile = runpy.run_path(str(pathlib.Path(__file__).with_name('rosavio_mobile_card.py')))
 for file in (localizations / 'de').rglob('*'):
     if file.suffix not in ('.ftl', '.properties', '.dtd'):
         continue
     lines = file.read_text(encoding='utf-8').splitlines(keepends=True)
-    text = ''.join(line if line.lstrip().startswith(('#', '<!--')) else line.replace('Mozilla Firefox', 'Rosavio').replace('Firefox', 'Rosavio') for line in lines)
+    text = brand_text(''.join(lines), file.suffix, 'Rosavio')
     text = mobile['mobile_references'](file.name, text)
     text = settings_copy['localize'](file.name, text, 'de')
     if file.name == 'moreFromMozilla.ftl':

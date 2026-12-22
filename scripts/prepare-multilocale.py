@@ -3,6 +3,7 @@ import json,pathlib,re,subprocess,sys
 source=pathlib.Path(sys.argv[1]).resolve(); l10n=pathlib.Path(sys.argv[2]).resolve()
 pins=json.loads((source/'browser/locales/l10n-changesets.json').read_text())
 import runpy
+from locale_brand import brand_text
 settings_copy = runpy.run_path(str(pathlib.Path(__file__).with_name('settings_copy.py')))
 mobile = runpy.run_path(str(pathlib.Path(__file__).with_name('rosavio_mobile_card.py')))
 for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'nb-NO', 'fi', 'tr', 'uk', 'el', 'ja', 'ko', 'ar', 'he'):
@@ -13,7 +14,7 @@ for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'n
  for file in (l10n/locale).rglob('*'):
   if file.suffix not in ('.ftl','.properties','.dtd'):continue
   lines=file.read_text(encoding='utf-8').splitlines(keepends=True)
-  text=''.join(line if line.lstrip().startswith(('#','<!--')) else line.replace('Mozilla Firefox','Rosavio').replace('Firefox','Rosavio') for line in lines)
+  text = brand_text(''.join(lines), file.suffix, 'Rosavio')
   text=re.sub(r'(?m)^-vendor-short-name = .*$', '-vendor-short-name = Rosavio',text)
   text = mobile['mobile_references'](file.name, text)
   text = mobile['classic_menu_text'](file.name, text, locale)

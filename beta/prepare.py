@@ -19,12 +19,16 @@ def change(file, old, new, count=1):
     file.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
 
 
+import runpy
+brand_text = runpy.run_path(str(ROOT / 'scripts/locale_brand.py'))['brand_text']
+
+
 def localize(directory):
     for file in directory.rglob("*"):
         if file.suffix not in (".ftl", ".properties", ".dtd"):
             continue
         text = file.read_text(encoding="utf-8")
-        updated = re.sub(r"\bRosavio\b(?! Beta)", "Rosavio Beta", text)
+        updated = brand_text(text, file.suffix, "Rosavio Beta")
         if updated != text:
             file.write_text(updated, encoding="utf-8", newline="\n")
 

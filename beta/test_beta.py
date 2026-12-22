@@ -11,6 +11,20 @@ import release
 
 
 class BetaTests(unittest.TestCase):
+    def test_branding_preserves_language_keys(self):
+        for suffix, sample in [
+            (".ftl", "about-telemetry-show-in-Firefox-json-viewer = Firefox"),
+            (".ftl", "    .title = Firefox"),
+            (".properties", "Firefox.setting=Firefox"),
+            (".dtd", '<!ENTITY Firefox.title "Firefox">'),
+        ]:
+            base = prepare.brand_text(sample, suffix, "Rosavio")
+            updated = prepare.brand_text(base, suffix, "Rosavio Beta")
+            self.assertEqual(updated, "Rosavio Beta".join(sample.rsplit("Firefox", 1)))
+            self.assertEqual(prepare.brand_text(updated, suffix, "Rosavio Beta"), updated)
+        for sample in ["# Rosavio", "name = { Rosavio }", "    [Rosavio] ok", 'url = <a data-l10n-name="Rosavio">ok</a>']:
+            self.assertEqual(prepare.brand_text(sample, ".ftl", "Rosavio Beta"), sample)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
