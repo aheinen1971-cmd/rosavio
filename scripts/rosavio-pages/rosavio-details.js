@@ -71,7 +71,7 @@ function render(s) {
     if (notes) {
       content.append(element('h2',pick('Neu in dieser Ausgabe','New in this edition')));
       const grid = element('div',null,'cards');
-      for (const [i,name] of ['Video Finder',workspaceText('Rosenpfad')].entries()) {
+      for (const [i,name] of [workspaceText('Tabs aufräumen'),workspaceText('Installierte Updates')].entries()) {
         const card = element('section',null,'note highlight');
         card.append(element('small','0'+(i+1)),element('h3',name),element('p',notes[i]));
         grid.append(card);
