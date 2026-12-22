@@ -45,13 +45,15 @@ b=json.loads((root/'baseline-report/report.json').read_text())
 if b['buildID']>=r['buildID']:raise SystemExit('Public update needs an older genuine build')
 workspace_marker=new/'workspace-check/report.json'
 has_workspace=workspace_marker.is_file() and json.loads(workspace_marker.read_text()).get('passed') is True
-run('node','scripts/check-locales.cjs',package/'rosavio',root/'candidate-languages',*(['--workspace'] if has_workspace else []))
-if has_workspace:run('node','scripts/check-workspace.cjs',package/'rosavio',root/'candidate-workspace')
-run('node','scripts/check-extensions.cjs',package/'rosavio',root/'candidate-extensions')
-run('node','scripts/check-translations.cjs',package/'rosavio',root/'candidate-translations')
-pages_marker=new/'browser-pages-check/report.json'
-has_browser_pages=pages_marker.is_file() and json.loads(pages_marker.read_text()).get('passed') is True
-if has_browser_pages:run('node','scripts/check-browser-pages.cjs',package/'rosavio',root/'candidate-browser-pages')
+from linux_ui_copy import ui_binary
+with ui_binary(package/'rosavio','linux-x64',root,expected=r['buildID']) as probe:
+    run('node','scripts/check-locales.cjs',probe,root/'candidate-languages',*(['--workspace'] if has_workspace else []))
+    if has_workspace:run('node','scripts/check-workspace.cjs',probe,root/'candidate-workspace')
+    run('node','scripts/check-extensions.cjs',probe,root/'candidate-extensions')
+    run('node','scripts/check-translations.cjs',probe,root/'candidate-translations')
+    pages_marker=new/'browser-pages-check/report.json'
+    has_browser_pages=pages_marker.is_file() and json.loads(pages_marker.read_text()).get('passed') is True
+    if has_browser_pages:run('node','scripts/check-browser-pages.cjs',probe,root/'candidate-browser-pages')
 with urllib.request.urlopen('https://addons.mozilla.org/api/v5/addons/addon/multi-account-containers/',timeout=60) as response:addon=json.load(response)
 if addon.get('guid')!='@testpilot-containers':raise SystemExit('Wrong official extension identity')
 xpi=addon['current_version']['file']['url']

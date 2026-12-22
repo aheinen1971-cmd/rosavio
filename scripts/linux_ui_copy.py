@@ -18,11 +18,12 @@ def check_build(package, expected):
 
 
 @contextmanager
-def ui_binary(binary, platform, root):
+def ui_binary(binary, platform, root, *, expected=None):
     if platform != 'linux-x64':
         yield binary
         return
-    expected = os.environ['MOZ_BUILD_DATE']
+    if expected is None:
+        expected = os.environ['MOZ_BUILD_DATE']
     check_build(binary.parent, expected)
     with tempfile.TemporaryDirectory(prefix='ui-'+expected+'-', dir=root) as tmp:
         app = Path(tmp) / 'rosavio'
