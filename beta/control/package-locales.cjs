@@ -40,12 +40,13 @@ const [binary,root]=process.argv.slice(2);
        if(panel && document.documentElement.dataset.ready==="true"){
          return [document.documentElement.lang,document.documentElement.dir,
            panel.querySelectorAll("h3").length,panel.querySelectorAll("bdi").length,
+           panel.querySelectorAll("ul li").length,
            panel.textContent.includes("Rosavio Stable") && panel.textContent.includes("Rosavio Beta")];
        }
        await new Promise(r=>setTimeout(r,100));
      }
      throw Error("Missing packaged comparison");`);
-   assert.deepEqual(proof,[locale,["ar","he"].includes(locale)?"rtl":"ltr",6,12,true]);
+   assert.deepEqual(proof,[locale,["ar","he"].includes(locale)?"rtl":"ltr",6,12,5,true]);
    await s.command("WebDriver:Navigate",{url:result.url});
    const hint=await s.script(`
      for(let i=0;i<100;i++){
