@@ -59,3 +59,17 @@ class Carry(unittest.TestCase):
         self.refs[self.branches[0]]=a.FIX[0]
         self.assertEqual(a.carry(self,True),"included")
         self.assertEqual(self.calls,self.branches[1:])
+
+    @patch.object(a,"verify")
+    def test_corrected_windows_must_publish_first(self,verify):
+        self.refs[self.branches[0]]=a.RETRY
+        for state in ("waiting","failed"):
+            verify.return_value=state
+            a.carry(self,True)
+            self.assertFalse(self.calls)
+        verify.return_value="ready"
+        self.assertEqual(a.carry(self,True),"included")
+        self.assertEqual(self.calls,self.branches[1:])
+        self.assertEqual(self.refs[self.branches[0]],a.RETRY)
+        self.assertEqual(a.carry(self,True),"included")
+        self.assertEqual(len(self.calls),1)

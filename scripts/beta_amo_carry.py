@@ -3,12 +3,25 @@ from beta_plus_handoff import head, verify, MARK, NEXT, LINUX, WIN, PREREQS
 
 FIX = ("d5cf63284db9e177b3377ce713831affef212c26",
        "17cdc80d2d6b9760634906f73d838f311d756518")
+RETRY = "39aa9b4afad5072f74613d299a0c7588e69382d0"
+RETRY_RUN = 51448918954
 BASE = (NEXT, LINUX)
 PREP = ("prepared/beta-amo-win", "prepared/beta-amo-linux")
 
 
 def plan(c):
     heads = tuple(head(c, spec[2]) for spec in PREREQS)
+    if heads[0] == RETRY:
+        # Windows already includes the AMO change. Never rewind it. Require
+        # this exact replacement run and its public feed before Linux carry.
+        if heads[1] == FIX[1]:
+            return "included", ()
+        if head(c, MARK+"-started") != NEXT:
+            return "unexpected handoff", ()
+        proof = (RETRY_RUN, RETRY, *PREREQS[0][2:])
+        if verify(c, proof) != "ready" or head(c, PREREQS[0][2]) != RETRY:
+            return "waiting for corrected Windows Beta", ()
+        heads = (FIX[0], heads[1])
     if heads == FIX:
         return "included", ()
     if heads[0] == WIN or head(c, MARK+"-started") != NEXT:
