@@ -15,6 +15,12 @@ const binary=path.join(pkg,'rosaviobeta');
 const workspaceTest=process.env.ROSAVIO_CHECK_WORKSPACE==='1';
 const browserPagesTest=process.env.ROSAVIO_CHECK_BROWSER_PAGES==='1';
 const profile=path.join(root,'profile'),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+// Seed a v1 eight-slot file only in the fresh, disposable upgrade profile.
+fs.mkdirSync(profile, {recursive:true});
+const legacy = {version:1, revision:7, slots:Array(8).fill(null)};
+legacy.slots[7] = {name:"Rosavio QA",steps:[{action:"notes"}]};
+const actionFile = path.join(profile,"rosavio-actions.json");
+fs.writeFileSync(actionFile,JSON.stringify(legacy),{flag:"wx"});
 const expectedURL='https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/rosavio-linux-beta-feed/rosavio-beta-linux-x64.xml';
 const launch=()=>start(binary,profile,2865);
 let session,server;
@@ -47,11 +53,19 @@ let session,server;
  const after=await session.script(`await window.delayedStartupPromise;const {PlacesUtils}=ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs');return {processDir:Services.dirsvc.get('CurProcD',Ci.nsIFile).path,toolbarUI:{hidden:document.getElementById('PersonalToolbar').hidden,collapsed:document.getElementById('PersonalToolbar').collapsed},name:Services.appinfo.name,version:Services.appinfo.version,buildID:Services.appinfo.appBuildID,locale:Services.locale.appLocaleAsBCP47,updateURL:Services.appinfo.updateURL,signatureDisabled:Services.prefs.getBoolPref('app.update.MARSignatureVerificationDisabled',false),video:Services.prefs.getBoolPref('media.hardware-video-decoding.enabled'),toolbar:Services.prefs.getCharPref('browser.toolbars.bookmarks.visibility'),bookmarks:await PlacesUtils.promiseBookmarksTree(PlacesUtils.bookmarks.toolbarGuid)};`);
  const stable=tree=>JSON.stringify(tree,(k,v)=>['dateAdded','lastModified'].includes(k)?undefined:v);
  if(after.name!=='RosavioBeta'||after.buildID!==r.buildID||after.version!==r.appVersion||after.locale!=='de'||after.updateURL!==expectedURL||after.signatureDisabled||after.video!==false||after.toolbar!=='always'||stable(seed)!==stable(after.bookmarks))throw Error('Updated identity/profile verification failed: '+JSON.stringify(after));
+ const migrated = await session.script(`
+   const {RosavioActionsParent: actions} = ChromeUtils.importESModule("resource:///actors/RosavioActionsParent.sys.mjs");
+   const names = await actions.names(window);
+   return names.length === 32 && names[7] === "Rosavio QA" && names.filter(Boolean).length === 1 &&
+     !!document.getElementById("key_rosavioAction32");
+ `);
+ if(migrated!==true || fs.readFileSync(actionFile,"utf8")!==JSON.stringify(legacy))
+   throw Error("Legacy actions lost or written before save");
  let workspaceAfter=null;
  if(workspaceTest){workspaceAfter=await require('./check-workspace-state.cjs')(session,root,'verify');await require('./check-workspace.cjs')(session,path.join(releaseDir,'local-workspace-check'));}
  if(browserPagesTest)await require('./check-browser-pages.cjs')(session,path.join(releaseDir,'local-browser-pages-check'));
  await session.close();session=null;
  fs.unlinkSync(path.join(resources,'distribution/policies.json'));
- fs.writeFileSync(path.join(releaseDir,'local-update-test.json'),JSON.stringify({passed:true,platform,before,after,status,workspaceAfterUpdatePassed:workspaceTest,browserPagesAfterUpdatePassed:browserPagesTest,workspaceBefore,workspaceAfter},null,2));
+ fs.writeFileSync(path.join(releaseDir,'local-update-test.json'),JSON.stringify({passed:true,actionsPreserved:true,platform,before,after,status,workspaceAfterUpdatePassed:workspaceTest,browserPagesAfterUpdatePassed:browserPagesTest,workspaceBefore,workspaceAfter},null,2));
  console.log('Signed native Unix update, restart and bookmarks preserved. Linux Beta local update passed.');
 }finally{if(session)await session.close();if(server)await new Promise(resolve=>server.close(resolve));}})().catch(e=>{console.error(e);process.exitCode=1});

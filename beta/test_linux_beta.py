@@ -1,4 +1,5 @@
 """MPL-2.0. Offline admission and publication checks."""
+import base64
 import hashlib
 import json
 import os
@@ -21,8 +22,8 @@ class LinuxBeta(unittest.TestCase):
         self.data = {gate.MOZ: {"LATEST_FIREFOX_VERSION": self.version},
                      gate.API + "actions/runs/123": dict(status="completed", conclusion="success",
                                                         head_repository=dict(full_name=gate.REPO)),
-                     gate.API + "git/matching-refs/heads/" + gate.BETA_FEED: [],
-                     gate.API + "git/matching-refs/tags/rosavio-beta-linux-x64-": []}
+                     gate.API + "git/matching-refs/tags/rosavio-beta-linux-x64-": [
+                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
         h = "a"*128
         self.xml = (f'<updates><update appVersion="{self.version}" buildID="{self.build}">'
                     f'<patch type="complete" URL="{self.base+self.mar}" hashFunction="SHA512" '
@@ -74,15 +75,123 @@ class LinuxBeta(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.verify()
 
+    def prior_data(self):
+        for target, branch, feed, sha, run in [
+            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51204740363"),
+            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51198686401")
+        ]:
+            head = ("b" if target=="linux-x64" else "c")*40
+            build = "20261222000000"
+            tag = f"rosavio-beta-{target}-{build}"
+            base = gate.BASE + tag + "/"
+            mar = "rosavio-beta-" + target + ".mar"
+            xml = "rosavio-beta-" + target + ".xml"
+            data = (f'<updates><update appVersion="162.0.2" buildID="{build}">'
+                    f'<patch type="complete" URL="{base+mar}" hashFunction="sha512" '
+                    f'hashValue="{"b"*128}" size="3"/></update></updates>').encode()
+            self.data[gate.API+"actions/runs/"+run] = dict(head_repository=dict(full_name=gate.REPO),
+                head_sha=sha, head_branch=branch, run_attempt=1, status="completed", conclusion="success")
+            self.data[gate.API+"git/ref/heads/"+feed] = dict(object=dict(sha=head))
+            self.data[f"https://raw.githubusercontent.com/{gate.REPO}/{head}/{xml}"] = data
+            assets = []
+            proof = dict(run=run, commit=sha, buildID=build, archive=hashlib.sha256(b"tar").hexdigest(),
+                mar=hashlib.sha256(b"mar").hexdigest(), signatureVerified=True, tamperRejected=True,
+                updateAndRestart=True, profilePreserved=True, quickActions=True)
+            files = {mar:b"mar",xml:data}
+            if target == "linux-x64":
+                files.update({gate.ARCHIVE:b"tar", "checks.json":json.dumps(proof).encode()})
+            else:
+                files["Rosavio-Beta-Setup.exe"] = b"setup"
+            for name, value in files.items():
+                self.data[base+name] = value
+                assets.append(dict(name=name, state="uploaded", size=len(value), browser_download_url=base+name,
+                                   digest="sha256:" + hashlib.sha256(value).hexdigest()))
+            self.data[gate.API+"releases/tags/"+tag] = dict(tag_name=tag, target_commitish=sha,
+                prerelease=True, draft=False, published_at="2026", assets=assets)
+
+    def prior(self):
+        def read(url):
+            value = self.data[url]
+            return value if isinstance(value, bytes) else json.dumps(value).encode()
+        return gate.previous(read)
+
     def test_no_duplicate(self):
-        self.data[gate.API + "git/matching-refs/heads/" + gate.BETA_FEED] = ["exists"]
+        self.prior_data()
+        self.assertEqual(self.prior()["head"],"b"*40)
+        self.data[gate.API+"git/matching-refs/tags/rosavio-beta-linux-x64-"].append({"ref":"other"})
         with self.assertRaises(ValueError):
-            self.verify()
+            self.prior()
+
+    def test_both_successful_runs_required(self):
+        for run in ("51204740363", "51198686401"):
+            self.prior_data()
+            self.data[gate.API+"actions/runs/"+run]["conclusion"] = "failure"
+            with self.assertRaises(ValueError):
+                self.prior()
+
+    def test_wrong_predecessor_and_bad_assets(self):
+        for key,value in (("target_commitish","a"*40),("prerelease",False)):
+            self.prior_data()
+            self.data[gate.API+"releases/tags/rosavio-beta-linux-x64-20261222000000"][key] = value
+            with self.assertRaises(ValueError):
+                self.prior()
+        for file in ("checks.json",gate.BETA_XML):
+            self.prior_data()
+            self.data[gate.BASE+"rosavio-beta-linux-x64-20261222000000/"+file] += b" "
+            with self.assertRaises(ValueError):
+                self.prior()
+
+    def test_advance_feed_only_from_tested_parent(self):
+        self.prior_data()
+        old = self.prior()
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, GITHUB_SHA="a"*40, GITHUB_RUN_ID="1"):
+            folder = Path(tmp)
+            info = dict(buildID=self.build, version=self.version, commit="a"*40, run="1", previous=old)
+            (folder/release.DATA).write_text(json.dumps(info))
+            (folder/release.ARCHIVE).write_bytes(b"archive")
+            (folder/release.MAR).write_bytes(b"test")
+            (folder/gate.BETA_XML).write_text(release.xml(folder, info))
+            (folder/release.TEST).write_text(json.dumps(release.evidence(folder, info)))
+            refs={gate.BRANCH:"a"*40, gate.BETA_FEED:old["head"]}
+            name = release.tag(info)
+            def api(path, data=None, method=None):
+                if path.startswith("git/ref/heads/"):
+                    return {"object":{"sha":refs[path.removeprefix("git/ref/heads/")]}}
+                if path=="releases/tags/"+name:
+                    return dict(prerelease=True,draft=False,published_at="2026",target_commitish="a"*40,
+                        html_url="mock", assets=[dict(name=p.name,state="uploaded",
+                        digest="sha256:"+release.digest(p), browser_download_url=gate.BASE+name+"/"+p.name)
+                        for p in folder.iterdir()])
+                if path=="releases/latest":
+                    return dict(tag_name="stable")
+                if path=="git/trees":
+                    return dict(sha="tree",tree=[dict(sha="blob")])
+                if path=="git/commits":
+                    self.assertEqual(data["parents"],[old["head"]])
+                    return dict(sha="d"*40)
+                if path=="git/refs/heads/"+gate.BETA_FEED:
+                    self.assertEqual((method,data),("PATCH",dict(sha="d"*40,force=False)))
+                    refs[gate.BETA_FEED]=data["sha"]
+                    return {}
+                if path=="git/blobs/blob":
+                    return dict(content=base64.b64encode((folder/gate.BETA_XML).read_bytes()))
+                self.fail(path)
+            with patch.object(release,"check",return_value=self.version), patch.object(release,"api",api), \
+                    patch.object(release,"previous",return_value={**old,"head":"f"*40}) as prev, \
+                    patch.object(release,"gh") as gh:
+                with self.assertRaises(ValueError):
+                    release.publish(folder)
+                gh.assert_not_called()
+                prev.return_value=old
+                release.publish(folder)
+                self.assertIn("--latest=false",gh.call_args.args)
+                self.assertIn("--prerelease",gh.call_args.args)
+                self.assertEqual(refs[gate.BETA_FEED],"d"*40)
 
     def test_publication(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, GITHUB_SHA="a"*40, GITHUB_RUN_ID="1"):
             folder = Path(tmp)
-            info = dict(buildID=self.build, version=self.version, commit="a"*40, run="1")
+            info = dict(buildID=self.build, version=self.version, commit="a"*40, run="1", previous=dict(buildID="20261222000000"))
             (folder/release.DATA).write_text(json.dumps(info))
             (folder/release.ARCHIVE).write_bytes(b"archive")
             (folder/release.MAR).write_bytes(b"test")

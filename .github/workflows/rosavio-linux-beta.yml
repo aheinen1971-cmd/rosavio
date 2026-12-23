@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == 'dc61124f8471bf1f61111e0ccacde310c16c726c'
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == '80b8bc9512c1ad02bd59a5fa0399bbf934379312'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -23,8 +23,8 @@ jobs:
       - name: Verify public Linux Stable and test Beta boundaries
         id: stable
         run: |
-          python3 beta/test_linux_beta.py
-          node --test tests/quick-actions.test.mjs tests/browser-pages.test.mjs
+          python3 -m unittest discover -s beta -p "test_*.py"
+          node --test tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
           python3 beta/linux_gate.py
 
   linux:

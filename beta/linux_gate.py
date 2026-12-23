@@ -1,4 +1,4 @@
-"""MPL-2.0. Read-only admission for the first Linux Beta, before any compilation."""
+"""MPL-2.0. Read-only admission for the Linux Beta control center, before any compilation."""
 import hashlib
 import json
 import os
@@ -31,22 +31,80 @@ def read(url):
     return data
 
 
+def checked_asset(release, name, download=True, *, fetch=read):
+    item, = [a for a in release["assets"] if a["name"] == name]
+    url = BASE + release["tag_name"] + "/" + name
+    require(item["state"] == "uploaded" and item["size"] > 0 and
+            item["browser_download_url"] == url and
+            re.fullmatch("sha256:[a-f0-9]{64}", item["digest"]), name)
+    if not download:
+        return item
+    data = fetch(url)
+    require(len(data) == item["size"] and
+            "sha256:" + hashlib.sha256(data).hexdigest() == item["digest"], "Digest " + name)
+    return data
+
+
+PREVIOUS = "80b8bc9512c1ad02bd59a5fa0399bbf934379312"
+WINDOWS = "eeaff3899a5b2d7b70f9a5e2b4d6ab7085d0a287"
+ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
+
+
+def previous(fetch=read):
+    """Pin both prerequisite releases and the exact Linux feed head for this one update."""
+    def api(path):
+        return json.loads(fetch(API + path))
+
+    def verify(platform, branch, sha, run_id, feed):
+        run = api("actions/runs/" + run_id)
+        require(run["head_repository"]["full_name"] == REPO and run["head_sha"] == sha
+                and run["head_branch"] == branch and run["status"] == "completed"
+                and run["conclusion"] == "success" and run["run_attempt"] == 1, "Prerequisite " + branch)
+        head = api("git/ref/heads/" + feed)["object"]["sha"]
+        require(re.fullmatch(r"[a-f0-9]{40}", head), "Invalid feed head")
+        xml = "rosavio-beta-" + platform + ".xml"
+        data = fetch(f"https://raw.githubusercontent.com/{REPO}/{head}/{xml}")
+        root = ET.fromstring(data)
+        update, = root
+        patch, = update
+        build, version = update.get("buildID", ""), update.get("appVersion", "")
+        require(root.tag == "updates" and update.tag == "update" and patch.tag == "patch"
+                and re.fullmatch(r"[0-9]{14}", build) and re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", version),
+                "Beta metadata")
+        tag = "rosavio-beta-" + platform + "-" + build
+        rel = api("releases/tags/" + tag)
+        require(rel["tag_name"] == tag and rel["target_commitish"] == sha and rel["prerelease"] is True
+                and rel["draft"] is False and rel["published_at"], "Wrong Beta release")
+        require(data == checked_asset(rel, xml, fetch=fetch), "Beta XML mismatch")
+        mar = checked_asset(rel, "rosavio-beta-" + platform + ".mar", False)
+        require(patch.get("URL") == mar["browser_download_url"] and patch.get("size") == str(mar["size"])
+                and patch.get("type") == "complete" and patch.get("hashFunction") == "sha512"
+                and re.fullmatch("[a-f0-9]{128}", patch.get("hashValue", "")), "Beta MAR")
+        if platform == "win64":
+            checked_asset(rel, "Rosavio-Beta-Setup.exe", False)
+            return
+        tags = api("git/matching-refs/tags/rosavio-beta-linux-x64-")
+        require([t["ref"] for t in tags] == ["refs/tags/" + tag], "Another Linux Beta already exists")
+        archive = checked_asset(rel, ARCHIVE, False)
+        checks = json.loads(checked_asset(rel, "checks.json", fetch=fetch))
+        require(checks["run"] == run_id and checks["commit"] == sha and checks["buildID"] == build
+                and "sha256:" + checks["archive"] == archive["digest"]
+                and "sha256:" + checks["mar"] == mar["digest"]
+                and all(checks[k] is True for k in ("signatureVerified", "tamperRejected",
+                        "updateAndRestart", "profilePreserved", "quickActions")), "Previous Linux proof")
+        return dict(head=head, buildID=build, version=version, url=archive["browser_download_url"],
+                    size=archive["size"], sha256=checks["archive"])
+
+    verify("win64", "beta/windows", WINDOWS, "51204740363", "rosavio-beta-feed")
+    return verify("linux-x64", BRANCH, PREVIOUS, "51198686401", BETA_FEED)
+
+
 def check(fetch=read):
     def api(path):
         return json.loads(fetch(API + path))
 
     def asset(release, name, download=True):
-        item, = [a for a in release["assets"] if a["name"] == name]
-        url = BASE + release["tag_name"] + "/" + name
-        require(item["state"] == "uploaded" and item["size"] > 0 and
-                item["browser_download_url"] == url and
-                re.fullmatch("sha256:[a-f0-9]{64}", item["digest"]), name)
-        if not download:
-            return item
-        data = fetch(url)
-        require(len(data) == item["size"] and
-                "sha256:" + hashlib.sha256(data).hexdigest() == item["digest"], "Digest " + name)
-        return data
+        return checked_asset(release, name, download, fetch=fetch)
 
     version = json.loads(fetch(MOZ))["LATEST_FIREFOX_VERSION"]
     require(re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", version), "Firefox version")
@@ -85,8 +143,6 @@ def check(fetch=read):
     workflow = api("actions/runs/" + run)
     require(workflow["status"] == "completed" and workflow["conclusion"] == "success"
             and workflow["head_repository"]["full_name"] == REPO, "Stable workflow")
-    require(not api("git/matching-refs/heads/" + BETA_FEED)
-            and not api("git/matching-refs/tags/rosavio-beta-linux-x64-"), "Already released")
     return version
 
 
@@ -94,11 +150,12 @@ def context():
     require(os.environ.get("GITHUB_REPOSITORY") == REPO and
             os.environ.get("GITHUB_REF") == "refs/heads/" + BRANCH and
             os.environ.get("GITHUB_ACTIONS") == "true" and
-            os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "Only the first Linux Beta run")
+            os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "Only the first attempt of the Linux Beta update")
 
 
 if __name__ == "__main__":
     context()
+    previous()
     version = check()
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("version=" + version, file=out)

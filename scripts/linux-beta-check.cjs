@@ -31,7 +31,20 @@ const [binary, root, url] = process.argv.slice(2);
     assert.equal(r.locale, "de");
     assert.equal(languages.length, 20);
     for (const lang of languages) assert.ok(r.locales.includes(lang), lang);
-    await actions(b, "de");
-    fs.writeFileSync(path.join(root,"report.json"), JSON.stringify({...r,passed:true}));
+    const quickActions = await actions(b, "de", 32);
+    fs.writeFileSync(path.join(root,"report.json"), JSON.stringify({...r,quickActions,passed:true}));
   } finally { await b.close(); }
+  const {measure} = require("../beta/control/measure.cjs");
+  const stats = await measure(binary, process.env.ROSAVIO_UI_EXPECTED_BUILD);
+  console.log("Linux Beta control center measurements", JSON.stringify(stats));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const rows = stats.medians.map(({count, readyMs, parentBytes}) =>
+      `| ${count} | ${Math.round(readyMs)} | ${(parentBytes / 1048576).toFixed(1)} |`);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+      "### Linux-Beta · Schaltzentrum",
+      "Mediane aus fünf Teststarts pro Belegung, einschließlich Verbindung zur Teststeuerung.",
+      "", "| Belegte Plätze | Bereit (ms) | Hauptprozess nach 2 s (MiB) |",
+      "| --- | --- | --- |", ...rows, ""
+    ].join("\n"));
+  }
 })().catch(err => {console.error(err); process.exitCode = 1;});

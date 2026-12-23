@@ -1,0 +1,80 @@
+"""SPDX-License-Identifier: MPL-2.0. Exercise the real staging scripts without a build."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import prepare
+from control.install import install
+
+
+class ControlOverlay(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        src = Path(tmp.name)
+        self.browser = src / "browser"
+        anchors = {
+            "actors/moz.build": 'FINAL_TARGET_FILES.actors += ["RosavioWorkspaceChild.sys.mjs"]',
+            "base/jar.mn": "browser.jar:",
+            "components/DesktopActorRegistry.sys.mjs": "let JSWINDOWACTORS = {",
+            "components/about/AboutRedirector.cpp": "static const RedirEntry kRedirMap[] = {",
+            "components/about/components.conf": "pages = [",
+            "base/content/browser.xhtml": (
+                '<link rel="stylesheet" href="chrome://browser/skin/" />\n'
+                '<script src="chrome://browser/content/rosavio-tools-menu.js"></script>'),
+            "base/content/browser-sets.inc.xhtml": (
+                '<commandset id="mainCommandSet">\n<keyset id="mainKeyset">'),
+            "base/content/browser-menubar.inc.xhtml": '<menupopup id="menu_ToolsPopup">',
+            "base/content/appmenu-viewcache.inc.xhtml": (
+                '<toolbarbutton id="appMenu-rosavio-home" class="subviewbutton" label="Meine Startseite"/>'),
+        }
+        for name, anchor in anchors.items():
+            path = self.browser / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(anchor + "\n", encoding="utf-8")
+        subprocess.run([sys.executable, prepare.ROOT / "scripts/prepare-actions.py", src], check=True)
+
+    def read(self, path):
+        return (self.browser / path).read_text(encoding="utf-8")
+
+    def check_slots(self, count):
+        numbers = list(map(str, range(1, count + 1)))
+        keys = self.read("base/content/browser-sets.inc.xhtml")
+        menus = self.read("base/content/browser-menubar.inc.xhtml")
+        self.assertEqual(re.findall(r'<command id="cmd_rosavioAction(\d+)" disabled="true"/>', keys), numbers)
+        self.assertEqual(re.findall(r'<key id="key_rosavioAction(\d+)" command="cmd_rosavioAction\1"/>', keys), numbers)
+        self.assertEqual(re.findall(
+            r'<menuitem id="menu_rosavioAction(\d+)" label="Rosavio \1" '
+            r'key="key_rosavioAction\1" command="cmd_rosavioAction\1"/>', menus), numbers)
+
+    def test_only_beta_expands_the_shortcuts_and_loads_the_control_center(self):
+        self.check_slots(8)
+        self.assertNotIn("rosavio-control", self.read("base/jar.mn"))
+        engine = "actors/RosavioActionEngine.sys.mjs"
+        self.assertIn("export const Control = null;", self.read(engine))
+        install(self.browser, prepare.change)
+        self.check_slots(32)
+        self.assertIn("resource:///actors/RosavioControl.sys.mjs", self.read(engine))
+        self.assertEqual(self.read("actors/moz.build").count("RosavioControl.sys.mjs"), 1)
+        self.assertIn('matches: ["about:rosavio-actions", "about:rosavio-control"]',
+                      self.read("components/DesktopActorRegistry.sys.mjs"))
+        redirects = self.read("components/about/AboutRedirector.cpp")
+        self.assertEqual(redirects.count("nsIAboutModule::URI_MUST_LOAD_IN_CHILD"), 2)
+        self.assertEqual(redirects.count("nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT"), 2)
+        jar = self.read("base/jar.mn")
+        for suffix in (".js", ".css", "-host.js", "-bar.css"):
+            name = "rosavio-control" + suffix
+            self.assertEqual(jar.count("content/browser/" + name + " "), 1)
+            self.assertTrue((self.browser / "base/content" / name).is_file())
+        html = self.read("base/content/rosavio-actions.html")
+        self.assertLess(html.index("rosavio-control.js"), html.index("rosavio-actions.js"))
+        self.assertEqual(html.count('id="placement"'), 1)
+
+    def test_incomplete_firefox_keyset_stops_preparation(self):
+        path = self.browser / "base/content/browser-sets.inc.xhtml"
+        prepare.change(path, 'id="key_rosavioAction8"', 'id="unknown"')
+        with self.assertRaisesRegex(ValueError, "key_rosavioAction8"):
+            install(self.browser, prepare.change)

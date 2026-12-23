@@ -1,16 +1,15 @@
-"""MPL-2.0. Linux x86_64 only. Keep both native builds out of the source checkout."""
+"""MPL-2.0. Linux x86_64 only. Use the previous verified Beta for upgrade testing."""
 import datetime
 import hashlib
 import json
 import os
 from pathlib import Path
 import platform
-import shutil
 import subprocess
 import sys
 import tarfile
 
-from linux_gate import BASE, FEED, XML, URL, check, context, read, require
+from linux_gate import BASE, FEED, XML, URL, check, context, previous, read, require
 import prepare
 from PIL import Image
 
@@ -35,15 +34,37 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
 
 
+def unpack_previous(root, prior):
+    archive = root / "previous.tar.xz"
+    run("curl", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https",
+        "--retry", "2", "--max-time", "900", "--output", archive, prior["url"])
+    with archive.open("rb") as stream:
+        require(archive.stat().st_size == prior["size"] and
+                hashlib.file_digest(stream, "sha256").hexdigest() == prior["sha256"], "Previous archive mismatch")
+    with tarfile.open(archive, "r:xz") as tf:
+        tf.extractall(root / "baseline", filter="data")
+    archive.unlink()
+    package = root / "baseline/rosaviobeta"
+    from linux_ui_copy import check_build
+    check_build(package, prior["buildID"])
+    require((package / "rosaviobeta").is_file() and not (package / "distribution/policies.json").exists(),
+            "Invalid previous Beta")
+    return package
+
+
 def build():
     require(platform.system() == "Linux" and platform.machine() == "x86_64", "Wrong host")
+    prior = previous()
     version = check()
+    require(tuple(map(int, version.split("."))) >= tuple(map(int, prior["version"].split("."))), "Downgrade")
     require(version == os.environ["STABLE_VERSION"], "Stable changed since admission")
     root = Path(os.environ["RUNNER_TEMP"]) / "rosavio-beta-linux"
     root.mkdir()
     out.mkdir()
     dist.mkdir()
     os.environ.update(MOZBUILD_STATE_PATH=str(root / "state"), CARGO_BUILD_JOBS="2", MOZ_BUILD_DATE=now())
+    require(os.environ["MOZ_BUILD_DATE"] > prior["buildID"], "Stale build ID")
+    baseline = unpack_previous(root, prior)
     base = f"https://archive.mozilla.org/pub/firefox/releases/{version}"
     filename = f"source/firefox-{version}.source.tar.xz"
     sums = read(base + "/SHA512SUMS").decode().splitlines()
@@ -94,19 +115,13 @@ def build():
 
     mach("bootstrap", "--application-choice", "browser", "--no-system-changes")
     package = src / "obj-rose/dist/rosaviobeta"
-    baseline = root / "baseline/rosaviobeta"
-    for stage in ("baseline", "candidate"):
-        if stage == "candidate":
-            os.environ["MOZ_BUILD_DATE"] = now()
-        for cmd in ("configure", "build", "package"):
-            mach(cmd)
-        mach("package-multi-locale", "--locales", *translations)
-        require((package / "rosaviobeta").is_file() and not (package / "rosavio").exists(), "Package identity")
-        require(not (package / "distribution/policies.json").exists(), "Unexpected policy")
-        if stage == "baseline":
-            shutil.copytree(package, baseline, symlinks=True)
+    for cmd in ("configure", "build", "package"):
+        mach(cmd)
+    mach("package-multi-locale", "--locales", *translations)
+    require((package / "rosaviobeta").is_file() and not (package / "rosavio").exists(), "Package identity")
+    require(not (package / "distribution/policies.json").exists(), "Unexpected policy")
     (out/"paths.json").write_text(json.dumps(dict(source=str(src), package=str(package), baseline=str(baseline))))
-    (dist/"upstream.json").write_text(json.dumps(dict(version=version, sourceSHA512=expected,
+    (dist/"upstream.json").write_text(json.dumps(dict(version=version, sourceSHA512=expected, previous=prior,
         buildID=os.environ["MOZ_BUILD_DATE"], commit=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"])))
 
 

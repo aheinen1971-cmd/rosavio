@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
-from linux_gate import BASE, BRANCH, BETA_FEED, BETA_XML, REPO, URL, check, context, require
+from linux_gate import BASE, BRANCH, BETA_FEED, BETA_XML, REPO, URL, check, context, previous, require
 from release import api, digest, gh, version
 
 QA = Path("linux-qa")
@@ -33,7 +33,9 @@ def package(paths, info):
     require(report["passed"] and report["name"] == "RosavioBeta" and
             report["abi"].startswith("x86_64") and report["updateURL"] == URL and
             report["buildID"] == info["buildID"] and report["version"] == info["version"] and
-            report["signatureVerificationDisabled"] is False, "Unverified application")
+            report["signatureVerificationDisabled"] is False and
+            report["quickActions"]["shortcuts"] == 32 and report["quickActions"]["executed"] is True and
+            report["quickActions"]["passed"] is True, "Unverified application")
     src = Path(paths["source"])
     env = dict(os.environ, MAR=str(tool(src, "mar")), MOZ_PRODUCT_VERSION=info["version"],
                MAR_CHANNEL_ID="rosavio-beta-linux")
@@ -85,14 +87,16 @@ def xml(folder, info):
 def evidence(folder, info):
     return dict(commit=info["commit"], run=info["run"], buildID=info["buildID"],
                 archive=digest(folder/ARCHIVE), mar=digest(folder/MAR), signatureVerified=True,
-                tamperRejected=True, updateAndRestart=True, profilePreserved=True, quickActions=True)
+                tamperRejected=True, updateAndRestart=True, profilePreserved=True, quickActions=True,
+                previousBuildID=info["previous"]["buildID"], controlSlots=32, actionsPreserved=True)
 
 
 def upgrade(paths, info):
     run("node", "scripts/linux-beta-update.cjs", paths["baseline"], QA, "linux-x64",
         env=dict(os.environ, ROSAVIO_CHECK_WORKSPACE="1", ROSAVIO_CHECK_BROWSER_PAGES="1"))
     result = json.loads((QA/"local-update-test.json").read_text())
-    require(result["passed"] and result["workspaceAfterUpdatePassed"] and result["browserPagesAfterUpdatePassed"]
+    require(result["before"]["buildID"] == info["previous"]["buildID"] and
+            result["actionsPreserved"] is True and result["passed"] and result["workspaceAfterUpdatePassed"] and result["browserPagesAfterUpdatePassed"]
             and result["after"]["buildID"] == info["buildID"] and result["after"]["updateURL"] == URL
             and result["after"]["signatureDisabled"] is False, "Update proof")
     (OUT/BETA_XML).write_text(xml(OUT, info))
@@ -109,14 +113,17 @@ def publish(folder):
             and info["version"] == check(), "Stale build or Stable changed")
     require((folder/BETA_XML).read_text() == xml(folder, info) and
             json.loads((folder/TEST).read_text()) == evidence(folder, info), "Invalid proof")
+    prior = previous()
+    require(info["previous"] == prior and info["buildID"] > prior["buildID"]
+            and version(info["version"]) >= version(prior["version"]), "Previous Beta changed or downgrade")
     sums = {file: digest(folder/file) for file in FILES}
     (folder/SUMS).write_text("".join(f"{h}  {f}\n" for f,h in sums.items()))
     sums[SUMS] = digest(folder/SUMS)
     require(api("git/ref/heads/" + BRANCH)["object"]["sha"] == sha and
-            not api("git/matching-refs/heads/" + BETA_FEED), "Branch changed")
+            api("git/ref/heads/" + BETA_FEED)["object"]["sha"] == prior["head"], "Branch changed")
     notes = ("Linux x86_64 · Archiv in einen eigenen beschreibbaren Ordner entpacken und "
-             "./rosaviobeta/rosaviobeta starten. Separates Beta-Profil, blaue Rose, Schnellaktionen "
-             "und Tastenkürzel. Signiertes MAR mit lokalem Update-Test. "
+             "./rosaviobeta/rosaviobeta starten. Separates Beta-Profil, blaue Rose, Schaltzentrum mit 32 Aktionen "
+             "und bis zu 12 Schritten je Aktion. Signiertes MAR mit Update-Test von der vorigen Beta. "
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen) https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{info['version']}/source/")
     gh("release", "create", name, "--repo", REPO, "--prerelease", "--latest=false", "--target", sha,
@@ -125,14 +132,16 @@ def publish(folder):
     rel = api("releases/tags/" + name)
     require(rel["prerelease"] is True and rel["draft"] is False and rel["published_at"]
             and rel["target_commitish"] == sha and api("releases/latest")["tag_name"] != name
-            and len(rel["assets"]) == len(sums)
+            and len(rel["assets"]) == len(sums) and {a["name"] for a in rel["assets"]} == set(sums)
             and all(a["state"] == "uploaded" and a["digest"] == "sha256:" + sums[a["name"]]
                     and a["browser_download_url"] == BASE + name + "/" + a["name"] for a in rel["assets"]),
             "Unexpected prerelease assets")
     tree = api("git/trees", {"tree": [{"path": BETA_XML, "mode":"100644", "type":"blob",
                                       "content": (folder/BETA_XML).read_text()}]})
-    commit = api("git/commits", {"message": "Linux Beta " + info["buildID"], "tree":tree["sha"], "parents":[]})
-    api("git/refs", {"ref":"refs/heads/" + BETA_FEED, "sha":commit["sha"]})
+    commit = api("git/commits", {"message": "Linux Beta " + info["buildID"], "tree":tree["sha"], "parents":[prior["head"]]})
+    for branch, expected in ((BRANCH, sha), (BETA_FEED, prior["head"])):
+        require(api("git/ref/heads/" + branch)["object"]["sha"] == expected, "Ref changed during publication")
+    api("git/refs/heads/" + BETA_FEED, {"sha":commit["sha"], "force":False}, "PATCH")
     import base64
     blob = api("git/blobs/" + tree["tree"][0]["sha"])
     require(api("git/ref/heads/" + BETA_FEED)["object"]["sha"] == commit["sha"] and

@@ -79,6 +79,7 @@ def prepare(source):
     subprocess.run([sys.executable, str(ROOT / "scripts/create-icons.py"), str(branding),
                     str(ROOT / "docs/beta/rose.png")], check=True)
 
+    runpy.run_path(str(ROOT / "beta/control/install.py"))["install"](browser, change)
     content = browser / "base/content"
     for ext in ("js", "css"):
         name = "aboutDialog." + ext
