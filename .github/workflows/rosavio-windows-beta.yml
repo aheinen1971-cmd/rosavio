@@ -1,5 +1,13 @@
 name: Rosavio Beta · Windows x64
 on:
+  workflow_dispatch:
+    inputs:
+      firefox:
+        type: string
+        required: true
+      source:
+        type: string
+        required: true
   push:
     branches: [beta/windows]
     paths-ignore: ['**/*.md']
@@ -11,11 +19,13 @@ concurrency:
 
 jobs:
   admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && !github.event.deleted
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && !github.event.deleted && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 340
+    permissions:
+      contents: write
+    timeout-minutes: 345
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - name: Test Stable release gate
@@ -23,8 +33,16 @@ jobs:
       - name: Wait for verified Windows Stable
         run: python3 beta/stable_first.py --wait
 
+      - name: Check Beta source, reservation and feed before automatic build
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BETA_VERSION: ${{ inputs.firefox }}
+          BETA_SOURCE: ${{ inputs.source }}
+        run: python3 beta/admit.py
   windows:
     needs: admission
+    if: github.run_attempt == 1 && github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && !github.event.deleted
     runs-on: windows-2022
     timeout-minutes: 355
     steps:
@@ -39,6 +57,8 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           node --test tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
       - name: Build Windows Beta from verified Firefox source
+        env:
+          ROSAVIO_BETA_EXPECTED: ${{ inputs.firefox }}
         run: ./scripts/cloud-build.ps1 -Force -Beta
       - name: Test setup, browser, profile location, shortcuts and uninstall
         run: ./beta/windows.ps1 -Phase Package

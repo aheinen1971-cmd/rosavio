@@ -26,6 +26,9 @@ if ($rosavioVersion -notmatch '^\d+\.\d+(\.\d+)?$') { throw 'Invalid stable vers
 if ($Beta) {
     # Revalidate the exact source version after runner assignment and before any download.
     Invoke-Checked { python "$rosavioProject/beta/stable_first.py" --require $rosavioVersion }
+    if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:ROSAVIO_BETA_EXPECTED -ne $rosavioVersion) {
+        throw 'Stable Firefox changed after the Beta reservation'
+    }
     $rosavioPublished = $null
     Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
 } else {
