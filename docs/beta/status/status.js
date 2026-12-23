@@ -166,7 +166,10 @@
       releaseMessage("Noch keine bestätigte " + platform.label + "-Beta.");
       return;
     }
-    id("version").textContent = "Beta " + result.version + " · " + date.format(result.timestamp) + " Uhr";
+    const feature = linux && result.build === "20261223012422" ? " · Schnellaktionen ohne Schaltzentrum"
+      : !linux && result.build === "20261223003654" ? " · Mit Schaltzentrum" : "";
+    id("version").textContent = "Beta " + result.version + " · Build " + result.build +
+      " · " + date.format(result.timestamp) + " Uhr" + feature;
     id("release").href = result.release;
     id("release").hidden = false;
   }
@@ -189,7 +192,7 @@
       if (run.conclusion === "success" && done === names.length) {
         state = "success";
         heading = "Alle Prüfungen bestanden";
-        detail = "Die Veröffentlichung auf GitHub war erfolgreich.";
+        detail = "Lauf #" + run.run_number + " abgeschlossen. GitHub meldet keinen neueren Beta-Lauf.";
       } else if (run.conclusion === "cancelled" || run.conclusion === "skipped") {
         state = "cancelled";
         heading = run.conclusion === "cancelled" ? "Lauf abgebrochen" : "Lauf übersprungen";
@@ -255,7 +258,15 @@
     lastRequest = Date.now();
     id("refresh").disabled = true;
     releaseMessage("Freigabe wird geprüft …");
+    // A background tab can still show a long-finished build when it becomes visible.
     const previous = platform.lastStatus();
+    if (previous && Date.now() - previous.run.checkedAt >= interval) {
+      render(previous.run, previous.jobs, true);
+    }
+    for (const which of [key, otherKey]) {
+      id(which + "-state").textContent = "Stand wird geprüft …";
+    }
+    id("latest").textContent = platform.label + " · Stand wird geprüft …";
     const secondary = refreshOther();
     try {
       if (betaPlatforms.retryAt()) throw Error("Rate limit");
