@@ -41,3 +41,36 @@
     }
   }
 }
+
+#rosavio-beta-library {
+  color-scheme: light dark;
+  background: light-dark(#f3f8ff, #0b182c);
+  color: light-dark(#102c53, #edf5ff);
+  width: min(32rem, 84vw);
+  max-height: 75vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid #639de8;
+  border-radius: 16px;
+  padding: 18px;
+  font: menu;
+}
+#rosavio-beta-library::backdrop { background: rgb(5 20 44 / 40%); }
+#rosavio-beta-library header, #rosavio-beta-library > div > div {
+  display:flex; align-items:center; justify-content:space-between;
+}
+#rosavio-beta-library button, #rosavio-beta-library summary {
+  background: light-dark(#dceaff, #17385e);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px;
+  margin-block: 4px;
+  cursor: pointer;
+}
+#rosavio-beta-library > div > button { display:block; width:100%; }
+#rosavio-beta-library button:hover, #rosavio-beta-library summary:hover { border-color:#639de8; }
+#rosavio-beta-library button:disabled { opacity:.55; cursor:default; }
+#rosavio-beta-library details div { padding:5px; unicode-bidi:isolate; }
