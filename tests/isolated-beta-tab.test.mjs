@@ -5,13 +5,14 @@ const target="about:rosavio-updates";
 function mock(handle="own-tab",url=target){
  const calls=[];
  return {calls,command:async(n,args)=>{calls.push([n,args])},script:async code=>{
- if(code.includes('gBrowser.addTab')){assert.match(code,/isDiscarded/);assert.match(code,/selectedTab!==tab/);return handle}
+ if(code.includes('gBrowser.addTab')){assert.match(code,/gBrowser.addTab\(target,/);assert.match(code,/isLoadingDocument/);assert.match(code,/isDiscarded/);assert.match(code,/selectedTab!==tab/);return handle}
  return url;
  }};
 }
 test("navigate only in the dedicated tab",async()=>{
  const s=mock();assert.equal(await openPage(s,target),"own-tab");
- assert.deepEqual(s.calls.slice(-2),[["WebDriver:SwitchToWindow",{handle:"own-tab"}],["WebDriver:Navigate",{url:target}]]);
+ assert.ok(!s.calls.some(([n])=>n==="WebDriver:Navigate"));
+ assert.deepEqual(s.calls.slice(-1),[["WebDriver:SwitchToWindow",{handle:"own-tab"}]]);
 });
 test("no fallback to startup or arbitrary tab",async()=>{
  for(const bad of [null,"",{error:"discarded"}]){
@@ -22,6 +23,6 @@ test("do not accept wrong page or external targets",async()=>{
  await assert.rejects(openPage(mock(),"https://example.org/"),/Unexpected package page/);
 });
 test("a real discarded test window still fails",async()=>{
- const s=mock();s.command=async n=>{if(n==="WebDriver:Navigate")throw Error("Browsing context has been discarded")};
+ const s=mock();s.command=async n=>{if(n==="WebDriver:SwitchToWindow")throw Error("Browsing context has been discarded")};
  await assert.rejects(openPage(s,target),/discarded/);
 });
