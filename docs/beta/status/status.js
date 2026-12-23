@@ -68,7 +68,7 @@
     timeZone:"Europe/Berlin", dateStyle:"medium", timeStyle:"short"
   });
   const interval = 5 * 60 * 1000;
-  let busy = false, lastRequest = 0, lastSuccess = 0;
+  let busy = false, lastRequest = 0;
 
   function stepState(step, finished) {
     if (step?.conclusion === "success") return "success";
@@ -102,7 +102,7 @@
 
   const otherKey = linux ? "windows" : "linux";
   const other = betaPlatforms.platform(otherKey);
-  function overview(which, run, steps = []) {
+  function overview(which, run, steps = [], saved = false) {
     const track = id(which).querySelector(".track");
     const states = steps.map(s => s.state);
     const done = states.filter(s => s === "success").length;
@@ -128,15 +128,28 @@
       } else if (active >= 0) message = "Schritt " + (active + 1) + " · " + phase[active] + " läuft";
       else message = run.status === "in_progress" ? "Lauf aktiv" : "In der Warteschlange";
     }
+    if (saved) {
+      message = (active >= 0 ? "Zuletzt Schritt " + (active + 1) + " · " + phase[active] : message)
+        + " · Stand " + date.format(run.checkedAt) + " Uhr";
+    }
     id(which + "-state").textContent = message;
   }
 
   async function refreshOther() {
+    const previous = other.lastStatus();
     try {
+      if (betaPlatforms.retryAt()) throw Error("Rate limit");
       const [run] = await other.runs();
       if (!run) throw Error("No run");
-      overview(otherKey, run, stepsFor(run, await other.jobsFor(run), other));
-    } catch { overview(otherKey, null); }
+      const jobs = await other.jobsFor(run);
+      overview(otherKey, run, stepsFor(run, jobs, other));
+      other.rememberStatus(run, jobs);
+      return true;
+    } catch {
+      if (previous) overview(otherKey, previous.run, stepsFor(previous.run, previous.jobs, other), true);
+      else overview(otherKey, null);
+      return false;
+    }
   }
 
   // A later failure does not invalidate an older published version. No installer
@@ -158,7 +171,7 @@
     id("release").hidden = false;
   }
 
-  function render(run, result) {
+  function render(run, result, saved = false) {
     const finished = run.status === "completed";
     const steps = stepsFor(run, result);
     if (!linux) {
@@ -166,7 +179,7 @@
         ? "Windows-Stable für dieselbe Firefox-Version bestätigen"
         : "Freigaberegeln und Schnellaktionen";
     }
-    overview(key, run, steps);
+    overview(key, run, steps, saved);
     const states = steps.map(s => s.state);
     const done = states.filter(s => s === "success").length;
     const current = states.indexOf("running");
@@ -201,6 +214,12 @@
       heading = current === 1 ? platform.label + "-Build läuft" : current === 6 ? "Veröffentlichung läuft" : "Beta-Lauf aktiv";
       detail = current >= 0 ? "Schritt " + (current + 1) + " · " + titles[current] : "GitHub verarbeitet den Lauf.";
     }
+    id("latest").textContent = platform.label + (saved ? " · Gespeicherter Stand" : " · Neuester Lauf");
+    if (saved) {
+      state = "missing";
+      heading = current >= 0 ? "Zuletzt Schritt " + (current + 1) + " · " + titles[current] : "Letzter bekannter Stand";
+      detail = "Stand vom " + date.format(run.checkedAt) + " Uhr · Keine Live-Daten";
+    }
     id("headline").textContent = heading;
     id("headline").dataset.state = state;
     id("detail").textContent = detail;
@@ -220,13 +239,13 @@
       items[i].dataset.state = s;
       const {arc, time, field} = fields[i];
       arc.dataset.state = s;
-      field.textContent = labels[s];
+      field.textContent = saved && s === "running" ? "Zuletzt aktiv" : labels[s];
+      if (saved && s === "running") arc.dataset.state = "missing";
       const step = steps[i].step;
       time.textContent = step && ["success","failed","cancelled"].includes(s) ?
         duration(step.started_at, step.completed_at) : "";
     });
-    lastSuccess = run.checkedAt;
-    id("stamp").textContent = "Datenstand vom " + date.format(lastSuccess) + " Uhr · Berliner Zeit";
+    id("stamp").textContent = "Datenstand vom " + date.format(run.checkedAt) + " Uhr · Berliner Zeit";
     id("notice").hidden = true;
   }
 
@@ -236,13 +255,16 @@
     lastRequest = Date.now();
     id("refresh").disabled = true;
     releaseMessage("Freigabe wird geprüft …");
+    const previous = platform.lastStatus();
     const secondary = refreshOther();
     try {
+      if (betaPlatforms.retryAt()) throw Error("Rate limit");
       const runs = await platform.runs();
       const run = runs[0];
       if (!run) throw Error("No run");
       const jobs = await platform.jobsFor(run);
       render(run, jobs);
+      platform.rememberStatus(run, jobs);
       try {
         await published(runs, jobs);
       } catch {
@@ -250,25 +272,37 @@
       }
     } catch {
       releaseMessage("Freigabe derzeit nicht überprüfbar.");
-      overview(key, null);
-      id("headline").textContent = lastSuccess ? "Letzter bekannter Stand" : "Status derzeit nicht abrufbar";
-      id("headline").dataset.state = "missing";
-      id("detail").textContent = "";
-      id("notice").textContent = "GitHub liefert gerade keine bestätigten Daten. Das bedeutet nicht, dass der Build fehlgeschlagen ist.";
-      id("notice").hidden = false;
-      fields.forEach(({field, arc},i) => {
-        if (!lastSuccess || items[i].dataset.state === "running") {
+      if (previous) {
+        render(previous.run, previous.jobs, true);
+      } else {
+        overview(key, null);
+        id("headline").textContent = "Keine gespeicherten Daten";
+        id("headline").dataset.state = "missing";
+        id("detail").textContent = "Den aktuellen Stand findest du direkt auf GitHub.";
+        id("latest").textContent = platform.label + " · Status nicht abrufbar";
+        id("run").textContent = "Beta-Läufe auf GitHub ↗";
+        id("run").href = "https://github.com/" + repo + "/actions?query=branch%3A" + encodeURIComponent(platform.branch);
+        id("count").textContent = id("stamp").textContent = id("when").textContent = id("elapsed").textContent = "";
+        id("meter").hidden = true;
+        fields.forEach(({field, arc, time},i) => {
           items[i].dataset.state = arc.dataset.state = "missing";
-          field.textContent = lastSuccess ? "Zuletzt aktiv" : "Unbekannt";
-        }
-      });
+          field.textContent = "Unbekannt";
+          time.textContent = "";
+        });
+      }
+      id("notice-text").textContent = "Die Live-Abfrage ist gerade nicht möglich. Die Builds laufen unabhängig von dieser Anzeige.";
+      id("notice").hidden = false;
     } finally {
-      await secondary;
+      const otherCurrent = await secondary;
       const until = betaPlatforms.retryAt();
       if (until) {
-        id("notice").textContent = "GitHub begrenzt die Abfragen. Automatischer neuer Versuch ab " + date.format(until) + " Uhr.";
+        id("notice-text").textContent = "GitHub begrenzt die Abfragen. Die Seite prüft ab " +
+          date.format(until) + " Uhr (Berliner Zeit) automatisch wieder. Du kannst beide Läufe direkt öffnen.";
         id("notice").hidden = false;
         lastRequest = until - interval;
+      } else if (!otherCurrent && id("notice").hidden) {
+        id("notice-text").textContent = "Für " + other.label + " fehlen gerade Live-Daten.";
+        id("notice").hidden = false;
       }
       busy = false;
       id("refresh").disabled = false;
@@ -276,7 +310,7 @@
   }
 
   function updateIfDue() {
-    if (Date.now() - lastRequest >= interval && !betaPlatforms.retryAt()) refresh();
+    if (!lastRequest || (Date.now() - lastRequest >= interval && !betaPlatforms.retryAt())) refresh();
   }
   id("refresh").addEventListener("click", refresh);
   document.addEventListener("visibilitychange", updateIfDue);

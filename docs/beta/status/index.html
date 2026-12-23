@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="../beta.css?v=bluevine1">
   <link rel="stylesheet" href="status.css?v=both1">
   <link rel="stylesheet" href="../platforms.css?v=1">
-  <script defer src="../platforms.js?v=cache1"></script>
-  <script defer src="status.js?v=cache1"></script>
+  <script defer src="../platforms.js?v=saved2"></script>
+  <script defer src="status.js?v=saved2"></script>
 </head>
 <body>
   <header>
@@ -40,7 +40,13 @@
       </a>
     </nav>
     <noscript>Für die automatische Anzeige ist JavaScript nötig. Die Ergebnisse stehen auch im verlinkten GitHub-Lauf.</noscript>
-    <p id="notice" role="status" hidden></p>
+    <div id="notice" hidden>
+      <span id="notice-text" role="status"></span>
+      <nav class="meta" aria-label="Builds direkt auf GitHub ansehen">
+        <a href="https://github.com/aheinen1971-cmd/rosavio/actions?query=branch%3Abeta%2Fwindows">Windows auf GitHub ↗</a>
+        <a href="https://github.com/aheinen1971-cmd/rosavio/actions?query=branch%3Abeta%2Flinux-x64">Linux auf GitHub ↗</a>
+      </nav>
+    </div>
     <div class="dashboard">
       <section class="summary panel" aria-labelledby="latest">
         <h2 class="label" id="latest">Neuester Lauf</h2>

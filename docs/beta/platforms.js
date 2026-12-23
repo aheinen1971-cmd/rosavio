@@ -125,6 +125,10 @@ const betaPlatforms = (() => {
           run_started_at:r.run_started_at, updated_at:r.updated_at, created_at:r.created_at
         }));
       }, data => Array.isArray(data) && data.length > 0);
+      return matchingRuns(result);
+    }
+
+    function matchingRuns(result) {
       return result.data.filter(r => r.path === ".github/workflows/" + p.file &&
         r.head_branch === p.branch && ["push","workflow_dispatch"].includes(r.event) &&
         r.head_repository?.full_name === repository && Number.isSafeInteger(r.id) &&
@@ -134,13 +138,46 @@ const betaPlatforms = (() => {
         .map(r => ({...r, checkedAt:result.time}));
     }
 
-    async function jobsFor(run) {
+    function jobKey(run) {
       const done = run.status === "completed";
       const slot = key + (!done ? ":active" : run.conclusion === "success" ? ":passed" : ":finished");
       // Refresh active steps with their run list, even if the previous jobs
       // request finished a little later. A rerun never inherits an old proof.
       const identity = [run.id, run.head_sha, run.run_attempt, run.status, run.updated_at,
         run.conclusion, done ? "" : run.checkedAt].join("/");
+      return {slot,identity,done};
+    }
+
+    // Display only. Never pass an expired snapshot to verified() or the downloader.
+    // Keep a complete pair even if the next run list succeeds but the jobs fail.
+    function lastStatus() {
+      const saved = load(key + ":view");
+      const list = load(key + ":runs");
+      for (const source of [list, saved].sort((a,b) => (b?.time || 0) - (a?.time || 0))) {
+        try {
+          if (!Number.isFinite(source?.time) || source.time > Date.now() ||
+              Date.now() - source.time > 24 * 60 * minute) continue;
+          const [run] = matchingRuns(source);
+          if (!run) continue;
+          const {slot,identity} = jobKey(run);
+          const entry = source === saved ? saved.jobs : load(slot);
+          if (entry?.key !== identity || !entry.data?.jobs?.length ||
+              entry.data.total_count !== entry.data.jobs.length ||
+              !entry.data.jobs.every(j => j.run_id === run.id && j.run_attempt === run.run_attempt &&
+                j.head_sha === run.head_sha && Array.isArray(j.steps))) continue;
+          return {run,jobs:entry.data};
+        } catch { /* Ignore incomplete or unreadable local data. */ }
+      }
+      return null;
+    }
+
+    function rememberStatus(run, jobs) {
+      if (!jobs.jobs.length || load(key + ":view")?.time >= run.checkedAt) return;
+      save(key + ":view", {time:run.checkedAt, data:[run], jobs:{key:jobKey(run).identity, data:jobs}});
+    }
+
+    async function jobsFor(run) {
+      const {slot,identity,done} = jobKey(run);
       const entry = await shared(slot, identity, done ? 360 : 5, async () => {
         const result = await get(api+"actions/runs/"+run.id+"/jobs?per_page=100");
         return {total_count:result.total_count, jobs:result.jobs.map(j => ({
@@ -205,7 +242,7 @@ const betaPlatforms = (() => {
         s.name === name && s.conclusion === "success")));
       return {version,build,timestamp,release:root+"tag/"+tag,archive:assets.get(p.archive)};
     }
-    return {...p,job,runs,jobsFor,verified};
+    return {...p,job,runs,jobsFor,verified,lastStatus,rememberStatus};
   }
   return {platform,retryAt};
 })();
