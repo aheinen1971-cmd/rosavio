@@ -1,0 +1,31 @@
+name: Rosavio Beta · six tools native QA
+on:
+  push:
+    branches: [qa/rosavio-six-native]
+permissions:
+  contents: read
+concurrency:
+  group: rosavio-six-native-qa
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/qa/rosavio-six-native' && !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check isolated tool logic
+        run: node --test tests/beta-tools.test.mjs tests/beta-tools-window.test.mjs
+      - name: Verify published Beta and prepare disposable QA directory
+        run: python tests/tools-qa/prepare.py
+      - name: Exercise all six tools in native Rosavio Beta
+        run: node tests/tools-qa/native.cjs
+      - name: Measure process readiness, memory and CPU in test profiles
+        if: always() && env.ROSAVIO_QA_EXE != ''
+        run: node tests/tools-qa/native.cjs --measure
