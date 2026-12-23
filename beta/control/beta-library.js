@@ -243,6 +243,7 @@
         const actions = {0:timeline,2:groupPage,3:()=>{open("about:processes");close();},
           7:()=>{open("about:rosavio-notes");close();},4:editor};
         for (const id of [...read(),4]) button(body,t[id],actions[id]);
+        window.RosavioPlus?.mount({body,dialog,button,add,home,status,close});
       }
 
       dialog.addEventListener("close",()=>dialog.remove(),{once:true});

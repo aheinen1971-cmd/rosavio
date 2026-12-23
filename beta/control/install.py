@@ -1,4 +1,5 @@
 """SPDX-License-Identifier: MPL-2.0. Extend only the prepared Beta source tree."""
+import json
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -17,9 +18,24 @@ def install(browser, change):
     change(actors / "RosavioActionEngine.sys.mjs", "export const Control = null;",
            'import { Control } from "resource:///actors/RosavioControl.sys.mjs";\nexport { Control };')
 
-    files = ("beta-library.js", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
+    for actor in ("RosavioPlusChild.sys.mjs", "RosavioPlusParent.sys.mjs"):
+        (actors / actor).write_bytes((HERE / actor).read_bytes())
+        change(actors / "moz.build", marker, marker + f'\nFINAL_TARGET_FILES.actors += ["{actor}"]')
+    change(registry, 'let JSWINDOWACTORS = {', """let JSWINDOWACTORS = {
+  RosavioPlus: {
+    parent: {esModuleURI: "resource:///actors/RosavioPlusParent.sys.mjs"},
+    child: {esModuleURI: "resource:///actors/RosavioPlusChild.sys.mjs",
+      events: {input: {capture:true}, change: {capture:true}}},
+    matches: ["https://*/*","http://*/*"], allFrames: false, safeForUntrustedWebProcess: true,
+  },""")
+    files = ("beta-plus.js", "beta-library.js", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
     for filename in files:
         (content / filename).write_bytes((HERE / filename).read_bytes())
+    rows = [line.split("|") for line in (HERE/"plus.txt").read_text(encoding="utf8").splitlines()]
+    words = {r[0]:r[1:] for r in rows}
+    if len(rows)!=20 or set(words)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"]) or any(len(r)!=27 or not all(r) for r in rows):
+        raise ValueError("Incomplete Beta tools translations")
+    change(content/"beta-plus.js", "null /*PLUS_WORDS*/", json.dumps(words,ensure_ascii=False))
     change(browser / "base/jar.mn", "browser.jar:", "browser.jar:\n" +
            "\n".join(f"        content/browser/{name} (content/{name})" for name in files))
 
@@ -45,6 +61,7 @@ def install(browser, change):
            'key="key_rosavioAction{i}" command="cmd_rosavioAction{i}"/>')
     marker = '<script src="chrome://browser/content/rosavio-actions-menu.js"></script>'
     change(content / "browser.xhtml", marker,
+           '<script src="chrome://browser/content/beta-plus.js"></script>\n'
            '<script src="chrome://browser/content/beta-library.js"></script>\n'
            '<script src="chrome://browser/content/rosavio-control-host.js"></script>\n' + marker)
     marker = '<link rel="stylesheet" href="chrome://browser/skin/" />'

@@ -168,7 +168,10 @@ def serve(input_stream, output_stream, operation=None):
                 else:
                     send({'type':'openResult','ok':True})
                 continue
-            if action not in ('inspect','download','cancel') or set(message)-{'action','url','selector','filenameTitle'}:
+            sort_invalid = 'sortMode' in message and (
+                action != 'download' or 'filenameTitle' not in message or message['sortMode'] not in ('site', 'date'))
+            if (action not in ('inspect', 'download', 'cancel') or sort_invalid or
+                    set(message)-{'action','url','selector','filenameTitle','sortMode'}):
                 send({'type':'error','code':'youtubeRequestRejected'})
                 continue
             try:
@@ -178,7 +181,10 @@ def serve(input_stream, output_stream, operation=None):
                     if 'filenameTitle' in message:
                         if action != 'download' or not isinstance(message['filenameTitle'], str):
                             raise ValueError('Invalid filename title')
-                        operation.start(action, message.get('url',''), message.get('selector'), message['filenameTitle'])
+                        args = (action, message.get('url',''), message.get('selector'), message['filenameTitle'])
+                        if 'sortMode' in message:
+                            args += (message['sortMode'],)
+                        operation.start(*args)
                     else:
                         operation.start(action, message.get('url',''), message.get('selector'))
             except (ValueError, OSError, TypeError, AttributeError):
