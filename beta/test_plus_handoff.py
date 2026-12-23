@@ -13,7 +13,7 @@ class Handoff(unittest.TestCase):
         if path.startswith("releases/"):
             return {"target_commitish":a.PRIOR,"draft":self.bad=="draft","prerelease":True}
         if path.startswith("actions/"):
-            return dict(head_sha=a.PRIOR if path.endswith("926") else "e0a32fdc32c3931eaaae314605348e254b869756",
+            return dict(head_sha=a.PRIOR if path.endswith("363") else "e0a32fdc32c3931eaaae314605348e254b869756",
                         status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)
         self.assertEqual((path,method),("git/refs","POST"))
         if data["ref"] in self.refs: raise ValueError("duplicate")
