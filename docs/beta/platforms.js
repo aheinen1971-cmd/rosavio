@@ -36,7 +36,7 @@ const betaPlatforms = (() => {
   // Bind descriptions to the exact source verified by the release check.
   function notes(sha) {
     if (["e0a32fdc32c3931eaaae314605348e254b869756",
-         "81f97fc800e66dd208c76c0d834a2d830564c16a"].includes(sha))
+         "a69086546de89497952de8b4b863389990b74b24"].includes(sha))
       return "Fünf neue Werkzeuge · Tab-Suche, Designstudio, automatischer Tab-Schlaf, Lesezeichenprüfung und Video-Finder-Ordnersortierung";
     if (["cdfe787201da17779f9e32d05f30ecc650c3475d",
          "b543272b9431eb46bc46aeef1cbabf6e02adfd16"].includes(sha))

@@ -4,14 +4,16 @@ from xml.etree import ElementTree as ET
 
 WIN = "b543272b9431eb46bc46aeef1cbabf6e02adfd16"
 LINUX = "e0a32fdc32c3931eaaae314605348e254b869756"
-NEXT = "81f97fc800e66dd208c76c0d834a2d830564c16a"
+NEXT = "a69086546de89497952de8b4b863389990b74b24"
 REPO = "aheinen1971-cmd/rosavio"
 MARK = "rosavio-plus-51361747926"
 REF = "beta/windows"
 FILE = "rosavio-windows-beta.yml"
 VERSION = "162.0.2"
 PREREQS = (
-    (51361747926, WIN, REF, "rosavio-beta-feed", "win64", "Rosavio-Beta-Setup.exe"),
+    # The latest attempted Windows package failed before signing. Test all
+    # changes together against the last actual public, verified installation.
+    (51204740363, "eeaff3899a5b2d7b70f9a5e2b4d6ab7085d0a287", REF, "rosavio-beta-feed", "win64", "Rosavio-Beta-Setup.exe"),
     (51383073223, LINUX, "beta/linux-x64", "rosavio-linux-beta-feed", "linux-x64", "Rosavio-Beta-Linux-x64.tar.xz"),
 )
 
@@ -56,6 +58,8 @@ def verify(c, spec):
 def idle(c):
     runs = c.pages("actions/workflows/"+FILE+"/runs?branch=beta%2Fwindows","workflow_runs")
     return (bool(runs) and runs[0]["id"]==51361747926 and
+            runs[0]["head_sha"]==WIN and runs[0]["conclusion"]=="failure" and
+            runs[0]["run_attempt"]==1 and
             all(r["status"]=="completed" for r in runs) and
             not c.pages("actions/runs?head_sha="+NEXT+"&branch=beta%2Fwindows","workflow_runs"))
 

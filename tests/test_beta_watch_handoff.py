@@ -48,7 +48,7 @@ class Handoff(unittest.TestCase):
                 return [dict(head_sha=sha,conclusion="success")]*(2 if self.issue=="jobs" else 3)
         if path.startswith("actions/workflows/"):
             self.idle_count+=1
-            return [dict(id=51361747926,status="waiting" if self.issue=="race"+str(self.idle_count) else "completed")]
+            return [dict(id=51361747926,head_sha=h.WIN,run_attempt=1,conclusion="success" if self.issue=="unexpected_success" else "failure",status="waiting" if self.issue=="race"+str(self.idle_count) else "completed")]
         if path=="releases" and self.issue=="released":return [dict(target_commitish=h.NEXT)]
         if path.startswith("actions/artifacts") and self.issue=="artifact":return [1]
         if path.startswith("actions/runs?") and self.issue=="duplicate":return [1]
@@ -72,7 +72,7 @@ class Handoff(unittest.TestCase):
             self.assertEqual(len(self.calls),i)
 
     def test_fail_closed(self):
-        for case in ("draft","missing","jobs","beta/windows","beta/linux-x64","failure","race1","race2","duplicate","released","artifact"):
+        for case in ("unexpected_success","draft","missing","jobs","beta/windows","beta/linux-x64","failure","race1","race2","duplicate","released","artifact"):
             self.setUp()
             self.issue=case
             if case in ("draft","missing","jobs"):
