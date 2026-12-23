@@ -80,4 +80,6 @@ if __name__=="__main__":
     result = handoff(client,stable,apply=write)
     print("Beta Plus handoff:",result,flush=True)
     if result != "dispatched":
+        from beta_amo_carry import carry
+        print("AMO compatibility:",carry(client,apply=write),flush=True)
         print(check(client,apply=write))

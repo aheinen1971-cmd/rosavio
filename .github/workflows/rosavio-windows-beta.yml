@@ -2,7 +2,7 @@ name: Rosavio Beta version watch
 on:
   push:
     branches: [main]
-    paths: ['scripts/beta_plus_handoff.py']
+    paths: ['scripts/beta_plus_handoff.py', 'scripts/beta_amo_carry.py']
   workflow_run:
     workflows: ['Rosavio public status table', 'Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64']
     types: [completed]
