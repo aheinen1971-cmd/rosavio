@@ -13,6 +13,7 @@ on:
     paths-ignore: ['**/*.md']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: rosavio-windows-beta
   cancel-in-progress: false
@@ -56,10 +57,25 @@ jobs:
           python -m unittest discover -s beta -p test_control_overlay.py
           if ($LASTEXITCODE) { exit 1 }
           node --test tests/beta-library.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
+      - name: Look for a compatible failed package run
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_checkpoint.py fetch beta
       - name: Build Windows Beta from verified Firefox source
         env:
           ROSAVIO_BETA_EXPECTED: ${{ inputs.firefox }}
         run: ./scripts/cloud-build.ps1 -Force -Beta
+      - name: Retain unsigned build checkpoint for two days
+        if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.snapshot.outputs.name }}
+          path: ${{ runner.temp }}/rv-checkpoints/out/*.zip
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Test setup, browser, profile location, shortcuts and uninstall
         run: ./beta/windows.ps1 -Phase Package
       - name: Sign only a validated Rosavio Beta MAR
