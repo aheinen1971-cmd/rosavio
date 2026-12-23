@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Test the installed application, never substitute the source overlay.
 const assert=require("node:assert/strict"), path=require("node:path"), fs=require("node:fs");
+const openPage=require("../../scripts/open-beta-package-page.cjs");
 const start=require("../../scripts/native-session.cjs");
 const {locales}=require("../../scripts/requested-languages.json");
 const [binary,root]=process.argv.slice(2);
@@ -32,8 +33,7 @@ const [binary,root]=process.argv.slice(2);
    assert.equal(result.name,"RosavioBeta");
    assert.match(result.title,/^Rosavio Beta · .+/);
    headings.add(result.title);
-   await require("../../scripts/select-test-content.cjs")(s);
-   await s.command("WebDriver:Navigate",{url:"about:rosavio-updates"});
+   const updatesTab=await openPage(s,"about:rosavio-updates");
    const proof=await s.script(`
      for(let i=0;i<100;i++){
        const panel=document.querySelector("#beta-comparison");
@@ -47,7 +47,7 @@ const [binary,root]=process.argv.slice(2);
      }
      throw Error("Missing packaged comparison");`);
    assert.deepEqual(proof,[locale,["ar","he"].includes(locale)?"rtl":"ltr",6,12,5,true]);
-   await s.command("WebDriver:Navigate",{url:result.url});
+   assert.notEqual(await openPage(s,result.url),updatesTab);
    const hint=await s.script(`
      for(let i=0;i<100;i++){
        const field=document.querySelector('input[type="search"]');
