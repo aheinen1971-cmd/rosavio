@@ -140,6 +140,21 @@ async function exercise(dir) {
     console.log("PASS recorder");
     await script('gBrowser.removeTab(gBrowser.selectedTab,{animate:false});');
     await wait('gBrowser.selectedBrowser.currentURI.spec==="https://example.com/" && !gBrowser.selectedTab.hasAttribute("busy")',"back to watch tab");
+    const probe = await script(`
+      const b=gBrowser.selectedBrowser;
+      const global=b.browsingContext.currentWindowGlobal;
+      try {
+        const a=global.getActor("RosavioWatch");
+        const digest=await a.sendQuery("Watch:Digest");
+        return {size:digest?.length ?? 0,doc:global.documentURI.scheme, type:b.documentContentType};
+      } catch (e) {
+        return {problem:String(e), detail:String(e.stack).slice(0,320),
+          registry:Services.io.newURI("resource://rosavioqa/RosavioWatchChild.sys.mjs").spec,
+          console:Services.console.getMessageArray().map(m=>m.message).filter(m=>/RosavioWatch|rosavioqa/i.test(m)).slice(-4)};
+      }
+    `);
+    console.log("Watch probe",JSON.stringify(probe));
+    assert.equal(probe.size,64);
     await open();await click("Webseiten-Wächter");await click("Diesen Tab beobachten");
     await wait(html+'?.textContent.includes("Überwachung aktiv.")',"initial digest");
     await click("Schließen");
