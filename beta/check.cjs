@@ -53,6 +53,8 @@ async function test() {
     await actions(session, "de", 32);
     await session.close();
     session = null;
+    require("node:child_process").execFileSync(process.execPath,
+      ["beta/control/package-locales.cjs",binary,"D:/rv/qa-beta-five-locales"],{stdio:"inherit"});
     const {measure} = require("./control/measure.cjs");
     const report = await measure(binary, state.buildID);
     console.log("Windows Beta control center measurements", JSON.stringify(report));

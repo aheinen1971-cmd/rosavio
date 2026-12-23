@@ -122,7 +122,7 @@ def publish(out):
     (out / SUMS).write_text("".join(f"{h}  {f}\n" for f, h in sums.items()), encoding="utf-8")
     sums[SUMS] = digest(out / SUMS)
     notes = (f"Testversion für Windows x64 mit eigenem Profil. Das Setup hat keine Authenticode-Signatur. "
-             f"Browser-Updates sind als MAR signiert. "
+             f"Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Beta-Menü und Video-Finder-Suche. Browser-Updates sind als MAR signiert. "
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen): https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{app}/source/ . "
              f"Installation und Hinweise: https://aheinen1971-cmd.github.io/rosavio/beta/")
@@ -158,7 +158,7 @@ if __name__ == "__main__":
     else:
         state = json.loads((ROOT / "build-state.json").read_text(encoding="utf-8-sig"))
         if args.phase == "feed":
-            (out / XML).write_text(generate(out, state["buildID"], state["version"]), encoding="utf-8")
+            (out / XML).write_text(generate(out, state["buildID"], state["version"]), encoding="utf-8", newline="\n")
         else:
             old = json.loads((ROOT / "previous.json").read_text(encoding="utf-8"))
             proof = {"from": old, "to": state["buildID"], "commit": os.environ["GITHUB_SHA"]}
