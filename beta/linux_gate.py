@@ -75,7 +75,15 @@ def previous(fetch=read):
         rel = api("releases/tags/" + tag)
         require(rel["tag_name"] == tag and rel["target_commitish"] == sha and rel["prerelease"] is True
                 and rel["draft"] is False and rel["published_at"], "Wrong Beta release")
-        require(data == checked_asset(rel, xml, fetch=fetch), "Beta XML mismatch")
+        published = checked_asset(rel, xml, fetch=fetch)
+        # One pinned Windows artifact was uploaded with CRLF and committed with LF.
+        # Require the verified asset, exact feed digest and one final CR difference.
+        if data != published:
+            require(platform == "win64" and build == "20261223003654"
+                    and hashlib.sha256(data).hexdigest() ==
+                    "2342400155701d233ec7d5e73c84b044367828195a6a5add9863b12b26ec01cc"
+                    and data.endswith(b"\n") and published == data[:-1] + b"\r\n",
+                    "Beta XML mismatch")
         mar = checked_asset(rel, "rosavio-beta-" + platform + ".mar", False)
         require(patch.get("URL") == mar["browser_download_url"] and patch.get("size") == str(mar["size"])
                 and patch.get("type") == "complete" and patch.get("hashFunction") == "sha512"

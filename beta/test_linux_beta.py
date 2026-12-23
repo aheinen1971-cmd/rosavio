@@ -115,6 +115,57 @@ class LinuxBeta(unittest.TestCase):
             return value if isinstance(value, bytes) else json.dumps(value).encode()
         return gate.previous(read)
 
+    def pinned_pair(self, data, published):
+        self.prior_data()
+        name = "rosavio-beta-win64.xml"
+        tag = "rosavio-beta-win64-20261223003654"
+        base = gate.BASE + tag + "/"
+        rel = self.data[gate.API+"releases/tags/rosavio-beta-win64-20261222000000"]
+        self.data[gate.API+"releases/tags/"+tag] = rel
+        rel["tag_name"] = tag
+        self.data[f"https://raw.githubusercontent.com/{gate.REPO}/{'c'*40}/{name}"] = data
+        self.data[base+name] = published
+        for item in rel["assets"]:
+            item["browser_download_url"] = base + item["name"]
+            if item["name"] == name:
+                item.update(size=len(published), digest="sha256:" + hashlib.sha256(published).hexdigest())
+            elif item["name"].endswith(".mar"):
+                item["size"] = 169291036
+        return rel
+
+    def test_pinned_windows_final_cr_only(self):
+        data = b'<updates><update type="minor" displayVersion="162.0.2" appVersion="162.0.2" platformVersion="162.0.2" buildID="20261223003654"><patch type="complete" URL="https://github.com/aheinen1971-cmd/rosavio/releases/download/rosavio-beta-win64-20261223003654/rosavio-beta-win64.mar" hashFunction="sha512" hashValue="c5a301fc6b2f96e6ee9aee2c81faeee586660f8daf161a4020da7a47c65d7040affe7e609e000329bd104875c8e61787abedb46a3f8517123a7004462de31fee" size="169291036" /></update></updates>\n'
+        published = data[:-1] + b"\r\n"
+        self.assertEqual(hashlib.sha256(published).hexdigest(),
+                         "7174c7784a1c823a4a0a5350f96ddd42ad540d07f98c7fa5f6ec6a91fd561184")
+        rel = self.pinned_pair(data, published)
+        self.assertEqual(self.prior()["head"], "b"*40)
+        next(a for a in rel["assets"] if a["name"].endswith(".xml"))["digest"] = "sha256:" + "0"*64
+        with self.assertRaisesRegex(ValueError, "Digest"):
+            self.prior()
+        for feed, asset in [(data, published+b" "), (data, published+b"\n"),
+                            (data, published.replace(b"minor", b"major")),
+                            (data.replace(b"minor", b"major"), published.replace(b"minor", b"major")),
+                            (published, data), (data[:-1], published)]:
+            self.pinned_pair(feed, asset)
+            with self.assertRaisesRegex(ValueError, "Beta XML mismatch"):
+                self.prior()
+
+    def test_no_general_newline_exception(self):
+        for target, letter in (("linux-x64", "b"), ("win64", "c")):
+            self.prior_data()
+            name = "rosavio-beta-" + target + ".xml"
+            tag = "rosavio-beta-" + target + "-20261222000000"
+            key = f"https://raw.githubusercontent.com/{gate.REPO}/{letter*40}/{name}"
+            self.data[key] += b"\n"
+            published = self.data[key][:-1] + b"\r\n"
+            self.data[gate.BASE + tag + "/" + name] = published
+            rel = self.data[gate.API+"releases/tags/"+tag]
+            item = next(a for a in rel["assets"] if a["name"] == name)
+            item.update(size=len(published), digest="sha256:" + hashlib.sha256(published).hexdigest())
+            with self.assertRaisesRegex(ValueError, "Beta XML mismatch"):
+                self.prior()
+
     def test_no_duplicate(self):
         self.prior_data()
         self.assertEqual(self.prior()["head"],"b"*40)
