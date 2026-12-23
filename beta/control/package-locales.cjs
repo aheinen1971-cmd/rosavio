@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: MPL-2.0
+// Test the installed application, never substitute the source overlay.
+const assert=require("node:assert/strict"), path=require("node:path"), fs=require("node:fs");
+const start=require("../../scripts/native-session.cjs");
+const {locales}=require("../../scripts/requested-languages.json");
+const [binary,root]=process.argv.slice(2);
+(async()=>{
+ assert.equal(new Set(locales).size,20);
+ const headings=new Set(), hints=new Set();
+ for(const [index,locale] of locales.entries()){
+  const profile=path.resolve(root,locale);
+  assert.ok(!fs.existsSync(profile));
+  const s=await start(path.resolve(binary),profile,37820+index,{testLanguage:locale});
+  try {
+   const result=await s.script(`
+     await document.l10n.ready;
+     await PanelUI.ensureReady();
+     for(let i=0;i<100;i++){
+       const policy=WebExtensionPolicy.getByID("medien@rosavio.local");
+       const entry=document.getElementById("rosavio-beta-library-menu");
+       const shortcut=PanelUI.mainView.querySelector("#appMenu-rosavio-beta-library");
+       if(policy?.active && entry && shortcut){
+         const title=entry.getAttribute("label");
+         if(!title || title!==shortcut.getAttribute("label")) throw Error("Inconsistent shortcuts");
+         return {title,locale:Services.locale.appLocaleAsBCP47,name:Services.appinfo.name,
+           url:"moz-extension://"+policy.mozExtensionHostname+"/sidebar.html"};
+       }
+       await new Promise(r=>setTimeout(r,100));
+     }
+     throw Error("Missing packaged Beta menu or Video Finder");`);
+   assert.equal(result?.locale,locale,JSON.stringify(result));
+   assert.equal(result.name,"RosavioBeta");
+   assert.match(result.title,/^Rosavio Beta · .+/);
+   headings.add(result.title);
+   await s.command("Marionette:SetContext",{value:"content"});
+   await s.command("WebDriver:Navigate",{url:result.url});
+   const hint=await s.script(`
+     for(let i=0;i<100;i++){
+       const field=document.querySelector('input[type="search"]');
+       if(field?.placeholder && field.getAttribute("aria-label")===field.placeholder){
+          field.value="Rosavio QA"; field.dispatchEvent(new Event("input"));
+          if(document.querySelector("output")?.textContent.trim()!=="0 / 0")throw Error("Filter did not run");
+          return field.placeholder;
+       }
+       await new Promise(r=>setTimeout(r,100));
+     }
+     throw Error("Missing history filter");`);
+   assert.equal(typeof hint,"string",JSON.stringify(hint));
+   hints.add(hint);
+   console.log(locale,result.title,hint);
+  } finally {await s.close();}
+ }
+ assert.equal(headings.size,20);
+ assert.equal(hints.size,20);
+})().catch(err=>{console.error(err);process.exitCode=1;});

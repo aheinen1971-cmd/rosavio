@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == '80b8bc9512c1ad02bd59a5fa0399bbf934379312'
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == 'c5eb30a4f4a5938c2bd7a4e078bd506f1b69fcdb'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -24,7 +24,7 @@ jobs:
         id: stable
         run: |
           python3 -m unittest discover -s beta -p "test_*.py"
-          node --test tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
+          node --test tests/beta-library.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
           python3 beta/linux_gate.py
 
   linux:

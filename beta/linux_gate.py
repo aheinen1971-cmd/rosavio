@@ -45,8 +45,10 @@ def checked_asset(release, name, download=True, *, fetch=read):
     return data
 
 
-PREVIOUS = "80b8bc9512c1ad02bd59a5fa0399bbf934379312"
+PREVIOUS = "0ad1fbc9833df6a1068ad159ca382b3bfef92787"
 WINDOWS = "eeaff3899a5b2d7b70f9a5e2b4d6ab7085d0a287"
+NEXT_WINDOWS = "cc595f3260f4c682d08272ce4b3d033e9842577d"
+FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
 
 
@@ -56,10 +58,6 @@ def previous(fetch=read):
         return json.loads(fetch(API + path))
 
     def verify(platform, branch, sha, run_id, feed):
-        run = api("actions/runs/" + run_id)
-        require(run["head_repository"]["full_name"] == REPO and run["head_sha"] == sha
-                and run["head_branch"] == branch and run["status"] == "completed"
-                and run["conclusion"] == "success" and run["run_attempt"] == 1, "Prerequisite " + branch)
         head = api("git/ref/heads/" + feed)["object"]["sha"]
         require(re.fullmatch(r"[a-f0-9]{40}", head), "Invalid feed head")
         xml = "rosavio-beta-" + platform + ".xml"
@@ -73,6 +71,13 @@ def previous(fetch=read):
                 "Beta metadata")
         tag = "rosavio-beta-" + platform + "-" + build
         rel = api("releases/tags/" + tag)
+        # The concurrently requested Windows release may finish first.
+        if platform == "win64" and rel.get("target_commitish") == NEXT_WINDOWS:
+            sha, run_id = NEXT_WINDOWS, "51314035903"
+        run = api("actions/runs/" + run_id)
+        require(run["head_repository"]["full_name"] == REPO and run["head_sha"] == sha
+                and run["head_branch"] == branch and run["status"] == "completed"
+                and run["conclusion"] == "success" and run["run_attempt"] == 1, "Prerequisite " + branch)
         require(rel["tag_name"] == tag and rel["target_commitish"] == sha and rel["prerelease"] is True
                 and rel["draft"] is False and rel["published_at"], "Wrong Beta release")
         published = checked_asset(rel, xml, fetch=fetch)
@@ -92,7 +97,7 @@ def previous(fetch=read):
             checked_asset(rel, "Rosavio-Beta-Setup.exe", False)
             return
         tags = api("git/matching-refs/tags/rosavio-beta-linux-x64-")
-        require([t["ref"] for t in tags] == ["refs/tags/" + tag], "Another Linux Beta already exists")
+        require(sorted(t["ref"] for t in tags) == sorted([FALLBACK, "refs/tags/" + tag]), "Another Linux Beta already exists")
         archive = checked_asset(rel, ARCHIVE, False)
         checks = json.loads(checked_asset(rel, "checks.json", fetch=fetch))
         require(checks["run"] == run_id and checks["commit"] == sha and checks["buildID"] == build
@@ -104,7 +109,7 @@ def previous(fetch=read):
                     size=archive["size"], sha256=checks["archive"])
 
     verify("win64", "beta/windows", WINDOWS, "51204740363", "rosavio-beta-feed")
-    return verify("linux-x64", BRANCH, PREVIOUS, "51198686401", BETA_FEED)
+    return verify("linux-x64", BRANCH, PREVIOUS, "51251954961", BETA_FEED)
 
 
 def check(fetch=read):

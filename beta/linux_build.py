@@ -141,6 +141,7 @@ def test():
         tf.extractall(unpack, filter="data")
     with ui_binary(unpack/"rosaviobeta/rosaviobeta", "linux-x64", out, expected=info["buildID"]) as probe:
         run("node", "scripts/linux-beta-check.cjs", probe, out/"native-check", URL)
+        run("node", "beta/control/package-locales.cjs", probe, out/"five-locales")
         for name in ("extensions", "browser-pages", "workspace"):
             run("node", f"scripts/check-{name}.cjs", probe, out/name)
 
