@@ -29,9 +29,10 @@ class Comparison(unittest.TestCase):
     def test_locales(self):
         data = compare["data"]()
         self.assertEqual(len(data),20)
-        for locale,(heading,hint,rows) in data.items():
+        for locale,(heading,hint,rows,more) in data.items():
             self.assertTrue(heading and hint)
             self.assertEqual(len(rows),6)
+            self.assertEqual(len(more),6)
             for row in rows:
                 self.assertEqual(len(row),3)
                 for text in row:

@@ -69,6 +69,10 @@ class ControlOverlay(unittest.TestCase):
             name = "rosavio-control" + suffix
             self.assertEqual(jar.count("content/browser/" + name + " "), 1)
             self.assertTrue((self.browser / "base/content" / name).is_file())
+        self.assertIn("content/browser/beta-plus.js",jar)
+        self.assertNotIn("/*PLUS_WORDS*/",self.read("base/content/beta-plus.js"))
+        self.assertIn("RosavioPlusChild.sys.mjs",self.read("components/DesktopActorRegistry.sys.mjs"))
+        self.assertIn("RosavioPlusParent.sys.mjs",self.read("actors/moz.build"))
         self.assertIn("content/browser/beta-library.js",jar)
         self.assertEqual(self.read("base/content/browser.xhtml").count("chrome://browser/content/beta-library.js"),1)
         self.assertIn("rosavio-beta-library-menu",self.read("base/content/beta-library.js"))

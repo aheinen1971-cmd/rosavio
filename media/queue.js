@@ -226,7 +226,8 @@ function setupDownload(row, mediaURL, videoTitle, pageURL, ask=false) {
         const suffix = result.length > 1 ? '-'+mediaText('part')+'-'+String(index+1).padStart(2,'0') : '';
         const filename = videoFilename(downloadTitle, heights.get(quality.value), suffix, file.ext);
         try {
-          const id = await browser.downloads.download({url,filename,saveAs:ask,conflictAction:'uniquify'});
+          const id = await browser.downloads.download({url,filename:typeof sortedVideoPath==="function"
+            ? sortedVideoPath(filename,pageURL,ask,window.rosavioSortMode) : filename,saveAs:ask,conflictAction:'uniquify'});
           await waitForFile(id);
           await savedActions(files, id);
           submitted++;
@@ -293,7 +294,8 @@ function queueDirect(url, filename, title, pageURL, ask=false) {
     try {
       await pause.wait();
       pause.finish(); cancel.disabled = true;
-      const id = await browser.downloads.download({url,filename,saveAs:ask,conflictAction:'uniquify'});
+      const id = await browser.downloads.download({url,filename:typeof sortedVideoPath==="function"
+            ? sortedVideoPath(filename,pageURL,ask,window.rosavioSortMode) : filename,saveAs:ask,conflictAction:'uniquify'});
       row.remove();
       await trackDirect(id,title,pageURL,url,true);
     } catch (error) {

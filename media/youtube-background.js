@@ -61,6 +61,7 @@ function getYouTubeController(windowId, privateWindow=true) {
   let closed = false;
   const completed = new Set();
   const recentNames = [];
+  let sortMode="off";
   let downloadKey;
   let state = {phase:'idle', busy:false, choices:[], title:'', url:'', percent:null, path:''};
   // The native helper is single-task. Only an explicit click adds a URL.
@@ -171,6 +172,7 @@ function getYouTubeController(windowId, privateWindow=true) {
   }
   const controller = {
     recentNames: () => recentNames.slice(),
+    setSortMode(mode) { if (!privateWindow && ["off","site","date"].includes(mode)) sortMode=mode; },
     refresh() { notify(); },
     remember(enable, restore=false) {
       if (privateWindow || closed || (queueOwner!==null && queueOwner!==windowId)) return;
@@ -247,7 +249,7 @@ function getYouTubeController(windowId, privateWindow=true) {
       downloadKey=JSON.stringify([state.url,selector]);
       state = {...state,selected:selector,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;
-      try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle}); } catch { fail('youtubeHelperUnavailable'); }
+      try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle,...(sortMode==='off'?{}:{sortMode})}); } catch { fail('youtubeHelperUnavailable'); }
       return true;
     },
     cancel() {

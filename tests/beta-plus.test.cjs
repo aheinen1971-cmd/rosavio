@@ -1,0 +1,90 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const read=f=>fs.readFileSync(require.resolve('../'+f),'utf8');
+const words=Object.fromEntries(read('beta/control/plus.txt').trim().split(/\r?\n/).map(line=>{const [key,...v]=line.split('|');return [key,v];}));
+const library=read('beta/control/beta-plus.js').replace("null /*PLUS_WORDS*/",JSON.stringify(words))
+ .replace("return {mount};","return {mount,checkable,duplicateGroups,idle,live,sleep,apply};");
+const window={addEventListener(){}},gBrowser={tabs:[],selectedTab:null};
+let sleepMode=30;
+const Services={prefs:{getIntPref:(k,d)=>k.endsWith('.sleep')?sleepMode:d}};
+const api=vm.runInNewContext(library,{window,gBrowser,Services,URL,setTimeout,clearTimeout});
+const Child=vm.runInNewContext(read('beta/control/RosavioPlusChild.sys.mjs').replace('export class','class')+';RosavioPlusChild',{JSWindowActorChild:class{}});
+const sort=vm.runInNewContext(read('media/beta-sort.js')+';sortedVideoPath',{window:{},URL});
+function fixture(text){
+ const actor=new Child();
+ actor.document={location:{protocol:'https:'},readyState:'complete',body:{},hidden:true,hasFocus:()=>false,designMode:'off',querySelector:()=>null,
+ createTreeWalker(){
+ const rows=[['private',true],['invisible',false,false],[text,false,true]].map(([data,protectedField,visible])=>({data,nodeType:3,parentElement:{closest:()=>protectedField,checkVisibility:()=>visible}}));
+ return {nextNode:()=>rows.shift()};
+ }};
+ return actor;
+}
+function makeTab(){
+ const global={getActor:()=>({sendQuery:async()=>true})};
+ return {lastAccessed:Date.now()-4000000,hasAttribute:()=>false,linkedBrowser:{isConnected:true,currentURI:{spec:'https://example.test/'},browsingContext:{currentWindowGlobal:global}}};
+}
+test('search and localization across all 20 locales',()=>{
+ const locales=JSON.parse(read('scripts/requested-languages.json')).locales;
+ assert.equal(locales.length,20);
+ for(const locale of locales){
+  assert.equal(words[locale].length,26);
+  assert.ok(words[locale].every(x=>x.trim()));
+  const term=words[locale][4], a=fixture('Start '+term+' 🌹');
+  const search=value=>a.receiveMessage({name:'RosavioPlus:Find',data:{term:value,locale}});
+  assert.equal(search(term).match,true);
+  assert.doesNotMatch(search(term).excerpt,/private|invisible/);
+  assert.equal(search('private').match,false);
+  assert.equal(search('x'.repeat(161)),null);
+  a.document.location.protocol='about:';
+  assert.equal(search(term),null);
+ }
+});
+test('idle guard protects edits, forms, foreground and audio',()=>{
+ const actor=fixture('visible');
+ const idle=()=>actor.receiveMessage({name:'RosavioPlus:Idle'});
+ assert.equal(idle(),true);
+ actor.document.querySelector=()=>({});assert.equal(idle(),false);
+ actor.document.querySelector=()=>null;actor.handleEvent({type:'input',isTrusted:true});
+ assert.equal(idle(),false);
+ for(const key of ['selected','pinned','splitView','multiselected','closing','hidden']){
+   const tab=makeTab();tab[key]=true;assert.ok(!api.idle(tab,Date.now(),30));
+ }
+ for(const key of ['pending','busy','sharing','muted','soundplaying','pictureinpicture','attention']){
+   const tab=makeTab();tab.hasAttribute=k=>key===k;assert.ok(!api.idle(tab,Date.now(),30));
+ }
+ const tab=makeTab();
+ assert.ok(!api.idle(tab,Date.now(),0));
+ assert.ok(!api.idle(tab,Date.now(),120));
+ assert.ok(api.idle(tab,Date.now(),30));
+ tab.linkedBrowser.hasBeforeUnload=true;assert.ok(!api.idle(tab,Date.now(),30));
+});
+test('sleep rechecks after async navigation, only one discard, off is inert',async()=>{
+ const tab=makeTab();gBrowser.tabs=[tab,makeTab()];let calls=0;
+ gBrowser.discardBrowser=()=>calls++;
+ await api.sleep();assert.equal(calls,1);
+ sleepMode=0;await api.sleep();assert.equal(calls,1);sleepMode=30;
+ gBrowser.tabs=[tab];
+ tab.linkedBrowser.browsingContext.currentWindowGlobal.getActor=()=>({sendQuery:async()=>{tab.selected=true;return true;}});
+ await api.sleep();assert.equal(calls,1);
+});
+test('bookmark duplicate matching preserves query/fragment; restricted check targets',()=>{
+ const all=['https://example.org','https://example.org/','https://example.org/?id=4','https://example.org/#a','javascript:x'];
+ const tree={children:[{children:all.map(uri=>({uri}))}]},before=JSON.stringify(tree);
+ const rows=api.duplicateGroups(tree);
+ assert.equal(rows[0][1].length,2);assert.equal(rows.length,3);assert.equal(JSON.stringify(tree),before);
+ assert.equal(api.checkable(all[0]),true);
+ for(const url of ['http://example.org','https://localhost/','https://127.0.0.1/','https://[::1]/','https://router.local/','https://a:b@example.org','https://example.org:9000/',all[2],all[3]])assert.ok(!api.checkable(url));
+});
+test('direct and HLS folders use safe names, local date, preserve manual selection',()=>{
+ for(const [locale,strings] of Object.entries(words)){
+  const name=strings[4]+'.mp4';
+  assert.equal(sort(name,'https://Media.example.org/v?q=a',false,'site'),'Video Finder/media.example.org/'+name);
+  assert.equal(sort(name,'',false,'date',new Date(2026,1,3)),'Video Finder/2026-02-03/'+name);
+  assert.equal(sort(name,'https://media.example.org/',true,'site'),name);
+  assert.equal(sort(name,'https://media.example.org/',false,'off'),name);
+  for(const unsafe of ['file:///tmp','https://CON.example/','https://a:b@example.org','../foo'])assert.equal(sort(name,unsafe,false,'site'),name);
+ }
+ assert.equal(sort(undefined,'https://example.org',false,'site'),undefined);
+});
+test('private windows register no theme or timer',()=>{
+ vm.runInNewContext(library,{window:{addEventListener:(k,fn)=>fn()},PrivateBrowsingUtils:{isWindowPrivate:()=>true}});
+});

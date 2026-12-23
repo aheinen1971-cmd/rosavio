@@ -19,7 +19,7 @@ const [binary,root]=process.argv.slice(2);
        const policy=WebExtensionPolicy.getByID("medien@rosavio.local");
        const entry=document.getElementById("rosavio-beta-library-menu");
        const shortcut=PanelUI.mainView.querySelector("#appMenu-rosavio-beta-library");
-       if(policy?.active && entry && shortcut){
+       if(policy?.active && entry && shortcut && typeof window.RosavioPlus?.mount==="function"){
          const title=entry.getAttribute("label");
          if(!title || title!==shortcut.getAttribute("label")) throw Error("Inconsistent shortcuts");
          return {title,locale:Services.locale.appLocaleAsBCP47,name:Services.appinfo.name,
@@ -50,7 +50,8 @@ const [binary,root]=process.argv.slice(2);
    const hint=await s.script(`
      for(let i=0;i<100;i++){
        const field=document.querySelector('input[type="search"]');
-       if(field?.placeholder && field.getAttribute("aria-label")===field.placeholder){
+       const sort=document.getElementById("beta-sort-mode");
+       if(sort?.options.length===3 && sort.value==="off" && field?.placeholder && field.getAttribute("aria-label")===field.placeholder){
           field.value="Rosavio QA"; field.dispatchEvent(new Event("input"));
           if(document.querySelector("output")?.textContent.trim()!=="0 / 0")throw Error("Filter did not run");
           return field.placeholder;

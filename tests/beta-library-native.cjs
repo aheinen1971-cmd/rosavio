@@ -13,6 +13,9 @@ const library=read('beta/control/beta-library.js').replaceAll('\r\n','\n')
 const workspace=read('scripts/rosavio-pages/rosavio-workspace.js');
 const preview=workspace.slice(workspace.indexOf(" for (const {at,trail} of history)"),workspace.indexOf(" savedData=structuredClone(event.detail)"));
 assert.match(preview,/preview.append/);
+const plusWords=Object.fromEntries(read("beta/control/plus.txt").trim().split(/\r?\n/).map(line=>{const [key,...v]=line.split("|");return [key,v];}));
+const plus=read('beta/control/beta-plus.js').replace("null /*PLUS_WORDS*/",JSON.stringify(plusWords))
+ .replaceAll("Services.locale.appLocaleAsBCP47","testLocale");
 const media=read('media/beta-history.js');
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rosavio-beta-library-'));
@@ -27,6 +30,7 @@ const media=read('media/beta-history.js');
      const prior=document.getElementById('rosavio-beta-library-menu');
      prior?.remove();
      PanelUI.mainView.querySelector('#appMenu-rosavio-beta-library')?.remove();
+     ${plus}
      ${library.replaceAll('\r\n','\n')}
      const item=document.getElementById('rosavio-beta-library-menu');
      check(item,'missing menu');
@@ -40,6 +44,29 @@ const media=read('media/beta-history.js');
      const main=d.querySelector('div');
      const buttons=()=>[...main.querySelectorAll(':scope > button')];
      check(buttons().length===5,'menu size');
+     const tools=()=>[...main.querySelectorAll('.rv-plus > button')];
+     check(tools().length===5,'five tools');
+     const expected=${JSON.stringify(plusWords[locale])};
+     for(const [index,key] of [0,4,9,12,17].entries()){
+       check(tools()[index].textContent.includes(expected[key]),'wrong locale');
+       tools()[index].click();
+       check(main.querySelector('h2')?.textContent===expected[key],'wrong tool');
+       if(index===0)check(main.querySelector('input').placeholder===expected[1],'query');
+       if(index===1){
+         const fields=main.querySelectorAll('select');
+         check(fields.length===4,'theme');
+         fields[0].value='2';fields[0].dispatchEvent(new Event('change'));
+         check(Services.prefs.getIntPref('browser.rosavio.beta.plus.colour')===2,'colour');
+         buttons().at(-1).click();
+         check(!Services.prefs.prefHasUserValue('browser.rosavio.beta.plus.colour'),'reset');
+       }
+       if(index===2)check(main.querySelector('select').value==='0','sleep default');
+       if(index===3){
+         for(let j=0;j<50&&!main.querySelector('strong');j++)await new Promise(r=>setTimeout(r,40));
+         check(main.querySelector('strong')?.textContent.includes(expected[13]),'bookmarks '+d.textContent.slice(-130));
+       }
+       buttons()[0].click();
+     }
      const first=buttons()[0].textContent;
      buttons()[0].click();
      check(main.querySelector('summary') && !d.querySelector('p[role]').textContent,'timeline '+d.outerHTML.slice(-400));
@@ -66,14 +93,24 @@ const media=read('media/beta-history.js');
          list.querySelector('p')?.textContent.includes('▶ 1. <img>🌹 — Note') && !list.querySelector('img'),'preview');
      };
      renderHistory(doc);
+     const ask=doc.createElement('label');
+     const picker=doc.createElement('input');picker.type='checkbox';picker.id='ask-folder';
+     ask.append(picker);doc.body.append(ask);
      const queue=doc.createElement('main');doc.body.append(queue);
      for(const text of ['Test HLS','direct']){const el=doc.createElement('section');el.textContent=text;queue.append(el)}
+     const queueAPI={};let chosen;
      const historyTest=async(document,browser)=>{
+       const localStorage={getItem:()=>null,setItem(){}};
+       function Option(text,value){const opt=document.createElement('option');opt.value=value;opt.textContent=text;return opt;}
        await ${media.slice(media.indexOf('(async'))}
      };
      await historyTest(doc,{windows:{getCurrent:async()=>({incognito:false,id:1})},i18n:{getUILanguage:()=>testLocale},
-       runtime:{getBackgroundPage:async()=>({getYouTubeController:()=>({recentNames:()=>['Rose.mp4'],subscribe:()=>()=>{}})})}});
-     const q=doc.querySelector('input');
+       runtime:{getBackgroundPage:async()=>({getQueue:async()=>queueAPI,getYouTubeController:()=>({setSortMode:m=>chosen=m,recentNames:()=>['Rose.mp4'],subscribe:()=>()=>{}})})}});
+     const sorting=doc.querySelector('#beta-sort-mode');
+     check(sorting.value==='off' && sorting.options[1].textContent===expected[18],'sort');
+     sorting.value='site';sorting.dispatchEvent(new Event('change'));
+     check(chosen==='site' && queueAPI.rosavioSortMode==='site','linked sort');
+     const q=doc.querySelector('input[type=search]');
      q.value='hls';q.dispatchEvent(new Event('input'));
      check(!queue.firstChild.hidden&&queue.lastChild.hidden&&doc.querySelector('ul').hidden,'HLS');
      q.value='Rose';q.dispatchEvent(new Event('input'));
@@ -91,6 +128,7 @@ const media=read('media/beta-history.js');
       triggeringPrincipal:Services.scriptSecurityManager.createNullPrincipal({}),inBackground:true});
     const a=openFixture('one'), b=openFixture('two');
     const wait=async test=>{for(let i=0;i<80;i++){if(test())return;await new Promise(r=>setTimeout(r,50))}throw Error('fixture timeout')};
+
     await wait(()=>a.linkedBrowser.currentURI.spec.endsWith('/one')&&b.linkedBrowser.currentURI.spec.endsWith('/two'));
     ${library}
     const item=document.getElementById('rosavio-beta-library-menu');

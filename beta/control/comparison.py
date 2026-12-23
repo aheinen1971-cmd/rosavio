@@ -42,6 +42,7 @@ def data(root=ROOT):
             if marker not in source:
                 raise ValueError(f"Review comparison: {file.name} lacks {marker}")
     locales = json.loads(read(root / "scripts/requested-languages.json"))["locales"]
+    plus = {line.split("|")[0]:line.split("|")[1:] for line in read(controls / "plus.txt").splitlines()}
     result = {}
     for line in read(controls / "comparison.txt").splitlines():
         p = line.split("|")
@@ -54,7 +55,7 @@ def data(root=ROOT):
             [p[2],p[3].format(a=stable,s=basic),p[3].format(a=beta,s=steps)],
             [p[4],p[5].format(h=history),p[6].format(n=count,t=size)],
             p[7:10],p[10:13],p[13:16],["Video Finder",p[16],p[17].format(v=recent+1)]
-        ]]
+        ],[plus[p[0]][i] for i in (20,0,4,9,12,17)]]
     if len(result) != 20 or set(result) != set(locales):
         raise ValueError("Missing comparison locale")
     return result
