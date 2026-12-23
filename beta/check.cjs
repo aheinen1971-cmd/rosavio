@@ -50,7 +50,23 @@ async function test() {
   try {
     session = await start(binary, "D:/rv/qa-beta");
     await identity(session, state.buildID);
-    await actions(session, "de");
+    await actions(session, "de", 32);
+    await session.close();
+    session = null;
+    const {measure} = require("./control/measure.cjs");
+    const report = await measure(binary, state.buildID);
+    console.log("Windows Beta control center measurements", JSON.stringify(report));
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const rows = report.medians.map(({count, readyMs, parentBytes}) =>
+        `| ${count} | ${Math.round(readyMs)} | ${(parentBytes / 1048576).toFixed(1)} |`);
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+        "### Windows-Beta · Schaltzentrum",
+        "Mediane aus fünf Teststarts pro Belegung, einschließlich Verbindung zur Teststeuerung.",
+        "",
+        "| Belegte Plätze | Bereit (ms) | Hauptprozess nach 2 s (MiB) |",
+        "| --- | --- | --- |", ...rows, ""
+      ].join("\n"));
+    }
   } finally {
     if (session) await session.close();
     fs.unlinkSync(policy);

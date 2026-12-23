@@ -1,0 +1,42 @@
+  <div class="summary row">
+    <strong><span data-word="title"></span> · <span id="total"></span></strong>
+    <span data-de="Bis zu 12 Schritte pro Aktion" data-en="Up to 12 steps per action"></span>
+  </div>
+  <details id="general">
+    <summary data-de="Darstellung, Suche und Neuladen" data-en="Appearance, search and reload"></summary>
+    <fieldset id="preferences" disabled>
+      <div class="pair">
+        <label><span data-de="Farbe der Aktionsleiste" data-en="Action bar color"></span>
+          <select id="accent"><option value="blue" data-de="Blau" data-en="Blue"></option><option value="teal" data-de="Petrol" data-en="Teal"></option><option value="violet" data-de="Violett" data-en="Violet"></option></select>
+        </label>
+        <label><span data-de="Intervall für Neuladen" data-en="Reload interval"></span>
+          <select id="interval"><option value="60">1 min</option><option value="300">5 min</option><option value="900">15 min</option><option value="1800">30 min</option></select>
+        </label>
+      </div>
+      <label><input id="compact" type="checkbox"> <span data-de="Kompaktmodus mit kleinen Tabs und Symbolen ohne Text" data-en="Compact tabs and icons without labels"></span></label>
+      <h2 data-de="Mehrfachsuche" data-en="Multi-search"></h2>
+      <p class="hint" data-de="Wähle mindestens zwei Dienste. Vor jeder Suche bestätigst du den Text und die Empfänger." data-en="Choose at least two providers. Confirm the search text and recipients each time."></p>
+      <div class="choices">
+        <label><input type="checkbox" name="engine" value="DuckDuckGo"> DuckDuckGo</label>
+        <label><input type="checkbox" name="engine" value="Wikipedia"> Wikipedia (DE)</label>
+        <label><input type="checkbox" name="engine" value="Bing"> Bing</label>
+        <label><input type="checkbox" name="engine" value="Google"> Google</label>
+      </div>
+      <button id="apply" type="button" disabled data-de="Optionen speichern" data-en="Save preferences"></button>
+      <output role="status" id="generalStatus"></output>
+    </fieldset>
+  </details>
+  <details>
+    <summary data-de="Sicherung und Wiederherstellung" data-en="Backup and restore"></summary>
+    <fieldset id="files" disabled>
+      <p class="hint" data-de="Die Datei enthält gespeicherte Aktionen und Webadressen im Klartext. Tastenkürzel verwaltet Firefox separat." data-en="Saved actions and addresses are exported in plain text. Firefox manages keyboard shortcuts separately."></p>
+      <button type="button" id="backup" data-de="Sicherung herunterladen" data-en="Download backup"></button>
+      <label for="restore" data-de="Sicherung prüfen (JSON, bis 1 MiB)" data-en="Inspect backup (JSON, up to 1 MiB)"></label>
+      <input id="restore" type="file" accept=".json,application/json">
+      <output id="report" role="status"></output>
+      <div id="preview" hidden>
+        <pre tabindex="0" id="inspection" dir="ltr"></pre>
+        <button id="replace" type="button" data-de="Aus Sicherung wiederherstellen …" data-en="Restore from backup …"></button>
+      </div>
+    </fieldset>
+  </details>
