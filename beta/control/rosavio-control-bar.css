@@ -17,3 +17,27 @@
 :root[rosavio-compact] #rosavio-control-bar { padding-block:0; }
 :root[rosavio-compact] #rosavio-control-bar toolbarbutton { padding:2px 6px; }
 :root[rosavio-compact] #navigator-toolbox { --tab-min-height:30px; --toolbarbutton-inner-padding:5px; }
+
+/* Beta only. Keep private windows, contrast mode and installed themes intact. */
+@media (forced-colors: none) {
+  :root:not([privatebrowsingmode]):is(:not([lwtheme]), [builtintheme]) #navigator-toolbox {
+    background: linear-gradient(110deg, #081830 0%, #103967 55%, #092348 100%);
+    color: #eef6ff;
+  }
+  :root:not([privatebrowsingmode]):is(:not([lwtheme]), [builtintheme]) :is(#TabsToolbar, #toolbar-menubar) {
+    background: transparent;
+    color: #eef6ff;
+    --toolbarbutton-icon-fill: currentColor;
+    --toolbarbutton-hover-background: rgb(170 212 255 / 20%);
+  }
+  :root:not([privatebrowsingmode]):is(:not([lwtheme]), [builtintheme]) .tabbrowser-tab:is([selected], [visuallyselected]) {
+    --tab-selected-bgcolor: #20528a;
+    --tab-selected-textcolor: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([privatebrowsingmode]):is(:not([lwtheme]), [builtintheme]) :is(#nav-bar, #PersonalToolbar) {
+      background: rgb(5 19 41 / 52%);
+      color: #eef6ff;
+    }
+  }
+}
