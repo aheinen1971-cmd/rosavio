@@ -97,7 +97,16 @@
     if (!Array.isArray(result.jobs) || result.total_count !== result.jobs.length ||
         result.jobs.some(job => job.run_id !== run.id || job.head_sha !== run.head_sha ||
           job.run_attempt !== run.run_attempt)) throw Error("Inconsistent run");
+    // Windows now checks Stable in a separate job before the original preflight.
+    // Older runs have no admission job. Linux already maps its own first step.
+    const admission = target.branch === "beta/windows" && result.jobs.find(j => j.name === "admission");
     return target.phases.map((name, i) => {
+      if (i === 0 && admission && admission.conclusion !== "success") {
+        const step = admission.steps?.find(s => ["failed", "cancelled"].includes(stepState(s, false))) ||
+          admission.steps?.find(s => s.status === "in_progress");
+        const state = stepState(admission.conclusion ? admission : step || admission, run.status === "completed");
+        return {job:admission, step, state, stable:true};
+      }
       const job = result.jobs.find(j => j.name === target.job(i));
       const step = job?.steps?.find(s => s.name === name);
       return {job, step, state:stepState(step, run.status === "completed" || job?.status === "completed")};
@@ -130,6 +139,7 @@
     const failed = states.indexOf("failed");
     const phase = ["Vorprüfung", "Build", "Praxistest", "Signierung",
       which === "linux" ? "Signaturprüfung" : "Vorgängerversion", "Update-Test", "Veröffentlichung"];
+    if (steps[0]?.stable) phase[0] = "Stable-Prüfung";
     const bars = phase.map((_, i) => {
       const bar = document.createElement("i");
       bar.dataset.state = states[i] || "missing";
@@ -181,6 +191,11 @@
   function render(run, result) {
     const finished = run.status === "completed";
     const steps = stepsFor(run, result);
+    if (!linux) {
+      items[0].querySelector("p").textContent = steps[0].stable
+        ? "Windows-Stable für dieselbe Firefox-Version bestätigen"
+        : "Freigaberegeln und Schnellaktionen";
+    }
     overview(key, run, steps);
     const states = steps.map(s => s.state);
     const done = states.filter(s => s === "success").length;
@@ -207,6 +222,10 @@
         heading = "Freigabe nicht bestätigt";
         detail = "Für diesen Lauf fehlen eindeutige Ergebnisse.";
       }
+    } else if (current === 0 && steps[0].stable) {
+      state = "running";
+      heading = "Windows-Stable wird geprüft";
+      detail = "Schritt 1 · Der Beta-Build wartet auf die bestätigte Stable-Freigabe für dieselbe Firefox-Version.";
     } else if (run.status === "in_progress") {
       state = "running";
       heading = current === 1 ? platform.label + "-Build läuft" : current === 6 ? "Veröffentlichung läuft" : "Beta-Lauf aktiv";
