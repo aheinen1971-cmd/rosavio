@@ -35,6 +35,9 @@ const betaPlatforms = (() => {
 
   // Bind descriptions to the exact source verified by the release check.
   function notes(sha) {
+    if (["e0a32fdc32c3931eaaae314605348e254b869756",
+         "b7e90a33078cd4f7b118905491b7dad5af5d46c6"].includes(sha))
+      return "Fünf neue Werkzeuge · Tab-Suche, Designstudio, automatischer Tab-Schlaf, Lesezeichenprüfung und Video-Finder-Ordnersortierung";
     if (["cdfe787201da17779f9e32d05f30ecc650c3475d",
          "b543272b9431eb46bc46aeef1cbabf6e02adfd16"].includes(sha))
       return "Schaltzentrum, Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Menü und Video-Finder-Suche";
