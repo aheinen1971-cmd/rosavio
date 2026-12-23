@@ -29,7 +29,9 @@ test("recording rejects scripts, hidden parameters and advanced actions", () => 
 test("serialized atomic writes reject stale revisions, closed views and oversized reads", async () => {
   let data;
   const io = {exists:async()=>!!data, readJSON:async()=>data, stat:async()=>({size:70}),
-    writeJSON:async(file,value,opts)=>{assert.equal(opts.tmpPath,file+".tmp"); data=value;}};
+    writeJSON:async(file,value,opts)=>{assert.equal(opts.tmpPath,file+".tmp");
+      assert.equal(opts.mode,"overwrite","IOUtils WriteMode is a string enum, not file permissions");
+      data=value;}};
   const store = repository(io,"tools.json",engine);
   const old = await store.read();
   const results = await Promise.allSettled([store.save(old,()=>true),store.save(old,()=>true)]);

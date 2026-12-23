@@ -54,7 +54,7 @@ export function repository(io, file, engine) {
     const task = pending.then(async () => {
       check((await read()).rev === data.rev && allowed());
       check(new TextEncoder().encode(JSON.stringify(next)).length <= limit);
-      await io.writeJSON(file, next, {tmpPath:file + ".tmp", mode:0o600});
+      await io.writeJSON(file, next, {tmpPath:file + ".tmp", mode:"overwrite"});
       return next;
     });
     pending = task.catch(() => {});
