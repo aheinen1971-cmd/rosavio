@@ -110,13 +110,13 @@ test("stale dialog cannot operate on another tab, close still works",async()=>{
 });
 test("content actor returns only a fingerprint for a top-level HTTPS document",async()=>{
   const Actor = vm.runInNewContext(read("beta/control/RosavioWatchChild.sys.mjs").replace("export ","")+
-    "\nRosavioWatchChild",{JSWindowActorChild:class {},TextEncoder});
+    "\nRosavioWatchChild",{JSWindowActorChild:class {},TextEncoder,crypto});
   const actor = new Actor();
   const values = ["one","sensitive"];
   actor.document = {body:{},contentType:"text/html",readyState:"complete",documentURI:"https://a.test/",
     createTreeWalker() {let i=0;return {nextNode(){if(i>=values.length)return null;
       const pos=i++;return {nodeType:3,data:values[pos],parentElement:{closest:()=>pos===1}};}};}};
-  actor.contentWindow={crypto};
+  // No page-world crypto object should be accessed.
   actor.browsingContext={parent:null};
   const hash=()=>actor.receiveMessage({name:"Watch:Digest"});
   const old=await hash();assert.match(old,/^[a-f0-9]{64}$/);

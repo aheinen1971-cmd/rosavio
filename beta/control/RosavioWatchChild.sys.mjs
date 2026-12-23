@@ -16,7 +16,8 @@ export class RosavioWatchChild extends JSWindowActorChild {
     }
     text = text.replace(/\s+/gu, " ").trim();
     if (!text) return null;
-    const hash = await this.contentWindow.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    // Keep the input buffer and digest in the actor's own global.
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, "0")).join("");
   }
 }
