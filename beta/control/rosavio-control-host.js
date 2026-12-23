@@ -1,5 +1,28 @@
 // SPDX-License-Identifier: MPL-2.0
-// Browser chrome only. No content script, web listener or background polling.
+// AMO selects its installation UI from the document request's User-Agent.
+// Restrict compatibility to our own Beta token and this window's HTTPS catalogue.
+(() => {
+  const topic = "http-on-modify-request";
+  const observer = {
+    observe(subject) {
+      try {
+        const channel = subject.QueryInterface(Ci.nsIHttpChannel);
+        if (channel.URI.prePath !== "https://addons.mozilla.org" ||
+            channel.loadInfo.externalContentPolicyType !== Ci.nsIContentPolicy.TYPE_DOCUMENT ||
+            channel.loadInfo.browsingContext?.topChromeWindow !== window) return;
+        const ua = channel.getRequestHeader("User-Agent");
+        const match = ua.match(/\brv:(\d+\.\d+)\) Gecko\/\d+ RosavioBeta\/\d+(?:\.\d+)*$/);
+        if (!match) return;
+        channel.setRequestHeader("User-Agent",
+          ua.replace(/RosavioBeta\/[^ ]+$/, "Firefox/" + match[1]), false);
+      } catch {
+        // Leave the original request intact if a tab is already closing.
+      }
+    },
+  };
+  Services.obs.addObserver(observer, topic);
+  window.addEventListener("unload", () => Services.obs.removeObserver(observer, topic), {once:true});
+})();
 window.RosavioControlHost = (() => {
   const de = Services.locale.appLocaleAsBCP47.startsWith("de");
   const title = de ? "Rosavio · Schaltzentrum" : "Rosavio · Control center";
