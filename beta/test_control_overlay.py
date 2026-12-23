@@ -73,6 +73,24 @@ class ControlOverlay(unittest.TestCase):
         self.assertLess(html.index("rosavio-control.js"), html.index("rosavio-actions.js"))
         self.assertEqual(html.count('id="placement"'), 1)
 
+    def test_tools_are_lazy_and_only_in_the_beta_overlay(self):
+        chrome = "base/content/browser.xhtml"
+        actors = "components/DesktopActorRegistry.sys.mjs"
+        self.assertNotIn("rosavio-tools-loader.js", self.read(chrome))
+        self.assertNotIn("RosavioWatch:", self.read(actors))
+        install(self.browser, prepare.change)
+        for file in ("rosavio-tools-loader.js", "rosavio-tools.css"):
+            self.assertEqual(self.read(chrome).count(file), 1)
+            self.assertEqual(self.read("base/jar.mn").count("content/browser/" + file + " "), 1)
+        self.assertNotIn("RosavioTools.sys.mjs", self.read(chrome))
+        for file in ("RosavioTools.sys.mjs", "RosavioWatchChild.sys.mjs", "RosavioWatchParent.sys.mjs"):
+            self.assertTrue((self.browser / "actors" / file).is_file())
+            self.assertEqual(self.read("actors/moz.build").count(file), 1)
+        self.assertIn('matches: ["https://*/*"], allFrames: false', self.read(actors))
+        self.assertIn('id="appMenu-rosavio-tools"', self.read("base/content/appmenu-viewcache.inc.xhtml"))
+        self.assertIn('id="menu_rosavioTools"', self.read("base/content/browser-menubar.inc.xhtml"))
+        self.assertIn('id="cmd_rosavioTools" disabled="true"', self.read("base/content/browser-sets.inc.xhtml"))
+
     def test_incomplete_firefox_keyset_stops_preparation(self):
         path = self.browser / "base/content/browser-sets.inc.xhtml"
         prepare.change(path, 'id="key_rosavioAction8"', 'id="unknown"')

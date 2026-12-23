@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+dialog.rosavio-tools {
+  color-scheme: light dark;
+  --rt-line: light-dark(#d5dfef,#374963);
+  --rt-blue: light-dark(#184b9e,#b4d2ff);
+  --rt-soft: light-dark(#ecf4ff,#253853);
+  background: light-dark(#f8faff,#121c2c);
+  color: light-dark(#162c49,#e2edff);
+  border: 1px solid var(--rt-line);
+  border-radius: 17px;
+  padding: clamp(12px,3vw,26px);
+  width: min(710px, 85vw);
+  max-height: 82vh;
+  overflow: auto;
+  box-shadow: 0 16px 54px #06183d38;
+  font: 14px/1.5 system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}
+dialog.rosavio-tools::backdrop {background:#06183d70}
+.rosavio-tools :is(nav,.rt-row) {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-block:8px}
+.rosavio-tools .rt-row span {flex:1 1 36%;min-width:0;unicode-bidi:plaintext}
+.rosavio-tools > .rt-row:first-child {margin-top:0;font-size:18px;font-weight:650;color:var(--rt-blue)}
+.rosavio-tools nav {border-block:1px solid var(--rt-line);padding-block:12px}
+.rosavio-tools :is(button,input,textarea) {
+  font:inherit; border-radius:8px; padding:7px 10px; margin:0;
+  background:light-dark(white,#1e2c40); color:inherit; border:1px solid var(--rt-line);
+}
+.rosavio-tools button {cursor:pointer}
+.rosavio-tools button:hover {background:var(--rt-soft)}
+.rosavio-tools :is(button[aria-pressed=true],button.rt-primary) {background:#2159b3;color:white;border-color:#2159b3}
+.rosavio-tools :is(input,textarea,.rt-command) {display:block;width:100%;box-sizing:border-box;margin-bottom:7px;text-align:start}
+.rosavio-tools textarea {min-height:80px;resize:vertical}
+.rosavio-tools :focus-visible {outline:2px solid var(--rt-blue);outline-offset:2px}
+.rosavio-tools footer {color:var(--rt-blue);font-size:13px;margin-top:12px;min-height:1.5em}
+.rosavio-tools h2 {font-size:20px;margin-block:16px 10px}
+.rosavio-tools button:disabled {opacity:.55;cursor:default}

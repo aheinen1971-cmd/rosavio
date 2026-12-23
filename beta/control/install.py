@@ -17,7 +17,29 @@ def install(browser, change):
     change(actors / "RosavioActionEngine.sys.mjs", "export const Control = null;",
            'import { Control } from "resource:///actors/RosavioControl.sys.mjs";\nexport { Control };')
 
-    files = ("rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
+    for filename in ("RosavioTools.sys.mjs", "RosavioWatchChild.sys.mjs", "RosavioWatchParent.sys.mjs"):
+        (actors / filename).write_bytes((HERE / filename).read_bytes())
+        change(actors / "moz.build", marker, marker + f'\nFINAL_TARGET_FILES.actors += ["{filename}"]')
+    change(registry, 'let JSWINDOWACTORS = {', """let JSWINDOWACTORS = {
+  RosavioWatch: {
+    parent: {esModuleURI: "resource:///actors/RosavioWatchParent.sys.mjs"},
+    child: {esModuleURI: "resource:///actors/RosavioWatchChild.sys.mjs"},
+    matches: ["https://*/*"], allFrames: false, safeForUntrustedWebProcess: true,
+  },""")
+    for path, anchor, extra in [
+        ("browser-sets.inc.xhtml", '<commandset id="mainCommandSet">',
+         '<command id="cmd_rosavioTools" disabled="true"/>'),
+        ("browser-sets.inc.xhtml", '<keyset id="mainKeyset">',
+         '<key id="key_rosavioTools" command="cmd_rosavioTools"/>'),
+        ("browser-menubar.inc.xhtml", '<menupopup id="menu_ToolsPopup">',
+         '<menuitem id="menu_rosavioTools" key="key_rosavioTools" command="cmd_rosavioTools"/>'),
+    ]:
+        change(content / path, anchor, anchor + "\n    " + extra)
+    anchor = '<toolbarbutton id="appMenu-rosavio-actions" class="subviewbutton" label="Schnellaktionen"/>'
+    change(content / "appmenu-viewcache.inc.xhtml", anchor, anchor +
+           '\n      <toolbarbutton id="appMenu-rosavio-tools" class="subviewbutton"/>')
+
+    files = ("rosavio-tools-loader.js", "rosavio-tools.css", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
     for filename in files:
         (content / filename).write_bytes((HERE / filename).read_bytes())
     change(browser / "base/jar.mn", "browser.jar:", "browser.jar:\n" +
@@ -45,10 +67,12 @@ def install(browser, change):
            'key="key_rosavioAction{i}" command="cmd_rosavioAction{i}"/>')
     marker = '<script src="chrome://browser/content/rosavio-actions-menu.js"></script>'
     change(content / "browser.xhtml", marker,
+           '<script src="chrome://browser/content/rosavio-tools-loader.js"></script>\n'
            '<script src="chrome://browser/content/rosavio-control-host.js"></script>\n' + marker)
     marker = '<link rel="stylesheet" href="chrome://browser/skin/" />'
     change(content / "browser.xhtml", marker, marker +
-           '\n  <link rel="stylesheet" href="chrome://browser/content/rosavio-control-bar.css" />')
+           '\n  <link rel="stylesheet" href="chrome://browser/content/rosavio-control-bar.css" />'
+           '\n  <link rel="stylesheet" href="chrome://browser/content/rosavio-tools.css" />')
     html = content / "rosavio-actions.html"
     marker = '<script defer src="chrome://browser/content/rosavio-actions.js"></script>'
     change(html, marker, '''<link rel="stylesheet" href="chrome://browser/content/rosavio-control.css">
