@@ -33,6 +33,14 @@ const betaPlatforms = (() => {
     }
   };
 
+  // Bind descriptions to the exact source verified by the release check.
+  function notes(sha) {
+    if (["cdfe787201da17779f9e32d05f30ecc650c3475d",
+         "b543272b9431eb46bc46aeef1cbabf6e02adfd16"].includes(sha))
+      return "Schaltzentrum, Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Menü und Video-Finder-Suche";
+    return "";
+  }
+
   function check(condition) {
     if (!condition) throw Error("Unconfirmed Beta");
   }
@@ -241,17 +249,16 @@ const betaPlatforms = (() => {
       check(p.phases.every((name,i) => proof.jobs.find(j=>j.name===job(i))?.steps?.some(s =>
         s.name === name && s.conclusion === "success")));
       // Only describe changes of a confirmed release, never those of a running build.
-      const features = {
+      const features = notes(run.head_sha) || {
         "rosavio-beta-linux-x64-20261223012422":"Schnellaktionen ohne Schaltzentrum",
         "rosavio-beta-win64-20261223003654":"Mit Schaltzentrum",
-        "rosavio-beta-linux-x64-20261223050146":"Mit Schaltzentrum",
-        "rosavio-beta-linux-x64-20261223105542":"Mit Schaltzentrum, Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbarem Menü und Video-Finder-Suche"
-      }[tag] || "";
+        "rosavio-beta-linux-x64-20261223050146":"Mit Schaltzentrum"
+      }[tag] || "Änderungen siehe Versionshinweise";
       return {version,build,timestamp,release:root+"tag/"+tag,archive:assets.get(p.archive),features};
     }
     return {...p,job,runs,jobsFor,verified,lastStatus,rememberStatus};
   }
-  return {platform,retryAt};
+  return {platform,retryAt,notes};
 })();
 
 for (const block of document.querySelectorAll("[data-download-platform]")) {
@@ -266,10 +273,18 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
       el(role).hidden = true;
       el(role).removeAttribute("href");
     }
+    const work = el("work");
+    work.hidden = true;
     el("sum").hidden = true;
     el("sum").textContent = "";
     try {
       const list = await p.runs();
+      const latest = list[0];
+      if (latest && ["in_progress","queued","waiting","pending"].includes(latest.status)) {
+        const label = latest.status === "in_progress" ? "In Prüfung" : "Prüfung ausstehend";
+        work.textContent = label + " · " + (betaPlatforms.notes(latest.head_sha) || "Details im neuesten Lauf");
+        work.hidden = false;
+      }
       const published = await p.verified(list);
       if (!published) {
         el("version").textContent = "Noch keine bestätigte Freigabe.";

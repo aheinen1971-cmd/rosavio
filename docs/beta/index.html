@@ -10,7 +10,7 @@
   <link rel="icon" href="rose.png?v=stem1">
   <link rel="stylesheet" href="beta.css?v=bluevine1">
   <link rel="stylesheet" href="platforms.css?v=1">
-  <script defer src="platforms.js?v=features1"></script>
+  <script defer src="platforms.js?v=features2"></script>
 </head>
 <body>
   <header>
@@ -26,13 +26,14 @@
         <p class="label">Windows &amp; Linux · 64 Bit</p>
         <h1>Rosavio <em>Beta</em></h1>
         <p class="lead">Im Schaltzentrum für Windows und Linux kannst du mehrere Schritte mit einem Tastenkürzel starten. An der blauen Rose erkennst du die Testversion.</p>
-        <p><a href="#downloads">Zu den Downloads ↓</a></p>
+        <p><a href="#downloads">Zu den Downloads ↓</a> · <a href="#werkstatt">Daran arbeiten wir</a></p>
         <noscript>Für die automatische Downloadprüfung wird JavaScript benötigt.</noscript>
       </div>
       <img class="rose" src="rose.png?v=stem1" width="512" height="512" alt="Blaue Rose von Rosavio Beta">
     </section>
     <section id="downloads" aria-label="Beta-Downloads">
       <article data-download-platform="windows">
+        <p data-role="work" hidden></p>
         <h2>Windows · x64</h2>
         <a class="progress-link" href="status/">Neuesten Lauf ansehen →</a>
         <p class="label">Letzte Freigabe</p>
@@ -43,6 +44,7 @@
         <p>Das Setup hat keine Windows-Herausgebersignatur. Prüfe vor dem Start die SHA-256-Prüfsumme.</p>
       </article>
       <article data-download-platform="linux">
+        <p data-role="work" hidden></p>
         <h2>Linux · x86_64</h2>
         <a class="progress-link" href="status/?platform=linux">Neuesten Lauf ansehen →</a>
         <p class="label">Letzte Freigabe</p>
@@ -52,6 +54,28 @@
         <code data-role="sum" hidden></code>
         <p>Entpacke das Archiv in einen eigenen beschreibbaren Ordner. Starte dort <code>./rosaviobeta/rosaviobeta</code>.</p>
       </article>
+    </section>
+    <section class="faq" id="werkstatt" aria-labelledby="ideen">
+      <p class="label">Rosavio Beta · Unsere Spielwiese</p>
+      <h2 id="ideen">Daran arbeiten wir</h2>
+      <p>Wir testen neue Ideen zuerst in der Beta. Ob du sie schon ausprobieren kannst, siehst du oben bei der letzten Freigabe für dein System.</p>
+      <h3>Video Finder · Vom Treffer zur Datei</h3>
+      <p>Öffne die Seitenleiste auf einer Videoseite. Video Finder erkennt direkte Videodateien und unterstützte HLS-Streams. Bei YouTube startest du die Erkennung und wählst aus den verfügbaren Qualitätsstufen. Vor dem Speichern kannst du den Namen und den Zielordner ändern.</p>
+      <details><summary>Warum klappt es nicht bei jedem Video?</summary>
+        <p>1080p und 4K hängen vom Angebot der Seite ab. Wenn YouTube eine Anmeldung verlangt oder den Abruf blockiert, kann der Download scheitern. Video Finder nutzt dafür keine Anmeldung aus deinem Browser und umgeht keinen Kopierschutz.</p>
+        <p>Bei einem Formatwechsel lassen sich Videoteile nicht immer zu einer Datei zusammenfügen. Speichere nur Inhalte, die du herunterladen darfst.</p>
+      </details>
+      <details><summary>Was findet die neue Suche?</summary>
+        <p>In der Beta mit Video-Finder-Suche filterst du die angezeigten Treffer und zuletzt gespeicherte YouTube-Dateinamen. Die Suche durchsucht weder deine Festplatte noch das ganze Internet.</p>
+      </details>
+      <details><summary>Wie kommt eine Idee von der Beta zu Rosavio Stable?</summary>
+        <p>Wir probieren neue Funktionen zuerst in der Beta aus. Was sich im Alltag bewährt und alle erforderlichen Prüfungen besteht, kann mit einem der nächsten Updates in Rosavio Stable einziehen. Unter „Was ist neu?“ siehst du, was schon angekommen ist.</p>
+        <a href="../#rosavio-news">Was ist neu in Rosavio Stable? →</a>
+      </details>
+      <h3>In Vorbereitung</h3>
+      <p>Damit du Videos später leichter wiederfindest, soll der Video Finder sie auf Wunsch nach Webseite oder Datum in Unterordner einsortieren.</p>
+      <p>Außerdem bereiten wir eine Suche über geöffnete Tabs, ein Designstudio, eine Ruhefunktion für inaktive Tabs und eine Prüfung der Lesezeichen vor. Diese Ideen sind noch nicht freigegeben.</p>
+      <p><a href="status/">Windows-Prüfung</a> · <a href="status/?platform=linux">Linux-Prüfung</a></p>
     </section>
     <section class="details" aria-label="So bleibt die Beta getrennt">
       <div><h2>Eigene Installation</h2><p>Die Beta hat einen eigenen Ordner und eine blaue Rose als Symbol. Dein Standardbrowser bleibt beim Installieren unverändert.</p></div>
