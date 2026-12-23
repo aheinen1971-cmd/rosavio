@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-23T10:30:11.807754+00:00",
+  "checkedAt": "2026-12-23T11:09:26.020812+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -145,7 +145,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "92",
+      "version": "93",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -276,7 +276,7 @@
     },
     {
       "date": "2026-12-23",
-      "rosavio": 92,
+      "rosavio": 93,
       "deb": 11,
       "pdf": 297
     }
