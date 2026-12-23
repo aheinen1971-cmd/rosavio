@@ -1,9 +1,12 @@
 name: Rosavio Beta version watch
 on:
-  workflow_run:
-    workflows: ['Rosavio public status table']
-    types: [completed]
+  push:
     branches: [main]
+    paths: ['scripts/beta_plus_handoff.py']
+  workflow_run:
+    workflows: ['Rosavio public status table', 'Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64']
+    types: [completed]
+    branches: [main, 'beta/windows', 'beta/linux-x64']
   workflow_dispatch:
     inputs:
       firefox:
@@ -17,8 +20,24 @@ concurrency:
   group: rosavio-beta-version-watch
   cancel-in-progress: false
 jobs:
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_beta_watch*.py'
+      - name: Confirm handoff state without dispatching
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/beta_watch.py
   check:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') && github.run_attempt == 1
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && ((github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')) || github.event.workflow_run.id == 51361747926 || github.event.workflow_run.id == 51383073223) && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -28,7 +47,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -p test_beta_watch.py
+      - run: python3 -m unittest discover -s tests -p 'test_beta_watch*.py'
       - name: Reserve at most one Windows Beta per new stable Firefox
         env:
           GH_TOKEN: ${{ github.token }}

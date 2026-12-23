@@ -75,4 +75,9 @@ if __name__=="__main__":
     write="--apply" in sys.argv
     if write and (os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main" or os.getenv("GITHUB_EVENT_NAME")!="workflow_run"):
         raise RuntimeError("Only from the main status clock")
-    print(check(Client(),apply=write))
+    from beta_plus_handoff import handoff
+    client = Client()
+    result = handoff(client,stable,apply=write)
+    print("Beta Plus handoff:",result,flush=True)
+    if result != "dispatched":
+        print(check(client,apply=write))
