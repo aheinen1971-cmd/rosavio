@@ -6,6 +6,7 @@ const http = require("node:http");
 const {setTimeout: delay} = require("node:timers/promises");
 const start = require("../scripts/native-session.cjs");
 const actions = require("../scripts/check-quick-actions.cjs");
+require("node:child_process").execFileSync(process.execPath, ["--test", path.join(__dirname, "../tests/beta-plus.test.cjs")], {stdio:"inherit"});
 const state = require("D:/rv/build-state.json");
 const languages = require("../scripts/requested-languages.json").locales;
 const install = path.join(process.env.LOCALAPPDATA, "Programs", "Rosavio Beta");

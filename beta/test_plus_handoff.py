@@ -1,0 +1,32 @@
+import unittest
+from unittest.mock import patch
+import admit as a
+
+class Handoff(unittest.TestCase):
+    def setUp(self):
+        self.refs = {}
+        self.source = "f"*40
+        self.bad = ""
+    def api(self,path,data=None,method=None):
+        if path.startswith("git/ref/"):
+            return {"object":{"sha":"x" if self.bad=="revision" else self.source}}
+        if path.startswith("releases/"):
+            return {"target_commitish":a.PRIOR,"draft":self.bad=="draft","prerelease":True}
+        if path.startswith("actions/"):
+            return dict(head_sha=a.PRIOR if path.endswith("926") else "e0a32fdc32c3931eaaae314605348e254b869756",
+                        status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)
+        self.assertEqual((path,method),("git/refs","POST"))
+        if data["ref"] in self.refs: raise ValueError("duplicate")
+        self.refs[data["ref"]]=data["sha"]
+    def invoke(self):
+        old=dict(version="163.0" if self.bad=="version" else "162.0.2",id="20261223170000")
+        with patch.object(a,"api",self.api),patch.object(a,"previous",return_value=old):
+            a.consume_plus(self.source)
+    def test_once(self):
+        self.invoke()
+        with self.assertRaises(ValueError): self.invoke()
+        self.assertEqual(self.refs,{"refs/heads/"+a.HANDOFF+"-started":self.source})
+    def test_block(self):
+        for self.bad in ("draft","revision","version","job"):
+            with self.assertRaises(ValueError): self.invoke()
+        self.assertFalse(self.refs)
