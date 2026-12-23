@@ -122,7 +122,7 @@ def publish(out):
     (out / SUMS).write_text("".join(f"{h}  {f}\n" for f, h in sums.items()), encoding="utf-8")
     sums[SUMS] = digest(out / SUMS)
     notes = (f"Testversion für Windows x64 mit eigenem Profil. Das Setup hat keine Authenticode-Signatur. "
-             f"Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Beta-Menü und Video-Finder-Suche. Browser-Updates sind als MAR signiert. "
+             f"Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Beta-Menü und Video-Finder-Suche. Neu sind die Tab-Suche, das Designstudio, der automatische Tab-Schlaf, die Lesezeichenprüfung und Video-Unterordner nach Website oder Datum. Browser-Updates sind als MAR signiert. "
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen): https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{app}/source/ . "
              f"Installation und Hinweise: https://aheinen1971-cmd.github.io/rosavio/beta/")

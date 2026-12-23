@@ -55,7 +55,7 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           python -m unittest discover -s beta -p test_control_overlay.py
           if ($LASTEXITCODE) { exit 1 }
-          node --test tests/beta-library.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
+          node --test tests/beta-plus.test.cjs tests/beta-library.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
       - name: Build Windows Beta from verified Firefox source
         env:
           ROSAVIO_BETA_EXPECTED: ${{ inputs.firefox }}
