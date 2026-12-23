@@ -166,9 +166,7 @@
       releaseMessage("Noch keine bestätigte " + platform.label + "-Beta.");
       return;
     }
-    const controlBuild = linux ? "20261223050146" : "20261223003654";
-    const feature = linux && result.build === "20261223012422" ? " · Schnellaktionen ohne Schaltzentrum"
-      : result.build === controlBuild ? " · Mit Schaltzentrum" : "";
+    const feature = result.features ? " · " + result.features : "";
     id("version").textContent = "Beta " + result.version + " · Build " + result.build +
       " · " + date.format(result.timestamp) + " Uhr" + feature;
     id("release").href = result.release;

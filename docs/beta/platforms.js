@@ -240,7 +240,14 @@ const betaPlatforms = (() => {
         j.head_sha === run.head_sha && j.run_attempt === run.run_attempt && j.conclusion === "success"));
       check(p.phases.every((name,i) => proof.jobs.find(j=>j.name===job(i))?.steps?.some(s =>
         s.name === name && s.conclusion === "success")));
-      return {version,build,timestamp,release:root+"tag/"+tag,archive:assets.get(p.archive)};
+      // Only describe changes of a confirmed release, never those of a running build.
+      const features = {
+        "rosavio-beta-linux-x64-20261223012422":"Schnellaktionen ohne Schaltzentrum",
+        "rosavio-beta-win64-20261223003654":"Mit Schaltzentrum",
+        "rosavio-beta-linux-x64-20261223050146":"Mit Schaltzentrum",
+        "rosavio-beta-linux-x64-20261223105542":"Mit Schaltzentrum, Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbarem Menü und Video-Finder-Suche"
+      }[tag] || "";
+      return {version,build,timestamp,release:root+"tag/"+tag,archive:assets.get(p.archive),features};
     }
     return {...p,job,runs,jobsFor,verified,lastStatus,rememberStatus};
   }
@@ -268,7 +275,8 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
         el("version").textContent = "Noch keine bestätigte Freigabe.";
         return;
       }
-      el("version").textContent = "Beta " + published.version + " · Build " + published.build;
+      el("version").textContent = "Beta " + published.version + " · Build " + published.build +
+        (published.features ? " · " + published.features : "");
       el("release").href = published.release;
       el("download").href = published.archive.browser_download_url;
       el("sum").textContent = "SHA-256 · " + published.archive.digest.slice(7);
