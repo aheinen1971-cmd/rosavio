@@ -106,6 +106,15 @@ async function exercise(dir) {
     await session.command("WebDriver:Navigate",{url:page});
     assert.equal(await script("return document.location.href;"),page);
     await session.command("Marionette:SetContext",{value:"chrome"});
+    // A first-run Beta can open a welcome tab. This profile was created
+    // for this test alone. Start with exactly one known HTTPS address.
+    await script(`
+      if(gBrowser.selectedBrowser.currentURI.spec!=="https://example.com/") throw Error("Unexpected test tab");
+      for(const tab of Array.from(gBrowser.tabs)) {
+        if(tab!==gBrowser.selectedTab) gBrowser.removeTab(tab,{animate:false});
+      }
+    `);
+    await wait("gBrowser.tabs.length===1 && !gBrowser.selectedTab.hasAttribute('busy')","one fixture tab");
     await open();
     await fill("input","Notizen");
     await wait(html+'?.querySelectorAll(".rt-command").length===1',"command search");
@@ -133,8 +142,25 @@ async function exercise(dir) {
     await wait('gBrowser.selectedBrowser.currentURI.spec==="https://example.com/" && !gBrowser.selectedTab.hasAttribute("busy")',"back to watch tab");
     await open();await click("Webseiten-Wächter");await click("Diesen Tab beobachten");
     await wait(html+'?.textContent.includes("Überwachung aktiv.")',"initial digest");
+    await click("Schließen");
+    await select(session);
+    assert.equal(await script(`
+      if(document.location.href!=="https://example.com/") return false;
+      document.body.append(document.createTextNode("Rosavio QA local change"));
+      return true;
+    `),true);
+    await session.command("Marionette:SetContext",{value:"chrome"});
+    const changed = await script('return !!gBrowser.getNotificationBox(gBrowser.selectedBrowser).getNotificationWithValue("rosavio-watch");');
+    assert.equal(changed,false);
+    for(let n=0;n<36;n++){
+      await delay(2000);
+      if(await script('return !!gBrowser.getNotificationBox(gBrowser.selectedBrowser).getNotificationWithValue("rosavio-watch");')) break;
+    }
+    await open();await click("Webseiten-Wächter");
+    await wait(html+'?.textContent.includes("Änderung erkannt.")',"page change detected");
+    assert.equal(await script('return !!gBrowser.getNotificationBox(gBrowser.selectedBrowser).getNotificationWithValue("rosavio-watch");'),true);
     await click("Überwachung beenden");
-    console.log("PASS page watch initial hash and stop");
+    console.log("PASS page watch change, notification and stop");
     await click("Einstellungen");
     for(let i=0;i<6;i++) await click("An");
     await wait(html+'?.querySelectorAll("nav button").length===1',"six independent switches");

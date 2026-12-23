@@ -27,5 +27,5 @@ jobs:
       - name: Exercise all six tools in native Rosavio Beta
         run: node tests/tools-qa/native.cjs
       - name: Measure process readiness, memory and CPU in test profiles
-        if: always() && env.ROSAVIO_QA_EXE != ''
+        if: success() && env.ROSAVIO_QA_EXE != ''
         run: node tests/tools-qa/native.cjs --measure
