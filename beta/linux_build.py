@@ -113,11 +113,17 @@ def build():
     def mach(*args):
         run(sys.executable, "mach", "--no-interactive", *args, cwd=src)
 
-    mach("bootstrap", "--application-choice", "browser", "--no-system-changes")
+    sys.path.append(str(PROJECT/"scripts"))
+    from build_checkpoint import checkpoint
     package = src / "obj-rose/dist/rosaviobeta"
-    for cmd in ("configure", "build", "package"):
-        mach(cmd)
-    mach("package-multi-locale", "--locales", *translations)
+    inputs = (src, version, expected, "rosaviobeta", "1", prior["buildID"])
+    if not checkpoint("restore", *inputs):
+        mach("bootstrap", "--application-choice", "browser", "--no-system-changes")
+        for cmd in ("configure", "build", "package"):
+            mach(cmd)
+        mach("package-multi-locale", "--locales", *translations)
+        checkpoint("save", *inputs)
+    require(os.environ["MOZ_BUILD_DATE"] > prior["buildID"], "Stale package")
     require((package / "rosaviobeta").is_file() and not (package / "rosavio").exists(), "Package identity")
     require(not (package / "distribution/policies.json").exists(), "Unexpected policy")
     (out/"paths.json").write_text(json.dumps(dict(source=str(src), package=str(package), baseline=str(baseline))))

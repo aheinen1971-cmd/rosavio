@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/rosavio-linux-beta.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: rosavio-beta-linux-x64
   cancel-in-progress: false
@@ -38,6 +39,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Look for a compatible failed package run
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_checkpoint.py fetch beta
       - name: Build Linux Beta from verified Firefox source
         env:
           STABLE_VERSION: ${{ needs.admission.outputs.version }}
@@ -47,6 +53,16 @@ jobs:
           sudo apt-get install -y autoconf2.13 build-essential curl git nasm pkg-config libgtk-3-dev libdbus-glib-1-dev libxt-dev libasound2-dev libpulse-dev libdrm-dev libx11-xcb-dev libgl1-mesa-dev libnss3-tools python3-venv unzip zip xvfb dbus-x11 desktop-file-utils
           python -m pip install -r requirements.txt
           python beta/linux_build.py build
+      - name: Retain unsigned build checkpoint for two days
+        if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.snapshot.outputs.name }}
+          path: ${{ runner.temp }}/rv-checkpoints/out/*.zip
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Test Linux archive, profile, blue rose and shortcuts
         run: |
           python beta/linux_build.py test
