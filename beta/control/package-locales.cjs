@@ -33,6 +33,19 @@ const [binary,root]=process.argv.slice(2);
    assert.match(result.title,/^Rosavio Beta · .+/);
    headings.add(result.title);
    await require("../../scripts/select-test-content.cjs")(s);
+   await s.command("WebDriver:Navigate",{url:"about:rosavio-updates"});
+   const proof=await s.script(`
+     for(let i=0;i<100;i++){
+       const panel=document.querySelector("#beta-comparison");
+       if(panel && document.documentElement.dataset.ready==="true"){
+         return [document.documentElement.lang,document.documentElement.dir,
+           panel.querySelectorAll("h3").length,panel.querySelectorAll("bdi").length,
+           panel.textContent.includes("Rosavio Stable") && panel.textContent.includes("Rosavio Beta")];
+       }
+       await new Promise(r=>setTimeout(r,100));
+     }
+     throw Error("Missing packaged comparison");`);
+   assert.deepEqual(proof,[locale,["ar","he"].includes(locale)?"rtl":"ltr",6,12,true]);
    await s.command("WebDriver:Navigate",{url:result.url});
    const hint=await s.script(`
      for(let i=0;i<100;i++){
