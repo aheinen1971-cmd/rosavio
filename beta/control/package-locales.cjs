@@ -32,7 +32,7 @@ const [binary,root]=process.argv.slice(2);
    assert.equal(result.name,"RosavioBeta");
    assert.match(result.title,/^Rosavio Beta · .+/);
    headings.add(result.title);
-   await s.command("Marionette:SetContext",{value:"content"});
+   await require("../../scripts/select-test-content.cjs")(s);
    await s.command("WebDriver:Navigate",{url:result.url});
    const hint=await s.script(`
      for(let i=0;i<100;i++){
