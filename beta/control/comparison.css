@@ -1,0 +1,19 @@
+#beta-comparison { container-type:inline-size; margin-block:1.75rem; }
+#beta-comparison > div {
+  display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap:.45rem 1rem; margin-block:1.15rem; overflow-wrap:anywhere;
+}
+#beta-comparison h3 { grid-column:1/-1; margin:0; font-size:1.05rem; }
+#beta-comparison > div > div {
+  border-inline-start:3px solid rgb(158 35 70);
+  background:color-mix(in srgb,rgb(183 34 71) 6%,var(--card));
+  border-radius:9px; padding:.85rem 1rem;
+}
+#beta-comparison > div > div:last-child {
+  border-color:rgb(38 117 204);
+  background:color-mix(in srgb,rgb(38 117 204) 8%,var(--card));
+}
+#beta-comparison bdi { font-weight:700; font-size:.94rem; }
+#beta-comparison div p { margin:.3rem 0 0; line-height:1.55; }
+@container (max-width: 34rem) { #beta-comparison > div { grid-template-columns:minmax(0,1fr); } }
+@media (forced-colors:active) { #beta-comparison > div > div { border:1px solid CanvasText; } }

@@ -1,0 +1,72 @@
+"""MPL-2.0. Generate the offline comparison from this release's source."""
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).parent
+ROOT = HERE.parents[1]
+
+
+def read(file):
+    return file.read_text(encoding="utf-8")
+
+
+def numbers(text, pattern):
+    hits = re.findall(pattern, text)
+    if len(hits) != 1:
+        raise ValueError("Check Beta comparison limits: " + pattern)
+    return [int(n) for n in (hits[0] if isinstance(hits[0], tuple) else [hits[0]])]
+
+
+def data(root=ROOT):
+    pages = root / "scripts/rosavio-pages"
+    controls = root / "beta/control"
+    engine = read(pages / "RosavioActionEngine.sys.mjs")
+    library = read(controls / "beta-library.js")
+    beta, stable = numbers(engine, r"SLOTS = Control \? (\d+) : (\d+);")
+    steps, basic = numbers(engine, r"Control && !legacy \? (\d+) : (\d+)\)")
+    count, = numbers(library, r"items.length > (\d+)")
+    size, = numbers(library, r"x.urls.length <= (\d+)")
+    history, = numbers(read(pages / "RosavioWorkspaceParent.sys.mjs"), r"current.trail\)\)\]\.slice\(0,(\d+)\)")
+    recent, = numbers(read(root / "media/youtube-background.js"), r"recentNames\.filter\(.+?\.slice\(0,(\d+)\)")
+    for file, markers in {
+        controls / "beta-library.js": ["titleGroups(", "addTabGroup(", 'open("about:processes")', "function editor()", "setCustomWindowValue("],
+        pages / "rosavio-workspace.js": ["preview.append(button)", "trail-history"],
+        pages / "rosavio-tools-menu.js": ["duplicateTabs()", "inaktiv"],
+        root / "media/sidebar.html": ['src="beta-history.js"'],
+        root / "media/beta-history.js": ["controller.recentNames()", "function filter()"],
+        root / "media/queue.js": ["alreadySaved"]
+    }.items():
+        source = read(file)
+        for marker in markers:
+            if marker not in source:
+                raise ValueError(f"Review comparison: {file.name} lacks {marker}")
+    locales = json.loads(read(root / "scripts/requested-languages.json"))["locales"]
+    result = {}
+    for line in read(controls / "comparison.txt").splitlines():
+        p = line.split("|")
+        if len(p) != 19 or any(not v.strip() for v in p) or p[0] in result:
+            raise ValueError("Invalid comparison row")
+        if [re.findall(r"\{(\w+)\}", p[i]) for i in (5,17)] != [["h"],["v"]] or \
+           sorted(re.findall(r"\{(\w+)\}",p[3])) != ["a","s"] or sorted(re.findall(r"\{(\w+)\}",p[6])) != ["n","t"]:
+            raise ValueError("Invalid comparison placeholders")
+        result[p[0]] = [p[1], p[18], [
+            [p[2],p[3].format(a=stable,s=basic),p[3].format(a=beta,s=steps)],
+            [p[4],p[5].format(h=history),p[6].format(n=count,t=size)],
+            p[7:10],p[10:13],p[13:16],["Video Finder",p[16],p[17].format(v=recent+1)]
+        ]]
+    if len(result) != 20 or set(result) != set(locales):
+        raise ValueError("Missing comparison locale")
+    return result
+
+
+def install(content):
+    target = content / "rosavio-details.js"
+    marker = "    content.append(headline);"
+    source = read(target)
+    if source.count(marker) != 1 or "beta-comparison" in source:
+        raise ValueError("Unexpected update page layout")
+    js = read(HERE / "comparison.js").replace("null /*DATA*/", json.dumps(data(),ensure_ascii=False))
+    target.write_text(source.replace(marker,marker+"\n"+js),encoding="utf-8")
+    with (content / "rosavio-details.css").open("a",encoding="utf-8") as css:
+        css.write("\n"+read(HERE / "comparison.css"))
