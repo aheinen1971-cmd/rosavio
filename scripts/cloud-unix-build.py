@@ -81,9 +81,15 @@ locales=json.loads((project/'scripts/requested-languages.json').read_text())['lo
 run('git','clone','--filter=blob:none','--no-checkout','https://github.com/mozilla-l10n/firefox-l10n',l10n)
 run('git','sparse-checkout','set',*translations,cwd=l10n);run('git','checkout','--detach',pins['de']['revision'],cwd=l10n)
 run(python,project/'scripts/prepare-german.py',source,l10n);run(python,project/'scripts/prepare-multilocale.py',source,l10n)
-run(python,'mach','--no-interactive','bootstrap','--application-choice','browser','--no-system-changes',cwd=source)
-for command in ['configure','build','package']:run(python,'mach','--no-interactive',command,cwd=source)
-run(python,'mach','--no-interactive','package-multi-locale','--locales',*translations,cwd=source)
+from build_checkpoint import checkpoint
+inputs=(source,version,actual,'rosavio')
+first=(*inputs,'1',os.environ.get('RV_BASELINE','-'))
+restored=a.platform=='linux-x64' and checkpoint('restore',*first)
+if not restored:
+    run(python,'mach','--no-interactive','bootstrap','--application-choice','browser','--no-system-changes',cwd=source)
+    for command in ['configure','build','package']:run(python,'mach','--no-interactive',command,cwd=source)
+    run(python,'mach','--no-interactive','package-multi-locale','--locales',*translations,cwd=source)
+    if a.platform=='linux-x64':checkpoint('save',*first)
 dist=source/'obj-rose/dist';out=project/'unix-results'/a.platform;out.mkdir(parents=True,exist_ok=True)
 if a.platform.startswith('macos'):
     apps=list((dist/'rosavio').glob('*.app')) or list(dist.glob('*.app'))
@@ -107,8 +113,16 @@ old_build=os.environ['MOZ_BUILD_DATE']
 new_build=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
 if new_build<=old_build:raise SystemExit('Second genuine build needs a later BuildID')
 os.environ['MOZ_BUILD_DATE']=new_build
-for command in ['configure','build','package']:run(python,'mach','--no-interactive',command,cwd=source)
-run(python,'mach','--no-interactive','package-multi-locale','--locales',*translations,cwd=source)
+if restored:
+    # Keep the first installation isolated from the new compiler output.
+    dist.rename(root/'first-dist')
+if not (restored and checkpoint('restore',*inputs,'2',old_build)):
+    if restored:
+        run(python,'mach','--no-interactive','bootstrap','--application-choice','browser','--no-system-changes',cwd=source)
+    for command in ['configure','build','package']:run(python,'mach','--no-interactive',command,cwd=source)
+    run(python,'mach','--no-interactive','package-multi-locale','--locales',*translations,cwd=source)
+    if a.platform=='linux-x64':checkpoint('save',*inputs,'2',old_build)
+if os.environ['MOZ_BUILD_DATE']<=old_build:raise SystemExit('Stale update checkpoint')
 with ui_binary(binary,a.platform,root) as probe:
     run('node',project/'scripts/check-locales.cjs',probe,out/'updated-locale-check','--rosavio-pages','--workspace')
     run('node',project/'scripts/check-unix-native.cjs',probe,out/'native-check',a.platform)

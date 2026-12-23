@@ -60,7 +60,11 @@ def gate():
     require(jobs['total_count']==2 and {j['name'] for j in jobs['jobs']}=={'windows','linux-flatpak'}
             and all(j['conclusion']=='success' and j['steps'] and all(s['conclusion']=='success' for s in j['steps']) for j in jobs['jobs']), 'Incomplete qualification')
     artifacts=api(path+'/artifacts?per_page=100')
-    require(artifacts['total_count']==2 and {x['name'] for x in artifacts['artifacts'] if not x['expired']}==
+    # Only the two named reports can authorize promotion. A temporary
+    # compiler snapshot is never a release input or qualification report.
+    reports=[x for x in artifacts['artifacts'] if not re.fullmatch(r'rv-package-[0-9a-f]{64}',x['name'])]
+    require(artifacts['total_count']==len(artifacts['artifacts'])<=4 and len(reports)==2
+            and {x['name'] for x in reports if not x['expired']}==
             {f'rosavio-feature-{key}-{rid}' for key in ('windows','linux-flatpak')}, 'Missing qualification artifacts')
     subprocess.run(['git','merge-base','--is-ancestor',a['sha'],'HEAD'],check=True)
     changed=subprocess.check_output(['git','diff','--name-only',a['sha'],'HEAD'],text=True).splitlines()

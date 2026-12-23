@@ -28,6 +28,11 @@ jobs:
         run: python -m unittest discover -s tests -p test_video_finder_picker.py
       - name: Verify the internal pages before compilation
         run: node --test tests/browser-pages.test.mjs
+      - name: Look for a compatible failed package run
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_checkpoint.py fetch stable
       - name: Build or verify the pinned Windows archive
         id: candidate
         shell: pwsh
@@ -47,6 +52,16 @@ jobs:
           } else {
             ./scripts/cloud-build.ps1 -Force
           }
+      - name: Retain unsigned build checkpoint for two days
+        if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.snapshot.outputs.name }}
+          path: ${{ runner.temp }}/rv-checkpoints/out/*.zip
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Verify Windows qualification or sign and test a new candidate
         shell: pwsh
         env:
@@ -118,6 +133,11 @@ jobs:
           python-version: '3.12'
       - name: Install artwork dependencies
         run: python -m pip install -r requirements.txt
+      - name: Look for a compatible failed package run
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_checkpoint.py fetch stable
       - name: Build and test Linux candidate in twenty languages or validate prior result
         run: |
           if [[ "$REUSE_UNIX" == true ]]; then
@@ -127,6 +147,16 @@ jobs:
           else
             python scripts/cloud-unix-build.py --platform linux-x64
           fi
+      - name: Retain unsigned build checkpoint for two days
+        if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.snapshot.outputs.name }}
+          path: ${{ runner.temp }}/rv-checkpoints/out/*.zip
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Verify signed Linux update and profile preservation or validate prior result
         env:
           ROSAVIO_UPDATE_KEY: ${{ env.RECOVER_509 != 'true' && secrets.ROSAVIO_UPDATE_KEY || '' }}

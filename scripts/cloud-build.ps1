@@ -102,17 +102,26 @@ Invoke-Checked { git -C "$rosavioRoot/l10n" checkout --detach $rosavioL10nRevisi
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/prepare-german.py" $rosavioSource "$rosavioRoot/l10n" }
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/prepare-multilocale.py" $rosavioSource "$rosavioRoot/l10n" }
 $rosavioBash = 'C:/mozilla-build/msys2/usr/bin/bash.exe'
-Write-Output 'Phase: bootstrap compiler and build dependencies'
-Invoke-Checked { rustup update stable --no-self-update }
-Invoke-Checked { rustup default stable }
-$env:RUSTC=(Get-Command rustc.exe -ErrorAction Stop).Source.Replace('\','/')
-$env:CARGO=(Get-Command cargo.exe -ErrorAction Stop).Source.Replace('\','/')
-Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive bootstrap --application-choice browser --no-system-changes' }
-Write-Output 'Phase: configure with explicit Mozilla toolchain bootstrap'
-Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive configure' }
-Write-Output 'Phase: compile native Rosavio'
-Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive build' }
-Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive package && ./mach --no-interactive package-multi-locale --locales de fr es-ES nl it pt-PT pl cs da sv-SE nb-NO fi tr uk el ja ko ar he' }
+$checkpoint = "$rosavioProject/scripts/build_checkpoint.py"
+$checkpointArgs = @($rosavioSource, $rosavioVersion, $rosavioMatch.Groups[1].Value, "rosavio", "1", "baseline-$($rosavioPublished.tag_name)")
+$restored = & $rosavioPython $checkpoint restore @checkpointArgs
+if ($LASTEXITCODE) { throw 'Checkpoint reader failed' }
+if ($restored -match '^[0-9]{14}$') {
+    $env:MOZ_BUILD_DATE = $restored
+} else {
+    Write-Output 'Phase: bootstrap compiler and build dependencies'
+    Invoke-Checked { rustup update stable --no-self-update }
+    Invoke-Checked { rustup default stable }
+    $env:RUSTC=(Get-Command rustc.exe -ErrorAction Stop).Source.Replace('\','/')
+    $env:CARGO=(Get-Command cargo.exe -ErrorAction Stop).Source.Replace('\','/')
+    Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive bootstrap --application-choice browser --no-system-changes' }
+    Write-Output 'Phase: configure with explicit Mozilla toolchain bootstrap'
+    Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive configure' }
+    Write-Output 'Phase: compile native Rosavio'
+    Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive build' }
+    Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive package && ./mach --no-interactive package-multi-locale --locales de fr es-ES nl it pt-PT pl cs da sv-SE nb-NO fi tr uk el ja ko ar he' }
+    Invoke-Checked { & $rosavioPython $checkpoint save @checkpointArgs }
+}
 @{version=$rosavioVersion;source=$rosavioSource;previous=$rosavioPublished;buildID=$env:MOZ_BUILD_DATE} | ConvertTo-Json -Depth 20 | Set-Content "$rosavioRoot/build-state.json" -Encoding utf8NoBOM
 'built=true' | Out-File $env:GITHUB_OUTPUT -Append
 exit 0

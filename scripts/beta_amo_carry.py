@@ -1,8 +1,8 @@
 """Carry the AMO compatibility fix into the next Beta, without dispatching."""
 from beta_plus_handoff import head, verify, MARK, NEXT, LINUX, WIN, PREREQS
 
-FIX = ("3f80ea258c3ea0fbcff7785971faaacc31fb025d",
-       "da5981e3c9aa88802c669907053968e6e5920d4b")
+FIX = ("d5cf63284db9e177b3377ce713831affef212c26",
+       "17cdc80d2d6b9760634906f73d838f311d756518")
 BASE = (NEXT, LINUX)
 PREP = ("prepared/beta-amo-win", "prepared/beta-amo-linux")
 

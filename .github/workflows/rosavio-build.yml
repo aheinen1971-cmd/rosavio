@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 350
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -37,6 +38,7 @@ jobs:
           $latest = gh release view --repo aheinen1971-cmd/rosavio --json tagName | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { throw 'Cannot read current release' }
           if ($env:ROSAVIO_FORCE_BUILD -ne 'true' -and $latest.tagName -like "v$version-rosavio.*") { exit 0 }
+          "RV_BUILD_REQUIRED=1" >> $env:GITHUB_ENV
           $tag = "v$version-rosavio.$env:GITHUB_RUN_ID"
           $existing = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" 2>$null | ConvertFrom-Json
           if ($LASTEXITCODE -eq 0) {
@@ -45,6 +47,12 @@ jobs:
             gh api --method POST "repos/$env:GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$env:GITHUB_SHA"
             if ($LASTEXITCODE -ne 0) { throw 'Cannot reserve source tag; stop before building' }
           }
+      - name: Look for a compatible failed package run
+        id: snapshot
+        if: env.RV_BUILD_REQUIRED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_checkpoint.py fetch stable
       - name: Build German Rosavio from verified stable Firefox source
         id: compile
         shell: pwsh
@@ -52,6 +60,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ROSAVIO_FORCE_BUILD: ${{ inputs.force }}
         run: ./scripts/cloud-build.ps1 -Force:($env:ROSAVIO_FORCE_BUILD -eq 'true')
+      - name: Retain unsigned build checkpoint for two days
+        if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.snapshot.outputs.name }}
+          path: ${{ runner.temp }}/rv-checkpoints/out/*.zip
+          compression-level: 0
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Verify, sign and test native update
         if: steps.compile.outputs.built == 'true'
         id: package

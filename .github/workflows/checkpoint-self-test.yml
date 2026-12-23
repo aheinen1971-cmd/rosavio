@@ -1,0 +1,77 @@
+name: Rosavio checkpoint self-test
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_checkpoint.py
+      - tests/test_build_checkpoint.py
+      - .github/workflows/checkpoint-self-test.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixtures:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python tests/test_build_checkpoint.py
+      - name: Save synthetic fixture only
+        shell: python {0}
+        run: |
+          import sys, pathlib
+          sys.path.insert(0,"tests")
+          from test_build_checkpoint import Snapshot,c
+          obj=Snapshot()
+          obj.setUp()
+          try:
+              if c.os.name=="nt":
+                  c.E["RUNNER_OS"]="Windows"
+              obj.make()
+              c.transfer("save",*obj.args)
+              c.shutil.copyfile(c.root()/"out/1.zip","1.zip")
+          finally:
+              obj.doCleanups()
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: fixture
+        with:
+          name: synthetic-${{ runner.os }}-${{ github.run_attempt }}
+          path: 1.zip
+          retention-days: 1
+          compression-level: 0
+      - name: Verify the GitHub digest and restore synthetic files
+        shell: python {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.fixture.outputs.artifact-id }}
+        run: |
+          import sys,time
+          sys.path.insert(0,"tests")
+          from test_build_checkpoint import Snapshot,c
+          obj=Snapshot()
+          obj.setUp()
+          try:
+              if c.os.name=="nt":
+                  c.E["RUNNER_OS"]="Windows"
+              folder=c.root()/"ready"
+              folder.mkdir()
+              for i in range(6):
+                  try:
+                      meta=c.info("actions/artifacts/"+c.E["ARTIFACT_ID"])
+                      if meta.get("digest"):
+                          break
+                  except Exception:
+                      if i==5:
+                          raise
+                  time.sleep(3)
+              c.download(meta,folder)
+              c.require(c.transfer("restore",*obj.args))
+              c.require((obj.dist/"rosavio/precomplete").read_bytes()==b"fixture")
+          finally:
+              obj.doCleanups()
