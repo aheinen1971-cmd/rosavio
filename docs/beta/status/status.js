@@ -1,7 +1,6 @@
 "use strict";
 (() => {
   const repo = "aheinen1971-cmd/rosavio";
-  const api = "https://api.github.com/repos/" + repo + "/actions/runs";
   const linux = new URLSearchParams(location.search).get("platform") === "linux";
   const key = linux ? "linux" : "windows";
   const platform = betaPlatforms.platform(key);
@@ -69,19 +68,7 @@
     timeZone:"Europe/Berlin", dateStyle:"medium", timeStyle:"short"
   });
   const interval = 5 * 60 * 1000;
-  let busy = false, lastRequest = 0, lastSuccess = 0, retryAt = 0;
-
-  async function get(url) {
-    const response = await fetch(url, {
-      credentials:"omit", cache:"no-store", redirect:"error", signal:AbortSignal.timeout(12000)
-    });
-    if (response.status === 403 || response.status === 429) {
-      const reset = Number(response.headers.get("x-ratelimit-reset")) * 1000;
-      retryAt = reset > Date.now() ? reset : Date.now() + interval;
-    }
-    if (!response.ok) throw Error("GitHub");
-    return response.json();
-  }
+  let busy = false, lastRequest = 0, lastSuccess = 0;
 
   function stepState(step, finished) {
     if (step?.conclusion === "success") return "success";
@@ -115,22 +102,6 @@
 
   const otherKey = linux ? "windows" : "linux";
   const other = betaPlatforms.platform(otherKey);
-  const completed = new Map();
-
-  // Finished jobs are immutable within a run attempt. Always recheck the branch.
-  async function jobsFor(run) {
-    const cacheKey = [run.id, run.run_attempt, run.updated_at, run.conclusion].join("/");
-    if (completed.has(cacheKey)) return completed.get(cacheKey);
-    const jobs = await get(api + "/" + run.id + "/jobs?per_page=100");
-    if (run.status === "completed" && jobs.jobs?.length &&
-        jobs.jobs.every(j => j.status === "completed" && j.run_id === run.id &&
-          j.run_attempt === run.run_attempt && j.head_sha === run.head_sha)) {
-      if (completed.size >= 4) completed.clear();
-      completed.set(cacheKey, jobs);
-    }
-    return jobs;
-  }
-
   function overview(which, run, steps = []) {
     const track = id(which).querySelector(".track");
     const states = steps.map(s => s.state);
@@ -162,10 +133,9 @@
 
   async function refreshOther() {
     try {
-      if (retryAt > Date.now()) throw Error("Rate limit");
-      const [run] = await other.runs(get);
+      const [run] = await other.runs();
       if (!run) throw Error("No run");
-      overview(otherKey, run, stepsFor(run, await jobsFor(run), other));
+      overview(otherKey, run, stepsFor(run, await other.jobsFor(run), other));
     } catch { overview(otherKey, null); }
   }
 
@@ -178,7 +148,7 @@
   }
 
   async function published(runs, latestJobs) {
-    const result = await platform.verified(runs, latestJobs, get);
+    const result = await platform.verified(runs, latestJobs);
     if (!result) {
       releaseMessage("Noch keine bestätigte " + platform.label + "-Beta.");
       return;
@@ -255,8 +225,8 @@
       time.textContent = step && ["success","failed","cancelled"].includes(s) ?
         duration(step.started_at, step.completed_at) : "";
     });
-    lastSuccess = Date.now();
-    id("stamp").textContent = "Zuletzt abgerufen am " + date.format(lastSuccess) + " Uhr · Berliner Zeit";
+    lastSuccess = run.checkedAt;
+    id("stamp").textContent = "Datenstand vom " + date.format(lastSuccess) + " Uhr · Berliner Zeit";
     id("notice").hidden = true;
   }
 
@@ -268,11 +238,10 @@
     releaseMessage("Freigabe wird geprüft …");
     const secondary = refreshOther();
     try {
-      if (retryAt > Date.now()) throw Error("Rate limit");
-      const runs = await platform.runs(get);
+      const runs = await platform.runs();
       const run = runs[0];
       if (!run) throw Error("No run");
-      const jobs = await jobsFor(run);
+      const jobs = await platform.jobsFor(run);
       render(run, jobs);
       try {
         await published(runs, jobs);
@@ -285,9 +254,7 @@
       id("headline").textContent = lastSuccess ? "Letzter bekannter Stand" : "Status derzeit nicht abrufbar";
       id("headline").dataset.state = "missing";
       id("detail").textContent = "";
-      id("notice").textContent = retryAt > Date.now()
-        ? "GitHub begrenzt die Abfragen. Erneut möglich ab " + date.format(retryAt) + " Uhr."
-        : "GitHub liefert gerade keine bestätigten Daten. Das bedeutet nicht, dass der Build fehlgeschlagen ist.";
+      id("notice").textContent = "GitHub liefert gerade keine bestätigten Daten. Das bedeutet nicht, dass der Build fehlgeschlagen ist.";
       id("notice").hidden = false;
       fields.forEach(({field, arc},i) => {
         if (!lastSuccess || items[i].dataset.state === "running") {
@@ -297,13 +264,19 @@
       });
     } finally {
       await secondary;
+      const until = betaPlatforms.retryAt();
+      if (until) {
+        id("notice").textContent = "GitHub begrenzt die Abfragen. Automatischer neuer Versuch ab " + date.format(until) + " Uhr.";
+        id("notice").hidden = false;
+        lastRequest = until - interval;
+      }
       busy = false;
       id("refresh").disabled = false;
     }
   }
 
   function updateIfDue() {
-    if (Date.now() - lastRequest >= interval && Date.now() >= retryAt) refresh();
+    if (Date.now() - lastRequest >= interval && !betaPlatforms.retryAt()) refresh();
   }
   id("refresh").addEventListener("click", refresh);
   document.addEventListener("visibilitychange", updateIfDue);

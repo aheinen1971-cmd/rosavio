@@ -36,9 +36,72 @@ const betaPlatforms = (() => {
   function check(condition) {
     if (!condition) throw Error("Unconfirmed Beta");
   }
+  // Share public GitHub metadata across the Beta pages on this origin.
+  // Slots are bounded per platform. Never cache download decisions or XML.
+  const minute = 60000;
+  const prefix = "rosavio:beta:v1:";
+  const memory = new Map();
+  function load(slot) {
+    try {
+      return memory.get(slot) ?? JSON.parse(localStorage.getItem(prefix + slot));
+    } catch { return memory.get(slot); }
+  }
+  function save(slot, value) {
+    try {
+      localStorage.setItem(prefix + slot, JSON.stringify(value));
+      memory.delete(slot);
+    } catch { memory.set(slot, value); }
+  }
+  function retryAt() {
+    const until = load("pause");
+    return Number.isFinite(until) && until > Date.now() ? until : 0;
+  }
+  function noteLimit(response) {
+    const now = Date.now();
+    const reset = Number(response.headers?.get("x-ratelimit-reset")) * 1000;
+    const remaining = response.headers?.get("x-ratelimit-remaining");
+    if (response.status === 403 || response.status === 429 || remaining === "0") {
+      const after = Number(response.headers?.get("retry-after")) * 1000;
+      const until = Math.max(reset || 0, after > 0 ? now + after : 0);
+      save("pause", Math.max(retryAt(), until > now ? until : now + 5 * minute));
+    } else if (remaining != null && reset > now && Number(remaining) < 0.8 * (reset - now) / minute + 6) {
+      // Leave headroom for other pages using the same public IP.
+      save("slow", reset);
+    }
+  }
+
+  async function shared(slot, key, ttl, request, valid, complete = () => true) {
+    const read = async () => {
+      const saved = load(slot);
+      const age = Date.now() - saved?.time;
+      const maxAge = ttl === 5 && load("slow") > Date.now() ? 10 : ttl;
+      if (saved?.key === key && age >= 0 && age < maxAge * minute &&
+          valid(saved.data) && complete(saved.data)) return saved;
+      if (retryAt()) throw Error("Rate limit");
+      const time = Date.now();
+      const data = await request();
+      check(valid(data));
+      const entry = {key, time, data};
+      if (complete(data)) save(slot, entry);
+      return entry;
+    };
+    // Read inside the lock so simultaneously opened tabs share the result.
+    let locks;
+    try { locks = navigator.locks; } catch {}
+    if (!locks) return read();
+    let entered = false;
+    try {
+      return await locks.request(prefix + slot, () => { entered = true; return read(); });
+    } catch (error) {
+      if (entered) throw error;
+      return read();
+    }
+  }
+
   async function get(url) {
     const response = await fetch(url, {credentials:"omit", cache:"no-store", redirect:"error",
       signal:AbortSignal.timeout(12000)});
+    noteLimit(response);
     check(response.ok);
     return response.json();
   }
@@ -50,16 +113,46 @@ const betaPlatforms = (() => {
     const p = definitions[key];
     const stem = "rosavio-beta-" + p.target;
     const job = i => i === 6 ? "prerelease" : key === "linux" && !i ? "admission" : key;
-    async function runs(read = get) {
-      const result = await read(api + "actions/runs?branch=" + encodeURIComponent(p.branch) + "&per_page=100");
-      return result.workflow_runs.filter(r => r.path === ".github/workflows/" + p.file &&
+    async function runs() {
+      const url = api + "actions/runs?branch=" + encodeURIComponent(p.branch) + "&per_page=100";
+      const result = await shared(key + ":runs", url, 5, async () => {
+        const response = await get(url);
+        // Keep only the fields used for display and release verification.
+        return response.workflow_runs.map(r => ({
+          id:r.id, run_number:r.run_number, run_attempt:r.run_attempt, head_sha:r.head_sha,
+          head_branch:r.head_branch, head_repository:{full_name:r.head_repository?.full_name},
+          status:r.status, conclusion:r.conclusion, path:r.path, event:r.event,
+          run_started_at:r.run_started_at, updated_at:r.updated_at, created_at:r.created_at
+        }));
+      }, data => Array.isArray(data) && data.length > 0);
+      return result.data.filter(r => r.path === ".github/workflows/" + p.file &&
         r.head_branch === p.branch && ["push","workflow_dispatch"].includes(r.event) &&
         r.head_repository?.full_name === repository && Number.isSafeInteger(r.id) &&
         Number.isSafeInteger(r.run_number) && Number.isSafeInteger(r.run_attempt) &&
         /^[a-f0-9]{40}$/.test(r.head_sha) && Number.isFinite(Date.parse(r.run_started_at || r.created_at)))
-        .sort((a,b) => b.run_number - a.run_number);
+        .sort((a,b) => b.run_number - a.run_number)
+        .map(r => ({...r, checkedAt:result.time}));
     }
-    async function verified(list, newestJobs, read = get) {
+
+    async function jobsFor(run) {
+      const done = run.status === "completed";
+      const slot = key + (!done ? ":active" : run.conclusion === "success" ? ":passed" : ":finished");
+      // Refresh active steps with their run list, even if the previous jobs
+      // request finished a little later. A rerun never inherits an old proof.
+      const identity = [run.id, run.head_sha, run.run_attempt, run.status, run.updated_at,
+        run.conclusion, done ? "" : run.checkedAt].join("/");
+      const entry = await shared(slot, identity, done ? 360 : 5, async () => {
+        const result = await get(api+"actions/runs/"+run.id+"/jobs?per_page=100");
+        return {total_count:result.total_count, jobs:result.jobs.map(j => ({
+          name:j.name, id:j.id, run_id:j.run_id, run_attempt:j.run_attempt, head_sha:j.head_sha,
+          status:j.status, conclusion:j.conclusion, steps:j.steps
+        }))};
+      }, data => Array.isArray(data?.jobs) && data.total_count === data.jobs.length &&
+        data.jobs.every(j => j?.run_id === run.id && j.head_sha === run.head_sha && j.run_attempt === run.run_attempt),
+        data => !done || (data.jobs.length > 0 && data.jobs.every(j => j.status === "completed")));
+      return entry.data;
+    }
+    async function verified(list, newestJobs) {
       const successful = list.filter(r => r.status === "completed" && r.conclusion === "success");
       if (!successful.length) return null;
       const response = await fetch("https://raw.githubusercontent.com/" + repository + "/" +
@@ -75,7 +168,19 @@ const betaPlatforms = (() => {
       const tag = stem + "-" + build, base = root + "download/" + tag + "/";
       check(patch?.getAttribute("type") === "complete" && patch.getAttribute("URL") === base + stem + ".mar" &&
         patch.getAttribute("hashFunction") === "sha512" && /^[a-f0-9]{128}$/.test(patch.getAttribute("hashValue")));
-      const rel = await read(api + "releases/tags/" + tag);
+      const url = api + "releases/tags/" + tag;
+      // The download page always rechecks mutable release metadata directly.
+      // Status views can reuse a recent check for this exact feed.
+      const feedHash = await sha256(text);
+      const release = await shared(key + ":release", feedHash, newestJobs ? 10 : 0, async () => {
+        save(key + ":release", null);
+        const r = await get(url);
+        return {tag_name:r.tag_name, published_at:r.published_at, target_commitish:r.target_commitish,
+          prerelease:r.prerelease, draft:r.draft, assets:r.assets.map(a => ({
+            name:a.name, state:a.state, size:a.size, browser_download_url:a.browser_download_url, digest:a.digest
+          }))};
+      }, r => r?.tag_name === tag && r.prerelease === true && r.draft === false && Array.isArray(r.assets));
+      const rel = release.data;
       const timestamp = Date.parse(rel.published_at);
       const run = successful.find(r => r.head_sha === rel.target_commitish &&
         Date.parse(r.run_started_at) <= timestamp && timestamp <= Date.parse(r.updated_at));
@@ -91,18 +196,18 @@ const betaPlatforms = (() => {
       check(patch.getAttribute("size") === String(assets.get(stem+".mar").size));
       // Git normalizes the Windows release's CRLF to LF on the feed branch.
       const hash = assets.get(stem+".xml").digest;
-      check(hash === await sha256(text) || (key === "windows" && hash === await sha256(text.replace(/\r?\n/g,"\r\n"))));
+      check(hash === feedHash || (key === "windows" && hash === await sha256(text.replace(/\r?\n/g,"\r\n"))));
       const proof = run.id === list[0].id && newestJobs ? newestJobs :
-        await read(api+"actions/runs/"+run.id+"/jobs?per_page=100");
-      check(proof.total_count === proof.jobs.length && proof.jobs.every(j => j.run_id === run.id &&
+        await jobsFor(run);
+      check(proof.total_count === proof.jobs.length && proof.jobs.every(j => j.status === "completed" && j.run_id === run.id &&
         j.head_sha === run.head_sha && j.run_attempt === run.run_attempt && j.conclusion === "success"));
       check(p.phases.every((name,i) => proof.jobs.find(j=>j.name===job(i))?.steps?.some(s =>
         s.name === name && s.conclusion === "success")));
       return {version,build,timestamp,release:root+"tag/"+tag,archive:assets.get(p.archive)};
     }
-    return {...p,job,runs,verified};
+    return {...p,job,runs,jobsFor,verified};
   }
-  return {platform};
+  return {platform,retryAt};
 })();
 
 for (const block of document.querySelectorAll("[data-download-platform]")) {
@@ -132,7 +237,9 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
       el("sum").textContent = "SHA-256 · " + published.archive.digest.slice(7);
       el("sum").hidden = el("release").hidden = el("download").hidden = false;
     } catch {
-      el("version").textContent = "Freigabe derzeit nicht überprüfbar.";
+      const until = betaPlatforms.retryAt();
+      el("version").textContent = until ? "GitHub-Abfragelimit erreicht. Erneut möglich ab " +
+        new Date(until).toLocaleTimeString("de-DE") + " Uhr." : "Freigabe derzeit nicht überprüfbar.";
     } finally { busy = false; }
   }
   const due = () => { if (Date.now() - last >= 600000) refresh(); };
