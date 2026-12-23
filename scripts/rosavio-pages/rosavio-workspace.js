@@ -291,7 +291,19 @@ document.addEventListener('RosavioWorkspaceResult',event=>{
      render(); changed();
      $('trail-backup-status').textContent = t('Sicherung geladen. Prüfe den Rosenpfad und klicke auf „Speichern“.');
    };
-   list.append(button);
+   const preview = document.createElement('details');
+   const title = document.createElement('summary');
+   title.dir = 'auto';
+   title.textContent = [new Date(at).toLocaleString(l10n.locale),trail.name,trail.steps.length].join(' · ');
+   preview.append(title);
+   for (const [index,step] of trail.steps.entries()) {
+     const line = document.createElement('p');
+     line.dir = 'auto';
+     line.textContent = (index===trail.current ? '▶ ' : '') + (index+1) + '. ' + step.quote + (step.note ? ' — '+step.note : '');
+     preview.append(line);
+   }
+   preview.append(button);
+   list.append(preview);
  }
  savedData=structuredClone(event.detail);
  data=event.detail;

@@ -17,7 +17,7 @@ def install(browser, change):
     change(actors / "RosavioActionEngine.sys.mjs", "export const Control = null;",
            'import { Control } from "resource:///actors/RosavioControl.sys.mjs";\nexport { Control };')
 
-    files = ("rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
+    files = ("beta-library.js", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
     for filename in files:
         (content / filename).write_bytes((HERE / filename).read_bytes())
     change(browser / "base/jar.mn", "browser.jar:", "browser.jar:\n" +
@@ -45,6 +45,7 @@ def install(browser, change):
            'key="key_rosavioAction{i}" command="cmd_rosavioAction{i}"/>')
     marker = '<script src="chrome://browser/content/rosavio-actions-menu.js"></script>'
     change(content / "browser.xhtml", marker,
+           '<script src="chrome://browser/content/beta-library.js"></script>\n'
            '<script src="chrome://browser/content/rosavio-control-host.js"></script>\n' + marker)
     marker = '<link rel="stylesheet" href="chrome://browser/skin/" />'
     change(content / "browser.xhtml", marker, marker +

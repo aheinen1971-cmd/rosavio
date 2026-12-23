@@ -60,6 +60,7 @@ function getYouTubeController(windowId, privateWindow=true) {
   let port = null;
   let closed = false;
   const completed = new Set();
+  const recentNames = [];
   let downloadKey;
   let state = {phase:'idle', busy:false, choices:[], title:'', url:'', percent:null, path:''};
   // The native helper is single-task. Only an explicit click adds a URL.
@@ -129,6 +130,10 @@ function getYouTubeController(windowId, privateWindow=true) {
         case 'retry': received.clear(); projectedRate=0; state = {...state,phase:'retrying',percent:null}; break;
         case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
         case 'saved':
+          if (!privateWindow && downloadKey && typeof message.path === 'string') {
+            const name = message.path.split(/[\\/]/).pop();
+            if (name) recentNames.splice(0,recentNames.length,name,...recentNames.filter(n=>n!==name).slice(0,49));
+          }
           if(downloadKey){
             completed.add(downloadKey);
             if(completed.size>100)completed.delete(completed.values().next().value);
@@ -165,6 +170,7 @@ function getYouTubeController(windowId, privateWindow=true) {
     return current;
   }
   const controller = {
+    recentNames: () => recentNames.slice(),
     refresh() { notify(); },
     remember(enable, restore=false) {
       if (privateWindow || closed || (queueOwner!==null && queueOwner!==windowId)) return;
