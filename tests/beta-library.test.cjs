@@ -60,3 +60,5 @@ test("video history contains only completed basenames, private sessions excluded
   }
  }
 });
+
+require("./beta-amo.test.cjs");
