@@ -81,6 +81,7 @@ def prepare(source):
 
     runpy.run_path(str(ROOT / "beta/control/install.py"))["install"](browser, change)
     content = browser / "base/content"
+    runpy.run_path(str(ROOT / "beta/control/comparison.py"))["install"](content)
     for ext in ("js", "css"):
         name = "aboutDialog." + ext
         file = content / name
