@@ -7,15 +7,12 @@
  const time=t=>new Intl.DateTimeFormat(lang,{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'}).format(t);
  const switcher=by('switcher'),beta=by('beta-panel'),history=by('history');
  const theme=el('button','','mode'),toolbar=el('div','','center-tools');
- const prefers=matchMedia('(prefers-color-scheme: dark)');
- function paint(dark){
-  document.documentElement.dataset.mode=dark?'night':'day';
-  theme.textContent=(dark?'☀  ':'☾  ')+w[1];theme.setAttribute('aria-pressed',String(dark));
+ function paint(project, mode){
+  const dark=statusAppearance(project,mode);
+  theme.textContent=(dark?'☀  ':'☾  ')+w[1];
+  theme.setAttribute('aria-pressed',String(dark));
  }
- let saved;try{saved=localStorage.getItem('rose-mode')}catch{}
- paint(saved?saved==='night':prefers.matches);
- prefers.onchange=()=>{if(!saved)paint(prefers.matches)};
- theme.onclick=()=>{paint(document.documentElement.dataset.mode!=='night');saved=document.documentElement.dataset.mode;try{localStorage.setItem('rose-mode',saved)}catch{}};
+ theme.onclick=()=>paint(selected,document.documentElement.dataset.mode==='night'?'day':'night');
  toolbar.append(document.querySelector('.language-switch'),theme);
  document.querySelector('header').before(toolbar);
  const tools=el('nav','','jump');
@@ -29,7 +26,7 @@
   if(selected!==key){
    selected=key;
    const blue=key==='beta';
-   document.documentElement.dataset.project=key;
+   paint(key);
    icon.href=blue?'../beta/blue-bloom-64.png':'../red-bloom-64.png';
    const url=new URL(location.href);
    if(key==='all')url.searchParams.delete('project');
