@@ -184,6 +184,88 @@
         "חריגים לאתרים מסוימים"
     ]
 };
+  const reasons = {
+  "de": [
+    "Warum haben wir uns für uBlock Origin entschieden?",
+    "uBlock Origin ist weit verbreitet, kostenlos und quelloffen. Die Vollversion blockiert viele Werbeanzeigen und Tracker. Du kannst selbst wählen, welche Filterlisten aktiv sind, und einzelne Websites ausnehmen."
+  ],
+  "en": [
+    "Why did we choose uBlock Origin?",
+    "uBlock Origin is widely used, free and open source. The full version blocks many ads and trackers. You can choose which filter lists to use and make exceptions for individual sites."
+  ],
+  "fr": [
+    "Pourquoi avons-nous choisi uBlock Origin ?",
+    "uBlock Origin est très utilisé, gratuit et open source. La version complète bloque de nombreuses publicités et de nombreux traqueurs. Vous pouvez choisir les listes de filtres et ajouter des exceptions pour certains sites."
+  ],
+  "es": [
+    "¿Por qué elegimos uBlock Origin?",
+    "uBlock Origin es gratuito, de código abierto y muy utilizado. La versión completa bloquea muchos anuncios y rastreadores. Puedes elegir las listas de filtros y añadir excepciones para sitios concretos."
+  ],
+  "nl": [
+    "Waarom hebben we voor uBlock Origin gekozen?",
+    "uBlock Origin wordt veel gebruikt, is gratis en heeft een open broncode. De volledige versie blokkeert veel advertenties en trackers. Je kiest zelf de filterlijsten en kunt voor afzonderlijke websites uitzonderingen maken."
+  ],
+  "it": [
+    "Perché abbiamo scelto uBlock Origin?",
+    "uBlock Origin è molto diffuso, gratuito e open source. La versione completa blocca molti annunci pubblicitari e sistemi di tracciamento. Puoi scegliere le liste di filtri e aggiungere eccezioni per singoli siti."
+  ],
+  "pt-PT": [
+    "Porque escolhemos o uBlock Origin?",
+    "O uBlock Origin é muito utilizado, gratuito e de código aberto. A versão completa bloqueia muitos anúncios e rastreadores. Pode escolher as listas de filtros e criar exceções para sites específicos."
+  ],
+  "pl": [
+    "Dlaczego wybraliśmy uBlock Origin?",
+    "uBlock Origin to popularne, bezpłatne rozszerzenie z otwartym kodem źródłowym. Pełna wersja blokuje wiele reklam i elementów śledzących. Możesz wybierać listy filtrów i dodawać wyjątki dla poszczególnych witryn."
+  ],
+  "cs": [
+    "Proč jsme zvolili uBlock Origin?",
+    "uBlock Origin je rozšířený, bezplatný a má otevřený zdrojový kód. Plná verze blokuje mnoho reklam a sledovacích prvků. Můžete si vybrat seznamy filtrů a přidat výjimky pro jednotlivé weby."
+  ],
+  "da": [
+    "Hvorfor valgte vi uBlock Origin?",
+    "uBlock Origin er udbredt, gratis og har åben kildekode. Den fulde version blokerer mange reklamer og sporingsmekanismer. Du kan vælge filterlister og tilføje undtagelser for enkelte websteder."
+  ],
+  "sv-SE": [
+    "Varför valde vi uBlock Origin?",
+    "uBlock Origin är ett populärt gratistillägg med öppen källkod. Den fullständiga versionen blockerar många annonser och spårare. Du kan välja filterlistor och lägga till undantag för enskilda webbplatser."
+  ],
+  "nb-NO": [
+    "Hvorfor valgte vi uBlock Origin?",
+    "uBlock Origin er mye brukt, er gratis og har åpen kildekode. Fullversjonen blokkerer mange annonser og sporere. Du kan velge filterlister og legge til unntak for enkelte nettsteder."
+  ],
+  "fi": [
+    "Miksi valitsimme uBlock Originin?",
+    "uBlock Origin on suosittu ja maksuton avoimen lähdekoodin laajennus. Täysi versio estää monia mainoksia ja seurantaohjelmia. Voit valita suodatinlistat ja lisätä sivustokohtaisia poikkeuksia."
+  ],
+  "tr": [
+    "Neden uBlock Origin’i seçtik?",
+    "uBlock Origin yaygın olarak kullanılan, ücretsiz ve açık kaynaklı bir eklentidir. Tam sürüm birçok reklamı ve izleyiciyi engeller. Filtre listelerini seçebilir ve belirli siteler için istisnalar ekleyebilirsin."
+  ],
+  "uk": [
+    "Чому ми обрали uBlock Origin?",
+    "uBlock Origin — популярне безкоштовне розширення з відкритим кодом. Повна версія блокує багато реклами й елементів стеження. Ви можете вибирати списки фільтрів і додавати винятки для окремих сайтів."
+  ],
+  "el": [
+    "Γιατί επιλέξαμε το uBlock Origin;",
+    "Το uBlock Origin είναι δημοφιλές, δωρεάν και ανοιχτού κώδικα. Η πλήρης έκδοση αποκλείει πολλές διαφημίσεις και ιχνηλάτες. Μπορείτε να επιλέξετε λίστες φίλτρων και να προσθέσετε εξαιρέσεις για συγκεκριμένους ιστοτόπους."
+  ],
+  "ja": [
+    "なぜ uBlock Origin を選んだのですか？",
+    "uBlock Origin は広く使われている無料のオープンソース拡張機能です。通常版は多くの広告やトラッカーをブロックします。使うフィルターリストを自分で選び、サイトごとに例外を設定できます。"
+  ],
+  "ko": [
+    "uBlock Origin을 선택한 이유는 무엇인가요?",
+    "uBlock Origin은 널리 쓰이는 무료 오픈 소스 확장 기능입니다. 전체 버전은 많은 광고와 추적기를 차단합니다. 사용할 필터 목록을 직접 선택하고 사이트별로 예외를 설정할 수 있습니다."
+  ],
+  "ar": [
+    "لماذا اخترنا uBlock Origin؟",
+    "إضافة uBlock Origin واسعة الانتشار ومجانية ومفتوحة المصدر. تحظر النسخة الكاملة الكثير من الإعلانات وأدوات التتبع. يمكنك اختيار قوائم التصفية وإضافة استثناءات لمواقع محددة."
+  ],
+  "he": [
+    "למה בחרנו ב־uBlock Origin?",
+    "התוסף uBlock Origin נפוץ, חינמי ובעל קוד פתוח. הגרסה המלאה חוסמת פרסומות ורכיבי מעקב רבים. אפשר לבחור רשימות סינון ולהגדיר חריגים לאתרים מסוימים."
+  ]
+};
   const selector = document.getElementById("ubo-language");
   const copy = document.getElementById("ubo-copy");
   function show(language) {
@@ -198,6 +280,13 @@
       text[1] = text[1].replace(/^[^.。]*[.。]\s*/u, "");
     }
     const faq = document.getElementById("ubo-faq");
+    const reason = document.getElementById("ubo-reason");
+    if (reason) {
+      reason.lang = key;
+      reason.dir = copy.dir;
+      reason.querySelector("summary span").textContent = reasons[key][0];
+      reason.querySelector("p").textContent = reasons[key][1];
+    }
     faq.lang = key;
     faq.dir = copy.dir;
     faq.querySelector("summary span").textContent = questions[key][0];
