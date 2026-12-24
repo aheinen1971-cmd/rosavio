@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 for(const locale of require('../scripts/requested-languages.json').locales)test('YouTube sidebar states in '+locale,async()=>{
  const messages=JSON.parse(fs.readFileSync(path.join(__dirname,'../media/_locales',locale.replaceAll('-','_'),'messages.json'),'utf8'));
  const nodes=new Map();
- const node=()=>({hidden:false,disabled:false,textContent:'',value:'',children:[],after(){},before(item){nodes.set("#estimate",item);},append(...children){this.children.push(...children);},addEventListener(){},removeEventListener(){},removeAttribute(k){delete this[k];},replaceChildren(...children){this.children=children;}});
+ const node=()=>({dataset:{},get options(){return this.children;},setAttribute(key,value){this[key]=value;},hidden:false,disabled:false,textContent:'',value:'',children:[],after(){},before(item){nodes.set("#estimate",item);},append(...children){this.children.push(...children);},addEventListener(){},removeEventListener(){},removeAttribute(k){delete this[k];},replaceChildren(...children){this.children=children;}});
  const document={documentElement:{},querySelectorAll:()=>[],querySelector(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node};
  let update,toolbarClick;let canReadURL=false;const calls=[];
  const controller={subscribe(fn){update=fn;fn({phase:'idle',busy:false,choices:[]});return()=>{};},inspect(url){calls.push(url);},download(){},cancel(){}};
