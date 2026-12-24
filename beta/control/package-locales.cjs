@@ -52,6 +52,20 @@ const [binary,root]=process.argv.slice(2);
    `);
    assert.ok(Array.isArray(shield) && shield.length===5,JSON.stringify(shield));
    headings.add(result.title);
+   const studioRow=file=>fs.readFileSync(path.join(__dirname,file),"utf8").trim().split(/\r?\n/).find(row=>row.startsWith(locale+"|")).split("|").slice(1);
+   const appearance=await s.script(`
+     document.getElementById("rosavio-beta-library-menu").doCommand();
+     const d=document.getElementById("rosavio-beta-library");
+     try {
+       const studio=[...d.querySelectorAll(".rv-plus button")].find(b=>b.textContent===`+JSON.stringify(studioRow("plus.txt")[4])+`);
+       if(!studio)throw Error("Design studio missing");
+       studio.click();
+       const fields=[...d.querySelectorAll("#rv-appearance input")];
+       return {labels:fields.map(el=>el.parentElement.textContent),flags:fields.map(el=>el.checked)};
+     } finally { d.close(); }
+   `);
+   assert.deepEqual(appearance.labels,studioRow("appearance.txt"),locale);
+   assert.deepEqual(appearance.flags.slice(0,5),[true,true,true,true,false],locale);
    const aiEntry=await s.script('return [Services.appinfo.OS,PanelUI.mainView.querySelector("#rosavio-ai-button")?.getAttribute("label") || ""];');
    const aiRows=fs.readFileSync(path.join(__dirname,"assistant.txt"),"utf8").trim().split(/\r?\n/);
    const aiLabel=aiRows.find(row=>row.startsWith(locale+"|")).split("|")[1];

@@ -53,6 +53,12 @@ def install(browser, change):
         host.write(b"\n"+(HERE/"assistant.js").read_bytes().replace(b"null /*ASSISTANT_WORDS*/",json.dumps(ai_words).encode("ascii")))
     with (content/"rosavio-control-bar.css").open("ab") as style:
         style.write(b"\n"+(HERE/"assistant.css").read_bytes())
+    studio = [row.split("|") for row in (HERE/"appearance.txt").read_text(encoding="utf8").splitlines()]
+    labels = {row[0]:row[1:] for row in studio}
+    if (len(studio)!=20 or set(labels)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])
+            or any(len(row)!=8 or not all(item.strip() for item in row) for row in studio)):
+        raise ValueError("Incomplete design studio labels")
+    change(content/"beta-plus.js", "null /*STUDIO_WORDS*/", json.dumps(labels,ensure_ascii=False))
     rows = [line.split("|") for line in (HERE/"plus.txt").read_text(encoding="utf8").splitlines()]
     words = {r[0]:r[1:] for r in rows}
     if len(rows)!=20 or set(words)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"]) or any(len(r)!=27 or not all(r) for r in rows):

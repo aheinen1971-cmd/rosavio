@@ -1,0 +1,20 @@
+de|Glaseffekt|Aktiven Tab blau hervorheben|Abgerundete Adressleiste und Suchvorschläge|Einheitliche Menüs|Kompakte Navigation|Vertikale Tabs|Tableiste beim Darüberfahren ausklappen
+en-US|Glass effect|Blue glow on the active tab|Rounded address bar and suggestions|Consistent menus|Compact navigation|Vertical tabs|Expand tab bar on hover
+fr|Effet de verre|Halo bleu sur l’onglet actif|Barre d’adresse et suggestions arrondies|Menus harmonisés|Navigation compacte|Onglets verticaux|Développer la barre d’onglets au survol
+es-ES|Efecto de cristal|Resaltar la pestaña activa en azul|Barra de direcciones y sugerencias redondeadas|Menús uniformes|Navegación compacta|Pestañas verticales|Expandir la barra de pestañas al pasar el puntero
+nl|Glaseffect|Blauwe gloed op het actieve tabblad|Afgeronde adresbalk en suggesties|Uniforme menu’s|Compacte navigatie|Verticale tabbladen|Tabbladbalk uitklappen bij aanwijzen
+it|Effetto vetro|Alone blu sulla scheda attiva|Barra degli indirizzi e suggerimenti arrotondati|Menu uniformi|Navigazione compatta|Schede verticali|Espandi la barra delle schede al passaggio del mouse
+pt-PT|Efeito de vidro|Realçar o separador ativo a azul|Barra de endereço e sugestões arredondadas|Menus uniformes|Navegação compacta|Separadores verticais|Expandir a barra de separadores ao passar o ponteiro
+pl|Efekt szkła|Niebieska poświata aktywnej karty|Zaokrąglony pasek adresu i podpowiedzi|Spójne menu|Kompaktowa nawigacja|Pionowe karty|Rozwiń pasek kart po najechaniu kursorem
+cs|Efekt skla|Modré zvýraznění aktivního panelu|Zaoblený adresní řádek a návrhy|Jednotné nabídky|Kompaktní navigace|Svislé panely|Rozbalit lištu panelů při najetí myší
+da|Glaseffekt|Blåt skær på det aktive faneblad|Afrundet adresselinje og søgeforslag|Ensartede menuer|Kompakt navigation|Lodrette faneblade|Udvid fanebladslinjen, når markøren holdes over den
+sv-SE|Glaseffekt|Blått sken på aktiv flik|Rundade hörn på adressfält och förslag|Enhetliga menyer|Kompakt navigering|Vertikala flikar|Expandera flikfältet när pekaren hålls över det
+nb-NO|Glasseffekt|Blå glød på aktiv fane|Avrundet adressefelt og søkeforslag|Enhetlige menyer|Kompakt navigasjon|Loddrette faner|Utvid fanelinjen når pekeren holdes over den
+fi|Lasitehoste|Aktiivisen välilehden sininen hehku|Pyöristetty osoitepalkki ja hakuehdotukset|Yhtenäiset valikot|Tiivis navigointi|Pystysuuntaiset välilehdet|Laajenna välilehtipalkki osoittamalla
+tr|Cam efekti|Etkin sekmede mavi parlama|Yuvarlatılmış adres çubuğu ve öneriler|Tutarlı menüler|Kompakt gezinme|Dikey sekmeler|Üzerine gelince sekme çubuğunu genişlet
+uk|Ефект скла|Синє підсвічування активної вкладки|Заокруглений адресний рядок і підказки|Єдине оформлення меню|Компактна навігація|Вертикальні вкладки|Розгортати панель вкладок при наведенні
+el|Εφέ γυαλιού|Μπλε λάμψη στην ενεργή καρτέλα|Στρογγυλεμένες γωνίες στη γραμμή διευθύνσεων και τις προτάσεις|Ομοιόμορφα μενού|Συμπαγής πλοήγηση|Κάθετες καρτέλες|Ανάπτυξη της γραμμής καρτελών με την κατάδειξη
+ja|ガラス効果|選択中のタブを青く光らせる|アドレスバーと検索候補の角を丸くする|メニューのデザインを統一|コンパクトなナビゲーション|縦型タブ|ポインターを合わせるとタブバーを展開
+ko|유리 효과|활성 탭에 파란색 빛 효과|주소 표시줄과 검색 제안 모서리 둥글게|통일된 메뉴 디자인|간결한 탐색 모음|세로 탭|마우스를 올리면 탭 표시줄 펼치기
+ar|تأثير زجاجي|توهج أزرق على اللسان النشط|تدوير زوايا شريط العنوان والاقتراحات|قوائم موحّدة|شريط تنقّل مضغوط|ألسنة عمودية|توسيع شريط الألسنة عند تمرير المؤشر
+he|אפקט זכוכית|הילה כחולה בלשונית הפעילה|פינות מעוגלות בשורת הכתובת ובהצעות|עיצוב אחיד לתפריטים|סרגל ניווט קומפקטי|לשוניות אנכיות|הרחבת סרגל הלשוניות במעבר העכבר

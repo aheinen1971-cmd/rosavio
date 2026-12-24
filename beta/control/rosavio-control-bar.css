@@ -102,3 +102,59 @@
   }
 }
 #rosavio-beta-library input[type=file] { max-width:100%; }
+
+/* Blue studio */
+/* SPDX-License-Identifier: MPL-2.0 */
+#rv-appearance { display:grid; gap:2px; margin-block:12px; }
+#rv-appearance label { display:flex; align-items:center; gap:10px; min-height:32px; padding:3px 6px; border-radius:8px; }
+#rv-appearance input { flex:none; margin:0; accent-color:light-dark(#1456a1,#82c2ff); }
+#rv-appearance span { min-inline-size:0; overflow-wrap:anywhere; }
+#rv-appearance label:has(:disabled) { color:GrayText; }
+@media (forced-colors:none) {
+  #rv-appearance label:is(:hover,:focus-within) { background:color-mix(in srgb,#539cef 14%,transparent); }
+  :root:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) {
+    &[rv-glow] .tabbrowser-tab:is([selected],[visuallyselected]) .tab-background {
+      box-shadow:inset 0 -2px #84ceff,inset 0 0 0 1px #8bc7ff88,0 0 9px #258aff66 !important;
+    }
+    &[rv-address] #urlbar > .urlbar-background { border-radius:12px !important; }
+    &[rv-address] #urlbar[focused] > .urlbar-background {
+      box-shadow:0 0 0 2px light-dark(#2465ab,#76bfff),0 5px 16px #04275225;
+    }
+    &[rv-address] #urlbar .urlbarView-row-inner { border-radius:9px !important; }
+    &[rv-menus] :is(#appMenu-popup,#unified-extensions-panel,#downloadsPanel,#widget-overflow) {
+      --panel-border-radius:14px;
+      --panel-border-color:color-mix(in srgb,#609ee4 40%,var(--toolbar-color));
+    }
+    &[rv-menus] :is(.subviewbutton,#rosavio-beta-library button,menupopup > menuitem,menupopup > menu) {
+      border-radius:8px !important;
+    }
+    &[rv-menus] #rosavio-beta-library { box-shadow:0 12px 32px rgb(4 25 61 / 28%); }
+    @media (prefers-reduced-motion:no-preference) {
+      &[rv-menus] :is(.subviewbutton,#rosavio-beta-library button) { transition:background-color 120ms ease; }
+      &[rv-glow] .tab-background { transition:box-shadow 150ms ease; }
+    }
+    @media (prefers-reduced-transparency:no-preference) {
+      &[rv-glass] #nav-bar {
+        background-image:linear-gradient(112deg,light-dark(#f5faffed,#0b203cef),light-dark(#daecffea,#153c67e8)) !important;
+        background-color:transparent !important;
+        backdrop-filter:blur(12px) saturate(125%);
+        color:light-dark(#102c53,#f2f8ff);
+        --toolbarbutton-icon-fill:currentColor;
+      }
+      &[rv-glass] #rosavio-beta-library {
+        background-color:light-dark(#f5fafff5,#0b182cf5);
+        backdrop-filter:blur(18px);
+      }
+    }
+  }
+}
+@media (pointer:fine) {
+  :root[rv-compactnav]:not([uidensity="touch"],[customizing],[privatebrowsingmode]) #navigator-toolbox {
+    --toolbarbutton-padding-inner:6px;
+    --tab-min-height:max(28px,1.55em);
+    --tab-margin-block:3px;
+    --tabstrip-min-height:calc(var(--tab-min-height) + 2 * var(--tab-margin-block));
+    --urlbar-container-padding-block:2px;
+  }
+  :root[rv-compactnav]:not([uidensity="touch"],[customizing],[privatebrowsingmode]) #urlbar-container { padding-block:2px !important; }
+}
