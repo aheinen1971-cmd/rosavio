@@ -22,9 +22,26 @@
  const all=el('button',w[0]);tools.append(all,link(w[2],'#systems'),link(historyLabels[lang].split('|')[0],'#history'),link(w[3],'#timeline'));
  switcher.before(tools);
  const cards={},names={stable:'Rosavio Stable',beta:'Rosavio Beta',pdf:'PDF Digital'};
- let selected='all';
+ let selected=null;
+ const requested=new URLSearchParams(location.search).get('project');
+ const icon=document.querySelector('link[rel="icon"]');
  function filter(key){
-  selected=key;
+  if(selected!==key){
+   selected=key;
+   const blue=key==='beta';
+   document.documentElement.dataset.project=key;
+   icon.href=blue?'../beta/blue-bloom-64.png':'../red-bloom-64.png';
+   const url=new URL(location.href);
+   if(key==='all')url.searchParams.delete('project');
+   else url.searchParams.set('project',key);
+   if(url.href!==location.href)window.history.replaceState(window.history.state,'',url);
+   for(const a of document.querySelectorAll('.language-switch a[hreflang]')){
+    const next=new URL(a.href);
+    if(key==='all')next.searchParams.delete('project');
+    else next.searchParams.set('project',key);
+    a.href=next.href;
+   }
+  }
   for(const [id,b] of Object.entries(cards))b.setAttribute('aria-pressed',String(id===key));
   all.setAttribute('aria-pressed',String(key==='all'));
   for(const tr of by('rows').children){
@@ -200,5 +217,5 @@
  by('refresh').addEventListener('click',()=>Object.values(channels).forEach(load));
  document.addEventListener('visibilitychange',update);
  setInterval(update,30000);
- filter('all');update();if(last)window.updateCenter(last);
+ filter(Object.hasOwn(names,requested)?requested:'all');update();if(last)window.updateCenter(last);
 })();

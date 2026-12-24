@@ -98,6 +98,16 @@ body::after{right:0;transform:scaleX(-1);background-position:center 32px}
 }
 @keyframes rose-arrival{
   0%,100%{translate:0 0}
-  48%{translate:0 5px;filter:drop-shadow(0 1px 3px rgba(211,43,82,.34))}
+  48%{translate:0 5px;filter:drop-shadow(0 1px 3px var(--rose-glow,rgba(211,43,82,.34)))}
 }
 @media print,(forced-colors:active){body::before,body::after,.rose{display:none}}
+
+:root[data-project="beta"]{--rose-glow:rgba(40,182,255,.65)}
+[data-project="beta"] .rose{
+ background-image:url("../beta/blue-bloom.webp");
+ filter:drop-shadow(0 2px 3px rgba(18,108,255,.48));
+}
+[data-project="beta"] body::before,[data-project="beta"] body::after{
+ background-image:url("../beta/blue-vine.webp");
+ filter:drop-shadow(0 2px 2px rgba(18,108,255,.48));
+}

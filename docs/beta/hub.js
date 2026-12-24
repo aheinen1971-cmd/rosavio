@@ -25,7 +25,7 @@ function choose(value){
  document.title='Rosavio Beta · '+t[0];
  for(const [id,title] of Object.entries({heading:local?t[0]:'Rosavio Beta',intro:t[6],refresh:t[13],faq:t[5],video:t[9],compare:question,tools:help,stats:t[10],build:t[0],navBuild:local?'Rosavio Beta ↗':t[5],navDown:(local?w[9]:w[12])+' ↓',report:t[12]+' ↗',summary:w[0]+' ↗',events:w[3]}))$(id).textContent=title;
  $('navBuild').href=local?base+'beta/?lang='+l:'#faq';
- $('summary').href=base+'status/?lang='+l;
+ $('summary').href=base+'status/?lang='+l+'&project=beta';
  $('stable').href=base+(l==='de'?'':l+'.html');
  $('theme').title=w[1];$('theme').setAttribute('aria-label',w[1]);
  $('compareRows').replaceChildren(...rows.map(([name,a,b])=>{
