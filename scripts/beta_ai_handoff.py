@@ -2,13 +2,13 @@
 from beta_plus_handoff import head, verify, REF, FILE, VERSION
 
 WIN = "5bfb4354643aae7c083597530e657f6b676aea4e"
-LINUX = "263b9e8ac084526058839b1232244e1d810d9f8e"
-NEXT = "ddc449f7afaa07a74cb93a8ae609e2bf6f686f96"
+LINUX = "24f1a93dc7a8e225c30c1885ef501cb520cc8051"
+NEXT = "c8d57f9554ee7d84b6fb23aa66401965e05a3982"
 MARK = "rosavio-ai-51614557296"
 REPO = "aheinen1971-cmd/rosavio"
 PREREQS = (
     (51614557296, WIN, REF, "rosavio-beta-feed", "win64", "Rosavio-Beta-Setup.exe"),
-    (51614556989, LINUX, "beta/linux-x64", "rosavio-linux-beta-feed", "linux-x64", "Rosavio-Beta-Linux-x64.tar.xz"),
+    (51632589217, LINUX, "beta/linux-x64", "rosavio-linux-beta-feed", "linux-x64", "Rosavio-Beta-Linux-x64.tar.xz"),
 )
 
 

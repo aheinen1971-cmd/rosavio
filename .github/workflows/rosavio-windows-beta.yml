@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/beta_watch.py
   check:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && ((github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')) || github.event.workflow_run.id == 51361747926 || github.event.workflow_run.id == 51383073223 || github.event.workflow_run.id == 51614557296 || github.event.workflow_run.id == 51614556989) && github.run_attempt == 1
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && ((github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')) || github.event.workflow_run.id == 51361747926 || github.event.workflow_run.id == 51383073223 || github.event.workflow_run.id == 51614557296 || github.event.workflow_run.id == 51632589217) && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
