@@ -77,6 +77,11 @@ if __name__=="__main__":
         raise RuntimeError("Only from the main status clock")
     from beta_plus_handoff import handoff
     client = Client()
+    from beta_ai_handoff import handoff as ai_handoff
+    assistant = ai_handoff(client, stable, apply=write)
+    print("Beta assistant handoff:", assistant, flush=True)
+    if assistant in ("dispatched", "reserved"):
+        sys.exit(0)
     result = handoff(client,stable,apply=write)
     print("Beta Plus handoff:",result,flush=True)
     if result != "dispatched":
