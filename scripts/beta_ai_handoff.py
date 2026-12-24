@@ -3,11 +3,11 @@ from beta_plus_handoff import head, verify, REF, FILE, VERSION
 
 WIN = "5bfb4354643aae7c083597530e657f6b676aea4e"
 LINUX = "24f1a93dc7a8e225c30c1885ef501cb520cc8051"
-NEXT = "a98b3681f3f980a9b281a2559048607adf73864c"
+NEXT = "b6863ea70e4d1c52a8e0b270b89f168bbb694c08"
 MARK = "rosavio-ai-51614557296"
 REPO = "aheinen1971-cmd/rosavio"
 PREREQS = (
-    (51614557296, WIN, REF, "rosavio-beta-feed", "win64", "Rosavio-Beta-Setup.exe"),
+    (51569738531, "681509e10523dac9d93328efc32695030bf3ace1", REF, "rosavio-beta-feed", "win64", "Rosavio-Beta-Setup.exe"),
     (51632589217, LINUX, "beta/linux-x64", "rosavio-linux-beta-feed", "linux-x64", "Rosavio-Beta-Linux-x64.tar.xz"),
 )
 
@@ -15,7 +15,7 @@ PREREQS = (
 def idle(c):
     runs = c.pages("actions/workflows/"+FILE+"/runs?branch=beta%2Fwindows","workflow_runs")
     return (bool(runs) and runs[0]["id"]==51614557296 and
-            runs[0]["head_sha"]==WIN and runs[0]["conclusion"]=="success" and
+            runs[0]["head_sha"]==WIN and runs[0]["conclusion"]=="failure" and
             runs[0]["run_attempt"]==1 and
             all(r["status"]=="completed" for r in runs) and
             not c.pages("actions/runs?head_sha="+NEXT+"&branch=beta%2Fwindows","workflow_runs"))

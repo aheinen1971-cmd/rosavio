@@ -48,7 +48,7 @@ class Handoff(unittest.TestCase):
                 return [dict(head_sha=sha,conclusion="success")]*(2 if self.issue=="jobs" else 3)
         if path.startswith("actions/workflows/"):
             self.idle_count+=1
-            return [dict(id=51614557296,head_sha=h.WIN,run_attempt=1,conclusion="failure" if self.issue=="unexpected_failure" else "success",status="waiting" if self.issue=="race"+str(self.idle_count) else "completed")]
+            return [dict(id=51614557296,head_sha=h.WIN,run_attempt=1,conclusion="success" if self.issue=="unexpected_failure" else "failure",status="waiting" if self.issue=="race"+str(self.idle_count) else "completed")]
         if path=="releases" and self.issue=="released":return [dict(target_commitish=h.NEXT)]
         if path.startswith("actions/artifacts") and self.issue=="artifact":return [1]
         if path.startswith("actions/runs?") and self.issue=="duplicate":return [1]

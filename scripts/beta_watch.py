@@ -78,6 +78,8 @@ if __name__=="__main__":
     from beta_plus_handoff import handoff
     client = Client()
     from beta_ai_handoff import handoff as ai_handoff
+    from beta_linux_handoff import handoff as linux_handoff
+    print("Beta Linux handoff:",linux_handoff(client,stable,apply=write),flush=True)
     assistant = ai_handoff(client, stable, apply=write)
     print("Beta assistant handoff:", assistant, flush=True)
     if assistant in ("dispatched", "reserved"):
