@@ -32,6 +32,21 @@ const [binary,root]=process.argv.slice(2);
    assert.equal(result?.locale,locale,JSON.stringify(result));
    assert.equal(result.name,"RosavioBeta");
    assert.match(result.title,/^Rosavio Beta · .+/);
+   const shield=await s.script(`
+     document.getElementById("rosavio-beta-library-menu").doCommand();
+     const dialog=document.getElementById("rosavio-beta-library");
+     const buttons=()=>dialog.querySelectorAll("button");
+     const heading=buttons()[1].textContent;
+     buttons()[1].click();
+     if(!heading || dialog.querySelector("h2")?.textContent!==heading)throw Error("Protection overview");
+     buttons()[3].click();
+     const help=dialog.querySelector("p")?.textContent;
+     const ok=dialog.lang===Services.locale.appLocaleAsBCP47 && help?.length>20 &&
+       dialog.dir===(["ar","he"].includes(dialog.lang)?"rtl":"ltr");
+     dialog.close();
+     return ok;
+   `);
+   assert.equal(shield,true,JSON.stringify(shield));
    headings.add(result.title);
    await s.command("Marionette:SetContext",{value:"content"});
    await s.command("WebDriver:Navigate",{url:"about:rosavio-updates"});
