@@ -1,5 +1,9 @@
 name: Activate Beta blocker checks and status center after December package runs
 on:
+  # Reconcile the missed Windows completion on this workflow's repair only.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/activate-ubo-health.yml']
   workflow_run:
     workflows: ['Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64']
     types: [completed]
@@ -9,8 +13,9 @@ jobs:
   activate:
     if: >-
       github.repository == 'aheinen1971-cmd/rosavio' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      (github.event.workflow_run.id == 51569738531 || github.event.workflow_run.id == 51569738916)
+      ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.id == 51569738531 || github.event.workflow_run.id == 51569738916)))
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -20,7 +25,7 @@ jobs:
       - name: Advance only the exact tested source without triggering a build
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN: ${{ github.event.workflow_run.id }}
+          RUN: ${{ github.event_name == 'push' && '51569738531' || github.event.workflow_run.id }}
         shell: bash
         run: |
           set -euo pipefail
@@ -42,11 +47,15 @@ jobs:
           repo="repos/$GITHUB_REPOSITORY"
           head=$(gh api "$repo/git/ref/heads/$branch" --jq .object.sha)
           if [[ "$head" == "$new" ]]; then exit 0; fi
+          if [[ "$head" != "$old" ]]; then
+            [[ "$(gh api "$repo/compare/$new...$head" --jq .status)" == "ahead" ]]
+            exit 0
+          fi
           [[ "$head" == "$old" ]]
           [[ "$(gh api "$repo/git/commits/$health" --jq '.parents | map(.sha) | join(",")')" == "$old" ]]
           [[ "$(gh api "$repo/git/commits/$center" --jq '.parents | map(.sha) | join(",")')" == "$health" ]]
           [[ "$(gh api "$repo/git/commits/$new" --jq '.parents | map(.sha) | join(",")')" == "$center" ]]
-          [[ "$(gh api "$repo/actions/runs/$RUN" --jq '.status + ":" + .head_sha')" == "completed:$old" ]]
+          [[ "$(gh api "$repo/actions/runs/$RUN" --jq '.status + ":" + .conclusion + ":" + .head_branch + ":" + .head_sha')" == "completed:success:$branch:$old" ]]
           gh api --paginate "$repo/actions/runs?branch=$branch&per_page=100" --jq '.workflow_runs[] | select(.status != "completed") | .id' > active.txt
           [[ ! -s active.txt ]]
           gh api -X PATCH "$repo/git/refs/heads/$branch" -f sha="$new" -F force=false --jq .object.sha
