@@ -4,14 +4,14 @@ from release import api, previous, version
 
 STATE = "rosavio-beta-watch-state"
 
-HANDOFF = "rosavio-ai-51614557296"
-PRIOR = "681509e10523dac9d93328efc32695030bf3ace1"
+HANDOFF = "rosavio-vf-win-51655208764"
+PRIOR = "5a4a4f30206ab4ec9c55b142c3c840d9c2736464"
 
 
-def consume_assistant(sha):
+def consume_video_finder(sha):
     # This is a separate, one-use same-version authorization. No regular
     # Firefox reservation can authorize it, or be consumed by it.
-    for ref in ("prepared/beta-ai-windows", HANDOFF+"-reserved", "beta/windows"):
+    for ref in ("prepared/vf24-windows", HANDOFF+"-reserved", "beta/windows"):
         if api("git/ref/heads/"+ref)["object"]["sha"] != sha:
             raise ValueError("Unexpected handoff revision")
     old = previous()
@@ -20,10 +20,12 @@ def consume_assistant(sha):
     rel = api("releases/tags/rosavio-beta-win64-"+old["id"])
     if rel["target_commitish"] != PRIOR or rel["draft"] or not rel["prerelease"]:
         raise ValueError("Unexpected previous Beta release")
-    for run_id, source in [("51569738531", PRIOR),
-                           ("51655208764", "7bc253b36b047943c88fdfb5da819f6faa1ad337")]:
-        result = api("actions/runs/"+run_id)
-        if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (source, 1, "completed", "success"):
+    for branch, revision in (("beta/windows", PRIOR),
+                             ("beta/linux-x64", "72de0a4ade35face2b836cd4671c5375ba10d09b")):
+        runs = api("actions/runs?head_sha="+revision+"&branch="+branch.replace("/", "%2F"))["workflow_runs"]
+        result, = [r for r in runs if r["head_branch"]==branch and
+                   r["path"]==".github/workflows/rosavio-"+("windows" if branch=="beta/windows" else "linux")+"-beta.yml"]
+        if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (revision, 1, "completed", "success"):
             raise ValueError("Prior Beta checks not complete")
     # POST cannot overwrite an existing ref. Even a replay stops before Windows.
     api("git/refs", {"ref":"refs/heads/"+HANDOFF+"-started","sha":sha}, "POST")
@@ -37,7 +39,7 @@ def admit(target, source, sha, run):
         with urllib.request.urlopen("https://product-details.mozilla.org/1.0/firefox_versions.json",timeout=25) as r:
             if json.load(r)["LATEST_FIREFOX_VERSION"]!=target:
                 raise ValueError("Firefox version changed")
-        return consume_assistant(sha)
+        return consume_video_finder(sha)
     reservation=api(f"contents/versions/{target}.json?ref="+STATE)
     if json.loads(base64.b64decode(reservation["content"]))!={"firefox":target,"source":sha}:
         raise ValueError("Unexpected reservation")
