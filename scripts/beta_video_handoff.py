@@ -1,0 +1,79 @@
+"""One-shot Beta Video Finder transfers on the existing serialized release watch."""
+from beta_plus_handoff import head, verify, VERSION
+from beta_ai_handoff import PREREQS, NEXT as WIN_BASE, LINUX as LIN_BASE
+
+LIN = "72de0a4ade35face2b836cd4671c5375ba10d09b"
+WIN = "d64f71c3abd43e2bf19c0fa53caf9f5dfded512d"
+L = ("linux","beta/linux-x64",LIN_BASE,LIN)
+W = ("windows","beta/windows",WIN_BASE,WIN)
+
+
+def runs(c, item, sha=None):
+    platform, branch, _, _ = item
+    query = "actions/workflows/rosavio-"+platform+"-beta.yml/runs?branch="+branch.replace("/", "%2F")
+    if sha:
+        query += "&head_sha="+sha
+    return c.pages(query, "workflow_runs")
+
+
+def transfer(c, current, item, previous, apply):
+    platform, branch, base, candidate = item
+    marker = "rosavio-vf-"+("win" if item == W else "linux")+"-51655208764"
+    prep = "prepared/vf24-"+platform
+    if head(c,marker+"-started"):
+        return "consumed"
+    if head(c,marker+"-reserved"):
+        return "reserved"
+    def safe(expected):
+        history = runs(c,item)
+        return (head(c,branch)==expected and head(c,prep)==candidate and
+                history and history[0]["id"]==previous and history[0]["head_sha"]==base and
+                history[0]["conclusion"]=="success" and history[0]["run_attempt"]==1 and
+                all(r["status"]=="completed" for r in history) and not runs(c,item,candidate)
+                and not head(c,"rosavio-beta-watch-state") and current()==VERSION)
+    if not safe(base) or any(r["target_commitish"]==candidate for r in c.pages("releases")):
+        return "blocked"
+    if not apply:
+        return "ready"
+    c.api("git/refs","POST",{"ref":"refs/heads/"+marker+"-reserved","sha":candidate})
+    if not safe(base):
+        raise ValueError("Beta changed after reservation")
+    c.api("git/refs/heads/"+branch,"PATCH",{"sha":candidate,"force":False})
+    if not safe(candidate):
+        raise ValueError("Unexpected Beta run or changed release")
+    inputs={"source":candidate}
+    if item == W:
+        inputs["firefox"]=VERSION
+    c.api("actions/workflows/rosavio-"+platform+"-beta.yml/dispatches","POST",{"ref":branch,"inputs":inputs})
+    return "dispatched"
+
+
+def handoff(c,current,apply=False):
+    if head(c,"rosavio-vf-win-51655208764-started"):
+        return "consumed"
+    if head(c,W[1])!=WIN_BASE or head(c,L[1]) not in (LIN_BASE,LIN):
+        return "waiting for previous transfers"
+    prior=runs(c,W,WIN_BASE)
+    if len(prior)!=1 or prior[0]["run_attempt"]!=1:
+        return "waiting for Windows"
+    win=prior[0]
+    if head(c,L[1])==LIN_BASE:
+        if verify(c,PREREQS[1])!="ready":
+            return "waiting for Linux release"
+        if win["status"]!="completed":
+            if not any(j["name"]=="windows" and j["status"]=="in_progress"
+                       for j in c.pages("actions/runs/"+str(win["id"])+"/jobs","jobs")):
+                return "waiting for Windows build"
+            if verify(c,PREREQS[0])!="ready":
+                return "waiting for prior release"
+        elif verify(c,(win["id"],WIN_BASE,*PREREQS[0][2:]))!="ready":
+            return "previous Windows failed"
+        return transfer(c,current,L,PREREQS[1][0],apply)
+    linux=runs(c,L,LIN)
+    if len(linux)!=1 or win["status"]!="completed" or linux[0]["status"]!="completed":
+        return "waiting for both releases"
+    for row, sha, spec in ((win,WIN_BASE,PREREQS[0]),(linux[0],LIN,PREREQS[1])):
+        result=verify(c,(row["id"],sha,*spec[2:]))
+        if result!="ready":
+            return result
+    return transfer(c,current,W,win["id"],apply)

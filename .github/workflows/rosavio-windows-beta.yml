@@ -2,7 +2,7 @@ name: Rosavio Beta version watch
 on:
   push:
     branches: [main]
-    paths: ['scripts/beta_plus_handoff.py', 'scripts/beta_amo_carry.py', 'scripts/beta_ai_handoff.py']
+    paths: ['scripts/beta_plus_handoff.py', 'scripts/beta_amo_carry.py', 'scripts/beta_ai_handoff.py', 'scripts/beta_video_handoff.py']
   workflow_run:
     workflows: ['Rosavio public status table', 'Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64']
     types: [completed]
@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/beta_watch.py
   check:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && ((github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')) || github.event.workflow_run.id == 51361747926 || github.event.workflow_run.id == 51383073223 || github.event.workflow_run.id == 51614557296 || github.event.workflow_run.id == 51655208764) && github.run_attempt == 1
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && ((github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')) || github.event.workflow_run.id == 51361747926 || github.event.workflow_run.id == 51383073223 || github.event.workflow_run.id == 51614557296 || github.event.workflow_run.id == 51655208764 || github.event.workflow_run.head_sha == '5a4a4f30206ab4ec9c55b142c3c840d9c2736464' || github.event.workflow_run.head_sha == '72de0a4ade35face2b836cd4671c5375ba10d09b') && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:

@@ -84,6 +84,11 @@ if __name__=="__main__":
     print("Beta assistant handoff:", assistant, flush=True)
     if assistant in ("dispatched", "reserved"):
         sys.exit(0)
+    from beta_video_handoff import handoff as video_handoff
+    video = video_handoff(client,stable,apply=write)
+    print("Video Finder transfer:",video,flush=True)
+    if video in ("dispatched","reserved"):
+        sys.exit(0)
     result = handoff(client,stable,apply=write)
     print("Beta Plus handoff:",result,flush=True)
     if result != "dispatched":
