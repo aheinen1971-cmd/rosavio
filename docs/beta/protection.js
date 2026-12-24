@@ -102,6 +102,88 @@
   ]
 };
   const integrated = {"de": "Vollversion integriert", "en": "Full version included", "fr": "Version complète intégrée", "es": "Versión completa integrada", "nl": "Volledige versie inbegrepen", "it": "Versione completa integrata", "pt-PT": "Versão completa incluída", "pl": "Pełna wersja w zestawie", "cs": "Plná verze je součástí", "da": "Fuld version inkluderet", "sv-SE": "Fullversion ingår", "nb-NO": "Fullversjon inkludert", "fi": "Täysversio mukana", "tr": "Tam sürüm dahil", "uk": "Повну версію вбудовано", "el": "Περιλαμβάνεται η πλήρης έκδοση", "ja": "フル版を搭載", "ko": "전체 버전 포함", "ar": "النسخة الكاملة مدمجة", "he": "הגרסה המלאה כלולה"};
+  const questions = {
+    "de": [
+        "Was blockiert uBlock Origin?",
+        "Ausnahmen für einzelne Websites"
+    ],
+    "en": [
+        "What does uBlock Origin block?",
+        "Exceptions for individual sites"
+    ],
+    "fr": [
+        "Que bloque uBlock Origin ?",
+        "Exceptions par site"
+    ],
+    "es": [
+        "¿Qué bloquea uBlock Origin?",
+        "Excepciones por sitio"
+    ],
+    "nl": [
+        "Wat blokkeert uBlock Origin?",
+        "Uitzonderingen per website"
+    ],
+    "it": [
+        "Che cosa blocca uBlock Origin?",
+        "Eccezioni per singoli siti"
+    ],
+    "pt-PT": [
+        "O que bloqueia o uBlock Origin?",
+        "Exceções por site"
+    ],
+    "pl": [
+        "Co blokuje uBlock Origin?",
+        "Wyjątki dla poszczególnych witryn"
+    ],
+    "cs": [
+        "Co blokuje uBlock Origin?",
+        "Výjimky pro jednotlivé weby"
+    ],
+    "da": [
+        "Hvad blokerer uBlock Origin?",
+        "Undtagelser for enkelte websteder"
+    ],
+    "sv-SE": [
+        "Vad blockerar uBlock Origin?",
+        "Undantag för enskilda webbplatser"
+    ],
+    "nb-NO": [
+        "Hva blokkerer uBlock Origin?",
+        "Unntak for enkeltnettsteder"
+    ],
+    "fi": [
+        "Mitä uBlock Origin estää?",
+        "Sivustokohtaiset poikkeukset"
+    ],
+    "tr": [
+        "uBlock Origin neleri engeller?",
+        "Siteye özel istisnalar"
+    ],
+    "uk": [
+        "Що блокує uBlock Origin?",
+        "Винятки для окремих сайтів"
+    ],
+    "el": [
+        "Τι αποκλείει το uBlock Origin;",
+        "Εξαιρέσεις για μεμονωμένους ιστοτόπους"
+    ],
+    "ja": [
+        "uBlock Origin は何をブロックしますか？",
+        "サイトごとに例外を設定する"
+    ],
+    "ko": [
+        "uBlock Origin은 무엇을 차단하나요?",
+        "사이트별 예외 설정"
+    ],
+    "ar": [
+        "ما الذي يحظره uBlock Origin؟",
+        "استثناءات لمواقع محددة"
+    ],
+    "he": [
+        "מה חוסם uBlock Origin?",
+        "חריגים לאתרים מסוימים"
+    ]
+};
   const selector = document.getElementById("ubo-language");
   const copy = document.getElementById("ubo-copy");
   function show(language) {
@@ -115,6 +197,12 @@
       text[0] = integrated[key] + " · Windows & Linux";
       text[1] = text[1].replace(/^[^.。]*[.。]\s*/u, "");
     }
+    const faq = document.getElementById("ubo-faq");
+    faq.lang = key;
+    faq.dir = copy.dir;
+    faq.querySelector("summary span").textContent = questions[key][0];
+    faq.querySelector("p").textContent = (verified.length === 2 ? text[0] + " · " : "") + text[1];
+    faq.querySelector("a").textContent = questions[key][1];
     copy.querySelectorAll("h3,p").forEach((el,i) => el.textContent = text[i]);
   }
   document.addEventListener("rosavio-beta-checked", () => show(selector.value));
