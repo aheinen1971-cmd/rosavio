@@ -35,7 +35,11 @@ const betaPlatforms = (() => {
 
   // Bind descriptions to the exact source verified by the release check.
   function notes(sha) {
-    if (["e0a32fdc32c3931eaaae314605348e254b869756",
+    if (["b4606b8b0f77ac25829878f0b3b97f00324d18aa",
+         "065117365f39b57fdba8faa523af255e0c8f234b"].includes(sha))
+      return "uBlock Origin · Schutzübersicht, Website-Hilfe, Speicher je Prozess, gruppierte Rosenpfad-Einträge und bis zu drei Wiederaufnahmeversuche für direkte Video-Downloads";
+    if (["39aa9b4afad5072f74613d299a0c7588e69382d0",
+         "e0a32fdc32c3931eaaae314605348e254b869756",
          "a69086546de89497952de8b4b863389990b74b24"].includes(sha))
       return "Fünf neue Werkzeuge · Tab-Suche, Designstudio, automatischer Tab-Schlaf, Lesezeichenprüfung und Video-Finder-Ordnersortierung";
     if (["cdfe787201da17779f9e32d05f30ecc650c3475d",
@@ -276,6 +280,7 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
       el(role).hidden = true;
       el(role).removeAttribute("href");
     }
+    block.dataset.shield = "";
     const work = el("work");
     work.hidden = true;
     el("sum").hidden = true;
@@ -295,6 +300,7 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
       }
       el("version").textContent = "Beta " + published.version + " · Build " + published.build +
         (published.features ? " · " + published.features : "");
+      block.dataset.shield = published.features?.startsWith("uBlock Origin ·") ? "verified" : "";
       el("release").href = published.release;
       el("download").href = published.archive.browser_download_url;
       el("sum").textContent = "SHA-256 · " + published.archive.digest.slice(7);
@@ -303,7 +309,10 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
       const until = betaPlatforms.retryAt();
       el("version").textContent = until ? "GitHub-Abfragelimit erreicht. Erneut möglich ab " +
         new Date(until).toLocaleTimeString("de-DE") + " Uhr." : "Freigabe derzeit nicht überprüfbar.";
-    } finally { busy = false; }
+    } finally {
+      busy = false;
+      document.dispatchEvent(new Event("rosavio-beta-checked"));
+    }
   }
   const due = () => { if (Date.now() - last >= 600000) refresh(); };
   document.addEventListener("visibilitychange",due);

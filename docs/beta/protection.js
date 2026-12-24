@@ -101,6 +101,7 @@
     "אם אתר אינו פועל, יש ללחוץ על המגן בסרגל הכלים, אחר כך על לחצן ההפעלה הגדול ולטעון את הדף מחדש. החריגה חלה רק על האתר הזה."
   ]
 };
+  const integrated = {"de": "Vollversion integriert", "en": "Full version included", "fr": "Version complète intégrée", "es": "Versión completa integrada", "nl": "Volledige versie inbegrepen", "it": "Versione completa integrata", "pt-PT": "Versão completa incluída", "pl": "Pełna wersja w zestawie", "cs": "Plná verze je součástí", "da": "Fuld version inkluderet", "sv-SE": "Fullversion ingår", "nb-NO": "Fullversjon inkludert", "fi": "Täysversio mukana", "tr": "Tam sürüm dahil", "uk": "Повну версію вбудовано", "el": "Περιλαμβάνεται η πλήρης έκδοση", "ja": "フル版を搭載", "ko": "전체 버전 포함", "ar": "النسخة الكاملة مدمجة", "he": "הגרסה המלאה כלולה"};
   const selector = document.getElementById("ubo-language");
   const copy = document.getElementById("ubo-copy");
   function show(language) {
@@ -108,8 +109,15 @@
       code.split("-")[0] === language.toLowerCase().split("-")[0]) || "de";
     selector.value = copy.lang = key;
     copy.dir = ["he","ar"].includes(key) ? "rtl" : "ltr";
-    copy.querySelectorAll("h3,p").forEach((el,i) => el.textContent = messages[key][i]);
+    const text = messages[key].slice();
+    const verified = document.querySelectorAll('[data-download-platform][data-shield="verified"]');
+    if (verified.length === 2) {
+      text[0] = integrated[key] + " · Windows & Linux";
+      text[1] = text[1].replace(/^[^.。]*[.。]\s*/u, "");
+    }
+    copy.querySelectorAll("h3,p").forEach((el,i) => el.textContent = text[i]);
   }
+  document.addEventListener("rosavio-beta-checked", () => show(selector.value));
   selector.addEventListener("change", () => show(selector.value));
   show(new URLSearchParams(location.search).get("lang") || navigator.language || "de");
 })();
