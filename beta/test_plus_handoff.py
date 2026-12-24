@@ -13,7 +13,7 @@ class Handoff(unittest.TestCase):
         if path.startswith("releases/"):
             return {"target_commitish":a.PRIOR,"draft":self.bad=="draft","prerelease":True}
         if path.startswith("actions/"):
-            return dict(head_sha=a.PRIOR if path.endswith("363") else "e0a32fdc32c3931eaaae314605348e254b869756",
+            return dict(head_sha=a.PRIOR if path.endswith("296") else "263b9e8ac084526058839b1232244e1d810d9f8e",
                         status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)
         self.assertEqual((path,method),("git/refs","POST"))
         if data["ref"] in self.refs: raise ValueError("duplicate")
@@ -21,7 +21,7 @@ class Handoff(unittest.TestCase):
     def invoke(self):
         old=dict(version="163.0" if self.bad=="version" else "162.0.2",id="20261223170000")
         with patch.object(a,"api",self.api),patch.object(a,"previous",return_value=old):
-            a.consume_plus(self.source)
+            a.consume_assistant(self.source)
     def test_once(self):
         self.invoke()
         with self.assertRaises(ValueError): self.invoke()

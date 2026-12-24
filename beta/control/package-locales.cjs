@@ -56,6 +56,25 @@ const [binary,root]=process.argv.slice(2);
    const aiRows=fs.readFileSync(path.join(__dirname,"assistant.txt"),"utf8").trim().split(/\r?\n/);
    const aiLabel=aiRows.find(row=>row.startsWith(locale+"|")).split("|")[1];
    assert.equal(aiEntry[1],aiEntry[0]==="WINNT"?aiLabel:"","Offline assistant "+locale);
+   if(aiEntry[0]==="WINNT"){
+     const labels=aiRows.find(row=>row.startsWith(locale+"|")).split("|").slice(1);
+     await s.script('await PanelUI.show();await new Promise(r=>setTimeout(r,350));');
+     const node=await s.command("WebDriver:FindElement",{using:"css selector",value:"#rosavio-ai-button"});
+     await s.command("WebDriver:ElementClick",{id:Object.values(node.value||node)[0]});
+     const dialog=await s.script(`
+       for(let i=0;i<50;i++){
+         const d=document.getElementById("rosavio-ai");
+         if(d?.open){
+           const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
+             ...Array.from(d.querySelectorAll("option"),o=>o.textContent),d.querySelector("button").disabled];
+           d.close();
+           return proof;
+         }
+         await new Promise(r=>setTimeout(r,100));
+       }
+       throw Error("Missing packaged AI assistant");`);
+     assert.deepEqual(dialog,[["ar","he"].includes(locale)?"rtl":"ltr",labels[0],labels[2],...labels.slice(3,6),true]);
+   }
    const menu=await s.script(`return ["menu_rosavioStatus","appMenu-rosavio-status"].map(id=>(document.getElementById(id)||PanelUI.mainView.querySelector("#"+id))?.getAttribute("label"));`);
    await openPage(s,"about:rosavio-status");
    const status=await s.script(`

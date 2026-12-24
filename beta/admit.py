@@ -4,14 +4,14 @@ from release import api, previous, version
 
 STATE = "rosavio-beta-watch-state"
 
-HANDOFF = "rosavio-plus-51361747926"
-PRIOR = "eeaff3899a5b2d7b70f9a5e2b4d6ab7085d0a287"
+HANDOFF = "rosavio-ai-51614557296"
+PRIOR = "5bfb4354643aae7c083597530e657f6b676aea4e"
 
 
-def consume_plus(sha):
+def consume_assistant(sha):
     # This is a separate, one-use same-version authorization. No regular
     # Firefox reservation can authorize it, or be consumed by it.
-    for ref in ("prepared/beta-plus-windows", HANDOFF+"-reserved", "beta/windows"):
+    for ref in ("prepared/beta-ai-windows", HANDOFF+"-reserved", "beta/windows"):
         if api("git/ref/heads/"+ref)["object"]["sha"] != sha:
             raise ValueError("Unexpected handoff revision")
     old = previous()
@@ -20,8 +20,8 @@ def consume_plus(sha):
     rel = api("releases/tags/rosavio-beta-win64-"+old["id"])
     if rel["target_commitish"] != PRIOR or rel["draft"] or not rel["prerelease"]:
         raise ValueError("Unexpected previous Beta release")
-    for run_id, source in [("51204740363", PRIOR),
-                           ("51383073223", "e0a32fdc32c3931eaaae314605348e254b869756")]:
+    for run_id, source in [("51614557296", PRIOR),
+                           ("51614556989", "263b9e8ac084526058839b1232244e1d810d9f8e")]:
         result = api("actions/runs/"+run_id)
         if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (source, 1, "completed", "success"):
             raise ValueError("Prior Beta checks not complete")
@@ -37,7 +37,7 @@ def admit(target, source, sha, run):
         with urllib.request.urlopen("https://product-details.mozilla.org/1.0/firefox_versions.json",timeout=25) as r:
             if json.load(r)["LATEST_FIREFOX_VERSION"]!=target:
                 raise ValueError("Firefox version changed")
-        return consume_plus(sha)
+        return consume_assistant(sha)
     reservation=api(f"contents/versions/{target}.json?ref="+STATE)
     if json.loads(base64.b64decode(reservation["content"]))!={"firefox":target,"source":sha}:
         raise ValueError("Unexpected reservation")
