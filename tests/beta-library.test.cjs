@@ -62,3 +62,31 @@ test("video history contains only completed basenames, private sessions excluded
 });
 
 require("./beta-amo.test.cjs");
+const fsDesk=require('node:fs'),vmDesk=require('node:vm');
+test('desk labels cover the twenty full locales and match the five tools',()=>{
+ const pathDesk=require('node:path');
+ const readDesk=f=>fsDesk.readFileSync(pathDesk.join(__dirname,'..',f),'utf8');
+ const code=readDesk('beta/control/beta-library.js');
+ const rows=JSON.parse(code.split('const translations = (')[1].split(');')[0]);
+ const locales=JSON.parse(readDesk('scripts/requested-languages.json')).locales;
+ assert.equal(locales.length,20);
+ for(const l of locales){
+  const words=rows[l.split('-')[0]].split('|');
+  assert.equal(words.length,18);assert(words.every(x=>x.trim()));assert.equal(new Set(words.slice(0,5)).size,5);
+ }
+});
+test('gestures ignore short, diagonal, stale, synthetic and modified drags and protect pinned tabs',()=>{
+ const code=fsDesk.readFileSync(require('node:path').join(__dirname,'../beta/control/beta-library.js'),'utf8');
+ const events=[],browser={currentURI:{spec:'https://example.org/'},browsingContext:{currentWindowGlobal:{}},canGoBack:true,canGoForward:true,goBack:()=>events.push('back'),goForward:()=>events.push('forward')};
+ const tab={hasAttribute:()=>false};
+ const ctx={config:"test.",gBrowser:{selectedBrowser:browser,selectedTab:tab,tabs:[tab,{}],removeTab:()=>events.push('close')},window:{},tools:[],Services:{prefs:{getBoolPref:()=>true},prompt:{confirm:()=>true}},document:{getElementById:()=>null},cleanURL:s=>new URL(s),BrowserCommands:{reload:()=>events.push('reload')}};
+ vmDesk.runInNewContext(code.slice(code.indexOf('let origin=null'),code.indexOf('const resetDrag=')),ctx);
+ function drag(x,y,extra={}){
+  const e={button:2,isTrusted:true,target:browser,timeStamp:1,screenX:0,screenY:0};
+  ctx.gesture({...e,type:'mousedown'});ctx.gesture({...e,type:'mouseup',screenX:x,screenY:y,...extra});
+ }
+ drag(-100,0,{isTrusted:false});drag(120,0,{altKey:true});drag(120,0,{timeStamp:4000});drag(60,0);drag(90,80);
+ tab.pinned=true;drag(0,120);tab.pinned=false;assert.deepEqual(events,[]);
+ drag(-120,0);drag(120,0);drag(0,-120);drag(0,120);
+ assert.deepEqual(events,['back','forward','reload','close']);
+});

@@ -36,6 +36,9 @@ const [binary,root]=process.argv.slice(2);
      document.getElementById("rosavio-beta-library-menu").doCommand();
      const dialog=document.getElementById("rosavio-beta-library");
      const buttons=()=>dialog.querySelectorAll("button");
+     const deskLabels=[...dialog.querySelectorAll("#rosavio-desk button")].map(b=>b.textContent.trim());
+     if(deskLabels.length!==5 || deskLabels.includes("") || new Set(deskLabels).size!==5)
+       throw Error("Incomplete desk controls");
      const heading=buttons()[1].textContent;
      buttons()[1].click();
      if(!heading || dialog.querySelector("h2")?.textContent!==heading)throw Error("Protection overview");
