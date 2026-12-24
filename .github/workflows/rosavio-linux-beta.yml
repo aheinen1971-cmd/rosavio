@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == '17cdc80d2d6b9760634906f73d838f311d756518'
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == '065117365f39b57fdba8faa523af255e0c8f234b'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
