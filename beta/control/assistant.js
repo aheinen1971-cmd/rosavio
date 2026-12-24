@@ -2,6 +2,18 @@
 // Chrome UI only. Never read tabs, documents, clipboard or web messages.
 ;(async () => {
   // No document text, credentials, or user-controlled command ever reaches argv.
+  function verifyAnswer(source, task, output) {
+    // Treat model output as untrusted plain text. Never reconstruct missing facts.
+    const ids = text => [...new Set(text.match(/\[ID\s+[\p{L}\p{N}_.:/-]+\]/giu) || [])];
+    const numbers = text => [...new Set(text.match(/[+\-−]?\p{Nd}+(?:[.,]\p{Nd}+)*/gu) || [])];
+    const money = text => [...new Set((text.match(/(?:[€£$¥]\s*\p{Nd}+(?:[.,]\p{Nd}+)*|\p{Nd}+(?:[.,]\p{Nd}+)*\s*(?:[€£$¥]|(?:EUR|USD|GBP|JPY|CHF)\b))/giu) || []).map(x=>x.replace(/\s/g,"")))];
+    const subset = (a,b) => a.every(v=>b.includes(v));
+    if (typeof output !== "string" || !output.trim()) return false;
+    const refs = ids(source), found = ids(output);
+    if (!subset(found,refs) || !subset(numbers(output),numbers(source)) ||
+        !subset(money(output),money(source))) return false;
+    return task === "ask" || (subset(refs,found) && subset(money(source),money(output)));
+  }
   async function localSession(signal) {
     const root = PathUtils.join(Services.dirsvc.get("LocalAppData", Ci.nsIFile).path, "PDF Werkbank");
     const path = PathUtils.join(root, "KI", "beta-session.json");
@@ -171,7 +183,7 @@
         failure = w[12];
         if (!response.ok) throw Error();
         const answer = await response.json();
-        if (typeof answer.text !== "string" || !answer.text.trim()) throw Error();
+        if (!verifyAnswer(text.value, mode.value, answer.text)) throw Error();
         if (active !== request) return;
         result.textContent = answer.text;
         status.textContent = (answer.clipped ? w[14]+" · " : "") + w[13];
