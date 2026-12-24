@@ -21,7 +21,7 @@ def consume_assistant(sha):
     if rel["target_commitish"] != PRIOR or rel["draft"] or not rel["prerelease"]:
         raise ValueError("Unexpected previous Beta release")
     for run_id, source in [("51614557296", PRIOR),
-                           ("51614556989", "263b9e8ac084526058839b1232244e1d810d9f8e")]:
+                           ("51632589217", "24f1a93dc7a8e225c30c1885ef501cb520cc8051")]:
         result = api("actions/runs/"+run_id)
         if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (source, 1, "completed", "success"):
             raise ValueError("Prior Beta checks not complete")
