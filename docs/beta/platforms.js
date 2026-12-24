@@ -34,7 +34,154 @@ const betaPlatforms = (() => {
   };
 
   // Bind descriptions to the exact source verified by the release check.
+  const deskLabels = {
+  "de": [
+    "Mausgesten",
+    "Datenschutzleiste",
+    "Werkzeugleiste",
+    "Schnellstarter",
+    "Arbeitsbereiche"
+  ],
+  "en": [
+    "Mouse gestures",
+    "Privacy bar",
+    "Toolbar",
+    "Quick launcher",
+    "Workspaces"
+  ],
+  "fr": [
+    "Gestes de souris",
+    "Barre de confidentialité",
+    "Barre d’outils",
+    "Lancement rapide",
+    "Espaces de travail"
+  ],
+  "es": [
+    "Gestos del ratón",
+    "Barra de privacidad",
+    "Barra de herramientas",
+    "Inicio rápido",
+    "Espacios de trabajo"
+  ],
+  "nl": [
+    "Muisgebaren",
+    "Privacybalk",
+    "Werkbalk",
+    "Snel starten",
+    "Werkruimten"
+  ],
+  "it": [
+    "Gesti del mouse",
+    "Barra della privacy",
+    "Barra degli strumenti",
+    "Avvio rapido",
+    "Aree di lavoro"
+  ],
+  "pt": [
+    "Gestos do rato",
+    "Barra de privacidade",
+    "Barra de ferramentas",
+    "Início rápido",
+    "Espaços de trabalho"
+  ],
+  "pl": [
+    "Gesty myszy",
+    "Pasek prywatności",
+    "Pasek narzędzi",
+    "Szybkie uruchamianie",
+    "Obszary robocze"
+  ],
+  "cs": [
+    "Gesta myši",
+    "Lišta soukromí",
+    "Nástrojová lišta",
+    "Rychlé spuštění",
+    "Pracovní prostory"
+  ],
+  "da": [
+    "Musebevægelser",
+    "Privatlivslinje",
+    "Værktøjslinje",
+    "Hurtigstart",
+    "Arbejdsområder"
+  ],
+  "sv": [
+    "Musgester",
+    "Integritetsfält",
+    "Verktygsfält",
+    "Snabbstart",
+    "Arbetsytor"
+  ],
+  "nb": [
+    "Musebevegelser",
+    "Personvernlinje",
+    "Verktøylinje",
+    "Hurtigstart",
+    "Arbeidsområder"
+  ],
+  "fi": [
+    "Hiirieleet",
+    "Tietosuojapalkki",
+    "Työkalupalkki",
+    "Pikakäynnistys",
+    "Työtilat"
+  ],
+  "tr": [
+    "Fare hareketleri",
+    "Gizlilik çubuğu",
+    "Araç çubuğu",
+    "Hızlı başlatma",
+    "Çalışma alanları"
+  ],
+  "uk": [
+    "Жести миші",
+    "Панель приватності",
+    "Панель інструментів",
+    "Швидкий запуск",
+    "Робочі простори"
+  ],
+  "el": [
+    "Χειρονομίες ποντικιού",
+    "Γραμμή απορρήτου",
+    "Γραμμή εργαλείων",
+    "Γρήγορη εκκίνηση",
+    "Χώροι εργασίας"
+  ],
+  "ja": [
+    "マウスジェスチャー",
+    "プライバシーバー",
+    "ツールバー",
+    "クイック起動",
+    "ワークスペース"
+  ],
+  "ko": [
+    "마우스 제스처",
+    "개인정보 보호 도구 모음",
+    "도구 모음",
+    "빠른 실행",
+    "작업 공간"
+  ],
+  "ar": [
+    "إيماءات الفأرة",
+    "شريط الخصوصية",
+    "شريط الأدوات",
+    "التشغيل السريع",
+    "مساحات العمل"
+  ],
+  "he": [
+    "מחוות עכבר",
+    "סרגל פרטיות",
+    "סרגל כלים",
+    "הפעלה מהירה",
+    "סביבות עבודה"
+  ]
+};
   function notes(sha) {
+    if (['681509e10523dac9d93328efc32695030bf3ace1','83b57cd051a6d095f8e6b88229bc4568b3809060'].includes(sha)) {
+      const language = (document.getElementById("ubo-language")?.value ||
+        new URLSearchParams(location.search).get("lang") || navigator.language || "de").split("-")[0].toLowerCase();
+      return "uBlock Origin · " + (deskLabels[language] || deskLabels.de).join(" · ");
+    }
     if (["b4606b8b0f77ac25829878f0b3b97f00324d18aa",
          "065117365f39b57fdba8faa523af255e0c8f234b"].includes(sha))
       return "uBlock Origin · Schutzübersicht, Website-Hilfe, Speicher je Prozess, gruppierte Rosenpfad-Einträge und bis zu drei Wiederaufnahmeversuche für direkte Video-Downloads";
@@ -261,7 +408,7 @@ const betaPlatforms = (() => {
         "rosavio-beta-win64-20261223003654":"Mit Schaltzentrum",
         "rosavio-beta-linux-x64-20261223050146":"Mit Schaltzentrum"
       }[tag] || "Änderungen siehe Versionshinweise";
-      return {version,build,timestamp,release:root+"tag/"+tag,archive:assets.get(p.archive),features};
+      return {version,build,timestamp,sha:run.head_sha,release:root+"tag/"+tag,archive:assets.get(p.archive),features};
     }
     return {...p,job,runs,jobsFor,verified,lastStatus,rememberStatus};
   }
@@ -272,6 +419,14 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
   const p = betaPlatforms.platform(block.dataset.downloadPlatform);
   const el = role => block.querySelector('[data-role="'+role+'"]');
   let busy = false, last = 0;
+  let latestNotes = "", releasedNotes = "";
+  document.getElementById("ubo-language")?.addEventListener("change", () => {
+    for (const [role,sha] of [["version",releasedNotes],["work",latestNotes]]) {
+      const label = el(role);
+      if (!sha || label.hidden || !label.textContent.includes("uBlock Origin · ")) continue;
+      label.textContent = label.textContent.split("uBlock Origin · ")[0] + betaPlatforms.notes(sha);
+    }
+  });
   async function refresh() {
     if (busy || document.hidden) return;
     busy = true;
@@ -288,6 +443,7 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
     try {
       const list = await p.runs();
       const latest = list[0];
+      latestNotes = latest?.head_sha;
       if (latest && ["in_progress","queued","waiting","pending"].includes(latest.status)) {
         const label = latest.status === "in_progress" ? "In Prüfung" : "Prüfung ausstehend";
         work.textContent = label + " · " + (betaPlatforms.notes(latest.head_sha) || "Details im neuesten Lauf");
@@ -298,6 +454,7 @@ for (const block of document.querySelectorAll("[data-download-platform]")) {
         el("version").textContent = "Noch keine bestätigte Freigabe.";
         return;
       }
+      releasedNotes = published.sha;
       el("version").textContent = "Beta " + published.version + " · Build " + published.build +
         (published.features ? " · " + published.features : "");
       block.dataset.shield = published.features?.startsWith("uBlock Origin ·") ? "verified" : "";
