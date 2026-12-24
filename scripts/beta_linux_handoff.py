@@ -17,6 +17,9 @@ def idle(c):
 
 
 def handoff(c,current,apply=False):
+    # The replacement Linux run already includes Studio. Never dispatch it twice.
+    if head(c,REF)==LINUX and head(c,PREP)==LINUX:
+        return "consumed"
     if head(c,MARK+"-started"):
         return "consumed"
     if head(c,MARK+"-reserved"):

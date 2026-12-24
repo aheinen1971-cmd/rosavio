@@ -56,6 +56,11 @@ class Handoff(unittest.TestCase):
 
     def check(self):return h.handoff(self,lambda:h.VERSION,True)
 
+    def test_consolidated_linux_already_started(self):
+        self.refs[h.PREP]=h.LINUX
+        self.assertEqual(self.check(),"consumed")
+        self.assertFalse(self.calls)
+
     def test_once(self):
         self.assertEqual(h.handoff(self,lambda:h.VERSION),"ready")
         self.assertFalse(self.calls)
