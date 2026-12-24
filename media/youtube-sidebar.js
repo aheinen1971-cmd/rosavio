@@ -12,6 +12,44 @@
   const progress = document.querySelector('#youtube-progress');
   const title = document.querySelector('#youtube-title');
   const name = document.querySelector('#youtube-filename');
+  const presets=document.querySelector('#vf-presets');
+  const percent=document.querySelector('#vf-percent');
+  const frame=document.querySelector('#vf-frame');
+  const queuedNames=new Map();
+  let tabTitle='', scanID=0, pictureURL=null;
+  // Only after an explicit click. Never fetch thumbnails, cookies or tab screenshots.
+  async function localFrame(url) {
+    pictureURL=null;
+    frame.hidden=true; frame.removeAttribute('src');
+    try {
+      const [tab]=await browser.tabs.query({active:true,windowId:currentWindow.id});
+      if (background.videoFinderYouTubeURL(tab?.url)!==url) return;
+      const [capture]=await browser.scripting.executeScript({target:{tabId:tab.id},func:()=>{
+        const v=document.querySelector('video.html5-main-video')||document.querySelector('video');
+        if (!v || v.readyState<2 || !v.videoWidth || !v.videoHeight || v.mediaKeys) return null;
+        const c=document.createElement('canvas'); c.width=480; c.height=270;
+        const scale=Math.min(480/v.videoWidth,270/v.videoHeight);
+        const w=v.videoWidth*scale,h=v.videoHeight*scale;
+        c.getContext('2d').drawImage(v,(480-w)/2,(270-h)/2,w,h);
+        return {url:location.href,src:c.toDataURL('image/jpeg',0.78)};
+      }});
+      const data=capture?.result;
+      if (data?.src?.startsWith('data:image/jpeg;base64,') &&
+          background.videoFinderYouTubeURL(data.url)===url && state.url===url && currentURL===url) {
+        frame.src=data.src; pictureURL=url; frame.hidden=false;
+      }
+    } catch {} // A protected frame is optional.
+  }
+  function markQuality(){
+    const selected=state.choices.find(c=>c.selector===select.value);
+    const format=document.querySelector('#vf-format');
+    format.textContent=selected ? mediaText(selected.merged?'youtubeMerge':'youtubeCombined') : '';
+    for(const b of presets.children) {
+      b.disabled=select.disabled;
+      b.setAttribute('aria-pressed',String(b.value===select.value));
+    }
+  }
+  select.addEventListener('change',markQuality);
   let currentURL = null;
   let state = {phase:'idle',busy:false,choices:[]};
   let choicesKey = '';
@@ -34,6 +72,7 @@
   }
   select.addEventListener('change',showEstimate);
   const waiting = document.createElement('div');
+  waiting.id='vf-waiting'; estimate.id='vf-estimate';
   actions.after(waiting);
   const options=document.createElement('div');
   const label=document.createElement('label'), remember=document.createElement('input');
@@ -58,12 +97,16 @@
     if (previousQueue === key) return;
     previousQueue = key;
     waiting.replaceChildren();
+    for(const url of queuedNames.keys()) if(!urls.includes(url)) queuedNames.delete(url);
     if (state.busy && state.queueHeight && currentURL && currentURL !== state.url && !urls.includes(currentURL)) {
       const url = currentURL;
       const add = document.createElement('button');
       add.textContent = mediaText('queueVideo') + ' · ' + state.queueHeight + 'p';
       add.disabled = urls.length >= 20;
-      add.onclick = () => controller.add(url);
+      add.onclick = () => {
+        if (tabTitle) queuedNames.set(url,tabTitle);
+        controller.add(url);
+      };
       waiting.append(add);
     }
     if (!urls.length) return;
@@ -78,7 +121,8 @@
     }
     urls.forEach((url,index) => {
       const remove = document.createElement('button');
-      remove.textContent = (index+1) + ' · ' + url.slice(-11) + ' · ' + mediaText('cancel');
+      remove.dir='auto';
+      remove.textContent = mediaNumber(index+1) + ' · ' + (queuedNames.get(url)||url.slice(-11)) + ' · ' + mediaText('cancel');
       remove.onclick = () => controller.remove(url);
       waiting.append(remove);
     });
@@ -102,7 +146,12 @@
     save.disabled = state.busy || !state.choices.length;
     cancel.disabled = !state.busy || !!state.picking;
     select.disabled = state.busy || !state.choices.length;
-    title.textContent = state.title || '';
+    section.dataset.phase=state.phase;
+    title.textContent = state.title || (currentURL && (!state.url || state.url===currentURL) ? tabTitle : '');
+    if (pictureURL !== state.url) {frame.hidden=true; frame.removeAttribute('src'); pictureURL=null;}
+    const known=state.phase==='downloading' && Number.isFinite(state.percent);
+    percent.hidden=!known;
+    percent.textContent=known ? mediaNumber(state.percent/100,{style:'percent'}) : '';
     name.value = state.filenameTitle ?? state.title ?? '';
     name.disabled = state.busy || !state.choices.length;
     const key = JSON.stringify(state.choices);
@@ -111,12 +160,32 @@
       select.replaceChildren(...state.choices.map(choice => {
         const option = document.createElement('option');
         option.value = choice.selector;
-        option.textContent = `${choice.height || '?'}p · ${mediaText(choice.merged ? 'youtubeMerge' : 'youtubeCombined')}`;
+        const repeated=state.choices.some(c=>c!==choice && c.height===choice.height);
+        option.textContent=(choice.height || '?')+'p'+(repeated?' · '+mediaText(choice.merged?'youtubeMerge':'youtubeCombined'):'');
         return option;
       }));
       const combined = state.choices.find(c => !c.merged);
       if (combined) select.value = combined.selector;
+      presets.replaceChildren();
+      for(const height of [720,1080,2160]) {
+        const matches=state.choices.filter(c=>c.height===height);
+        const choice=matches.find(c=>!c.merged)||matches[0];
+        if(!choice) continue;
+        const b=document.createElement('button');
+        b.value=choice.selector; b.dir='ltr';
+        b.textContent=height===2160?'4K':height+'p';
+        b.title=Array.from(select.options).find(o=>o.value===b.value).textContent;
+        b.onclick=()=>{select.value=b.value; select.dispatchEvent(new Event('change'));};
+        presets.append(b);
+      }
     }
+    if(state.busy && state.selected) select.value=state.selected;
+    section.dataset.busy=String(!!state.busy);
+    const active=document.querySelector('#vf-active');
+    const chosen=state.choices.find(c=>c.selector===state.selected);
+    active.hidden=!state.busy || !chosen;
+    active.textContent=active.hidden?'':[(name.value!==title.textContent?name.value:''),chosen.height+'p · '+mediaText(chosen.merged?'youtubeMerge':'youtubeCombined')].filter(Boolean).join('\n');
+    markQuality();
     showEstimate();
     progress.hidden = !state.busy;
     if (state.phase === 'downloading' && Number.isFinite(state.percent)) progress.value = state.percent;
@@ -134,29 +203,29 @@
       code:state.code,pageURL:state.url,
       retry:()=>state.choices.length&&state.code!=='youtubeQualityChanged' ? saveVideo() : controller.inspect(state.url,true)
     });
-    if (state.phase === 'downloading' && Number.isFinite(state.percent)) {
-      status.textContent += ` ${mediaNumber(state.percent,{maximumFractionDigits:0})} %`;
-    }
     if (state.phase === 'downloading' && state.speed > 0 && Number.isFinite(state.speed)) {
       const mega = state.speed >= 1000000;
       const rate = mediaNumber(state.speed / (mega ? 1000000 : 1000), {
         style:'unit', unit:mega ? 'megabyte-per-second' : 'kilobyte-per-second',
         maximumFractionDigits:2, maximumSignificantDigits:3
       });
-      status.textContent += ' · ' + rate;
+      status.textContent += (/[:：]\s*$/.test(status.textContent) ? ' ' : ' · ') + rate;
       if (Number.isFinite(state.eta) && state.eta > 0 && Number.isFinite(state.percent)) {
         status.textContent += ' · ' + mediaText('youtubeTrackEta', {time:'\u2066' + formatDuration(Math.ceil(state.eta)) + '\u2069'});
       }
     }
   }
   async function tabChanged() {
+    const request=++scanID;
     try {
       const [tab] = await browser.tabs.query({active:true,windowId:currentWindow.id});
+      if (request!==scanID) return;
+      tabTitle=String(tab?.title||'').replace(/ - YouTube$/, '').trim();
       currentURL = background.videoFinderYouTubeURL(tab?.url || '');
-    } catch { currentURL = null; }
+    } catch { if(request!==scanID)return; currentURL = null; tabTitle=""; }
     render();
   }
-  detect.onclick = () => currentURL && controller.inspect(currentURL);
+  detect.onclick = () => { if(currentURL){controller.inspect(currentURL); localFrame(currentURL);} };
   name.oninput = () => controller.setFilenameTitle(name.value);
   function saveVideo() {
     if (controller.alreadySaved(select.value) && !confirm(mediaText('repeatVideo'))) return;

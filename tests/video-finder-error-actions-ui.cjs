@@ -5,6 +5,7 @@ fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{
  const file=path.join(root,new URL(req.url,'http://localhost').pathname);
  if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
+ if(req.url==='/vf-test.mp4'){res.setHeader('Content-Type','video/mp4');return res.end(fs.readFileSync(path.join(__dirname,'fixtures/video-finder/video.mp4')));}
  if(req.url==='/blocked.m3u8'){res.writeHead(403);return res.end();}
  if(req.url==='/neutral.m3u8'){res.setHeader('Content-Type','application/vnd.apple.mpegurl');return res.end('#EXTM3U\n#EXTINF:1,\n/neutral.ts\n#EXT-X-ENDLIST');}
  if(req.url==='/neutral.ts')return res.end(fs.readFileSync(path.join(__dirname,'fixtures/video-finder/video.ts')));
@@ -54,6 +55,7 @@ const server=http.createServer((req,res)=>{
     return names;
   }),['one.mp4','two.mp4']);
   assert.equal(await page.evaluate(()=>sent.length),0,'never retries or inspects automatically');
+  await require('./beta-video-design.cjs')(page,locale,messages,out);
   await page.locator('#youtube-detect').click();
   await page.evaluate(()=>{receive({type:'info',title:'Neutral film',choices:[{selector:'18',height:360,merged:false}]});receive({type:'idle'});});
   await page.locator('#youtube-filename').fill('My edited title');
