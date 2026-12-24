@@ -4,6 +4,7 @@ const assert=require("node:assert/strict");
 const http=require("node:http");
 const delay=require("node:timers/promises").setTimeout;
 function validate(state) {
+  assert.ok(state,"uBlock filter dashboard not loaded");
   assert.equal(state.auto,true,"uBlock automatic list updates disabled");
   for(const key of ["easylist","easyprivacy","ublock-filters","ublock-privacy","ublock-quick-fixes","ublock-badware","ublock-unbreak","urlhaus-1","plowe-0"])
     assert(state.lists.some(l=>l.key===key),"Missing active list: "+key);
@@ -25,8 +26,10 @@ async function run(s){
  const context=value=>s.command("Marionette:SetContext",{value});
  const read=async script=>(await s.command("WebDriver:ExecuteScript",{script,args:[]})).value;
  try {
-  await s.script(`const policy=WebExtensionPolicy.getByID("uBlock0@raymondhill.net");
+  await context("chrome");
+  const opened=await s.script(`const policy=WebExtensionPolicy.getByID("uBlock0@raymondhill.net");
     gBrowser.selectedBrowser.loadURI(Services.io.newURI(policy.getURL("3p-filters.html")),{triggeringPrincipal:Services.scriptSecurityManager.getSystemPrincipal()});return true;`);
+  assert.equal(opened,true,"Unable to open uBlock filter dashboard");
   await context("content");
   let state;
   for(let i=0;i<36;i++){
