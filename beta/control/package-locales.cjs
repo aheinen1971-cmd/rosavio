@@ -121,6 +121,12 @@ const [binary,root]=process.argv.slice(2);
        const field=document.querySelector('input[type="search"]');
        const sort=document.getElementById("beta-sort-mode");
        if(sort?.options.length===3 && sort.value==="off" && field?.placeholder && field.getAttribute("aria-label")===field.placeholder){
+          const ids=["vf-frame","vf-presets","vf-format","vf-active","vf-percent","vf-waiting","youtube-title",
+                     "youtube-quality","youtube-filename","youtube-save","youtube-cancel","youtube-open","youtube-folder"];
+          for (const id of ids) if (!document.getElementById(id)) throw Error("Missing Video Finder control: "+id);
+          const css=getComputedStyle(document.documentElement);
+          if (!css.getPropertyValue("--accent").trim() || !document.querySelector("#youtube-save").textContent.trim()
+              || document.querySelectorAll("output").length!==1) throw Error("Video Finder layout or counter");
           field.value="Rosavio QA"; field.dispatchEvent(new Event("input"));
           if(document.querySelector("output")?.textContent.trim()!=="0 / 0")throw Error("Filter did not run");
           return field.placeholder;
