@@ -48,9 +48,9 @@ const [binary,root]=process.argv.slice(2);
      const ok=dialog.lang===Services.locale.appLocaleAsBCP47 && help?.length>20 &&
        dialog.dir===(["ar","he"].includes(dialog.lang)?"rtl":"ltr");
      dialog.close();
-     return ok;
+     return ok ? deskLabels : false;
    `);
-   assert.equal(shield,true,JSON.stringify(shield));
+   assert.ok(Array.isArray(shield) && shield.length===5,JSON.stringify(shield));
    headings.add(result.title);
    const updatesTab=await openPage(s,"about:rosavio-updates");
    const proof=await s.script(`
@@ -65,7 +65,9 @@ const [binary,root]=process.argv.slice(2);
        await new Promise(r=>setTimeout(r,100));
      }
      throw Error("Missing packaged comparison");`);
-   assert.deepEqual(proof,[locale,["ar","he"].includes(locale)?"rtl":"ltr",6,12,5,true]);
+   assert.deepEqual(proof,[locale,["ar","he"].includes(locale)?"rtl":"ltr",6,12,11,true]);
+   const entries=await s.script('return [...document.querySelectorAll("#beta-comparison ul li")].slice(-6).map(node=>node.textContent);');
+   assert.deepEqual(entries,["uBlock Origin",...shield]);
    assert.notEqual(await openPage(s,result.url),updatesTab);
    const hint=await s.script(`
      for(let i=0;i<100;i++){

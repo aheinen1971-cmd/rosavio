@@ -32,7 +32,9 @@ class Comparison(unittest.TestCase):
         for locale,(heading,hint,rows,more) in data.items():
             self.assertTrue(heading and hint)
             self.assertEqual(len(rows),6)
-            self.assertEqual(len(more),6)
+            self.assertEqual(len(more),12)
+            self.assertEqual(more[6],"uBlock Origin")
+            self.assertEqual(len(set(more[-5:])),5)
             for row in rows:
                 self.assertEqual(len(row),3)
                 for text in row:
