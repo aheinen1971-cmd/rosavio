@@ -61,6 +61,7 @@ let session,server;
  `);
  if(migrated!==true || fs.readFileSync(actionFile,"utf8")!==JSON.stringify(legacy))
    throw Error("Legacy actions lost or written before save");
+ await require("../beta/check-ublock.cjs")(session,"de");
  let workspaceAfter=null;
  if(workspaceTest){workspaceAfter=await require('./check-workspace-state.cjs')(session,root,'verify');await require('./check-workspace.cjs')(session,path.join(releaseDir,'local-workspace-check'));}
  if(browserPagesTest)await require('./check-browser-pages.cjs')(session,path.join(releaseDir,'local-browser-pages-check'));

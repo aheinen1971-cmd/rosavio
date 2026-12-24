@@ -31,6 +31,8 @@ def install(browser, change):
     files = ("beta-plus.js", "beta-library.js", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
     for filename in files:
         (content / filename).write_bytes((HERE / filename).read_bytes())
+    with (content/"rosavio-control-host.js").open("ab") as host:
+        host.write(b"\n"+(HERE/"ublock-toolbar.js").read_bytes())
     rows = [line.split("|") for line in (HERE/"plus.txt").read_text(encoding="utf8").splitlines()]
     words = {r[0]:r[1:] for r in rows}
     if len(rows)!=20 or set(words)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"]) or any(len(r)!=27 or not all(r) for r in rows):

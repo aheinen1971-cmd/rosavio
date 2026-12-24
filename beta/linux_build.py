@@ -135,6 +135,8 @@ def test():
     paths = json.loads((out/"paths.json").read_text())
     info = json.loads((dist/"upstream.json").read_text())
     pkg = Path(paths["package"])
+    from ublock import bundle
+    bundle(pkg)
     script("verify-video-finder-package.py", pkg)
     rose = Image.open(PROJECT/"docs/beta/rose.png").convert("RGBA")
     for size in (16, 32, 48, 64, 128):
