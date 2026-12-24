@@ -5,7 +5,7 @@ REF = "beta/linux-x64"
 FILE = "rosavio-linux-beta.yml"
 PREP = "prepared/beta-studio-linux24"
 MARK = "rosavio-studio-linux-51632589217"
-NEXT = "350670cc8afdcd74b743c9e04e4a3d7a018e04b3"
+NEXT = "b58207d140db05d97e01070f4ccaad4658173bbf"
 
 
 def idle(c):
