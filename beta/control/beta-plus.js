@@ -38,7 +38,78 @@ window.RosavioPlus=(()=>{
     } catch {return null;} finally {clearTimeout(timer);}
   }
   const theme={colour:[0,1,2,3],size:[0,13,15,17,19],opacity:[100,90,80],pattern:[0,1,2]};
+// SPDX-License-Identifier: MPL-2.0
+  const studioLabels=null /*STUDIO_WORDS*/;
+  const effects={glass:true,glow:true,address:true,menus:true,compactNav:false};
+  const vertical="sidebar.verticalTabs", visibility="sidebar.visibility";
+  const backup=prefix+"previousVisibility";
+  function applyStudio(){
+    const pref=Services.prefs;
+    for(const [key,fallback] of Object.entries(effects)){
+      document.documentElement.toggleAttribute("rv-"+key.toLowerCase(),pref.getBoolPref(prefix+key,fallback));
+    }
+  }
+  function appearance(body,add,locale){
+    const pref=Services.prefs;
+    const labels=studioLabels[locale]||studioLabels["en-US"];
+    const group=add("div",body);
+    group.id="rv-appearance";
+    const controls=[];
+    function check(name,action){
+      const label=add("label",group);
+      const input=add("input",label);
+      input.type="checkbox";
+      input.id="rv-choice-"+name;
+      add("span",label,labels[controls.length]);
+      controls.push(input);
+      input.onchange=e=>{
+        if(e.isTrusted && !input.disabled)action(input.checked);
+        sync();
+      };
+      return input;
+    }
+    for(const key of Object.keys(effects))check(key,on=>pref.setBoolPref(prefix+key,on));
+    const auto=()=>pref.getStringPref(visibility,"")==="expand-on-hover";
+    function restoreVisibility(){
+      if(pref.prefIsLocked(visibility))return;
+      if(auto()){
+        const previous=pref.getStringPref(backup,"");
+        if(["hide-on-close","always-show"].includes(previous))pref.setStringPref(visibility,previous);
+        else pref.clearUserPref(visibility);
+        if(auto())pref.setStringPref(visibility,"always-show");
+      }
+      pref.clearUserPref(backup);
+    }
+    const tabs=check("vertical",on=>{
+      if(!on && pref.prefHasUserValue(backup))restoreVisibility();
+      pref.setBoolPref(vertical,on);
+    });
+    const hover=check("hover",on=>{
+      if(!pref.getBoolPref(vertical,false))return;
+      if(on){
+        pref.setStringPref(backup,pref.prefHasUserValue(visibility)?pref.getStringPref(visibility,""):"");
+        pref.setStringPref(visibility,"expand-on-hover");
+      }else restoreVisibility();
+    });
+    function sync(){
+      Object.entries(effects).forEach(([key,fallback],i)=>{
+        controls[i].checked=pref.getBoolPref(prefix+key,fallback);
+        controls[i].disabled=pref.prefIsLocked(prefix+key);
+      });
+      tabs.checked=pref.getBoolPref(vertical,false);
+      tabs.disabled=pref.prefIsLocked(vertical)||!pref.getBoolPref("sidebar.revamp",true);
+      hover.disabled=!tabs.checked||pref.prefIsLocked(visibility)||!pref.getBoolPref("sidebar.revamp",true);
+      hover.checked=tabs.checked&&auto();
+    }
+    sync();
+  }
+  function resetEffects(){
+    const pref=Services.prefs;
+    for(const key of Object.keys(effects))if(!pref.prefIsLocked(prefix+key))pref.clearUserPref(prefix+key);
+  }
+
   function apply(){
+    applyStudio();
     const root=document.documentElement;
     const {colour,size,opacity,pattern}=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
     root.toggleAttribute("rosavio-studio",!!(wallpaper||colour||size||pattern||opacity!==100));
@@ -160,6 +231,7 @@ window.RosavioPlus=(()=>{
     }
     function studio(){
       page(4);
+      appearance(body,add,locale);
       option("colour",t[5],theme.colour,["🔵","🟢","🟣","🔴"]);
       option("size",t[6],theme.size,["Auto","13 px","15 px","17 px","19 px"]);
       option("opacity",t[7],theme.opacity,["100 %","90 %","80 %"]);
@@ -177,7 +249,7 @@ window.RosavioPlus=(()=>{
         status.textContent="";
         setImage(file);
       };
-      button(body,t[25],()=>{setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
+      button(body,t[25],()=>{resetEffects();setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
     }
     async function bookmarks(){
       page(12,23);
