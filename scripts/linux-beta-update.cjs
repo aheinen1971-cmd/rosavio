@@ -65,6 +65,7 @@ let session,server;
  let workspaceAfter=null;
  if(workspaceTest){workspaceAfter=await require('./check-workspace-state.cjs')(session,root,'verify');await require('./check-workspace.cjs')(session,path.join(releaseDir,'local-workspace-check'));}
  if(browserPagesTest)await require('./check-browser-pages.cjs')(session,path.join(releaseDir,'local-browser-pages-check'));
+ await require("../beta/blocker-health.cjs").run(session);
  await session.close();session=null;
  fs.unlinkSync(path.join(resources,'distribution/policies.json'));
  fs.writeFileSync(path.join(releaseDir,'local-update-test.json'),JSON.stringify({passed:true,actionsPreserved:true,platform,before,after,status,workspaceAfterUpdatePassed:workspaceTest,browserPagesAfterUpdatePassed:browserPagesTest,workspaceBefore,workspaceAfter},null,2));
