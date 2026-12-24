@@ -125,6 +125,7 @@ async function upgrade() {
     await identity(session, state.buildID);
     assert.equal(await session.script('return Services.prefs.getStringPref("rosavio.beta.qa");'), "preserved");
     await require("./check-ublock.cjs")(session, before.locale || "de");
+    await require("./blocker-health.cjs").run(session);
     console.log("Native update from previous Beta and restart passed.");
   } finally {
     if (session) await session.close();

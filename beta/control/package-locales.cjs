@@ -83,6 +83,7 @@ const [binary,root]=process.argv.slice(2);
      throw Error("Missing history filter");`);
    assert.equal(typeof hint,"string",JSON.stringify(hint));
    hints.add(hint);
+   if(locale==="de")await require("../blocker-health.cjs").run(s);
    console.log(locale,result.title,hint);
   } finally {await s.close();}
  }
