@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#rosavio-ai{color-scheme:dark;box-sizing:border-box;width:min(560px,92vw);max-height:88vh;overflow:auto;border:1px solid #639bdd;border-radius:20px;padding:24px;color:#f5faff;background:linear-gradient(145deg,#143f78,#071a39);font:menu;box-shadow:0 12px 50px #00173380}
+#rosavio-ai::backdrop{background:#07162f85}
+#rosavio-ai h2{margin:0;color:#d9eeff}
+#rosavio-ai p{line-height:1.55}
+#rosavio-ai :is(textarea,input,select,button){box-sizing:border-box;font:inherit;color:inherit;background:#091f41;border:1px solid #78aae6;border-radius:9px;padding:9px;margin-block-end:10px}
+#rosavio-ai :is(textarea,input,select){width:100%}
+#rosavio-ai textarea{min-height:110px;resize:vertical}
+#rosavio-ai button{margin-inline-end:8px;cursor:pointer}
+#rosavio-ai button:first-child{background:#135ab2}
+#rosavio-ai button:disabled{opacity:.62;cursor:default}
+#rosavio-ai .ai-result{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;line-height:1.55}
+#rosavio-ai [hidden]{display:none}
+@media(forced-colors:active){#rosavio-ai{background:Canvas;color:CanvasText}}

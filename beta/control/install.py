@@ -44,6 +44,15 @@ def install(browser, change):
         (content / filename).write_bytes((HERE / filename).read_bytes())
     with (content/"rosavio-control-host.js").open("ab") as host:
         host.write(b"\n"+(HERE/"ublock-toolbar.js").read_bytes())
+    ai_rows = [line.split("|") for line in (HERE/"assistant.txt").read_text(encoding="utf8").splitlines()]
+    ai_words = {row[0]:row[1:] for row in ai_rows}
+    if (len(ai_rows) != 20 or set(ai_words) != set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])
+            or any(len(row) != 16 or not all(row) for row in ai_rows)):
+        raise ValueError("Incomplete offline assistant labels")
+    with (content/"rosavio-control-host.js").open("ab") as host:
+        host.write(b"\n"+(HERE/"assistant.js").read_bytes().replace(b"null /*ASSISTANT_WORDS*/",json.dumps(ai_words).encode("ascii")))
+    with (content/"rosavio-control-bar.css").open("ab") as style:
+        style.write(b"\n"+(HERE/"assistant.css").read_bytes())
     rows = [line.split("|") for line in (HERE/"plus.txt").read_text(encoding="utf8").splitlines()]
     words = {r[0]:r[1:] for r in rows}
     if len(rows)!=20 or set(words)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"]) or any(len(r)!=27 or not all(r) for r in rows):

@@ -52,6 +52,10 @@ const [binary,root]=process.argv.slice(2);
    `);
    assert.ok(Array.isArray(shield) && shield.length===5,JSON.stringify(shield));
    headings.add(result.title);
+   const aiEntry=await s.script('return [Services.appinfo.OS,PanelUI.mainView.querySelector("#rosavio-ai-button")?.getAttribute("label") || ""];');
+   const aiRows=fs.readFileSync(path.join(__dirname,"assistant.txt"),"utf8").trim().split(/\r?\n/);
+   const aiLabel=aiRows.find(row=>row.startsWith(locale+"|")).split("|")[1];
+   assert.equal(aiEntry[1],aiEntry[0]==="WINNT"?aiLabel:"","Offline assistant "+locale);
    const menu=await s.script(`return ["menu_rosavioStatus","appMenu-rosavio-status"].map(id=>(document.getElementById(id)||PanelUI.mainView.querySelector("#"+id))?.getAttribute("label"));`);
    await openPage(s,"about:rosavio-status");
    const status=await s.script(`
