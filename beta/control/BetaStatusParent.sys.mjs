@@ -13,7 +13,7 @@ export class BetaStatusParent extends JSWindowActorParent {
    platform:Services.appinfo.OS==="WINNT"?"windows":"linux",locale:Services.locale.appLocaleAsBCP47,
    ubo:addon?.version,active};
   if(name==="Filters"&&active&&bc.currentWindowGlobal===this.manager){
-   const win=bc.embedderElement.ownerGlobal;
+   const win=bc.embedderElement.ownerDocument.defaultView;
    if(win.gBrowser.selectedBrowser===bc.embedderElement)
     win.openTrustedLinkIn(policy.getURL("dashboard.html#3p-filters.html"),"tab");
   }
