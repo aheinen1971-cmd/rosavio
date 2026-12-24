@@ -58,3 +58,9 @@ body::after{right:0;transform:scaleX(-1);background-position:center 32px}
   48%{translate:0 5px;filter:drop-shadow(0 1px 3px rgba(40,182,255,.65))}
 }
 @media print,(forced-colors:active){body::before,body::after{display:none}}
+
+#werbeschutz{margin-block:1.6rem;padding:clamp(1rem,3vw,2rem);background:#eff6ff;color:#12294e;border:1px solid #b8d5f5;border-radius:1.2rem;scroll-margin-top:6rem}
+#werbeschutz>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;font-size:1.15rem}
+#werbeschutz select{margin-inline-start:auto;max-width:100%;padding:.45rem .7rem;border:1px solid #7295c3;background:white;color:#133769;border-radius:.65rem;font:inherit;font-size:1rem}
+#werbeschutz :is(h3,p,a){color:#14376a;text-align:start}
+#werbeschutz h3{margin-top:1rem}

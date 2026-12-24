@@ -8,9 +8,10 @@
   <title>Rosavio Beta – Die blaue Rose für Windows und Linux</title>
   <meta name="description" content="Teste neue Funktionen von Rosavio für Windows x64 und Linux x86_64 mit eigenem Profil und separaten Beta-Updates.">
   <link rel="icon" href="rose.png?v=stem1">
-  <link rel="stylesheet" href="beta.css?v=bluevine1">
+  <link rel="stylesheet" href="beta.css?v=bluevine2">
   <link rel="stylesheet" href="platforms.css?v=1">
   <script defer src="platforms.js?v=features3"></script>
+  <script defer src="protection.js?v=1"></script>
 </head>
 <body>
   <header>
@@ -59,6 +60,16 @@
       <p class="label">Rosavio Beta · Unsere Spielwiese</p>
       <h2 id="ideen">Daran arbeiten wir</h2>
       <p>Wir testen neue Ideen zuerst in der Beta. Ob du sie schon ausprobieren kannst, siehst du oben bei der letzten Freigabe für dein System.</p>
+      <aside id="werbeschutz" aria-labelledby="ubo-title">
+        <div><img src="ublock.svg" width="44" height="44" alt=""><strong>uBlock Origin</strong>
+          <select id="ubo-language" aria-label="Sprache · Language"><option lang="de" value="de">Deutsch</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="es" value="es">Español</option><option lang="nl" value="nl">Nederlands</option><option lang="it" value="it">Italiano</option><option lang="pt-PT" value="pt-PT">Português</option><option lang="pl" value="pl">Polski</option><option lang="cs" value="cs">Čeština</option><option lang="da" value="da">Dansk</option><option lang="sv-SE" value="sv-SE">Svenska</option><option lang="nb-NO" value="nb-NO">Norsk bokmål</option><option lang="fi" value="fi">Suomi</option><option lang="tr" value="tr">Türkçe</option><option lang="uk" value="uk">Українська</option><option lang="el" value="el">Ελληνικά</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="ar" value="ar">العربية</option><option lang="he" value="he">עברית</option></select>
+        </div>
+        <div id="ubo-copy" aria-live="polite" lang="de">
+          <h3 id="ubo-title">Werbeschutz im Test</h3>
+          <p>Wir testen die Vollversion von uBlock Origin für Windows und Linux. Sie blockiert viele Anzeigen und Tracker. Einzelne Anzeigen können sichtbar bleiben.</p><p>Wenn eine Seite nicht funktioniert, klicke oben auf das Schild, dann auf den großen Ein-/Aus-Knopf und lade die Seite neu. Die Ausnahme gilt nur für diese Website.</p>
+        </div>
+        <small><a href="https://github.com/gorhill/uBlock/tree/1.78.2">uBlock Origin · Raymond Hill</a> · <a href="https://github.com/gorhill/uBlock/blob/1.78.2/LICENSE.txt">GPL-3.0</a></small>
+      </aside>
       <h3>Video Finder · Vom Treffer zur Datei</h3>
       <p>Öffne die Seitenleiste auf einer Videoseite. Video Finder erkennt direkte Videodateien und unterstützte HLS-Streams. Bei YouTube startest du die Erkennung und wählst aus den verfügbaren Qualitätsstufen. Vor dem Speichern kannst du den Namen und den Zielordner ändern.</p>
       <details><summary>Warum klappt es nicht bei jedem Video?</summary>
