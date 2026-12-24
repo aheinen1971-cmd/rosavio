@@ -18,10 +18,16 @@ def install(browser, change):
     change(actors / "RosavioActionEngine.sys.mjs", "export const Control = null;",
            'import { Control } from "resource:///actors/RosavioControl.sys.mjs";\nexport { Control };')
 
-    for actor in ("RosavioPlusChild.sys.mjs", "RosavioPlusParent.sys.mjs"):
+    for actor in ("BetaStatusChild.sys.mjs", "BetaStatusParent.sys.mjs", "RosavioPlusChild.sys.mjs", "RosavioPlusParent.sys.mjs"):
         (actors / actor).write_bytes((HERE / actor).read_bytes())
         change(actors / "moz.build", marker, marker + f'\nFINAL_TARGET_FILES.actors += ["{actor}"]')
     change(registry, 'let JSWINDOWACTORS = {', """let JSWINDOWACTORS = {
+  BetaStatus: {
+    parent: {esModuleURI: "resource:///actors/BetaStatusParent.sys.mjs"},
+    child: {esModuleURI: "resource:///actors/BetaStatusChild.sys.mjs",
+      events: {DOMContentLoaded: {capture:true}, BetaStatusRead: {wantUntrusted:true}, click: {capture:true}}},
+    matches: ["about:rosavio-status"], allFrames:false, safeForUntrustedWebProcess:true,
+  },
   RosavioPlus: {
     parent: {esModuleURI: "resource:///actors/RosavioPlusParent.sys.mjs"},
     child: {esModuleURI: "resource:///actors/RosavioPlusChild.sys.mjs",
@@ -29,6 +35,11 @@ def install(browser, change):
     matches: ["https://*/*","http://*/*"], allFrames: false, safeForUntrustedWebProcess: true,
   },""")
     files = ("beta-plus.js", "beta-library.js", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
+    status_files = sorted((HERE / "status").iterdir())
+    if not any(f.name == "index.html" for f in status_files):
+        raise ValueError("Missing Beta status center")
+    for f in status_files:
+        (content / ("rvhub-" + f.name)).write_bytes(f.read_bytes())
     for filename in files:
         (content / filename).write_bytes((HERE / filename).read_bytes())
     with (content/"rosavio-control-host.js").open("ab") as host:
@@ -39,12 +50,15 @@ def install(browser, change):
         raise ValueError("Incomplete Beta tools translations")
     change(content/"beta-plus.js", "null /*PLUS_WORDS*/", json.dumps(words,ensure_ascii=False))
     change(browser / "base/jar.mn", "browser.jar:", "browser.jar:\n" +
-           "\n".join(f"        content/browser/{name} (content/{name})" for name in files))
+           "\n".join(f"        content/browser/{name} (content/{name})" for name in (*files, *("rvhub-" + f.name for f in status_files))))
 
-    change(about / "components.conf", "    'rosavio-actions',", "    'rosavio-actions',\n    'rosavio-control',")
+    change(about / "components.conf", "    'rosavio-actions',", "    'rosavio-actions',\n    'rosavio-control',\n    'rosavio-status',")
     anchor = '    {"rosavio-actions",'
     change(about / "AboutRedirector.cpp", anchor,
-           '''    {"rosavio-control", "chrome://browser/content/rosavio-actions.html",
+           '''    {"rosavio-status", "chrome://browser/content/rvhub-index.html",
+     nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
+     nsIAboutModule::URI_MUST_LOAD_IN_CHILD | nsIAboutModule::ALLOW_SCRIPT},
+    {"rosavio-control", "chrome://browser/content/rosavio-actions.html",
      nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
      nsIAboutModule::URI_MUST_LOAD_IN_CHILD | nsIAboutModule::ALLOW_SCRIPT},
 ''' + anchor)

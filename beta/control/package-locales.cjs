@@ -51,6 +51,18 @@ const [binary,root]=process.argv.slice(2);
    `);
    assert.ok(Array.isArray(shield) && shield.length===5,JSON.stringify(shield));
    headings.add(result.title);
+   const openPage=require("../../scripts/open-beta-package-page.cjs");
+   const menu=await s.script(`return ["menu_rosavioStatus","appMenu-rosavio-status"].map(id=>(document.getElementById(id)||PanelUI.mainView.querySelector("#"+id))?.getAttribute("label"));`);
+   await openPage(s,"about:rosavio-status");
+   const status=await s.script(`
+     for(let i=0;i<100&&!document.body.dataset.ready;i++)await new Promise(r=>setTimeout(r,100));
+     return [document.documentElement.lang,document.getElementById("heading").textContent,
+       document.body.dataset.ready,document.querySelectorAll("#compareRows article").length,
+       !document.getElementById("filters").hidden];`);
+   assert.equal(status[0].split("-")[0],locale.split("-")[0]);
+   assert.deepEqual(menu,Array(2).fill("Rosavio Beta · "+status[1]));
+   assert.deepEqual(status.slice(2),["true",6,true]);
+
    await s.command("Marionette:SetContext",{value:"content"});
    await s.command("WebDriver:Navigate",{url:"about:rosavio-updates"});
    const proof=await s.script(`
