@@ -3,11 +3,6 @@ on:
   push:
     branches: [beta/linux-x64]
     paths: ['.github/workflows/rosavio-linux-beta.yml']
-  workflow_dispatch:
-    inputs:
-      source:
-        required: true
-        type: string
 permissions:
   contents: read
   actions: read
@@ -17,31 +12,20 @@ concurrency:
 
 jobs:
   admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/beta/linux-x64' && inputs.source == github.sha
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.before == '24f1a93dc7a8e225c30c1885ef501cb520cc8051'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: write
     outputs:
       version: ${{ steps.stable.outputs.version }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Consume the exact one-shot reservation before allocating Linux
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          marker=rosavio-studio-linux-51632589217
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$marker-reserved" --jq .object.sha)" = "$GITHUB_SHA"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/beta/linux-x64" --jq .object.sha)" = "$GITHUB_SHA"
-          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$marker-started" -f sha="$GITHUB_SHA"
       - name: Verify public Linux Stable and test Beta boundaries
         id: stable
         run: |
           python3 -m unittest discover -s beta -p "test_*.py"
-          node --test tests/beta-plus.test.cjs tests/beta-library.test.cjs tests/beta-shield.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
+          node --test tests/pdf-release-redirect.test.cjs tests/beta-plus.test.cjs tests/beta-library.test.cjs tests/beta-shield.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
           python3 beta/linux_gate.py
 
   linux:
