@@ -160,3 +160,8 @@ footer { border-top:1px solid var(--line) }
   .builds span { font-size:.76rem; overflow-wrap:anywhere }
   .builds .track { gap:.14rem; margin:.2rem 0 }
 }
+/* Blue bloom */
+body{background:radial-gradient(ellipse 75% 640px at 50% 5%,#10418c,transparent),#04112c}
+main .panel{border-color:#3076c8;background:radial-gradient(ellipse at 100% 0,#1b62bf66,transparent 62%),linear-gradient(132deg,#0d3473,#071c40);box-shadow:0 0 25px #008aff2b,inset 0 1px 0 #81daff33}
+main .summary svg{filter:drop-shadow(0 0 10px #43bcff85)}
+header .brand img{filter:drop-shadow(0 0 9px #35bfff)}
