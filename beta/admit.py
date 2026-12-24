@@ -5,7 +5,7 @@ from release import api, previous, version
 STATE = "rosavio-beta-watch-state"
 
 HANDOFF = "rosavio-ai-51614557296"
-PRIOR = "5bfb4354643aae7c083597530e657f6b676aea4e"
+PRIOR = "681509e10523dac9d93328efc32695030bf3ace1"
 
 
 def consume_assistant(sha):
@@ -20,7 +20,7 @@ def consume_assistant(sha):
     rel = api("releases/tags/rosavio-beta-win64-"+old["id"])
     if rel["target_commitish"] != PRIOR or rel["draft"] or not rel["prerelease"]:
         raise ValueError("Unexpected previous Beta release")
-    for run_id, source in [("51614557296", PRIOR),
+    for run_id, source in [("51569738531", PRIOR),
                            ("51632589217", "24f1a93dc7a8e225c30c1885ef501cb520cc8051")]:
         result = api("actions/runs/"+run_id)
         if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (source, 1, "completed", "success"):
