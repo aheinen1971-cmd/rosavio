@@ -107,13 +107,13 @@ header .brand img,.hero .browser-content>img{
 body::before,body::after{
   content:"";position:fixed;inset-block:-6px;pointer-events:none;z-index:0;
   width:clamp(32px,calc((100vw - 1180px)/2),48px);
-  background:url("rose-vine.svg") center top / 100% auto repeat-y;
+  background:url("red-vine.webp") center top / 132% auto repeat-y;
   filter:drop-shadow(0 2px 2px rgba(125,12,48,.15));
 }
 body::before{left:0}
 body::after{right:0;transform:scaleX(-1);background-position:center 32px}
-@media(max-width:850px){body::before,body::after{width:23px;background-size:100% 184px}}
-@media(max-width:650px){body::before,body::after{width:16px;background-size:100% 226px;opacity:.82}}
+@media(max-width:850px){body::before,body::after{width:23px;background-size:132% auto}}
+@media(max-width:650px){body::before,body::after{width:16px;background-size:132% auto;opacity:.82}}
 @media(prefers-reduced-motion:no-preference){
   body::before,body::after{animation:rose-arrival 3.8s ease-in-out}
   body::after{animation-delay:.28s}
@@ -160,3 +160,5 @@ body::after{right:0;transform:scaleX(-1);background-position:center 32px}
 .faq-list .faq-route{font-weight:700;margin-block:.4em}
 
 header .brand img,.hero .browser-content>img{border-radius:0;box-shadow:none;filter:drop-shadow(0 3px 6px #91113038)}
+
+.browser-content img[src="red-bloom.webp"]{object-fit:contain;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 6px 12px #9e12383d)}

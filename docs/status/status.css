@@ -75,8 +75,8 @@ main .summary>*{min-width:0;overflow-wrap:anywhere}
 
 /* Use the homepage vine, with a single bloom beside the title. */
 .rose{
-  width:1em;height:1.625em;top:14px;
-  background:url("../rose-stable.png") center / contain no-repeat;
+  width:1.42em;height:1.625em;top:14px;
+  background:url("../red-bloom.webp") center / contain no-repeat;
   filter:drop-shadow(0 2px 3px rgba(125,12,48,.18));
 }
 
@@ -84,13 +84,13 @@ main{position:relative;z-index:1}
 body::before,body::after{
   content:"";position:fixed;inset-block:-6px;pointer-events:none;
   width:clamp(25px,calc((100vw - 1180px)/2),48px);
-  background:url("../rose-vine.svg") center top / 100% auto repeat-y;
+  background:url("../red-vine.webp") center top / 132% auto repeat-y;
   filter:drop-shadow(0 2px 2px rgba(125,12,48,.15));
 }
 body::before{left:0}
 body::after{right:0;transform:scaleX(-1);background-position:center 32px}
 @media(max-width:650px){
-  body::before,body::after{width:13px;background-size:100% 183px;opacity:.82}
+  body::before,body::after{width:13px;background-size:132% auto;opacity:.82}
 }
 @media(prefers-reduced-motion:no-preference){
   body::before,body::after,.rose{animation:rose-arrival 3.8s ease-in-out}
