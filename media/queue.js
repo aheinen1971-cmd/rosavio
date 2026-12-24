@@ -322,6 +322,7 @@ async function trackDirect(id, title, pageURL, url, autoResume=false) {
   const toggle = document.createElement('button');
   const cancel = document.createElement('button');
   cancel.textContent = mediaText('cancel');
+  const delays = autoResume ? [2000,5000,10000] : [];
   let cancelled = false;
   cancel.onclick = () => {
     cancelled = true;
@@ -331,13 +332,14 @@ async function trackDirect(id, title, pageURL, url, autoResume=false) {
   document.querySelector('main').append(row);
   for (;;) {
     const [file] = await browser.downloads.search({id});
-    // Retry once, on the same browser download only. Never restart a file.
+    // Bounded retries, on the same browser download only. Never restart a file.
     const transient = item => directResumable(item) && item.error.startsWith('NETWORK_') && !item.paused;
-    if (autoResume && !cancelled && transient(file)) {
-      autoResume = false;
+    if (delays.length && !cancelled && transient(file)) {
+      const delay = delays.shift();
       toggle.disabled = true;
-      status.textContent = mediaText('youtubeRetrying');
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      status.textContent = mediaText('youtubeRetrying')+' · '+(3-delays.length)+'/3';
+      await new Promise(resolve => setTimeout(resolve, delay));
+      if(cancelled) { row.remove(); return; }
       toggle.disabled = false;
       const [latest] = await browser.downloads.search({id});
       if (!cancelled && transient(latest)) {
