@@ -22,6 +22,8 @@ for section, key, expected in [
         raise ValueError(f"Incorrect {section}/{key}")
 if (app / "rosavio.exe").exists() or not (app / "rosaviobeta.exe").is_file():
     raise ValueError("Invalid Beta executable layout")
+from ublock import bundle
+bundle(app)
 out = root / "beta-out"
 out.mkdir()
 with (root / "beta-files.nsh").open("w", encoding="utf-8-sig") as file:
