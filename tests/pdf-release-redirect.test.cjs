@@ -15,3 +15,19 @@ for(const [name,url,ok,reloads] of [['direct',tag,true,0],['slow',base+'latest',
  assert.equal(count,reloads);
  });
 }
+
+for(const scenario of ['lost click','second miss','existing tag','late blank','duplicate tag']){
+ test('PDF link '+scenario,async()=>{
+  let t=0,retries=0;
+  const tab=(spec,id)=>({linkedBrowser:{currentURI:{spec},browsingContext:{id}}});
+  const tabs=[tab('about:rosavio-home',1),tab(tag,2)];
+  if(scenario==='late blank')tabs.push(tab('about:blank',3));
+  if(scenario==='duplicate tag')tabs.push(tab(tag,3),tab(tag,4));
+  const gBrowser={tabs,removeTab(x){assert.equal(x.linkedBrowser.browsingContext.id,3)}};
+  const s={script:code=>vm.runInNewContext('(async()=>{'+code+'})()',{gBrowser,Date:{now:()=>t},setTimeout:f=>{t+=250;if(scenario==='late blank'&&t>20500)tabs[2].linkedBrowser.currentURI.spec=tag;f()}})};
+  const result=wait(s,async()=>{retries++;if(scenario==='lost click')tabs.push(tab(tag,3))},[1,2]);
+  if(['lost click','late blank'].includes(scenario))assert.equal(await result,tag);
+  else await assert.rejects(result,/release did not open/);
+  assert.equal(retries,['late blank','duplicate tag'].includes(scenario)?0:1);
+ });
+}
