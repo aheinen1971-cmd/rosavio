@@ -1,6 +1,76 @@
 // SPDX-License-Identifier: MPL-2.0
 // Chrome UI only. Never read tabs, documents, clipboard or web messages.
 ;(async () => {
+  // No document text, credentials, or user-controlled command ever reaches argv.
+  async function localSession(signal) {
+    const root = PathUtils.join(Services.dirsvc.get("LocalAppData", Ci.nsIFile).path, "PDF Werkbank");
+    const path = PathUtils.join(root, "KI", "beta-session.json");
+    async function alive() {
+      try {
+        const session = await IOUtils.readJSON(path);
+        const {port,token} = session;
+        if (!Number.isInteger(port) || port < 1024 || port > 65535 ||
+            typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) return null;
+        // Never send the token or request to a stale session during discovery.
+        const probe = new AbortController();
+        const timer = setTimeout(()=>probe.abort(),1500);
+        try {
+          const r = await fetch("http://127.0.0.1:"+port+"/assist",{
+            method:"POST",body:"{}",credentials:"omit",cache:"no-store",redirect:"error",
+            referrerPolicy:"no-referrer",signal:probe.signal});
+          return r.status === 403 ? session : null;
+        } finally { clearTimeout(timer); }
+      } catch { return null; }
+    }
+    const current = await alive();
+    if (current) return current;
+    if (signal.aborted) throw Error();
+    const base = PathUtils.join(root,"GitHub");
+    const versions = (await IOUtils.getChildren(base)).map(p=>PathUtils.filename(p))
+      .filter(v=>/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v) && Services.vc.compare(v,"1.110.0")>=0)
+      .sort((a,b)=>Services.vc.compare(b,a));
+    let binary;
+    for (const v of versions) {
+      const installed = PathUtils.join(base,v);
+      const exe = PathUtils.join(installed,"python","pythonw.exe");
+      if (await IOUtils.exists(PathUtils.join(root,"Online-Updates",v+".ok")) &&
+          await IOUtils.exists(PathUtils.join(installed,"ready-"+v)) &&
+          await IOUtils.exists(PathUtils.join(installed,"app","shared_ai.py")) &&
+          await IOUtils.exists(exe)) { binary=exe; break; }
+    }
+    if (!binary || signal.aborted) throw Error();
+    const file = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
+    file.initWithPath(binary);
+    const process = Cc["@mozilla.org/process/util;1"].createInstance(Ci.nsIProcess);
+    process.init(file);
+    const bootstrap = [
+      "import sys,os","from pathlib import Path",
+      "os.environ['PDF_WERKBANK_OFFLINE']='1'",
+      "folder=Path(sys.executable).parent.parent/'app'",
+      "sys.path.insert(0,str(folder))",
+      "from PySide6.QtCore import QCoreApplication",
+      "import local_ai,shared_ai",
+      "app=QCoreApplication([])",
+      "model=local_ai.model_path()",
+      "runtime=folder/'ki/runtime/llama-server.exe'",
+      "if not runtime.is_file() or not local_ai.model_ready(model): sys.exit(2)",
+      "q=shared_ai.service(runtime,model)",
+      "if not q.listen(model.parent): sys.exit(0)",
+      "q.idle.timeout.connect(app.quit)",
+      "q.idle.start(180000)",
+      "app.exec()"
+    ].join("\n");
+    process.runw(false,["-I","-B","-c",bootstrap],4);
+    for(let i=0;i<100 && !signal.aborted;i++){
+      await new Promise(resolve=>setTimeout(resolve,100));
+      const session = await alive();
+      if(session) return session;
+      if(i>10 && !process.isRunning) break;
+    }
+    throw Error();
+  }
+
+
   const labels = null /*ASSISTANT_WORDS*/;
   await gBrowserInit.delayedStartupPromise;
   if (Services.appinfo.OS !== "WINNT" || PrivateBrowsingUtils.isWindowPrivate(window)) return;
@@ -90,9 +160,7 @@
       const timeout = setTimeout(()=>request.abort(),600000);
       let failure = w[11];
       try {
-        const path = PathUtils.join(Services.dirsvc.get("LocalAppData",Ci.nsIFile).path,
-          "PDF Werkbank","KI","beta-session.json");
-        const {port,token} = await IOUtils.readJSON(path);
+        const {port,token} = await localSession(request.signal);
         if (!Number.isInteger(port) || port < 1024 || port > 65535 ||
             typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token) || active !== request) throw Error();
         const response = await fetch("http://127.0.0.1:"+port+"/assist",{

@@ -93,3 +93,6 @@ class ControlOverlay(unittest.TestCase):
         prepare.change(path, 'id="key_rosavioAction8"', 'id="unknown"')
         with self.assertRaisesRegex(ValueError, "key_rosavioAction8"):
             install(self.browser, prepare.change)
+
+    def test_assistant_start(self):
+        subprocess.run(["node", str(Path(__file__).with_name("test_assistant_start.cjs"))], check=True, timeout=15)

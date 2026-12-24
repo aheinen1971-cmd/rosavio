@@ -123,7 +123,7 @@ def publish(out):
     sums[SUMS] = digest(out / SUMS)
     notes = (f"Testversion für Windows x64 mit eigenem Profil. Das Setup hat keine Authenticode-Signatur. "
              f"Neu im Menü: KI-Assistent in 20 Sprachen zum Zusammenfassen, Erklären und Beantworten von Fragen zu selbst eingefügtem Text. "
-             f"Dazu PDF Digital ab 1.110.0 mit lokal eingerichtetem Qwen3.8-27B auf demselben Windows-PC öffnen. Keine automatische Seitenübernahme. Antworten prüfen. Browser-Updates sind als MAR signiert. "
+             f"Mit installiertem PDF Digital ab 1.110.0 und lokalem Qwen3.8-27B startet die KI bei Bedarf auch bei geschlossenem PDF Digital. Nach drei Minuten Leerlauf endet der Hintergrunddienst. Keine automatische Seitenübernahme. Antworten prüfen. Browser-Updates sind als MAR signiert. "
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen): https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{app}/source/ . "
              f"Installation und Hinweise: https://aheinen1971-cmd.github.io/rosavio/beta/")
