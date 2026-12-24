@@ -23,7 +23,7 @@ class LinuxBeta(unittest.TestCase):
                      gate.API + "actions/runs/123": dict(status="completed", conclusion="success",
                                                         head_repository=dict(full_name=gate.REPO)),
                      gate.API + "git/matching-refs/tags/rosavio-beta-linux-x64-": [
-                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
+                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
         h = "a"*128
         self.xml = (f'<updates><update appVersion="{self.version}" buildID="{self.build}">'
                     f'<patch type="complete" URL="{self.base+self.mar}" hashFunction="SHA512" '
@@ -77,8 +77,8 @@ class LinuxBeta(unittest.TestCase):
 
     def prior_data(self):
         for target, branch, feed, sha, run in [
-            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51569738531"),
-            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51569738916")
+            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51614557296"),
+            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51632589217")
         ]:
             head = ("b" if target=="linux-x64" else "c")*40
             build = "20261222000000"
@@ -169,7 +169,7 @@ class LinuxBeta(unittest.TestCase):
     def test_parallel_windows_only_after_success(self):
         self.prior_data()
         self.data[gate.API+"releases/tags/rosavio-beta-win64-20261222000000"]["target_commitish"] = gate.NEXT_WINDOWS
-        run = dict(self.data[gate.API+"actions/runs/51569738531"], head_sha=gate.NEXT_WINDOWS)
+        run = dict(self.data[gate.API+"actions/runs/51614557296"], head_sha=gate.NEXT_WINDOWS)
         self.data[gate.API+"actions/workflows/rosavio-windows-beta.yml/runs?head_sha="+gate.NEXT_WINDOWS] = {
             "workflow_runs":[dict(run, id=51361747926)]}
         self.data[gate.API+"actions/runs/51361747926"] = run
@@ -186,7 +186,7 @@ class LinuxBeta(unittest.TestCase):
             self.prior()
 
     def test_both_successful_runs_required(self):
-        for run in ("51569738531", "51569738916"):
+        for run in ("51614557296", "51632589217"):
             self.prior_data()
             self.data[gate.API+"actions/runs/"+run]["conclusion"] = "failure"
             with self.assertRaises(ValueError):
