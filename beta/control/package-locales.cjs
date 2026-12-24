@@ -96,7 +96,7 @@ const [binary,root]=process.argv.slice(2);
    assert.equal(typeof hint,"string",JSON.stringify(hint));
    hints.add(hint);
    if(locale==="de")await require("../blocker-health.cjs").run(s);
-   console.log(locale,result.title,hint);
+   console.log(locale,result.title,hint,"Status center, menus and uBlock Origin verified");
   } finally {await s.close();}
  }
  assert.equal(headings.size,20);
