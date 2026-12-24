@@ -62,8 +62,16 @@ class ControlOverlay(unittest.TestCase):
         self.assertIn('matches: ["about:rosavio-actions", "about:rosavio-control"]',
                       self.read("components/DesktopActorRegistry.sys.mjs"))
         redirects = self.read("components/about/AboutRedirector.cpp")
-        self.assertEqual(redirects.count("nsIAboutModule::URI_MUST_LOAD_IN_CHILD"), 2)
-        self.assertEqual(redirects.count("nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT"), 2)
+        self.assertIn('{"rosavio-status", "chrome://browser/content/rvhub-index.html"', redirects)
+        self.assertIn("'rosavio-status',", self.read("components/about/components.conf"))
+        self.assertIn('matches: ["about:rosavio-status"]', self.read("components/DesktopActorRegistry.sys.mjs"))
+        html = self.read("base/content/rvhub-index.html")
+        for name in re.findall(r'chrome://browser/content/(rvhub-[a-z.-]+)',html):
+            self.assertIn('content/browser/'+name+' ', self.read('base/jar.mn'))
+            self.assertTrue((self.browser / "base/content" / name).is_file())
+        self.assertIn("script-src chrome:", html)
+        self.assertEqual(redirects.count("nsIAboutModule::URI_MUST_LOAD_IN_CHILD"), 3)
+        self.assertEqual(redirects.count("nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT"), 3)
         jar = self.read("base/jar.mn")
         for suffix in (".js", ".css", "-host.js", "-bar.css"):
             name = "rosavio-control" + suffix

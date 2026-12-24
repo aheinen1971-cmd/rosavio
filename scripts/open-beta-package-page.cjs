@@ -2,7 +2,7 @@
 // Load the final target before attaching Marionette. A blank tab can discard
 // its initial browsing context while switching to the destination process.
 module.exports = async function openPackagePage(s,url) {
-  if (url !== "about:rosavio-updates" &&
+  if (url !== "about:rosavio-status" && url !== "about:rosavio-updates" &&
       !/^moz-extension:\/\/[a-f0-9-]{36}\/sidebar\.html$/.test(url)) throw Error("Unexpected package page");
   await s.command("Marionette:SetContext",{value:"chrome"});
   const handle=await s.script(`

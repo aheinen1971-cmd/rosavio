@@ -1,0 +1,22 @@
+const centerWords = {
+de:'Übersicht|Darstellung|Systeme|Verlauf|Wieder bestätigt|Bauzeit|Freigabe|Signatur|Filterlisten|Prüfung|Tage|Letzter Stand|Download|Aktuell in Arbeit|Zählerstand',
+en:'Overview|Appearance|Systems|Timeline|Confirmed again|Build time|Release|Signature|Filter lists|Check|Days|Last known status|Download|In progress|Counter',
+fr:'Aperçu|Apparence|Systèmes|Historique|Confirmé à nouveau|Durée de compilation|Publication|Signature|Listes de filtres|Vérification|Jours|Dernier état|Télécharger|En cours|Compteur',
+es:'Resumen|Apariencia|Sistemas|Historial|Confirmado de nuevo|Tiempo de compilación|Publicación|Firma|Listas de filtros|Comprobación|Días|Último estado|Descargar|En curso|Contador',
+nl:'Overzicht|Weergave|Systemen|Geschiedenis|Opnieuw bevestigd|Bouwtijd|Uitgave|Handtekening|Filterlijsten|Controle|Dagen|Laatste status|Downloaden|In uitvoering|Teller',
+it:'Panoramica|Aspetto|Sistemi|Cronologia|Confermato di nuovo|Tempo di compilazione|Rilascio|Firma|Elenchi di filtri|Verifica|Giorni|Ultimo stato|Scarica|In corso|Contatore',
+'pt-PT':'Resumo|Aspeto|Sistemas|Histórico|Confirmado novamente|Tempo de compilação|Lançamento|Assinatura|Listas de filtros|Verificação|Dias|Último estado|Transferir|Em curso|Contador',
+pl:'Przegląd|Wygląd|Systemy|Historia|Ponownie potwierdzono|Czas kompilacji|Wydanie|Podpis|Listy filtrów|Kontrola|Dni|Ostatni stan|Pobierz|W toku|Licznik',
+cs:'Přehled|Vzhled|Systémy|Historie|Znovu potvrzeno|Doba sestavení|Vydání|Podpis|Seznamy filtrů|Kontrola|Dny|Poslední stav|Stáhnout|Probíhá|Počítadlo',
+da:'Oversigt|Udseende|Systemer|Historik|Bekræftet igen|Byggetid|Udgivelse|Signatur|Filterlister|Kontrol|Dage|Seneste status|Hent|I gang|Tæller',
+'sv-SE':'Översikt|Utseende|System|Historik|Bekräftat igen|Byggtid|Utgåva|Signatur|Filterlistor|Kontroll|Dagar|Senaste status|Hämta|Pågår|Räknare',
+'nb-NO':'Oversikt|Utseende|Systemer|Historikk|Bekreftet på nytt|Byggetid|Utgivelse|Signatur|Filterlister|Kontroll|Dager|Siste status|Last ned|Pågår|Teller',
+fi:'Yleiskatsaus|Ulkoasu|Järjestelmät|Historia|Vahvistettu uudelleen|Koontiaika|Julkaisu|Allekirjoitus|Suodatinlistat|Tarkistus|Päivät|Viimeisin tila|Lataa|Käynnissä|Laskuri',
+tr:'Genel bakış|Görünüm|Sistemler|Geçmiş|Tekrar doğrulandı|Derleme süresi|Sürüm|İmza|Filtre listeleri|Kontrol|Gün|Son durum|İndir|Devam ediyor|Sayaç',
+uk:'Огляд|Вигляд|Системи|Історія|Підтверджено знову|Час збірки|Випуск|Підпис|Списки фільтрів|Перевірка|Дні|Останній стан|Завантажити|У процесі|Лічильник',
+el:'Επισκόπηση|Εμφάνιση|Συστήματα|Ιστορικό|Επιβεβαιώθηκε ξανά|Χρόνος μεταγλώττισης|Έκδοση|Υπογραφή|Λίστες φίλτρων|Έλεγχος|Ημέρες|Τελευταία κατάσταση|Λήψη|Σε εξέλιξη|Μετρητής',
+ja:'概要|外観|システム|履歴|再確認済み|ビルド時間|公開版|署名|フィルターリスト|確認|日数|最終状況|ダウンロード|進行中|累計',
+ko:'개요|화면 설정|시스템|기록|다시 확인됨|빌드 시간|출시|서명|필터 목록|확인|일수|최근 상태|다운로드|진행 중|누적 수',
+ar:'نظرة عامة|المظهر|الأنظمة|السجل|تم التأكيد مجددًا|مدة البناء|الإصدار|التوقيع|قوائم التصفية|التحقق|الأيام|آخر حالة|تنزيل|قيد التنفيذ|العداد',
+he:'סקירה|מראה|מערכות|היסטוריה|אושר מחדש|משך הבנייה|גרסה|חתימה|רשימות סינון|בדיקה|ימים|מצב אחרון|הורדה|בתהליך|מונה'
+};
