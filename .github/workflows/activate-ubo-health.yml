@@ -29,12 +29,14 @@ jobs:
               branch=beta/windows
               old=681509e10523dac9d93328efc32695030bf3ace1
               health=0eecbbb688c2b92713d21afc2d7427af0aaf78f8
-              new=164dd0004344397b396252f28e2e57e834c1474b ;;
+              center=164dd0004344397b396252f28e2e57e834c1474b
+              new=4162de248190bc87f056942076f9abe47b7835e8 ;;
             51569738916)
               branch=beta/linux-x64
               old=83b57cd051a6d095f8e6b88229bc4568b3809060
               health=0bb5c2f61b122604788fc64b29436dd93613fe42
-              new=6f3378fd7db48a39cbc11304bbfa5609db1a7679 ;;
+              center=6f3378fd7db48a39cbc11304bbfa5609db1a7679
+              new=9fe7c34c164a779f8012d655e8ff8deddd0fad1c ;;
             *) exit 1 ;;
           esac
           repo="repos/$GITHUB_REPOSITORY"
@@ -42,7 +44,8 @@ jobs:
           if [[ "$head" == "$new" ]]; then exit 0; fi
           [[ "$head" == "$old" ]]
           [[ "$(gh api "$repo/git/commits/$health" --jq '.parents | map(.sha) | join(",")')" == "$old" ]]
-          [[ "$(gh api "$repo/git/commits/$new" --jq '.parents | map(.sha) | join(",")')" == "$health" ]]
+          [[ "$(gh api "$repo/git/commits/$center" --jq '.parents | map(.sha) | join(",")')" == "$health" ]]
+          [[ "$(gh api "$repo/git/commits/$new" --jq '.parents | map(.sha) | join(",")')" == "$center" ]]
           [[ "$(gh api "$repo/actions/runs/$RUN" --jq '.status + ":" + .head_sha')" == "completed:$old" ]]
           gh api --paginate "$repo/actions/runs?branch=$branch&per_page=100" --jq '.workflow_runs[] | select(.status != "completed") | .id' > active.txt
           [[ ! -s active.txt ]]
