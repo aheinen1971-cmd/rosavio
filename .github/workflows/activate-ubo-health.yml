@@ -1,4 +1,4 @@
-name: Activate Beta blocker checks after December package runs
+name: Activate Beta blocker checks and status center after December package runs
 on:
   workflow_run:
     workflows: ['Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64']
@@ -28,18 +28,21 @@ jobs:
             51569738531)
               branch=beta/windows
               old=681509e10523dac9d93328efc32695030bf3ace1
-              new=0eecbbb688c2b92713d21afc2d7427af0aaf78f8 ;;
+              health=0eecbbb688c2b92713d21afc2d7427af0aaf78f8
+              new=164dd0004344397b396252f28e2e57e834c1474b ;;
             51569738916)
               branch=beta/linux-x64
               old=83b57cd051a6d095f8e6b88229bc4568b3809060
-              new=0bb5c2f61b122604788fc64b29436dd93613fe42 ;;
+              health=0bb5c2f61b122604788fc64b29436dd93613fe42
+              new=6f3378fd7db48a39cbc11304bbfa5609db1a7679 ;;
             *) exit 1 ;;
           esac
           repo="repos/$GITHUB_REPOSITORY"
           head=$(gh api "$repo/git/ref/heads/$branch" --jq .object.sha)
           if [[ "$head" == "$new" ]]; then exit 0; fi
           [[ "$head" == "$old" ]]
-          [[ "$(gh api "$repo/git/commits/$new" --jq '.parents | map(.sha) | join(",")')" == "$old" ]]
+          [[ "$(gh api "$repo/git/commits/$health" --jq '.parents | map(.sha) | join(",")')" == "$old" ]]
+          [[ "$(gh api "$repo/git/commits/$new" --jq '.parents | map(.sha) | join(",")')" == "$health" ]]
           [[ "$(gh api "$repo/actions/runs/$RUN" --jq '.status + ":" + .head_sha')" == "completed:$old" ]]
           gh api --paginate "$repo/actions/runs?branch=$branch&per_page=100" --jq '.workflow_runs[] | select(.status != "completed") | .id' > active.txt
           [[ ! -s active.txt ]]

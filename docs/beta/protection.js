@@ -274,7 +274,7 @@
     selector.value = copy.lang = key;
     copy.dir = ["he","ar"].includes(key) ? "rtl" : "ltr";
     const text = messages[key].slice();
-    const verified = document.querySelectorAll('[data-download-platform][data-shield="verified"]');
+    const verified = document.querySelectorAll('[data-shield="verified"]');
     if (verified.length === 2) {
       text[0] = integrated[key] + " · Windows & Linux";
       text[1] = text[1].replace(/^[^.。]*[.。]\s*/u, "");

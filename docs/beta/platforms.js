@@ -376,7 +376,7 @@ const betaPlatforms = (() => {
         const r = await get(url);
         return {tag_name:r.tag_name, published_at:r.published_at, target_commitish:r.target_commitish,
           prerelease:r.prerelease, draft:r.draft, assets:r.assets.map(a => ({
-            name:a.name, state:a.state, size:a.size, browser_download_url:a.browser_download_url, digest:a.digest
+            name:a.name, state:a.state, size:a.size, download_count:a.download_count, browser_download_url:a.browser_download_url, digest:a.digest
           }))};
       }, r => r?.tag_name === tag && r.prerelease === true && r.draft === false && Array.isArray(r.assets));
       const rel = release.data;
