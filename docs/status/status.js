@@ -112,6 +112,7 @@ function render(data){
  document.getElementById('checked').textContent=new Intl.DateTimeFormat(statusLanguage,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'}).format(new Date(data.checkedAt));
  last=data;ageNotice();
  if(typeof renderDownloadHistory==='function')renderDownloadHistory(data);
+ if(typeof window!=='undefined')window.updateCenter?.(data);
 }
 async function refresh(){
  if(busy)return;busy=true;document.getElementById('refresh').disabled=true;

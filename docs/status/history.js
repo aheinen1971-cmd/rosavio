@@ -23,7 +23,7 @@ const historyLabels = {
 };
 function renderDownloadHistory(data) {
   const panel=document.getElementById('history');
-  const days=Array.isArray(data.downloadHistory) ? data.downloadHistory.slice(-30).reverse() : [];
+  const days=Array.isArray(data.downloadHistory) ? data.downloadHistory.slice(-31).reverse() : [];
   panel.hidden=!days.length;
   if(panel.hidden)return;
   const [title,note]=historyLabels[statusLanguage].split('|');
@@ -36,7 +36,10 @@ function renderDownloadHistory(data) {
     panel.dataset.series=key;
     for(const b of controls.children)b.setAttribute('aria-pressed',String(b.value===key));
     const max=Math.max(1,...days.map(d=>d[key]||0));
-    const rows=days.map(day=>{
+    const until=Date.parse(days[0].date);
+    const period=Number(panel.dataset.period||7);
+    const visible=days.filter(day=>until-Date.parse(day.date)<=period*86400000);
+    const rows=visible.map(day=>{
       const li=document.createElement('li'),bar=document.createElement('progress');
       const value=day[key];
       li.append(date.format(new Date(day.date+'T00:00:00Z')));
@@ -48,6 +51,39 @@ function renderDownloadHistory(data) {
       return li;
     });
     list.replaceChildren(...rows);
+    const ns='http://www.w3.org/2000/svg';
+    let chart=panel.querySelector('figure');
+    if(!chart){chart=document.createElement('figure');list.before(chart)}
+    const caption=document.createElement('figcaption');
+    const plot=document.createElementNS(ns,'svg');
+    plot.setAttribute('viewBox','0 0 720 144');
+    plot.setAttribute('aria-hidden','true');
+    const series=visible.slice().reverse().filter(d=>Number.isSafeInteger(d[key])&&d[key]>=0);
+    chart.hidden=!series.length;
+    if(!series.length)return;
+    const first=series[0],end=series.at(-1),start=Date.parse(first.date);
+    const values=series.map(d=>d[key]),low=Math.min(...values),range=Math.max(1,Math.max(...values)-low);
+    const label=d=>date.format(new Date(d.date+'T00:00:00Z'))+' · '+number.format(d[key]);
+    const reset=()=>{caption.textContent=first===end?label(end):label(first)+' → '+label(end)};
+    reset();
+    function shape(tag,attrs){
+      const o=document.createElementNS(ns,tag);
+      for(const [k,v] of Object.entries(attrs))o.setAttribute(k,v);
+      plot.append(o);return o;
+    }
+    for(const y of [16,72,128])shape('line',{x1:10,x2:710,y1:y,y2:y,stroke:'currentColor',opacity:0.14});
+    let prev;
+    for(const d of series){
+      const x=first===end?360:12+696*(Date.parse(d.date)-start)/(Date.parse(end.date)-start);
+      const y=128-112*(d[key]-low)/range;
+      if(prev&&Date.parse(d.date)-prev.time===86400000)
+        shape('line',{x1:prev.x,x2:x,y1:prev.y,y2:y,stroke:'currentColor','stroke-width':3});
+      const dot=shape('circle',{cx:x,cy:y,r:6,fill:'currentColor'});
+      dot.onpointerenter=dot.onclick=()=>{caption.textContent=label(d)};
+      prev={time:Date.parse(d.date),x,y};
+    }
+    plot.onpointerleave=reset;
+    chart.replaceChildren(caption,plot);
   }
   if(!controls.children.length){
     for(const [key,label] of Object.entries({rosavio:'Rosavio · Windows + TAR',deb:'DEB',pdf:'PDF Digital'})){
@@ -57,5 +93,21 @@ function renderDownloadHistory(data) {
     }
   }
   controls.onclick=e=>{if(e.target.tagName==='BUTTON')show(e.target.value);};
-  show(panel.dataset.series||'rosavio');
+  let periods=panel.querySelector('nav');
+  if(!periods){
+    periods=document.createElement('nav');
+    for(const n of [1,7,30]){
+      const btn=document.createElement('button');btn.type='button';btn.value=n;
+      btn.textContent=new Intl.NumberFormat(statusLanguage,{style:'unit',unit:'day',unitDisplay:'long'}).format(n);
+      periods.append(btn);
+    }
+    controls.after(periods);
+  }
+  function select(period){
+    panel.dataset.period=period;
+    for(const b of periods.children)b.setAttribute('aria-pressed',String(b.value===period));
+    show(panel.dataset.series||'rosavio');
+  }
+  periods.onclick=e=>{if(e.target.tagName==='BUTTON')select(e.target.value)};
+  select(panel.dataset.period||'7');
 }
