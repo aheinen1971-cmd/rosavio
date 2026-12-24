@@ -3,7 +3,7 @@ from beta_plus_handoff import head, verify, REF, FILE, VERSION
 
 WIN = "5bfb4354643aae7c083597530e657f6b676aea4e"
 LINUX = "24f1a93dc7a8e225c30c1885ef501cb520cc8051"
-NEXT = "c8d57f9554ee7d84b6fb23aa66401965e05a3982"
+NEXT = "a98b3681f3f980a9b281a2559048607adf73864c"
 MARK = "rosavio-ai-51614557296"
 REPO = "aheinen1971-cmd/rosavio"
 PREREQS = (
