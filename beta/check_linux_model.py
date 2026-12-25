@@ -24,7 +24,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         ai.SOCK = Path(folder)/"test.sock"
         args = ai.arguments(device,slots=len(ai.LANG))+["-kvu"]
-        with subprocess.Popen(args,env=ai.runtime_env(),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as proc:
+        with subprocess.Popen(args,env=ai.runtime_env(device),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL) as proc:
             try:
                 for _ in range(150):
                     if proc.poll() is not None:

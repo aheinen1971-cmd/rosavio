@@ -30,6 +30,22 @@ class LinuxAssistant(unittest.TestCase):
                         with patch.object(ai,"rpc",side_effect=[{},reply]) as rpc:
                             self.assertEqual(ai.request(data),dict(text=lang,clipped=False))
                             rpc.assert_called_with(ai.payload(data))
+    def test_wsl_radeon(self):
+        with patch.object(ai.subprocess,"run") as call:
+            call.return_value.stderr=""
+            for label,expected in [
+                ("ROCm0: AMD Radeon RX 7900 XTX (24560 MiB, 21234 MiB free)","ROCm0"),
+                ("ROCm0: AMD Radeon RX 7900 XTX (24560 MiB, 10000 MiB free)",None),
+                ("ROCm0: AMD Radeon RX 7900 XTX (24560 MiB, 99999 MiB free)",None),
+                ("Vulkan0: AMD Radeon RX 7900 XTX (24560 MiB, 22000 MiB free)",None),
+                ("ROCm0: other (24560 MiB, 22000 MiB free)",None)]:
+                call.return_value.stdout=label
+                self.assertEqual(ai.probe(True),expected)
+            self.assertEqual(ai.arguments("ROCm0")[0],str(ai.radeon_runtime()))
+            self.assertIn("HSA_ENABLE_DXG_DETECTION",ai.runtime_env("ROCm0"))
+            for device in [None,"Vulkan0"]:
+                self.assertNotIn("LD_LIBRARY_PATH",ai.runtime_env(device))
+                self.assertEqual(ai.arguments(device)[0],str(ai.RUNTIME))
     def test_device_selection(self):
         with patch.object(ai.Path,"is_file",return_value=True), patch.object(ai.subprocess,"run") as call:
             call.return_value.stderr=""

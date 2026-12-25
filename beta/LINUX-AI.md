@@ -41,6 +41,34 @@ Unter WSL kann die Liste leer sein, obwohl Windows eine Grafikkarte anzeigt.
 Der speichersparende CPU-Modus verzichtet auf das Umpacken der Gewichte und
 verwendet einen kompakteren Zwischenspeicher für den Gesprächskontext.
 
+## Radeon RX 7900 XTX unter WSL2
+
+Für Ubuntu 24.04 unter WSL2 wurde der eigenständige Dienst mit Qwen3.8-27B
+und der RX 7900 XTX getestet. Voraussetzung sind /dev/dxg und Microsoft DXCore.
+Die optionale Ergänzung nutzt nur im Linux-KI-Prozess AMDs ROCDXG-Brücke.
+Die lokale Basiseinrichtung wird weiterhin für den CPU-Rückfall benötigt.
+
+Im selben Verzeichnis diese fünf lokalen Dateien bereitstellen. Für die drei
+ROCm-Pakete die angegebenen Kurznamen verwenden. Der Installer prüft SHA-256
+und entpackt die Dateien ohne Systeminstallation oder Administratorrechte.
+
+* lemonade-sdk/llamacpp-rocm b1417, llama-b1417-ubuntu-rocm-gfx110X-x64.zip
+* ROCm/librocdxg v1.2.2, rocdxg-roct_1.2.2_amd64.deb
+* AMD ROCm 7.2.4, Ubuntu 24.04, hsa-rocr 1.18.0.70204-93 als hsa-rocr.deb
+* rocprofiler-register 0.6.0.70204-93 als rocprofiler-register.deb
+* hip-runtime-amd 7.2.53211.70204-93 als hip-runtime-amd.deb
+
+    python3 -I install-radeon-wsl.py /pfad/llama-b1417-ubuntu-rocm-gfx110X-x64.zip /pfad/rocdxg-roct_1.2.2_amd64.deb
+
+Die mit der ZIP ausgelieferte HSA-Laufzeit erwartet eine Funktion, die
+ROCDXG 1.2.2 nicht anbietet. Daher werden HSA und HIP zusammen aus der
+geprüften 7.2.4-Serie geladen. Keine systemweiten Bibliothekspfade ändern.
+Beim nächsten Dienststart wird zuerst ROCm, dann Vulkan und danach die CPU
+berücksichtigt. Unter 19 GiB freiem Grafikspeicher wird die Karte übersprungen.
+Der erste Start umfasst die Modellprüfung und den Transfer in den Grafikspeicher.
+Für das Rückgängigmachen nach Ende des Dienstes den Ordner
+`~/.local/share/rosavio-beta/ai/radeon-wsl` umbenennen.
+
 ## Nutzung
 
 Im normalen Anwendungsmenü den KI-Assistenten öffnen, eigenen Text einfügen
