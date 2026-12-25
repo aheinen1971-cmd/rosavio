@@ -108,6 +108,14 @@ def prepare(source):
         text = text.replace(">Rosavio<", ">Rosavio Beta<").replace(">ROSAVIO<", ">ROSAVIO BETA<")
         file.write_text(text, encoding="utf-8", newline="\n")
 
+    for target, overlay in (
+        ("rosavio-workspace.js", "home-search.js"),
+        ("rosavio-workspace.css", "blue-home.css"),
+        ("rosavio-preferences.css", "blue-preferences.css"),
+    ):
+        with (content / target).open("ab") as dest:
+            dest.write((ROOT / "beta/control" / overlay).read_bytes())
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

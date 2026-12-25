@@ -247,3 +247,64 @@ window.RosavioControlHost = (() => {
   }, {once:true});
   return Object.freeze({title, prepare});
 })();
+
+;(() => {
+  const dates = new Intl.DateTimeFormat(Services.locale.appLocaleAsBCP47,{dateStyle:"medium"});
+  window.addEventListener("popupshown", event => {
+    const menu = event.target;
+    if (menu.id !== "historyMenuPopup" || !document.documentElement.hasAttribute("rv-menus")) return;
+    function markDays() {
+      let previous;
+      for (const item of menu.children) {
+        const time = item._placesNode?.time;
+        if (item.localName !== "menuitem" || item.hidden || !Number.isFinite(time) || time <= 0) {
+          item.removeAttribute("rv-day");
+          continue;
+        }
+        const day = dates.format(time/1000);
+        if (day !== previous) item.setAttribute("rv-day",day);
+        else item.removeAttribute("rv-day");
+        previous = day;
+      }
+    }
+    markDays();
+    // Places can insert visits after popupshown. Observe only the open menu.
+    const visits = new MutationObserver(markDays);
+    visits.observe(menu,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","label"]});
+    menu.addEventListener("popuphidden",function hide(e){
+      if (e.target !== menu) return;
+      visits.disconnect();
+      menu.removeEventListener("popuphidden",hide);
+    });
+  });
+  const progress = new WeakMap();
+  window.addEventListener("popupshown", event => {
+    if (event.target.id !== "downloadsPanel" || !document.documentElement.hasAttribute("rv-menus")) return;
+    const list = document.getElementById("downloadsListBox");
+    if (!list || progress.has(list)) return;
+    const draw = () => {
+      for (const row of list.children) {
+        const bar = row.querySelector(".downloadProgress");
+        const icon = row.querySelector(".downloadTypeIcon");
+        if (!icon) continue;
+        const percent = Number(bar?.getAttribute("value"));
+        if (!bar || row.hasAttribute("verdict") || !(percent>0 && percent<100) ||
+            !bar.getClientRects().length || matchMedia("(forced-colors:active)").matches) {
+
+          icon.style.removeProperty("--rv-progress");
+          continue;
+        }
+        icon.style.setProperty("--rv-progress",percent+"%");
+      }
+    };
+    const observer = new MutationObserver(draw);
+    observer.observe(list,{subtree:true,childList:true,attributes:true,attributeFilter:["value","hidden","verdict","state"]});
+    progress.set(list,observer);
+    draw();
+    event.target.addEventListener("popuphidden",function hide(e){
+      if(e.target!==event.target)return;
+      observer.disconnect();progress.delete(list);
+      event.target.removeEventListener("popuphidden",hide);
+    });
+  });
+})();
