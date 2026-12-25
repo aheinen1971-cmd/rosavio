@@ -117,3 +117,26 @@ class VideoFinder(unittest.TestCase):
         self.assertEqual(run(),"reserved")
         self.assertEqual(len(self.calls),3)
         self.assertEqual(self.calls[-1][2],dict(ref=v.L[1],inputs=dict(source=v.RADEON[3])))
+
+    def test_blue8_exactly_once(self):
+        for item,number in ((v.BLUE_W,51779344427),(v.BLUE_L,51783579175)):
+            name,branch,base,sha=item
+            self.refs[branch]=base
+            self.refs["prepared/blue8-"+name]=sha
+            self.history[name]=[self.row(base,number)]
+        def run(write=True):
+            return v.blue8_handoff(self,lambda:v.VERSION,write)
+        self.assertEqual(run(False),"ready")
+        self.history["linux"][0]["status"]="queued"
+        self.assertEqual(run(),"blocked")
+        self.history["linux"][0]["status"]="completed"
+        self.assertFalse(self.calls)
+        self.assertEqual(run(),"dispatched")
+        self.assertEqual(run(),"waiting")
+        self.assertEqual(len(self.calls),6)
+        self.assertEqual(self.calls[2][2]["inputs"],dict(source=v.BLUE_W[3],firefox=v.VERSION))
+        self.assertEqual(self.calls[5][2]["inputs"],dict(source=v.BLUE_L[3]))
+        for name,item in (("win",v.BLUE_W),("linux",v.BLUE_L)):
+            self.refs["rosavio-blue8-"+name+"-51779344427-started"]=item[3]
+        self.assertEqual(run(),"consumed")
+        self.assertEqual(len(self.calls),6)

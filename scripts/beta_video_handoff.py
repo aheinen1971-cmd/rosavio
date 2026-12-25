@@ -26,6 +26,9 @@ def transfer(c, current, item, previous, apply):
     if item == RADEON:
         marker = "rosavio-radeon-linux-51782885869"
         prep = "prepared/radeon25-api-linux"
+    if item in (BLUE_W, BLUE_L):
+        marker = "rosavio-blue8-"+("win" if item == BLUE_W else "linux")+"-51779344427"
+        prep = "prepared/blue8-"+platform
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):
@@ -130,3 +133,37 @@ def radeon_handoff(c,current,apply=False):
     if verify(c,(51722366962,LIN_UI_BASE,*PREREQS[1][2:]))!="ready":
         return "missing previous Linux proof"
     return transfer(c,current,RADEON,51782885869,apply)
+
+BLUE_W = ("windows", W[1], UI_W[3], "bcefd7b59f09edbb27a297f81181ae4759511928")
+BLUE_L = ("linux", L[1], RADEON[3], "a5ffed348c217aa47964e9e7b9415b33086460f5")
+
+
+def blue8_handoff(c, current, apply=False):
+    """Use only the two approved revisions; never replay a reserved request."""
+    if all(head(c,"rosavio-blue8-"+name+"-51779344427-started")==item[3]
+           for name,item in (("win",BLUE_W),("linux",BLUE_L))):
+        return "consumed"
+    if current()!=VERSION or head(c,L[1])!=BLUE_L[2]:
+        return "waiting"
+    if verify(c,(51783579175,BLUE_L[2],*PREREQS[1][2:]))!="ready":
+        return "waiting for Linux"
+    windows=head(c,W[1])
+    if windows==BLUE_W[2]:
+        if verify(c,(51779344427,windows,*PREREQS[0][2:]))!="ready":
+            return "waiting for Windows"
+        if transfer(c,current,BLUE_L,51783579175,False)!="ready":
+            return "blocked"
+        result=transfer(c,current,BLUE_W,51779344427,apply)
+        if result not in ("ready","dispatched"):
+            return result
+    elif windows==BLUE_W[3]:
+        if head(c,"rosavio-blue8-win-51779344427-started")!=windows:
+            return "reserved"
+        rows=runs(c,W,windows)
+        if len(rows)!=1 or rows[0]["run_attempt"]!=1:
+            return "waiting"
+        if rows[0]["status"]=="completed" and verify(c,(rows[0]["id"],windows,*PREREQS[0][2:]))!="ready":
+            return "Windows failed"
+    else:
+        return "branch changed"
+    return transfer(c,current,BLUE_L,51783579175,apply)

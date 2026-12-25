@@ -100,6 +100,11 @@ if __name__=="__main__":
     print("Radeon Linux:",radeon,flush=True)
     if radeon in ("dispatched","reserved"):
         sys.exit(0)
+    from beta_video_handoff import blue8_handoff
+    blue8 = blue8_handoff(client,stable,apply=write)
+    print("Beta eight improvements:",blue8,flush=True)
+    if blue8 in ("dispatched","reserved"):
+        sys.exit(0)
     result = handoff(client,stable,apply=write)
     print("Beta Plus handoff:",result,flush=True)
     if result != "dispatched":
