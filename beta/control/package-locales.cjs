@@ -33,10 +33,11 @@ const [binary,root]=process.argv.slice(2);
    assert.equal(result?.locale,locale,JSON.stringify(result));
    assert.equal(result.name,"RosavioBeta");
    const modern=await s.script(`
-     const sheet=await fetch("chrome://browser/content/browser/rosavio-control-bar.css");
-     const css=await sheet.text();
+     const sheet=Array.from(document.styleSheets).find(s=>s.href?.endsWith("/rosavio-control-bar.css"));
+     const css=Array.from(sheet.cssRules,r=>r.cssText).join(" ");
      return [css.includes("#downloadsListBox > richlistitem:not([verdict])"),
-       css.includes("#8ce2ff"),css.includes(".downloadProgress::-moz-progress-bar")];`);
+       css.includes(".tab-background") && css.includes("rgb(32, 93, 158)"),
+       css.includes(".downloadProgress::-moz-progress-bar")];`);
    assert.deepEqual(modern,[true,true,true],"Packaged tab and download styles "+locale);
    assert.match(result.title,/^Rosavio Beta · .+/);
    const shield=await s.script(`
