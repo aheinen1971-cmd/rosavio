@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-25T12:09:19.321060+00:00",
+  "checkedAt": "2026-12-25T13:09:24.791150+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -117,8 +117,8 @@
       },
       "filename": "rosavio_162.0.2-20261222190619_amd64.deb",
       "downloads": {
-        "current": 1,
-        "total": 11
+        "current": 2,
+        "total": 12
       }
     },
     {
@@ -145,7 +145,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "94",
+      "version": "95",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -288,8 +288,8 @@
     },
     {
       "date": "2026-12-25",
-      "rosavio": 94,
-      "deb": 11,
+      "rosavio": 95,
+      "deb": 12,
       "pdf": 307
     }
   ]
