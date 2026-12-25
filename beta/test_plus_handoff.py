@@ -13,15 +13,19 @@ class Handoff(unittest.TestCase):
         if path.startswith("releases/"):
             return {"target_commitish":a.PRIOR,"draft":self.bad=="draft","prerelease":True}
         if path.startswith("actions/"):
-            return dict(head_sha=a.PRIOR if path.endswith("531") else "7bc253b36b047943c88fdfb5da819f6faa1ad337",
-                        status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)
+            win="branch=beta%2Fwindows" in path
+            platform="windows" if win else "linux"
+            return {"workflow_runs":[dict(head_sha=a.PRIOR if win else "72de0a4ade35face2b836cd4671c5375ba10d09b",
+                        head_branch="beta/windows" if win else "beta/linux-x64",
+                        path=".github/workflows/rosavio-"+platform+"-beta.yml",
+                        status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)]}
         self.assertEqual((path,method),("git/refs","POST"))
         if data["ref"] in self.refs: raise ValueError("duplicate")
         self.refs[data["ref"]]=data["sha"]
     def invoke(self):
         old=dict(version="163.0" if self.bad=="version" else "162.0.2",id="20261223170000")
         with patch.object(a,"api",self.api),patch.object(a,"previous",return_value=old):
-            a.consume_assistant(self.source)
+            a.consume_video_finder(self.source)
     def test_once(self):
         self.invoke()
         with self.assertRaises(ValueError): self.invoke()

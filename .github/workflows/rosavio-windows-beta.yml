@@ -52,6 +52,10 @@ jobs:
           persist-credentials: false
       - name: Check release boundaries and quick actions
         run: |
+          python -m unittest discover -s beta -p test_plus_handoff.py
+          if ($LASTEXITCODE) { exit 1 }
+          node --test tests/video-finder-bridge.test.cjs tests/video-finder-eta.test.cjs
+          if ($LASTEXITCODE) { exit 1 }
           python beta/test_beta.py
           if ($LASTEXITCODE) { exit 1 }
           python -m unittest discover -s beta -p test_control_overlay.py
