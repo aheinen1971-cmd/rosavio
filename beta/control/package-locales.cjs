@@ -32,6 +32,12 @@ const [binary,root]=process.argv.slice(2);
      throw Error("Missing packaged Beta menu or Video Finder");`);
    assert.equal(result?.locale,locale,JSON.stringify(result));
    assert.equal(result.name,"RosavioBeta");
+   const modern=await s.script(`
+     const sheet=await fetch("chrome://browser/content/browser/rosavio-control-bar.css");
+     const css=await sheet.text();
+     return [css.includes("#downloadsListBox > richlistitem:not([verdict])"),
+       css.includes("#8ce2ff"),css.includes(".downloadProgress::-moz-progress-bar")];`);
+   assert.deepEqual(modern,[true,true,true],"Packaged tab and download styles "+locale);
    assert.match(result.title,/^Rosavio Beta · .+/);
    const shield=await s.script(`
      document.getElementById("rosavio-beta-library-menu").doCommand();
@@ -81,6 +87,11 @@ const [binary,root]=process.argv.slice(2);
          if(d?.open){
            const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
              ...Array.from(d.querySelectorAll(".ai-modes label"),o=>o.textContent),d.querySelector("button").disabled];
+           const modes=d.querySelectorAll('.ai-modes input[type=radio]');
+           if(modes.length!==3||!modes[0].checked||!d.querySelector(".ai-count").textContent)
+             throw Error("Incomplete assistant controls");
+           modes[2].click();
+           if(d.querySelector('input:not([type=radio])').hidden)throw Error("Missing question");
            d.close();
            return proof;
          }
