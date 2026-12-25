@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read
     outputs:
       version: ${{ steps.stable.outputs.version }}
     steps:
@@ -33,16 +34,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          marker=rosavio-radeon-linux-51779361523
+          marker=rosavio-radeon-linux-51782885869
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$marker-reserved" --jq .object.sha)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/beta/linux-x64" --jq .object.sha)" = "$GITHUB_SHA"
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$marker-started" -f sha="$GITHUB_SHA"
-      - name: Verify public Linux Stable and test Beta boundaries
-        id: stable
+      - name: Test Linux Beta boundaries
         run: |
           python3 -m unittest discover -s beta -p "test_*.py"
           node --test tests/media-*.test.cjs tests/video-finder-*.test.cjs tests/pdf-release-redirect.test.cjs tests/beta-plus.test.cjs tests/beta-library.test.cjs tests/beta-shield.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
-          python3 beta/linux_gate.py
+      - name: Verify public Linux Stable and test Beta boundaries
+        id: stable
+        env:
+          BETA_FEED_TOKEN: ${{ github.token }}
+        run: python3 beta/linux_gate.py
 
   linux:
     needs: admission
@@ -60,15 +64,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/build_checkpoint.py fetch beta
-      - name: Build Linux Beta from verified Firefox source
-        env:
-          STABLE_VERSION: ${{ needs.admission.outputs.version }}
+      - name: Prepare Linux build dependencies
         run: |
           sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android
           sudo apt-get update -qq
           sudo apt-get install -y autoconf2.13 build-essential curl git nasm pkg-config libgtk-3-dev libdbus-glib-1-dev libxt-dev libasound2-dev libpulse-dev libdrm-dev libx11-xcb-dev libgl1-mesa-dev libnss3-tools python3-venv unzip zip xvfb dbus-x11 desktop-file-utils
           python -m pip install -r requirements.txt
-          python beta/linux_build.py build
+      - name: Build Linux Beta from verified Firefox source
+        env:
+          STABLE_VERSION: ${{ needs.admission.outputs.version }}
+          BETA_FEED_TOKEN: ${{ github.token }}
+        run: python beta/linux_build.py build
       - name: Retain unsigned build checkpoint for two days
         if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
         continue-on-error: true
@@ -106,6 +112,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

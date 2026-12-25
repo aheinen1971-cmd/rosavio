@@ -37,8 +37,14 @@ def read(url):
             time.sleep(delay)
 
 
+# Remove the build-only token from the environment before launching tools.
+_API_TOKEN = os.environ.pop("BETA_FEED_TOKEN", "") or os.environ.get("GH_TOKEN", "")
+
+
 def read_once(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Rosavio-Linux-Beta"})
+    if _API_TOKEN and url.startswith(API):
+        request.add_unredirected_header("Authorization", "Bearer " + _API_TOKEN)
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read(16_000_001)
         require(response.url.startswith("https://") and len(data) <= 16_000_000, "Unsafe response")
