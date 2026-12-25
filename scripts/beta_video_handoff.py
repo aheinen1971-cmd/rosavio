@@ -20,9 +20,9 @@ def transfer(c, current, item, previous, apply):
     platform, branch, base, candidate = item
     marker = "rosavio-vf-"+("win" if item == W else "linux")+"-51655208764"
     prep = "prepared/vf24-"+platform
-    if item in (ETA_W,ETA_L):
-        marker = "rosavio-eta-"+("win" if item == ETA_W else "linux")+"-51699536302"
-        prep = "prepared/eta25-"+platform
+    if item in (UI_W,UI_L):
+        marker = "rosavio-modern-"+("win" if item == UI_W else "linux")+"-51722350733"
+        prep = "prepared/modern25-"+platform
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):
@@ -81,29 +81,31 @@ def handoff(c,current,apply=False):
             return result
     return transfer(c,current,W,win["id"],apply)
 
-ETA_W = ("windows",W[1],WIN,"e9035fb44e46680e52a7da65b9a1ba8d76f43a03")
-ETA_L = ("linux",L[1],LIN,"921b9a3b82d5ed88d9f12a22950cbb5085eac824")
+WIN_UI_BASE = "e9035fb44e46680e52a7da65b9a1ba8d76f43a03"
+LIN_UI_BASE = "921b9a3b82d5ed88d9f12a22950cbb5085eac824"
+UI_W = ("windows",W[1],WIN_UI_BASE,"f0f8adec6ffbf0838738f463a844ab4d31b59e5b")
+UI_L = ("linux",L[1],LIN_UI_BASE,"f8e721a20c07ae6fb999eca8b1ee3017845976e2")
 
 
-def eta_handoff(c,current,apply=False):
-    if all(head(c,"rosavio-eta-"+p+"-51699536302-started")==item[3]
-           for p,item in (("win",ETA_W),("linux",ETA_L))):
+def ui_handoff(c,current,apply=False):
+    if all(head(c,"rosavio-modern-"+p+"-51722350733-started")==item[3]
+           for p,item in (("win",UI_W),("linux",UI_L))):
         return "consumed"
     if current()!=VERSION:
         return "version changed"
     # Both original feeds must still be verified. A completed new Windows
     # package can also be the predecessor when Linux starts later.
-    if verify(c,(51680010822,LIN,*PREREQS[1][2:]))!="ready":
+    if verify(c,(51722366962,LIN_UI_BASE,*PREREQS[1][2:]))!="ready":
         return "waiting for Linux"
     windows = head(c,W[1])
-    if windows == WIN:
-        if head(c,L[1])!=LIN or verify(c,(51699536302,WIN,*PREREQS[0][2:]))!="ready":
+    if windows == WIN_UI_BASE:
+        if head(c,L[1])!=LIN_UI_BASE or verify(c,(51722350733,WIN_UI_BASE,*PREREQS[0][2:]))!="ready":
             return "waiting for Windows"
-        result=transfer(c,current,ETA_W,51699536302,apply)
+        result=transfer(c,current,UI_W,51722350733,apply)
         if result!="dispatched" and result!="ready":
             return result
-    elif windows == ETA_W[3]:
-        if head(c,"rosavio-eta-win-51699536302-started")!=windows:
+    elif windows == UI_W[3]:
+        if head(c,"rosavio-modern-win-51722350733-started")!=windows:
             return "reserved"
         row=runs(c,W,windows)
         if len(row)!=1 or row[0]["run_attempt"]!=1:
@@ -113,4 +115,4 @@ def eta_handoff(c,current,apply=False):
                 return "Windows failed"
     else:
         return "branch changed"
-    return transfer(c,current,ETA_L,51680010822,apply)
+    return transfer(c,current,UI_L,51722366962,apply)

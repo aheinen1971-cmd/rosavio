@@ -90,9 +90,9 @@ if __name__=="__main__":
     if video in ("dispatched","reserved"):
         sys.exit(0)
     if video == "consumed":
-        from beta_video_handoff import eta_handoff
-        eta = eta_handoff(client, stable, apply=write)
-        print("Video Finder ETA:",eta,flush=True)
+        from beta_video_handoff import ui_handoff
+        eta = ui_handoff(client, stable, apply=write)
+        print("Beta interface:",eta,flush=True)
         if eta in ("dispatched","reserved"):
             sys.exit(0)
     result = handoff(client,stable,apply=write)
