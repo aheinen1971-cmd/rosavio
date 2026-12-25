@@ -13,6 +13,7 @@ const [binary,root]=process.argv.slice(2);
   assert.ok(!fs.existsSync(profile));
   const s=await start(path.resolve(binary),profile,37820+index,{testLanguage:locale});
   try {
+   await require("../check-startup.cjs")(s,locale);
    await require("../check-ublock.cjs")(s,locale);
    const result=await s.script(`
      await document.l10n.ready;

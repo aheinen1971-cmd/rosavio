@@ -61,6 +61,7 @@ def prepare(source):
     with prefs.open("a", encoding="utf-8", newline="\n") as out:
         out.write('pref("browser.shell.checkDefaultBrowser", false);\n'
                   'pref("browser.migrate.automigrate.enabled", false);\n'
+                  'pref("app.update.checkInstallTime.days", 7);\n'
                   'pref("identity.fxaccounts.enabled", false);\n')
     meta = source / "rosavio-build.json"
     data = json.loads(meta.read_text(encoding="utf-8"))
