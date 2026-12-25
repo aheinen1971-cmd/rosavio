@@ -158,3 +158,27 @@
   }
   :root[rv-compactnav]:not([uidensity="touch"],[customizing],[privatebrowsingmode]) #urlbar-container { padding-block:2px !important; }
 }
+
+/* Blue studio: tab focus and native download cards. Leave alerts and focus rings intact. */
+@media (forced-colors:none) {
+  :root:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) {
+    &[rv-glow] .tabbrowser-tab .tab-background { border-radius:12px !important; }
+    &[rv-glow] .tabbrowser-tab:is([selected],[visuallyselected]) .tab-background {
+      background-image:linear-gradient(120deg,#205d9e,#14396d) !important;
+      box-shadow:inset 0 -3px #8ce2ff,inset 0 0 0 1px #98ceff99,0 2px 9px #001c4d55 !important;
+    }
+    &[rv-glow] .tabbrowser-tab:is([selected],[visuallyselected]) .tab-label { font-weight:600; }
+    &[rv-glow] .tabbrowser-tab:not([selected],[visuallyselected],[multiselected]):hover .tab-background {
+      box-shadow:inset 0 0 0 1px #90ceff80;
+    }
+    &[rv-menus] #downloadsListBox > richlistitem:not([verdict]) {
+      border-radius:13px;
+      box-shadow:inset 0 0 0 1px light-dark(#2462a52b,#8ac4ff42);
+      &:not(:hover,[selected]) { background-color:light-dark(#edf5ff,#102c4d); color:light-dark(#132f53,#edf7ff); }
+      & .downloadTarget { font-weight:600; }
+      & .downloadDetails { font-variant-numeric:tabular-nums; }
+      & .downloadProgress { height:6px; border-radius:6px; overflow:hidden; }
+      & .downloadProgress::-moz-progress-bar { background-image:linear-gradient(95deg,#286cca,#16a0c6); }
+    }
+  }
+}
