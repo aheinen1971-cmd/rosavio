@@ -5,7 +5,7 @@ const start=require("../../scripts/native-session.cjs");
 const {locales}=require("../../scripts/requested-languages.json");
 const [binary,root]=process.argv.slice(2);
 (async()=>{
- for(const file of ["install-linux-ai.py","rosavio-linux-ai.py"]){
+ for(const file of ["install-linux-ai.py","rosavio-linux-ai.py","install-radeon-wsl.py"]){
    assert.ok(fs.statSync(path.join(path.dirname(path.resolve(binary)),file)).size>500,file);
  }
  assert.equal(new Set(locales).size,20);

@@ -4,6 +4,8 @@ import json
 import os
 import re
 import urllib.request
+import urllib.error
+import time
 from xml.etree import ElementTree as ET
 
 REPO = "aheinen1971-cmd/rosavio"
@@ -24,6 +26,18 @@ def require(ok, label):
 
 
 def read(url):
+    for delay in (3, 10, 25, None):
+        try:
+            return read_once(url)
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or delay is None:
+                raise
+            error.close()
+            print(f"Temporary HTTP {error.code}, retry in {delay}s", flush=True)
+            time.sleep(delay)
+
+
+def read_once(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Rosavio-Linux-Beta"})
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read(16_000_001)

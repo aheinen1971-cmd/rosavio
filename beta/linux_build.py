@@ -150,6 +150,8 @@ def test():
     unpack = out / "install"
     with tarfile.open(archive) as tf:
         tf.extractall(unpack, filter="data")
+    for installed, source in [("rosavio-linux-ai.py","linux_ai.py"),("install-linux-ai.py","install-linux-ai.py"),("install-radeon-wsl.py","install-radeon-wsl.py")]:
+        require((unpack/"rosaviobeta"/installed).read_bytes()==(PROJECT/"beta"/source).read_bytes(), "Linux AI file mismatch: "+installed)
     with ui_binary(unpack/"rosaviobeta/rosaviobeta", "linux-x64", out, expected=info["buildID"]) as probe:
         run("node", "scripts/linux-beta-check.cjs", probe, out/"native-check", URL)
         run("node", "beta/control/package-locales.cjs", probe, out/"five-locales")

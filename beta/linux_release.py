@@ -124,6 +124,8 @@ def publish(folder):
     notes = ("Linux x86_64 · Archiv in einen eigenen beschreibbaren Ordner entpacken und "
              "./rosaviobeta/rosaviobeta starten. Separates Beta-Profil, blaue Rose, Schaltzentrum mit 32 Aktionen "
              "und bis zu 12 Schritten je Aktion. Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Beta-Menü und Video-Finder-Suche. Neu sind die Tab-Suche, das Designstudio, der automatische Tab-Schlaf, die Lesezeichenprüfung und Video-Unterordner nach Website oder Datum. Signiertes MAR mit Update-Test von der vorigen Beta. "
+             "Neue Tab-Leiste, Downloadkarten und lokaler KI-Assistent in 20 Sprachen. Qwen3.8-27B und Laufzeit separat einrichten. Optional für die RX 7900 XTX unter WSL2: ROCm mit ROCDXG. "
+             f"Anleitung: https://github.com/{REPO}/blob/{sha}/beta/LINUX-AI.md\nAI-Model: Qwen3.8-27B\n"
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen) https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{info['version']}/source/")
     gh("release", "create", name, "--repo", REPO, "--prerelease", "--latest=false", "--target", sha,
