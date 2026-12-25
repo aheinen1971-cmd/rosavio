@@ -1,0 +1,170 @@
+// SPDX-License-Identifier: MPL-2.0
+// Chrome UI only. Never read tabs, documents, clipboard or web messages.
+;(async () => {
+  // No document text, credentials, or user-controlled command ever reaches argv.
+  function verifyAnswer(source, task, output) {
+    // Treat model output as untrusted plain text. Never reconstruct missing facts.
+    const ids = text => [...new Set(text.match(/\[ID\s+[\p{L}\p{N}_.:/-]+\]/giu) || [])];
+    const numbers = text => [...new Set(text.match(/[+\-−]?\p{Nd}+(?:[.,]\p{Nd}+)*/gu) || [])];
+    const money = text => [...new Set((text.match(/(?:[€£$¥]\s*\p{Nd}+(?:[.,]\p{Nd}+)*|\p{Nd}+(?:[.,]\p{Nd}+)*\s*(?:[€£$¥]|(?:EUR|USD|GBP|JPY|CHF)\b))/giu) || []).map(x=>x.replace(/\s/g,"")))];
+    const subset = (a,b) => a.every(v=>b.includes(v));
+    if (typeof output !== "string" || !output.trim()) return false;
+    const refs = ids(source), found = ids(output);
+    if (!subset(found,refs) || !subset(numbers(output),numbers(source)) ||
+        !subset(money(output),money(source))) return false;
+    return task === "ask" || (subset(refs,found) && subset(money(source),money(output)));
+  }
+  async function offline(data,signal) {
+    const {Subprocess}=ChromeUtils.importESModule("resource://gre/modules/Subprocess.sys.mjs");
+    const path=PathUtils.join(Services.dirsvc.get("GreD",Ci.nsIFile).path,"rosavio-linux-ai.py");
+    const proc=await Subprocess.call({command:"/usr/bin/python3",arguments:["-I","-B",path],stderr:"pipe"});
+    const stop=()=>proc.kill(0);
+    signal.addEventListener("abort",stop,{once:true});
+    try {
+      if(signal.aborted)throw Error();
+      await proc.stdin.write(JSON.stringify(data));
+      await proc.stdin.close();
+      let reply="";
+      for(;;){
+        const part=await proc.stdout.readString();
+        if(!part)break;
+        reply+=part;
+        if(reply.length>131072)throw Error();
+      }
+      if((await proc.wait()).exitCode!==0)throw Error();
+      return JSON.parse(reply);
+    } finally {
+      signal.removeEventListener("abort",stop);
+      if(proc.exitCode===null)stop();
+    }
+  }
+
+  const labels = null /*ASSISTANT_WORDS*/;
+  await gBrowserInit.delayedStartupPromise;
+  if (Services.appinfo.OS !== "Linux" || PrivateBrowsingUtils.isWindowPrivate(window)) return;
+  await PanelUI.ensureReady();
+  const lang = Services.locale.appLocaleAsBCP47;
+  const w = labels[lang] || labels["en-US"];
+  const anchor = document.getElementById("appMenu-rosavio-status") ||
+    PanelUI.mainView.querySelector("#appMenu-rosavio-status,#appMenu-rosavio-home,#appMenu-settings-button");
+  if (!anchor || PanelUI.mainView.querySelector("#rosavio-ai-button") || document.getElementById("rosavio-ai-button")) return;
+  const button = document.createXULElement("toolbarbutton");
+  button.id = "rosavio-ai-button";
+  button.className = "subviewbutton";
+  button.setAttribute("label", w[0]);
+  anchor.after(button);
+  button.addEventListener("command", event => {
+    if (!event.isTrusted) return;
+    PanelUI.hide();
+    openAssistant();
+  });
+
+  function openAssistant() {
+    if (document.getElementById("rosavio-ai")) return;
+    const html = name => document.createElementNS("http://www.w3.org/1999/xhtml",name);
+    const dialog = html("dialog");
+    dialog.id = "rosavio-ai";
+    dialog.dir = ["ar","he"].includes(lang) ? "rtl" : "ltr";
+    dialog.setAttribute("aria-label",w[0]);
+    const add = (name, value, parent=dialog) => {
+      const n = html(name);
+      n.textContent = value;
+      parent.append(n);
+      return n;
+    };
+    add("h2",w[0]);
+    add("p",w[1]);
+    const mode = add("div","");
+    mode.className = "ai-modes";
+    mode.setAttribute("role","radiogroup");
+    mode.setAttribute("aria-label",w[0]);
+    const choices = ["summary","explain","ask"].map((value,i)=>{
+      const label = add("label","",mode);
+      const radio = add("input","",label);
+      radio.type = "radio";
+      radio.name = "rosavio-ai-task";
+      radio.value = value;
+      radio.checked = i === 0;
+      label.append(document.createTextNode(w[3+i]));
+      return radio;
+    });
+    const task = () => choices.find(choice=>choice.checked).value;
+    const text = add("textarea","");
+    text.placeholder = w[2];
+    text.maxLength = 4000;
+    const count = add("span","");
+    count.className = "ai-count";
+    count.dir = "ltr";
+    const numbers = new Intl.NumberFormat(lang);
+    const question = add("input","");
+    question.placeholder = w[6];
+    question.maxLength = 400;
+    for(const input of [question,text]){
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.dir = "auto";
+      input.setAttribute("aria-label",input.placeholder);
+    }
+    const actions = add("div","");
+    actions.className = "ai-actions";
+    const run = add("button",w[7],actions);
+    const close = add("button",w[9],actions);
+    const status = add("p","");
+    status.setAttribute("role","status");
+    const result = add("div","");
+    result.className = "ai-result";
+    result.dir = "auto";
+    result.setAttribute("aria-live","polite");
+    let active;
+    function refresh(){
+      question.hidden = task() !== "ask";
+      run.disabled = !!active || !text.value.trim() || (!question.hidden && !question.value.trim());
+      text.disabled = question.disabled = !!active;
+      for(const choice of choices) choice.disabled = !!active;
+      count.textContent = numbers.format(text.value.length)+" / "+numbers.format(text.maxLength);
+      result.setAttribute("aria-busy",String(!!active));
+      close.textContent = active ? w[8] : w[9];
+    }
+    for(const n of [mode,text,question]) n.addEventListener("input",refresh);
+    mode.addEventListener("change",refresh);
+    function cancel(){
+      active?.abort();
+      active = null;
+      status.textContent = "";
+      refresh();
+    }
+    close.onclick = () => active ? cancel() : dialog.close();
+    dialog.onclose = () => {
+      cancel();
+      window.removeEventListener("unload",cancel);
+      dialog.remove();
+    };
+    window.addEventListener("unload",cancel,{once:true});
+    run.onclick = async event => {
+      if (!event.isTrusted || run.disabled) return;
+      const request = active = new AbortController();
+      refresh();
+      status.textContent = w[10];
+      result.textContent = "";
+      const timeout = setTimeout(()=>request.abort(),600000);
+      let failure = w[11];
+      try {
+        const answer=await offline({lang,task:task(),text:text.value,question:question.hidden?"":question.value},request.signal);
+        failure = w[12];
+        if (!verifyAnswer(text.value, task(), answer.text)) throw Error();
+        if (active !== request) return;
+        result.textContent = answer.text;
+        status.textContent = (answer.clipped ? w[14]+" · " : "") + w[13];
+      } catch {
+        if (active === request) status.textContent = request.signal.aborted?w[12]:failure;
+      } finally {
+        clearTimeout(timeout);
+        if(active === request){active = null;refresh();}
+      }
+    };
+    refresh();
+    document.documentElement.append(dialog);
+    dialog.showModal();
+    text.focus();
+  }
+})().catch(error=>Cu.reportError(error));

@@ -125,6 +125,8 @@ def build():
         checkpoint("save", *inputs)
     require(os.environ["MOZ_BUILD_DATE"] > prior["buildID"], "Stale package")
     require((package / "rosaviobeta").is_file() and not (package / "rosavio").exists(), "Package identity")
+    (package/"install-linux-ai.py").write_bytes((PROJECT/"beta/install-linux-ai.py").read_bytes())
+    (package/"rosavio-linux-ai.py").write_bytes((PROJECT/"beta/linux_ai.py").read_bytes())
     require(not (package / "distribution/policies.json").exists(), "Unexpected policy")
     (out/"paths.json").write_text(json.dumps(dict(source=str(src), package=str(package), baseline=str(baseline))))
     (dist/"upstream.json").write_text(json.dumps(dict(version=version, sourceSHA512=expected, previous=prior,

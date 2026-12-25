@@ -5,6 +5,9 @@ const start=require("../../scripts/native-session.cjs");
 const {locales}=require("../../scripts/requested-languages.json");
 const [binary,root]=process.argv.slice(2);
 (async()=>{
+ for(const file of ["install-linux-ai.py","rosavio-linux-ai.py"]){
+   assert.ok(fs.statSync(path.join(path.dirname(path.resolve(binary)),file)).size>500,file);
+ }
  assert.equal(new Set(locales).size,20);
  const headings=new Set(), hints=new Set();
  for(const [index,locale] of locales.entries()){
@@ -72,6 +75,34 @@ const [binary,root]=process.argv.slice(2);
    `);
    assert.deepEqual(appearance.labels,studioRow("appearance.txt"),locale);
    assert.deepEqual(appearance.flags.slice(0,5),[true,true,true,true,false],locale);
+   const aiEntry=await s.script('return [Services.appinfo.OS,PanelUI.mainView.querySelector("#rosavio-ai-button")?.getAttribute("label") || ""];');
+   const aiRows=fs.readFileSync(path.join(__dirname,"assistant.txt"),"utf8").trim().split(/\r?\n/);
+   const aiLabel=aiRows.find(row=>row.startsWith(locale+"|")).split("|")[1];
+   assert.equal(aiEntry[1],aiLabel,"Offline assistant "+locale);
+   if(aiEntry[0]==="Linux"){
+     const labels=aiRows.find(row=>row.startsWith(locale+"|")).split("|").slice(1);
+     await s.script('await PanelUI.show();await new Promise(r=>setTimeout(r,350));');
+     const node=await s.command("WebDriver:FindElement",{using:"css selector",value:"#rosavio-ai-button"});
+     await s.command("WebDriver:ElementClick",{id:Object.values(node.value||node)[0]});
+     const dialog=await s.script(`
+       for(let i=0;i<50;i++){
+         const d=document.getElementById("rosavio-ai");
+         if(d?.open){
+           const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
+             ...Array.from(d.querySelectorAll(".ai-modes label"),o=>o.textContent),d.querySelector("button").disabled];
+           const modes=d.querySelectorAll('.ai-modes input[type=radio]');
+           if(modes.length!==3||!modes[0].checked||!d.querySelector(".ai-count").textContent)
+             throw Error("Incomplete assistant controls");
+           modes[2].click();
+           if(d.querySelector('input:not([type=radio])').hidden)throw Error("Missing question");
+           d.close();
+           return proof;
+         }
+         await new Promise(r=>setTimeout(r,100));
+       }
+       throw Error("Missing packaged AI assistant");`);
+     assert.deepEqual(dialog,[["ar","he"].includes(locale)?"rtl":"ltr",labels[0],labels[2],...labels.slice(3,6),true]);
+   }
    const openPage=require("../../scripts/open-beta-package-page.cjs");
    const menu=await s.script(`return ["menu_rosavioStatus","appMenu-rosavio-status"].map(id=>(document.getElementById(id)||PanelUI.mainView.querySelector("#"+id))?.getAttribute("label"));`);
    await openPage(s,"about:rosavio-status");
