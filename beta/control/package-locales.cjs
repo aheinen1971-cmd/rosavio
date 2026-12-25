@@ -80,7 +80,7 @@ const [binary,root]=process.argv.slice(2);
          const d=document.getElementById("rosavio-ai");
          if(d?.open){
            const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
-             ...Array.from(d.querySelectorAll("option"),o=>o.textContent),d.querySelector("button").disabled];
+             ...Array.from(d.querySelectorAll(".ai-modes label"),o=>o.textContent),d.querySelector("button").disabled];
            d.close();
            return proof;
          }

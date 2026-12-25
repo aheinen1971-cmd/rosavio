@@ -118,12 +118,28 @@
     };
     add("h2",w[0]);
     add("p",w[1]);
+    const mode = add("div","");
+    mode.className = "ai-modes";
+    mode.setAttribute("role","radiogroup");
+    mode.setAttribute("aria-label",w[0]);
+    const choices = ["summary","explain","ask"].map((value,i)=>{
+      const label = add("label","",mode);
+      const radio = add("input","",label);
+      radio.type = "radio";
+      radio.name = "rosavio-ai-task";
+      radio.value = value;
+      radio.checked = i === 0;
+      label.append(document.createTextNode(w[3+i]));
+      return radio;
+    });
+    const task = () => choices.find(choice=>choice.checked).value;
     const text = add("textarea","");
     text.placeholder = w[2];
     text.maxLength = 4000;
-    const mode = add("select","");
-    mode.setAttribute("aria-label",w[0]);
-    ["summary","explain","ask"].forEach((value,i)=>add("option",w[3+i],mode).value=value);
+    const count = add("span","");
+    count.className = "ai-count";
+    count.dir = "ltr";
+    const numbers = new Intl.NumberFormat(lang);
     const question = add("input","");
     question.placeholder = w[6];
     question.maxLength = 400;
@@ -134,6 +150,7 @@
       input.setAttribute("aria-label",input.placeholder);
     }
     const actions = add("div","");
+    actions.className = "ai-actions";
     const run = add("button",w[7],actions);
     const close = add("button",w[9],actions);
     const status = add("p","");
@@ -141,11 +158,15 @@
     const result = add("div","");
     result.className = "ai-result";
     result.dir = "auto";
+    result.setAttribute("aria-live","polite");
     let active;
     function refresh(){
-      question.hidden = mode.value !== "ask";
+      question.hidden = task() !== "ask";
       run.disabled = !!active || !text.value.trim() || (!question.hidden && !question.value.trim());
-      text.disabled = mode.disabled = question.disabled = !!active;
+      text.disabled = question.disabled = !!active;
+      for(const choice of choices) choice.disabled = !!active;
+      count.textContent = numbers.format(text.value.length)+" / "+numbers.format(text.maxLength);
+      result.setAttribute("aria-busy",String(!!active));
       close.textContent = active ? w[8] : w[9];
     }
     for(const n of [mode,text,question]) n.addEventListener("input",refresh);
@@ -178,12 +199,12 @@
         const response = await fetch("http://127.0.0.1:"+port+"/assist",{
           method:"POST", credentials:"omit", cache:"no-store",redirect:"error",referrerPolicy:"no-referrer",
           signal:request.signal, headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-          body:JSON.stringify({lang,task:mode.value,text:text.value,question:question.hidden?"":question.value})
+          body:JSON.stringify({lang,task:task(),text:text.value,question:question.hidden?"":question.value})
         });
         failure = w[12];
         if (!response.ok) throw Error();
         const answer = await response.json();
-        if (!verifyAnswer(text.value, mode.value, answer.text)) throw Error();
+        if (!verifyAnswer(text.value, task(), answer.text)) throw Error();
         if (active !== request) return;
         result.textContent = answer.text;
         status.textContent = (answer.clipped ? w[14]+" · " : "") + w[13];
