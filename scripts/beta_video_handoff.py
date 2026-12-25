@@ -23,6 +23,9 @@ def transfer(c, current, item, previous, apply):
     if item in (UI_W,UI_L):
         marker = "rosavio-modern-"+("win" if item == UI_W else "linux")+"-51722350733"
         prep = "prepared/modern25-"+platform
+    if item == RADEON:
+        marker = "rosavio-radeon-linux-51779361523"
+        prep = "prepared/radeon25-linux"
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):
@@ -31,7 +34,7 @@ def transfer(c, current, item, previous, apply):
         history = runs(c,item)
         return (head(c,branch)==expected and head(c,prep)==candidate and
                 history and history[0]["id"]==previous and history[0]["head_sha"]==base and
-                history[0]["conclusion"]=="success" and history[0]["run_attempt"]==1 and
+                history[0]["conclusion"]==("failure" if item==RADEON else "success") and history[0]["run_attempt"]==1 and
                 all(r["status"]=="completed" for r in history) and not runs(c,item,candidate)
                 and not head(c,"rosavio-beta-watch-state") and current()==VERSION)
     if not safe(base) or any(r["target_commitish"]==candidate for r in c.pages("releases")):
@@ -116,3 +119,14 @@ def ui_handoff(c,current,apply=False):
     else:
         return "branch changed"
     return transfer(c,current,UI_L,51722366962,apply)
+
+RADEON = ("linux", L[1], UI_L[3], "30c6ad53cbb0f784758515c7fdfd5614daf9a3d2")
+
+def radeon_handoff(c,current,apply=False):
+    if head(c,"rosavio-radeon-linux-51779361523-started"):
+        return "consumed"
+    if head(c,"rosavio-modern-linux-51722350733-started")!=UI_L[3]:
+        return "waiting"
+    if verify(c,(51722366962,LIN_UI_BASE,*PREREQS[1][2:]))!="ready":
+        return "missing previous Linux proof"
+    return transfer(c,current,RADEON,51779361523,apply)

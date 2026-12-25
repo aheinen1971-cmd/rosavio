@@ -101,3 +101,19 @@ class VideoFinder(unittest.TestCase):
         self.assertEqual(v.ui_handoff(self,lambda:v.VERSION,True),"dispatched")
         self.assertEqual(len(self.calls),3)
         self.assertEqual(self.calls[2][2]["inputs"],dict(source=v.UI_L[3]))
+
+    def test_radeon_only_once(self):
+        self.refs[v.L[1]]=self.refs["rosavio-modern-linux-51722350733-started"]=v.UI_L[3]
+        self.refs["prepared/radeon25-linux"]=v.RADEON[3]
+        row=self.row(v.UI_L[3],51779361523)
+        self.history["linux"]=[row]
+        run=lambda:v.radeon_handoff(self,lambda:v.VERSION,True)
+        self.assertEqual(run(),"blocked")
+        row.update(conclusion="failure",status="in_progress")
+        self.assertEqual(run(),"blocked")
+        row.update(status="completed")
+        self.assertFalse(self.calls)
+        self.assertEqual(run(),"dispatched")
+        self.assertEqual(run(),"reserved")
+        self.assertEqual(len(self.calls),3)
+        self.assertEqual(self.calls[-1][2],dict(ref=v.L[1],inputs=dict(source=v.RADEON[3])))

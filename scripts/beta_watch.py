@@ -95,6 +95,11 @@ if __name__=="__main__":
         print("Beta interface:",eta,flush=True)
         if eta in ("dispatched","reserved"):
             sys.exit(0)
+    from beta_video_handoff import radeon_handoff
+    radeon = radeon_handoff(client,stable,apply=write)
+    print("Radeon Linux:",radeon,flush=True)
+    if radeon in ("dispatched","reserved"):
+        sys.exit(0)
     result = handoff(client,stable,apply=write)
     print("Beta Plus handoff:",result,flush=True)
     if result != "dispatched":
