@@ -23,7 +23,7 @@ class LinuxBeta(unittest.TestCase):
                      gate.API + "actions/runs/123": dict(status="completed", conclusion="success",
                                                         head_repository=dict(full_name=gate.REPO)),
                      gate.API + "git/matching-refs/tags/rosavio-beta-linux-x64-": [
-                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224194640"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224224254"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
+                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224194640"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224224254"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225041323"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
         h = "a"*128
         self.xml = (f'<updates><update appVersion="{self.version}" buildID="{self.build}">'
                     f'<patch type="complete" URL="{self.base+self.mar}" hashFunction="SHA512" '
