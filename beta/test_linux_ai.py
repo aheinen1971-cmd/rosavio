@@ -30,6 +30,31 @@ class LinuxAssistant(unittest.TestCase):
                         with patch.object(ai,"rpc",side_effect=[{},reply]) as rpc:
                             self.assertEqual(ai.request(data),dict(text=lang,clipped=False))
                             rpc.assert_called_with(ai.payload(data))
+    def test_device_selection(self):
+        with patch.object(ai.Path,"is_file",return_value=True), patch.object(ai.subprocess,"run") as call:
+            call.return_value.stderr=""
+            for label,expected in [("Available devices: (none)",None),
+                    ("Vulkan0: llvmpipe (23000 MiB, 21300 MiB free)",None),
+                    ("Vulkan0: AMD Radeon (24576 MiB, 14999 MiB free)",None),
+                    ("Vulkan0: NVIDIA GeForce RTX 4090 (24576 MiB, 21760 MiB free)","Vulkan0"),
+                    ("Vulkan0: NVIDIA GeForce RTX 4080 (16384 MiB, 15999 MiB free)",None),
+                    ("Vulkan1: AMD Radeon (24576 MiB, 22000 MiB free)","Vulkan1")]:
+                call.return_value.stdout=label
+                self.assertEqual(ai.accelerator(),expected)
+            call.side_effect=ai.subprocess.TimeoutExpired("probe",10)
+            self.assertIsNone(ai.accelerator())
+    def test_offline_launch(self):
+        for gpu in (None,"Vulkan1"):
+            args=ai.arguments(gpu)
+            self.assertIn("--offline",args)
+            self.assertIn("--no-webui",args)
+            self.assertEqual(args[args.index("--host")+1],str(ai.SOCK))
+            self.assertEqual(args[args.index("-dev")+1],gpu or "none")
+    def test_fallback(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as path,patch.object(ai,"ROOT",ai.Path(path)),patch.object(ai,"digest",return_value=ai.HASH),patch.object(ai,"accelerator",return_value="Vulkan0"),patch.object(ai,"run_worker",side_effect=[False,True]) as worker:
+            ai.serve()
+            self.assertEqual([x.args[0] for x in worker.call_args_list],["Vulkan0",None])
     def test_invalid(self):
         for delta in [dict(task="ask"),dict(task="other"),dict(text=" "),dict(lang="xx"),
                       dict(text="x"*4001),dict(question="?"),dict(question="x"*401,task="ask")]:

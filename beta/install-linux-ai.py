@@ -6,6 +6,8 @@ import runpy
 
 RUNTIME_SHA = '6ba5cdcfdaba4168a839c376a87619314eaa0fa2722d8e2653572556d8387c1c'
 
+VULKAN_SHA = '1dd42dd0b69bb98b264485ddcdd2b4c800de9323a975dc24252cf1055b9cc411'
+
 def install(model, archive):
     ai=runpy.run_path(str(Path(__file__).with_name('rosavio-linux-ai.py')))
     root=ai['ROOT']
@@ -21,8 +23,8 @@ def install(model, archive):
             raise ValueError('Qwen3.8-27B-UD-Q4_K_M.gguf SHA-256')
         packed=folder/'runtime.tgz'
         shutil.copyfile(archive,packed)
-        if ai['digest'](packed)!=RUNTIME_SHA:
-            raise ValueError('llama-b13710-bin-ubuntu-x64.tar.gz SHA-256')
+        if ai['digest'](packed) not in (RUNTIME_SHA,VULKAN_SHA):
+            raise ValueError('llama-b13710 CPU/Vulkan SHA-256')
         with tarfile.open(packed,'r:gz') as tf:
             tf.extractall(folder,filter='data')
         packed.unlink()
