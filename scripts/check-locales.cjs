@@ -6,20 +6,22 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function verifyLocale(locale, label, profile) {
  let session;
  try {
-  session = await start(binary, profile, 2859);
+  session = await start(binary, profile, 2859, {orderlyQuit:true});
   const available = await session.script(`Services.locale.requestedLocales=[${JSON.stringify(locale)}];Services.prefs.savePrefFile(null);return Services.locale.availableLocales;`);
   if (!Array.isArray(available) || !Object.keys(expected).every(code => available.includes(code))) {
    throw Error('Missing packaged languages: ' + JSON.stringify(available));
   }
-  await session.close();
-  session = null;
+  const first=session;
+  session=null;
+  await require('./finish-locale.cjs')(first, profile);
   await pause(600);
-  session = await start(binary, profile, 2859);
+  session = await start(binary, profile, 2859, {orderlyQuit:true});
   const result = await session.script("await document.l10n.ready;return {name:Services.appinfo.name,locale:Services.locale.appLocaleAsBCP47,about:document.getElementById('aboutName').getAttribute('label'),available:Services.locale.availableLocales};");
   if (result.name !== 'Rosavio' || result.locale !== locale ||
       (label ? result.about !== label : (!result.about || !result.about.includes('Rosavio') || result.about === 'About Rosavio'))) {
    throw Error('Language verification failed for ' + locale + ': ' + JSON.stringify(result));
   }
+  result.startup = await require('./check-startup.cjs')(session, locale);
   result.settingsTexts = await require('./check-settings-copy.cjs')(session, locale);
   result.classicMenus = await require('./check-classic-menus.cjs')(session, locale);
   if (process.env.ROSAVIO_CHECK_ABOUT === '1') {
@@ -37,7 +39,7 @@ async function verifyLocale(locale, label, profile) {
   result.settingsModes = await require("./check-settings-modes.cjs")(session);
   return result;
  } finally {
-  if (session) await session.close();
+  if (session) await require('./finish-locale.cjs')(session, profile);
  }
 }
 

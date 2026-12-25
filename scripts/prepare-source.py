@@ -94,6 +94,7 @@ pref("startup.homepage_override_url", "");
 pref("startup.homepage_welcome_url", "");
 pref("startup.homepage_welcome_url.additional", "");
 pref("app.update.interval", 21600);
+pref("app.update.checkInstallTime.days", 7);
 pref("app.update.auto", true);
 pref("app.update.background.enabled", true);
 pref("extensions.update.enabled", true);
