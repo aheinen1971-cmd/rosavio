@@ -20,6 +20,9 @@ def transfer(c, current, item, previous, apply):
     platform, branch, base, candidate = item
     marker = "rosavio-vf-"+("win" if item == W else "linux")+"-51655208764"
     prep = "prepared/vf24-"+platform
+    if item in (ETA_W,ETA_L):
+        marker = "rosavio-eta-"+("win" if item == ETA_W else "linux")+"-51699536302"
+        prep = "prepared/eta25-"+platform
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):
@@ -42,7 +45,7 @@ def transfer(c, current, item, previous, apply):
     if not safe(candidate):
         raise ValueError("Unexpected Beta run or changed release")
     inputs={"source":candidate}
-    if item == W:
+    if platform == "windows":
         inputs["firefox"]=VERSION
     c.api("actions/workflows/rosavio-"+platform+"-beta.yml/dispatches","POST",{"ref":branch,"inputs":inputs})
     return "dispatched"
@@ -77,3 +80,37 @@ def handoff(c,current,apply=False):
         if result!="ready":
             return result
     return transfer(c,current,W,win["id"],apply)
+
+ETA_W = ("windows",W[1],WIN,"e9035fb44e46680e52a7da65b9a1ba8d76f43a03")
+ETA_L = ("linux",L[1],LIN,"921b9a3b82d5ed88d9f12a22950cbb5085eac824")
+
+
+def eta_handoff(c,current,apply=False):
+    if all(head(c,"rosavio-eta-"+p+"-51699536302-started")==item[3]
+           for p,item in (("win",ETA_W),("linux",ETA_L))):
+        return "consumed"
+    if current()!=VERSION:
+        return "version changed"
+    # Both original feeds must still be verified. A completed new Windows
+    # package can also be the predecessor when Linux starts later.
+    if verify(c,(51680010822,LIN,*PREREQS[1][2:]))!="ready":
+        return "waiting for Linux"
+    windows = head(c,W[1])
+    if windows == WIN:
+        if head(c,L[1])!=LIN or verify(c,(51699536302,WIN,*PREREQS[0][2:]))!="ready":
+            return "waiting for Windows"
+        result=transfer(c,current,ETA_W,51699536302,apply)
+        if result!="dispatched" and result!="ready":
+            return result
+    elif windows == ETA_W[3]:
+        if head(c,"rosavio-eta-win-51699536302-started")!=windows:
+            return "reserved"
+        row=runs(c,W,windows)
+        if len(row)!=1 or row[0]["run_attempt"]!=1:
+            return "waiting"
+        if row[0]["status"]=="completed":
+            if verify(c,(row[0]["id"],windows,*PREREQS[0][2:]))!="ready":
+                return "Windows failed"
+    else:
+        return "branch changed"
+    return transfer(c,current,ETA_L,51680010822,apply)
