@@ -13,7 +13,7 @@ const [binary,root]=process.argv.slice(2);
  for(const [index,locale] of locales.entries()){
   const profile=path.resolve(root,locale);
   assert.ok(!fs.existsSync(profile));
-  const s=await start(path.resolve(binary),profile,37820+index,{testLanguage:locale});
+  const s=await start(path.resolve(binary),profile,37820+index,{testLanguage:locale,orderlyQuit:true});
   try {
    await require("../check-startup.cjs")(s,locale);
    await require("../check-ublock.cjs")(s,locale);
@@ -156,7 +156,9 @@ const [binary,root]=process.argv.slice(2);
    hints.add(hint);
    if(locale==="de")await require("../blocker-health.cjs").run(s);
    console.log(locale,result.title,hint,"Status center, menus and uBlock Origin verified");
-  } finally {await s.close();}
+  } finally {
+    await require("../finish-locale.cjs")(s,profile);
+  }
  }
  assert.equal(headings.size,20);
  assert.equal(hints.size,20);
