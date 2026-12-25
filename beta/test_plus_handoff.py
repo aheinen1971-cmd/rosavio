@@ -15,7 +15,7 @@ class Handoff(unittest.TestCase):
         if path.startswith("actions/"):
             win="branch=beta%2Fwindows" in path
             platform="windows" if win else "linux"
-            return {"workflow_runs":[dict(head_sha=a.PRIOR if win else "921b9a3b82d5ed88d9f12a22950cbb5085eac824",
+            return {"workflow_runs":[dict(head_sha=a.PRIOR if win else "d2398ed6ae230d2d234c9aa49408504e8fa70661",
                         head_branch="beta/windows" if win else "beta/linux-x64",
                         path=".github/workflows/rosavio-"+platform+"-beta.yml",
                         status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)]}
