@@ -103,9 +103,9 @@ class VideoFinder(unittest.TestCase):
         self.assertEqual(self.calls[2][2]["inputs"],dict(source=v.UI_L[3]))
 
     def test_radeon_only_once(self):
-        self.refs[v.L[1]]=self.refs["rosavio-modern-linux-51722350733-started"]=v.UI_L[3]
-        self.refs["prepared/radeon25-linux"]=v.RADEON[3]
-        row=self.row(v.UI_L[3],51779361523)
+        self.refs[v.L[1]]=self.refs["rosavio-radeon-linux-51779361523-started"]=v.RADEON[2]
+        self.refs["prepared/radeon25-api-linux"]=v.RADEON[3]
+        row=self.row(v.RADEON[2],51782885869)
         self.history["linux"]=[row]
         run=lambda:v.radeon_handoff(self,lambda:v.VERSION,True)
         self.assertEqual(run(),"blocked")
