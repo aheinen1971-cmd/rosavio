@@ -1,10 +1,29 @@
 """MPL-2.0. No network, secrets or real sleeps."""
 import json
 import unittest
+from unittest.mock import patch
+import urllib.error
+import stable_first
 from stable_first import DOWNLOAD, LATEST, MOZILLA, WINDOWS_FEED, admit, check
 
 
 class StableFirst(unittest.TestCase):
+    def test_transient_http_error(self):
+        def error(n):
+            return urllib.error.HTTPError(LATEST, n, "test", {}, None)
+        with patch("stable_first.time.sleep") as sleep, patch("stable_first._read",
+                side_effect=[error(503), b"ok", error(404)]):
+            self.assertEqual(stable_first.read(LATEST), b"ok")
+            with self.assertRaises(urllib.error.HTTPError):
+                stable_first.read(LATEST)
+            sleep.assert_called_once_with(5)
+
+    def test_limit(self):
+        with patch("stable_first.time.sleep"), patch("stable_first._read", side_effect=TimeoutError) as get:
+            with self.assertRaises(TimeoutError):
+                stable_first.read(LATEST)
+            self.assertEqual(get.call_count, 4)
+
     def setUp(self):
         self.version = "162.0.2"
         tag = "v162.0.2-rosavio.123"

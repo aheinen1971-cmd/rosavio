@@ -2,6 +2,9 @@
 import argparse
 import json
 import re
+import os
+import urllib.error
+import urllib.parse
 import time
 import urllib.request
 from xml.etree import ElementTree as ET
@@ -14,13 +17,30 @@ WINDOWS_FEED = "rosavio-win64-update.xml"
 VERSION = re.compile(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?")
 
 
-def read(url):
+def _read(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Rosavio-Beta-Admission"})
+    if url == LATEST and os.environ.get("GH_TOKEN"):
+        request.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
     with urllib.request.urlopen(request, timeout=30) as response:
         data = response.read(4 * 1024 * 1024 + 1)
     if len(data) > 4 * 1024 * 1024:
         raise ValueError("Unexpected response size")
     return data
+
+
+def read(url):
+    for delay in (5, 15, 45, None):
+        try:
+            return _read(url)
+        except urllib.error.HTTPError as error:
+            print("Stable verification:", urllib.parse.urlsplit(url).hostname, error.code, flush=True)
+            error.close()
+            if delay is None or error.code not in (403, 408, 429, 500, 502, 503, 504):
+                raise
+        except OSError:
+            if delay is None:
+                raise
+        time.sleep(delay)
 
 
 def matches(version, fetch=read):
