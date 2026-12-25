@@ -374,7 +374,10 @@ const betaPlatforms = (() => {
       const release = await shared(key + ":release", feedHash, newestJobs ? 10 : 0, async () => {
         save(key + ":release", null);
         const r = await get(url);
-        return {tag_name:r.tag_name, published_at:r.published_at, target_commitish:r.target_commitish,
+        // Model metadata belongs to the release matching the verified update feed.
+        const model = /(?:^|\n)AI-Model: ([A-Za-z0-9][A-Za-z0-9._+ /-]{0,80})(?:\r?$)/m.exec(r.body)?.[1]
+          || /und lokalem ([A-Za-z0-9._+-]+) startet die KI/.exec(r.body)?.[1] || null;
+        return {model,tag_name:r.tag_name, published_at:r.published_at, target_commitish:r.target_commitish,
           prerelease:r.prerelease, draft:r.draft, assets:r.assets.map(a => ({
             name:a.name, state:a.state, size:a.size, download_count:a.download_count, browser_download_url:a.browser_download_url, digest:a.digest
           }))};
@@ -408,7 +411,7 @@ const betaPlatforms = (() => {
         "rosavio-beta-win64-20261223003654":"Mit Schaltzentrum",
         "rosavio-beta-linux-x64-20261223050146":"Mit Schaltzentrum"
       }[tag] || "Änderungen siehe Versionshinweise";
-      return {version,build,timestamp,sha:run.head_sha,release:root+"tag/"+tag,archive:assets.get(p.archive),features};
+      return {version,build,timestamp,sha:run.head_sha,release:root+"tag/"+tag,archive:assets.get(p.archive),model:rel.model,features};
     }
     return {...p,job,runs,jobsFor,verified,lastStatus,rememberStatus};
   }
