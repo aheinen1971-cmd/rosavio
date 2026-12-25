@@ -1,5 +1,6 @@
 """MPL-2.0. Local channel and publication tests without network or credentials."""
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,6 +12,11 @@ import release
 
 
 class BetaTests(unittest.TestCase):
+    def test_local_assistant(self):
+        subprocess.run(["node", "--test", "test_assistant_start.cjs",
+                        "test_assistant_transport.cjs", "test_assistant_quality.cjs"],
+                       cwd=Path(__file__).resolve().parent, check=True, timeout=90)
+
     def test_branding_preserves_language_keys(self):
         for suffix, sample in [
             (".ftl", "about-telemetry-show-in-Firefox-json-viewer = Firefox"),
