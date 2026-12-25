@@ -30,11 +30,23 @@
           const r = await fetch("http://127.0.0.1:"+port+"/assist",{
             method:"POST",body:"{}",credentials:"omit",cache:"no-store",redirect:"error",
             referrerPolicy:"no-referrer",signal:probe.signal});
+          if (r.status === 503) return "loading";
           return r.status === 403 ? session : null;
         } finally { clearTimeout(timer); }
       } catch { return null; }
     }
-    const current = await alive();
+    async function waitForModel(session) {
+      // The port can be available long before the first local inference.
+      const deadline = Date.now()+180000;
+      while (session === "loading" && !signal.aborted && Date.now()<deadline) {
+        await new Promise(resolve=>setTimeout(resolve,500));
+        if (signal.aborted) throw Error();
+        session = await alive();
+      }
+      if (signal.aborted || session === "loading") throw Error();
+      return session;
+    }
+    const current = await waitForModel(await alive());
     if (current) return current;
     if (signal.aborted) throw Error();
     const base = PathUtils.join(root,"GitHub");
@@ -70,18 +82,55 @@
       "if not q.listen(model.parent): sys.exit(0)",
       "q.idle.timeout.connect(app.quit)",
       "q.idle.start(180000)",
-      "app.exec()"
+      // Prime only our newly locked service with a neutral single token.
+      // No user input or credentials are passed to the startup job.
+      "from PySide6.QtCore import QTimer",
+      "loading=True",
+      "respond=q.respond",
+      "def during_start(sock,code,result=None):",
+      "    respond(sock,503 if loading and code==403 else code,result)",
+      "def ready(*args):",
+      "    global loading",
+      "    loading=False",
+      "def failed(*args):",
+      "    if loading: app.exit(2)",
+      "q.respond=during_start",
+      "q.runner.finished.connect(ready)",
+      "q.runner.failed.connect(failed)",
+      "q.idle.stop()",
+      "QTimer.singleShot(0,lambda: q.runner.start_payload(dict(messages=[dict(role='user',content='OK')],max_tokens=1,stream=False,temperature=0)))",
+      "sys.exit(app.exec())"
     ].join("\n");
     process.runw(false,["-I","-B","-c",bootstrap],4);
-    for(let i=0;i<100 && !signal.aborted;i++){
+    for(let i=0;i<300 && !signal.aborted;i++){
       await new Promise(resolve=>setTimeout(resolve,100));
-      const session = await alive();
-      if(session) return session;
-      if(i>10 && !process.isRunning) break;
+      const session = await waitForModel(await alive());
+      if(session && !signal.aborted) return session;
+      if(i>10 && !process.isRunning && process.exitValue !== 0) break;
     }
     throw Error();
   }
 
+
+  // A local transport reset during model startup must not start a second
+  // service. Retry only the same read-only inference on the same session.
+  async function requestAnswer(port,token,signal,body) {
+    const url = "http://127.0.0.1:"+port+"/assist";
+    const options = {method:"POST", credentials:"omit", cache:"no-store",
+      redirect:"error",referrerPolicy:"no-referrer",signal,
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body};
+    try {
+      return await fetch(url,options);
+    } catch (error) {
+      if (signal.aborted || error.name !== "TypeError") throw error;
+      await new Promise(resolve=>setTimeout(resolve,750));
+      if (signal.aborted) throw error;
+      const root = Services.dirsvc.get("LocalAppData", Ci.nsIFile).path;
+      const current = await IOUtils.readJSON(PathUtils.join(root,"PDF Werkbank","KI","beta-session.json"));
+      if (signal.aborted || current.port !== port || current.token !== token) throw error;
+      return fetch(url,options);
+    }
+  }
 
   const labels = null /*ASSISTANT_WORDS*/;
   await gBrowserInit.delayedStartupPromise;
@@ -207,12 +256,9 @@
         const {port,token} = await localSession(request.signal);
         if (!Number.isInteger(port) || port < 1024 || port > 65535 ||
             typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token) || active !== request) throw Error();
-        const response = await fetch("http://127.0.0.1:"+port+"/assist",{
-          method:"POST", credentials:"omit", cache:"no-store",redirect:"error",referrerPolicy:"no-referrer",
-          signal:request.signal, headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
-          body:JSON.stringify({lang,task:task(),text:text.value,question:question.hidden?"":question.value})
-        });
         failure = w[12];
+        const response = await requestAnswer(port,token,request.signal,
+          JSON.stringify({lang,task:task(),text:text.value,question:question.hidden?"":question.value}));
         if (!response.ok) throw Error();
         const answer = await response.json();
         if (!verifyAnswer(text.value, task(), answer.text)) throw Error();
