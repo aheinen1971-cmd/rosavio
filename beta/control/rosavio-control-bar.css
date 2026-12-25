@@ -182,3 +182,58 @@
     }
   }
 }
+
+/* Beta • native menus retain commands, icons, warning states and keyboard focus. */
+@media (forced-colors:none) {
+ :root:not([privatebrowsingmode],[customizing]):is(:not([lwtheme]),[builtintheme]) {
+  &[rv-glow] #urlbar:not([open]) .urlbar-background {
+    border-radius: 18px !important;
+    box-shadow: inset 0 0 0 1px light-dark(#286bbb52,#91ccff75),0 2px 6px #002d671c;
+  }
+  &[rv-glow] #urlbar[focused]:not([open]) .urlbar-background { box-shadow:0 0 0 3px #389aff42; }
+  &[rv-menus] :is(#bookmarksMenuPopup,#PlacesToolbarItems,#BMB_bookmarksPopup) :is(menu,toolbarbutton)[container] {
+    font-weight:600; border-radius:8px;
+  }
+  &[rv-menus] :is(#bookmarksMenuPopup,#BMB_bookmarksPopup,#historyMenuPopup) :is(menuitem,menu):not([disabled])[_moz-menuactive] {
+    box-shadow:inset 0 0 0 1px #4899ef90;
+  }
+  &[rv-menus] #historyMenuPopup > menuitem.bookmark-item {
+    border-radius:8px; margin-block:1px;
+    background-image:linear-gradient(100deg,#448ddd13,transparent);
+  }
+  &[rv-menus] #historyMenuPopup > menuitem[rv-day] {
+    border-block-start:1px solid light-dark(#9abce2,#416796);
+    margin-block-start:5px;
+  }
+  &[rv-menus] #historyMenuPopup > menuitem[rv-day]::after {
+    content:attr(rv-day); font-size:.88em; margin-inline-start:1em; opacity:.87;
+  }
+  &[rv-menus] #downloadsListBox > richlistitem:not([verdict]) .downloadTypeIcon {
+    filter:drop-shadow(0 2px 3px #21538844);
+    &[style*="--rv-progress"] {
+      border-radius:50%; padding:4px;
+      background:linear-gradient(light-dark(#edf5ff,#102c4d) 0 0) content-box,
+                 conic-gradient(#479df4 var(--rv-progress),#80bfff40 0);
+    }
+  }
+  &[rv-menus] #downloadsListBox > richlistitem:not([verdict]) .downloadButton {border-radius:50%;}
+ }
+ #rosavio-beta-library .rv-protection {
+   padding:14px; border-radius:14px; border:1px solid #5997eb75;
+   background:linear-gradient(115deg,#3884df28,#2d92c508);
+   overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+ }
+ #rosavio-beta-library .rv-protection bdi { display:block; font-weight:600; }
+ #rosavio-beta-library .rv-block-count { font-size:1.15em; font-weight:650; }
+ #rosavio-ai textarea { border-radius:14px; border-end-end-radius:3px; }
+ #rosavio-ai .ai-result:not(:empty) { border-end-start-radius:3px; margin-block:8px; }
+ #rosavio-ai [role=status]:has(+ [aria-busy=true])::before {
+    content:""; display:inline-block; width:.8em; height:.8em; margin-inline-end:.65em;
+    border:2px solid currentColor; border-inline-end-color:transparent; border-radius:50%;
+ }
+ @media (prefers-reduced-motion:no-preference) {
+   #rosavio-ai [role=status]:has(+ [aria-busy=true])::before {animation:rv-turn 1s linear infinite}
+ }
+}
+@keyframes rv-turn {to{transform:rotate(360deg)}}
+#rosavio-ai .rv-copy {max-width:100%;white-space:normal;overflow-wrap:anywhere}

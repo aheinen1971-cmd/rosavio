@@ -115,6 +115,15 @@
     result.className = "ai-result";
     result.dir = "auto";
     result.setAttribute("aria-live","polite");
+    const copies = {"de": ["Antwort kopieren", "Kopiert"], "en-US": ["Copy answer", "Copied"], "fr": ["Copier la réponse", "Copié"], "es-ES": ["Copiar respuesta", "Copiada"], "nl": ["Antwoord kopiëren", "Gekopieerd"], "it": ["Copia risposta", "Copiata"], "pt-PT": ["Copiar resposta", "Copiada"], "pl": ["Kopiuj odpowiedź", "Skopiowano"], "cs": ["Kopírovat odpověď", "Zkopírováno"], "da": ["Kopiér svar", "Kopieret"], "sv-SE": ["Kopiera svar", "Kopierat"], "nb-NO": ["Kopier svar", "Kopiert"], "fi": ["Kopioi vastaus", "Kopioitu"], "tr": ["Yanıtı kopyala", "Kopyalandı"], "uk": ["Копіювати відповідь", "Скопійовано"], "el": ["Αντιγραφή απάντησης", "Αντιγράφηκε"], "ja": ["回答をコピー", "コピーしました"], "ko": ["답변 복사", "복사됨"], "ar": ["نسخ الإجابة", "تم النسخ"], "he": ["העתקת התשובה", "התשובה הועתקה"]};
+    const copyWords = copies[lang] || copies["en-US"];
+    const copy = add("button",copyWords[0]);
+    copy.className = "rv-copy";
+    copy.onclick = event => {
+      if (!event.isTrusted || active || !result.textContent) return;
+      Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper).copyString(result.textContent);
+      copy.textContent = copyWords[1];
+    };
     let active;
     function refresh(){
       question.hidden = task() !== "ask";
@@ -123,6 +132,8 @@
       for(const choice of choices) choice.disabled = !!active;
       count.textContent = numbers.format(text.value.length)+" / "+numbers.format(text.maxLength);
       result.setAttribute("aria-busy",String(!!active));
+      copy.hidden = !!active || !result.textContent;
+      if (active) copy.textContent = copyWords[0];
       close.textContent = active ? w[8] : w[9];
     }
     for(const n of [mode,text,question]) n.addEventListener("input",refresh);

@@ -266,6 +266,7 @@
       const close = () => dialog.close();
       button(header,"×",close).setAttribute("aria-label",document.getElementById("menu_close")?.label || "×");
       const page = id => {
+        body.classList.remove("rv-protection");
         body.replaceChildren();
         if (id !== undefined) {
           button(body,"‹ Rosavio Beta",()=>home());
@@ -298,6 +299,7 @@
       function protection(help=false) {
         page();
         button(body,"‹ Rosavio Beta",home);
+        body.classList.add("rv-protection");
         add("h2",body,m[help?1:0]);
         const site = cleanURL(gBrowser.selectedBrowser.currentURI.spec);
         if(site) add("bdi",body,site.hostname);
@@ -311,7 +313,7 @@
           return;
         }
         if(help) add("p",body,m[3]);
-        else if(site && count) add("p",body,m[2]+" · "+count);
+        else if(site && count) add("p",body,m[2]+" · "+count).className="rv-block-count";
         button(body,"uBlock Origin · "+m[2],()=>{
           const {ExtensionParent} = ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
           const action = ExtensionParent.apiManager.global.browserActionFor(policy.extension);
@@ -564,6 +566,7 @@
       }
 
       function home() {
+        body.classList.remove("rv-protection");
         body.replaceChildren();
         button(body,m[0],()=>protection());
         const actions = {0:timeline,2:groupPage,3:()=>memory().catch(()=>status.textContent=t[12]),

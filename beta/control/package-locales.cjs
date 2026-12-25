@@ -52,7 +52,7 @@ const [binary,root]=process.argv.slice(2);
        throw Error("Incomplete desk controls");
      const heading=buttons()[1].textContent;
      buttons()[1].click();
-     if(!heading || dialog.querySelector("h2")?.textContent!==heading)throw Error("Protection overview");
+     if(!dialog.querySelector(".rv-protection") || !heading || dialog.querySelector("h2")?.textContent!==heading)throw Error("Protection overview");
      buttons()[3].click();
      const help=dialog.querySelector("p")?.textContent;
      const ok=dialog.lang===Services.locale.appLocaleAsBCP47 && help?.length>20 &&
@@ -91,6 +91,8 @@ const [binary,root]=process.argv.slice(2);
          if(d?.open){
            const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
              ...Array.from(d.querySelectorAll(".ai-modes label"),o=>o.textContent),d.querySelector("button").disabled];
+           const copy=d.querySelector(".rv-copy");
+           if(!copy?.hidden || !copy.textContent.trim())throw Error("Copy action must be hidden until an answer is available");
            const modes=d.querySelectorAll('.ai-modes input[type=radio]');
            if(modes.length!==3||!modes[0].checked||!d.querySelector(".ai-count").textContent)
              throw Error("Incomplete assistant controls");
