@@ -111,6 +111,18 @@ test('lost helper clears busy, late success is not replaced by cancel-request st
  ports[0].error={message:'missing'};ports[0].disconnected();assert.equal(state.busy,false);assert.equal(state.code,'youtubeHelperUnavailable');
 });
 
+test('successful save restores detected title for the next quality without another scan',()=>{
+ const {ctx,ports}=fixture();const c=ctx.getYouTubeController(1);let state;c.subscribe(s=>state=s);
+ c.inspect('https://youtu.be/aqz-KE-bpKQ');
+ const port=ports[0];
+ port.receive({type:'info',title:'Original 🌹',choices:[{selector:'18',height:360,merged:false},{selector:'22',height:720,merged:false}]});
+ port.receive({type:'idle'});c.setFilenameTitle('First copy');c.download('18');
+ assert.equal(port.sent.at(-1).filenameTitle,'First copy');
+ port.receive({type:'saved',path:'First copy.mp4'});port.receive({type:'idle'});
+ assert.equal(state.filenameTitle,undefined);assert.equal(state.path,'First copy.mp4');
+ c.download('22');assert.equal(port.sent.at(-1).filenameTitle,'Original 🌹');
+});
+
 test('editable title survives reopen, freezes during download and resets on new detection',()=>{
  const {ctx,ports}=fixture();const c=ctx.getYouTubeController(1);let state;c.subscribe(s=>state=s);
  c.inspect('https://youtu.be/aqz-KE-bpKQ');

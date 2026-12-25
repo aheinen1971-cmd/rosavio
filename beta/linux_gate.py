@@ -45,9 +45,9 @@ def checked_asset(release, name, download=True, *, fetch=read):
     return data
 
 
-PREVIOUS = "7bc253b36b047943c88fdfb5da819f6faa1ad337"
-WINDOWS = "681509e10523dac9d93328efc32695030bf3ace1"
-NEXT_WINDOWS = "5a4a4f30206ab4ec9c55b142c3c840d9c2736464"
+PREVIOUS = "72de0a4ade35face2b836cd4671c5375ba10d09b"
+WINDOWS = "d64f71c3abd43e2bf19c0fa53caf9f5dfded512d"
+NEXT_WINDOWS = "e9035fb44e46680e52a7da65b9a1ba8d76f43a03"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
@@ -100,7 +100,7 @@ def previous(fetch=read):
             checked_asset(rel, "Rosavio-Beta-Setup.exe", False)
             return
         tags = api("git/matching-refs/tags/rosavio-beta-linux-x64-")
-        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
+        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261224194640", "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
         archive = checked_asset(rel, ARCHIVE, False)
         checks = json.loads(checked_asset(rel, "checks.json", fetch=fetch))
         require(checks["run"] == run_id and checks["commit"] == sha and checks["buildID"] == build
@@ -111,8 +111,8 @@ def previous(fetch=read):
         return dict(head=head, buildID=build, version=version, url=archive["browser_download_url"],
                     size=archive["size"], sha256=checks["archive"])
 
-    verify("win64", "beta/windows", WINDOWS, "51569738531", "rosavio-beta-feed")
-    return verify("linux-x64", BRANCH, PREVIOUS, "51655208764", BETA_FEED)
+    verify("win64", "beta/windows", WINDOWS, "51699536302", "rosavio-beta-feed")
+    return verify("linux-x64", BRANCH, PREVIOUS, "51680010822", BETA_FEED)
 
 
 def check(fetch=read):
