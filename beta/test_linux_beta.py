@@ -77,8 +77,8 @@ class LinuxBeta(unittest.TestCase):
 
     def prior_data(self):
         for target, branch, feed, sha, run in [
-            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51722350733"),
-            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51722366962")
+            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51779344427"),
+            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51783579175")
         ]:
             head = ("b" if target=="linux-x64" else "c")*40
             build = "20261222000000"
@@ -169,7 +169,7 @@ class LinuxBeta(unittest.TestCase):
     def test_parallel_windows_only_after_success(self):
         self.prior_data()
         self.data[gate.API+"releases/tags/rosavio-beta-win64-20261222000000"]["target_commitish"] = gate.NEXT_WINDOWS
-        run = dict(self.data[gate.API+"actions/runs/51722350733"], head_sha=gate.NEXT_WINDOWS)
+        run = dict(self.data[gate.API+"actions/runs/51779344427"], head_sha=gate.NEXT_WINDOWS)
         self.data[gate.API+"actions/workflows/rosavio-windows-beta.yml/runs?head_sha="+gate.NEXT_WINDOWS] = {
             "workflow_runs":[dict(run, id=51361747926)]}
         self.data[gate.API+"actions/runs/51361747926"] = run
@@ -186,7 +186,7 @@ class LinuxBeta(unittest.TestCase):
             self.prior()
 
     def test_both_successful_runs_required(self):
-        for run in ("51722350733", "51722366962"):
+        for run in ("51779344427", "51783579175"):
             self.prior_data()
             self.data[gate.API+"actions/runs/"+run]["conclusion"] = "failure"
             with self.assertRaises(ValueError):
