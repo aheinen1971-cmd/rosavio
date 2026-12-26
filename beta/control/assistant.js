@@ -218,7 +218,30 @@
       copy.textContent = copyWords[1];
     };
     let active;
+    const words=window.rosavioCenterWords;
+    const page=add("button",words[46]);
+    page.id="rv-use-page";
+    page.onclick=async event=>{
+      if(!event.isTrusted||active||text.value||page.disabled)return;
+      const browser=gBrowser.selectedBrowser;
+      const current=browser.browsingContext.currentWindowGlobal;
+      page.disabled=true;
+      try{
+        if(!browser.currentURI.schemeIs("http")&&!browser.currentURI.schemeIs("https"))throw Error();
+        const value=await current.getActor("RosavioPlus").sendQuery("RosavioPlus:Page");
+        if(!dialog.isConnected||text.value||active)return;
+        if(browser!==gBrowser.selectedBrowser||current!==browser.browsingContext.currentWindowGlobal||
+           typeof value!=="string"||!value.trim()||value.length>4000)throw Error();
+        choices[0].checked=true;
+        text.value=value;
+        text.focus();
+        status.textContent="";
+        result.textContent="";
+      }catch{status.textContent=words[50]}
+      finally{refresh()}
+    };
     function refresh(){
+      page.disabled=!!active||!!text.value;
       question.hidden = task() !== "ask";
       run.disabled = !!active || !text.value.trim() || (!question.hidden && !question.value.trim());
       text.disabled = question.disabled = !!active;

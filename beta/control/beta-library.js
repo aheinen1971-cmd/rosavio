@@ -138,6 +138,7 @@
   "ar": "إيماءات الفأرة|شريط الخصوصية|شريط الأدوات|التشغيل السريع|مساحات العمل|اسحب بزر الفأرة الأيمن|رجوع|تقدم|إعادة التحميل|إغلاق اللسان|ملفات تعريف الارتباط|الصور|حظر طلبات الشبكة الجديدة في هذه النافذة. أعد تحميل الصفحة.|التباعد|الاسم|حفظ الألسنة الظاهرة|هذه النافذة فقط|إعداد",
   "he": "מחוות עכבר|סרגל פרטיות|סרגל כלים|הפעלה מהירה|סביבות עבודה|גרירה בלחצן הימני|אחורה|קדימה|טעינה מחדש|סגירת לשונית|עוגיות|תמונות|חסימת בקשות רשת חדשות בחלון הזה. יש לרענן את הדף.|מרווח|שם|שמירת לשוניות גלויות|רק בחלון זה|הגדרה"
 });
+    const center=(null /*CENTER*/)?.[locale];
     const tools = (translations[locale.split("-")[0]] || translations.en).split("|");
     const scope = ({"de":"Nur nachgeladene Inhalte. Cookies werden dabei nicht mitgesendet.","en":"Only subresources. Cookies are omitted from those requests.","fr":"Uniquement les sous-ressources. Les cookies ne sont pas envoyés avec ces requêtes.","es":"Solo recursos secundarios. Estas solicitudes no envían cookies.","nl":"Alleen subbronnen. Deze verzoeken versturen geen cookies.","it":"Solo risorse secondarie. Queste richieste non inviano cookie.","pt":"Apenas recursos secundários. Estes pedidos não enviam cookies.","pl":"Tylko zasoby podrzędne. Te żądania nie wysyłają ciasteczek.","cs":"Jen dílčí zdroje. S požadavky se neodesílají cookies.","da":"Kun underressourcer. Disse anmodninger sender ikke cookies.","sv":"Endast delresurser. Dessa förfrågningar skickar inga kakor.","nb":"Bare underressurser. Disse forespørslene sender ikke informasjonskapsler.","fi":"Vain aliresurssit. Nämä pyynnöt eivät lähetä evästeitä.","tr":"Yalnız alt kaynaklar. Bu isteklerde çerez gönderilmez.","uk":"Лише підресурси. Ці запити не надсилають куки.","el":"Μόνο επιμέρους πόροι. Αυτά τα αιτήματα δεν στέλνουν cookies.","ja":"サブリソースのみ。これらのリクエストには Cookie を送信しません。","ko":"하위 리소스만 해당합니다. 이 요청에는 쿠키를 보내지 않습니다.","ar":"للموارد الفرعية فقط. لا تُرسل ملفات تعريف الارتباط مع هذه الطلبات.","he":"רק משאבי משנה. בקשות אלה אינן שולחות עוגיות."} )[locale.split("-")[0]];
     const config="browser.rosavio.beta.desk.";
@@ -254,8 +255,11 @@
       const body = add("div",dialog);
       const status = add("p",dialog);
       status.setAttribute("role","status");
+      const commandsByButton=new WeakMap();
       const button = (parent,title,fn) => {
+
         const b = add("button",parent,title);
+        commandsByButton.set(b,fn);
         b.addEventListener("click", e => {
           if (!e.isTrusted) return;
           status.textContent = "";
@@ -560,11 +564,119 @@
               }
               close();if(first)gBrowser.selectedTab=first;
             });
+            button(item,center[45],()=>{
+              const urls=[...new Set(space.urls)];
+              if(!urls.length||urls.some(url=>cleanURL(url)?.href!==url))return;
+              const {BrowserWindowTracker}=ChromeUtils.importESModule("resource:///modules/BrowserWindowTracker.sys.mjs");
+              BrowserWindowTracker.promiseOpenWindow({openerWindow:window}).then(win=>{
+                if(win.closed)return;
+                const tabs=win.gBrowser;
+                const blank=tabs.selectedTab;
+                const added=urls.map(url=>tabs.addTab(url,{triggeringPrincipal:Services.scriptSecurityManager.createNullPrincipal({}),userContextId:0,inBackground:true}));
+                tabs.selectedTab=added[0];
+                if(!blank.pinned && ["about:blank","about:home","about:newtab"].includes(blank.linkedBrowser?.currentURI.spec))
+                  tabs.removeTab(blank,{animate:false});
+              }).catch(Cu.reportError);
+              close();
+            });
             button(item,t[6],()=>{if(Services.prompt.confirm(window,tools[4],t[6]+" · "+space.name+"?"))write(spaces.filter(s=>s!==space));});
           }
         }
       }
 
+      function downloads(){
+        body.replaceChildren();
+        button(body,"‹ Rosavio Beta",home);
+        add("h2",body,center[44]);
+        button(body,center[44]+" ↗",()=>{close();open("about:downloads")});
+        const list=add("div",body);
+        list.id="rv-transfers";
+        const {Downloads}=ChromeUtils.importESModule("resource://gre/modules/Downloads.sys.mjs");
+        const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:1});
+        const time=new Intl.NumberFormat(locale,{style:"unit",unit:"second",unitDisplay:"short"});
+        let busy=false;
+        async function render(){
+          if(!list.isConnected||busy)return;
+          busy=true;
+          try{
+            const all=await (await Downloads.getList(Downloads.PUBLIC)).getAll();
+            if(!list.isConnected)return;
+            const active=all.filter(d=>!d.stopped);
+            const recent=all.filter(d=>d.stopped).slice(-10).reverse();
+            list.replaceChildren();
+            if(!all.length)add("p",list,t[8]);
+            for(const d of [...active,...recent]){
+              const row=add("section",list);
+              add("strong",row,PathUtils.filename(d.target.path)).dir="auto";
+              const bar=add("progress",row);
+              bar.setAttribute("aria-label",PathUtils.filename(d.target.path));
+              bar.max=100;
+              if(d.succeeded||d.hasProgress)bar.value=d.succeeded?100:d.progress;
+              if(d.stopped&&!d.succeeded)bar.hidden=true;
+              const speed=d.speed,remaining=d.totalBytes-d.currentBytes;
+              add("small",row,d.stopped?(d.succeeded?"✓ 100 %":d.error?"⚠":"■"):
+                (d.hasProgress?d.progress+" % · ":"")+(speed>0?fmt.format(speed/1024)+" KiB/s":"—")+
+                (speed>0&&d.hasProgress&&remaining>0?" · ≈ "+time.format(Math.ceil(remaining/speed)):""));
+            }
+          }catch{if(list.isConnected)list.textContent=t[12]}
+          finally{busy=false}
+        }
+        render();
+        const tick=setInterval(()=>list.isConnected?render():clearInterval(tick),1000);
+        dialog.addEventListener("close",()=>clearInterval(tick),{once:true});
+      }
+      function health(){
+        body.replaceChildren();
+        button(body,"‹ Rosavio Beta",home);
+        add("h2",body,center[43]);
+        const tabs=gBrowser.visibleTabs;
+        add("p",body,"Tabs · "+tabs.length+" · 💤 "+tabs.filter(tab=>tab.hasAttribute("pending")).length);
+        button(body,t[3],()=>memory().catch(()=>status.textContent=t[12]));
+        button(body,center[51],()=>{close();open("about:addons")});
+        button(body,"uBlock Origin",protection);
+        button(body,"about:processes",()=>{close();open("about:processes")});
+        const {AddonManager}=ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+        const info=add("p",body);
+        AddonManager.getAddonsByTypes(["extension"]).then(items=>{
+          const visible=items.filter(x=>!x.hidden);
+          info.textContent=center[51]+" · ✓ "+visible.filter(x=>x.isActive).length+" / "+visible.length;
+          for(const x of visible.filter(x=>x.appDisabled))add("div",info,"⚠ "+x.name);
+        }).catch(()=>info.textContent=t[12]);
+      }
+      function commands(){
+        const box=add("div",body);
+        box.id="rv-commands";
+        const q=add("input",box);
+        q.type="search";q.placeholder=center[42];q.setAttribute("aria-label",center[42]);
+        const results=add("div",box);
+        const go=url=>()=>{close();open(url)};
+        const entries=[[center[49],go("about:preferences")],[center[48],go("about:logins")],
+          [center[51],go("about:addons")],[center[44],downloads],[center[43],health],
+          [center[29],go("about:rosavio-control")],["uBlock Origin · "+m[0],protection],
+          ["Rosenpfad",go("about:rosavio-home")],[tools[4],()=>desk(4)]];
+        for(const target of body.querySelectorAll("button")){
+          if(!target.disabled&&commandsByButton.has(target))entries.push([target.textContent,commandsByButton.get(target)]);
+        }
+        const fold=v=>v.normalize("NFKC").toLocaleLowerCase(locale);
+        q.oninput=()=>{
+          results.replaceChildren();
+          const query=fold(q.value.trim());
+          if(!query)return;
+          const seen=new Set();
+          for(const [name,fn] of entries){
+            if(!fold(name).includes(query)||seen.has(name))continue;
+            seen.add(name);
+            button(results,name,fn);
+          }
+          if(!results.children.length)add("small",results,t[8]);
+        };
+        q.onkeydown=e=>{
+          if(e.key==="Enter"&&!e.isComposing&&results.querySelectorAll("button").length===1){
+            e.preventDefault();if(e.isTrusted)commandsByButton.get(results.querySelector("button"))();
+          }
+        };
+        body.prepend(box);
+      }
       function home() {
         body.classList.remove("rv-protection");
         body.replaceChildren();
@@ -577,6 +689,9 @@
         add("summary",deskMenu,tools[2]+" · "+tools[0]+" · "+tools[4]);
         for(let id=0;id<5;id++)button(deskMenu,tools[id],()=>desk(id));
         window.RosavioPlus?.mount({body,dialog,button,add,home,status,close});
+        button(body,center[43],health);
+        button(body,center[44],downloads);
+        commands();
       }
 
       dialog.addEventListener("close",()=>dialog.remove(),{once:true});

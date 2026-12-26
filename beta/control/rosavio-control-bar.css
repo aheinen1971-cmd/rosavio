@@ -237,3 +237,11 @@
 }
 @keyframes rv-turn {to{transform:rotate(360deg)}}
 #rosavio-ai .rv-copy {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+#rv-commands {display:block; margin-block:8px}
+#rv-commands input {box-sizing:border-box; inline-size:100%;border-radius:1.5em;padding:.6em 1em}
+#rv-commands div {display:flex;flex-wrap:wrap;gap:4px}
+#rv-transfers section {display:grid;gap:6px; padding:10px;border-block-end:1px solid currentColor;overflow-wrap:anywhere}
+#rv-transfers progress {width:100%;accent-color:#3284da}
+#rv-theme-preview {color:white;padding:16px;margin-block:8px;border-radius:12px;background-size:16px 16px;text-shadow:0 1px 3px #000}
+#rv-use-page {white-space:normal;overflow-wrap:anywhere}

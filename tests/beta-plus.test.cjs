@@ -88,3 +88,31 @@ test('direct and HLS folders use safe names, local date, preserve manual selecti
 test('private windows register no theme or timer',()=>{
  vm.runInNewContext(library,{window:{addEventListener:(k,fn)=>fn()},PrivateBrowsingUtils:{isWindowPrivate:()=>true}});
 });
+
+test("Page preview excludes forms, hidden text, frames, private inputs and internal pages",()=>{
+ const a=fixture("Rosavio   42");
+ a.browsingContext={parent:null};
+ const capture=()=>a.receiveMessage({name:"RosavioPlus:Page"});
+ assert.equal(capture(),null);
+ a.document.hidden=false;
+ assert.equal(capture(),"Rosavio 42");
+ a.browsingContext.parent={};assert.equal(capture(),null);
+ a.browsingContext.parent=null;a.document.designMode="on";assert.equal(capture(),null);
+ a.document.designMode="off";a.document.location.protocol="about:";assert.equal(capture(),null);
+ const b=fixture("a".repeat(3999)+"💙");
+ b.browsingContext={parent:null};b.document.hidden=false;
+ assert.equal(b.receiveMessage({name:"RosavioPlus:Page"}),"a".repeat(3999));
+});
+test("Every control label, gesture and confirmation is bundled in all 20 locales",()=>{
+ const rows=read("beta/control/center.txt").trim().split(/\r?\n/).map(x=>x.split("|"));
+ const langs=JSON.parse(read("scripts/requested-languages.json")).locales;
+ assert.deepEqual(rows.map(x=>x[0]).sort(),langs.sort());
+ for(const [lang,...items] of rows){
+   assert.equal(items.length,52,lang);
+   assert.ok(items.every(t=>t.trim()),lang);
+   assert.equal(items[41].split("%").length,2,lang);
+   assert.ok(items[26].includes("60")&&items[28].includes("HTTPS"),lang);
+ }
+ const markup=read("beta/control/options.html")+read("beta/control/placement.html");
+ assert.deepEqual(Array.from(markup.matchAll(/data-center="(\d+)"/g),m=>Number(m[1])),Array.from({length:29},(_,i)=>i));
+});

@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: MPL-2.0
 // Unprivileged editor. Profile access and validation remain in the parent actor.
 window.RosavioControl = ({locale, changed, status, send, current, dirty, request, words, text}) => {
+  const labels=(null /*CENTER*/)?.[locale];
   const de = locale === "de";
   const tr = (german, english) => de ? german : english;
   const $ = id => document.getElementById(id);
-  const title = tr("Schaltzentrum", "Control center");
+  const title = (labels?.[29] ?? tr("Schaltzentrum", "Control center"));
   document.title = title + " · Rosavio Beta";
   document.querySelector("h1").textContent = title;
   const globals = $("preferences");
   const opts = $("placement");
-  for (const node of document.querySelectorAll("[data-de]")) node.textContent = de ? node.dataset.de : node.dataset.en;
+  for (const node of document.querySelectorAll("[data-de]")) {
+    const index=Number(node.dataset.center);
+    node.textContent=(index>=22&&index<=25?["← ","→ ","↑ ","↓ "][index-22]:"")+
+      (labels?.[index] ?? (de ? node.dataset.de : node.dataset.en));
+  }
   for (const icon of ["★","●","♥","✿","☀","⌂","♫","✉","⚙","↻","⌕","✓"]) $("icon").add(new Option(icon,icon));
   const engines = Array.from(globals.querySelectorAll("[name=engine]"));
   let preview, pending = false;
@@ -50,7 +55,7 @@ window.RosavioControl = ({locale, changed, status, send, current, dirty, request
     const list = engines.filter(e => e.checked).map(e => e.value);
     if (list.length < 2) {
       $("general").open = true;
-      $("generalStatus").textContent = tr("Wähle mindestens zwei Suchdienste.", "Choose at least two providers.");
+      $("generalStatus").textContent = (labels?.[30] ?? tr("Wähle mindestens zwei Suchdienste.", "Choose at least two providers."));
       engines[0].focus();
       return false;
     }
@@ -63,7 +68,7 @@ window.RosavioControl = ({locale, changed, status, send, current, dirty, request
       try {
         if (!/^https:\/\/[^/\\\s?#@]+\/?$/i.test(site) || new URL(site).origin.length > 512) throw Error();
       } catch {
-        $("site").setCustomValidity(tr("Nur die HTTPS-Adresse ohne Pfad eingeben.", "Enter the HTTPS origin without a path."));
+        $("site").setCustomValidity((labels?.[31] ?? tr("Nur die HTTPS-Adresse ohne Pfad eingeben.", "Enter the HTTPS origin without a path.")));
         $("site").reportValidity();
         return false;
       }
@@ -74,8 +79,8 @@ window.RosavioControl = ({locale, changed, status, send, current, dirty, request
   }
   $("apply").onclick = () => {
     if (dirty()) {
-      $("generalStatus").textContent = tr("Speichere zuerst die Aktion. Die Optionen werden dabei übernommen.",
-        "Save the action first. This also applies your preferences.");
+      $("generalStatus").textContent = (labels?.[32] ?? tr("Speichere zuerst die Aktion. Die Optionen werden dabei übernommen.",
+        "Save the action first. This also applies your preferences."));
       return;
     }
     const next = structuredClone(current());
@@ -94,7 +99,7 @@ window.RosavioControl = ({locale, changed, status, send, current, dirty, request
     preview = null;
     $("inspection").textContent = "";
     $("preview").hidden = true;
-    $("report").textContent = tr("Ungültige Sicherung. Nichts geändert.", "Invalid backup. Nothing changed.");
+    $("report").textContent = (labels?.[33] ?? tr("Ungültige Sicherung. Nichts geändert.", "Invalid backup. Nothing changed."));
   }
   $("restore").onchange = async () => {
     const file = $("restore").files[0];
@@ -112,18 +117,18 @@ window.RosavioControl = ({locale, changed, status, send, current, dirty, request
   function review(data) {
     $("restore").disabled = false;
     preview = data;
-    $("report").textContent = tr("Vorschau · ", "Preview · ") + data.slots.filter(Boolean).length +
-      tr(" Aktionen", " actions");
+    $("report").textContent = (labels?.[34] ?? tr("Vorschau · ", "Preview · "))+" · " + data.slots.filter(Boolean).length +
+      " "+(labels?.[35] ?? tr(" Aktionen", " actions"));
     $("inspection").textContent = JSON.stringify(data, null, 2);
     $("preview").hidden = false;
   }
   $("replace").onclick = () => {
-    if (!preview || !confirm(tr("Alle Aktionen und Optionen einschließlich Gesten ersetzen? Prüfe zuerst die Ziele. Es wird nichts gestartet.",
-      "Replace all actions and settings including gestures? Check the destinations first. Nothing will run."))) return;
+    if (!preview || !confirm((labels?.[36] ?? tr("Alle Aktionen und Optionen einschließlich Gesten ersetzen? Prüfe zuerst die Ziele. Es wird nichts gestartet.",
+      "Replace all actions and settings including gestures? Check the destinations first. Nothing will run.")))) return;
     send("Save", {...preview, revision:current().revision});
   };
   return {show, decorate, review, invalid,
     pending:() => pending,
     busy(value) { globals.disabled = $("files").disabled = value; },
-    titles:{search:tr("Mehrfachsuche", "Multi-search"), timer:tr("Neuladen starten / stoppen", "Toggle auto-reload")}};
+    titles:{search:(labels?.[8] ?? tr("Mehrfachsuche", "Multi-search")), timer:(labels?.[37] ?? tr("Neuladen starten / stoppen", "Toggle auto-reload"))}};
 };

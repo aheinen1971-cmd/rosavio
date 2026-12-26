@@ -57,6 +57,16 @@ const [binary,root]=process.argv.slice(2);
    const shield=await s.script(`
      document.getElementById("rosavio-beta-library-menu").doCommand();
      const dialog=document.getElementById("rosavio-beta-library");
+     const command=dialog.querySelector("#rv-commands input");
+     const center=window.rosavioCenterWords;
+     if(!command||command.placeholder!==center[42])throw Error("Missing command search");
+     for(const i of [43,44,48,49,51]){
+       command.value=center[i];
+       command.dispatchEvent(new Event("input"));
+       if(!Array.from(dialog.querySelectorAll("#rv-commands button")).some(b=>b.textContent===center[i]))
+         throw Error("Missing command: "+i);
+     }
+     command.value="";command.dispatchEvent(new Event("input"));
      const buttons=()=>dialog.querySelectorAll("button");
      const deskLabels=[...dialog.querySelectorAll("#rosavio-desk button")].map(b=>b.textContent.trim());
      if(deskLabels.length!==5 || deskLabels.includes("") || new Set(deskLabels).size!==5)
@@ -81,11 +91,21 @@ const [binary,root]=process.argv.slice(2);
        const studio=[...d.querySelectorAll(".rv-plus button")].find(b=>b.textContent===`+JSON.stringify(studioRow("plus.txt")[4])+`);
        if(!studio)throw Error("Design studio missing");
        studio.click();
+       const preview=d.querySelector("#rv-theme-preview");
+       const color=d.querySelector("select");
+       const pref="browser.rosavio.beta.plus.colour";
+       const before=Services.prefs.getIntPref(pref,-1);
+       const original=preview.style.backgroundColor;
+       color.selectedIndex=(color.selectedIndex+1)%4;
+       color.dispatchEvent(new Event("change"));
+       if(original===preview.style.backgroundColor||Services.prefs.getIntPref(pref,-1)!==before)
+         throw Error("Theme preview wrote a preference or failed to render");
        const fields=[...d.querySelectorAll("#rv-appearance input")];
        return {labels:fields.map(el=>el.parentElement.textContent),flags:fields.map(el=>el.checked)};
      } finally { d.close(); }
    `);
    assert.deepEqual(appearance.labels,studioRow("appearance.txt"),locale);
+   assert.deepEqual(await s.script("return window.rosavioCenterWords;"),studioRow("center.txt"),locale);
    assert.deepEqual(appearance.flags.slice(0,5),[true,true,true,true,false],locale);
    const aiEntry=await s.script('return [Services.appinfo.OS,PanelUI.mainView.querySelector("#rosavio-ai-button")?.getAttribute("label") || ""];');
    const aiRows=fs.readFileSync(path.join(__dirname,"assistant.txt"),"utf8").trim().split(/\r?\n/);
@@ -100,6 +120,8 @@ const [binary,root]=process.argv.slice(2);
        for(let i=0;i<50;i++){
          const d=document.getElementById("rosavio-ai");
          if(d?.open){
+           if(d.querySelector("#rv-use-page")?.textContent!==window.rosavioCenterWords[46])
+             throw Error("Missing page text preview");
            const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
              ...Array.from(d.querySelectorAll(".ai-modes label"),o=>o.textContent),d.querySelector("button").disabled];
            const copy=d.querySelector(".rv-copy");

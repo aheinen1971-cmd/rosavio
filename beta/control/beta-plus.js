@@ -221,24 +221,55 @@ window.RosavioPlus=(()=>{
       }
       input.focus();
     }
-    function option(name,label,choices,labels){
+    function option(name,label,choices,labels,draft,paint){
       const line=add("label",body);
       add("span",line,label);
       const select=add("select",line);
       choices.forEach((v,i)=>{const item=add("option",select,labels[i]);item.value=String(v);});
       select.value=String(read(name,choices));
-      select.onchange=()=>{const v=Number(select.value);if(choices.includes(v))Services.prefs.setIntPref(prefix+name,v);};
+      select.disabled=Services.prefs.prefIsLocked(prefix+name);
+      select.onchange=()=>{
+        const v=Number(select.value);
+        if(!choices.includes(v)||select.disabled)return;
+        if(draft){draft[name]=v;paint()}
+        else Services.prefs.setIntPref(prefix+name,v);
+      };
     }
     function studio(){
       page(4);
       appearance(body,add,locale);
-      option("colour",t[5],theme.colour,["🔵","🟢","🟣","🔴"]);
-      option("size",t[6],theme.size,["Auto","13 px","15 px","17 px","19 px"]);
-      option("opacity",t[7],theme.opacity,["100 %","90 %","80 %"]);
-      option("pattern",t[8],theme.pattern,["◩","●","◈"]);
+      const words=window.rosavioCenterWords;
+      const draft=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
+      let fileDraft;
+      const original={...draft};
+      const preview=add("div",body,words[34]+" · Rosavio Beta");
+      preview.id="rv-theme-preview";
+      function paint(){
+        preview.style.backgroundColor=colours[draft.colour];
+        preview.style.fontSize=draft.size?draft.size+"px":"inherit";
+        preview.style.opacity=String(draft.opacity/100);
+        if(!fileDraft)preview.style.backgroundImage=["none","radial-gradient(#ffffff44 1px, transparent 2px)","linear-gradient(135deg,#ffffff33,transparent)"][draft.pattern];
+      }
+      paint();
+      option("colour",t[5],theme.colour,["🔵","🟢","🟣","🔴"],draft,paint);
+      option("size",t[6],theme.size,["Auto","13 px","15 px","17 px","19 px"],draft,paint);
+      option("opacity",t[7],theme.opacity,["100 %","90 %","80 %"],draft,paint);
+      option("pattern",t[8],theme.pattern,["◩","●","◈"],draft,paint);
       const label=add("label",body);
       add("span",label,t[8]+" · JPG / PNG / WebP ≤ 4 MiB");
       const image=add("input",label);
+
+      button(body,words[47],()=>{
+        for(const [key,value] of Object.entries(draft)){
+          if(value!==original[key] && theme[key].includes(value)&&!Services.prefs.prefIsLocked(prefix+key)){
+            Services.prefs.setIntPref(prefix+key,value);
+            original[key]=value;
+          }
+        }
+        if(fileDraft)setImage(fileDraft);
+        apply();
+        status.textContent="✓ "+t[4];
+      });
       image.type="file";image.accept="image/png,image/jpeg,image/webp";
       image.onchange=()=>{
         const file=image.files[0];
@@ -247,7 +278,10 @@ window.RosavioPlus=(()=>{
           status.textContent=t[8]+" · JPG / PNG / WebP ≤ 4 MiB";return;
         }
         status.textContent="";
-        setImage(file);
+        fileDraft=file;
+        const reader=new FileReader();
+        reader.onload=()=>{if(preview.isConnected&&fileDraft===file)preview.style.backgroundImage="url("+reader.result+")"};
+        reader.readAsDataURL(file);
       };
       button(body,t[25],()=>{resetEffects();setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
     }
