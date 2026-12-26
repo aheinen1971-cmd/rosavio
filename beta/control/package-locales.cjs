@@ -11,9 +11,18 @@ const [binary,root]=process.argv.slice(2);
  assert.equal(new Set(locales).size,20);
  const headings=new Set(), hints=new Set();
  for(const [index,locale] of locales.entries()){
-  const profile=path.resolve(root,locale);
+  let profile=path.resolve(root,locale);
   assert.ok(!fs.existsSync(profile));
-  const s=await start(path.resolve(binary),profile,37820+index,{testLanguage:locale,orderlyQuit:true});
+  console.log('Starting isolated locale',locale);
+  const launch=()=>start(path.resolve(binary),profile,process.platform==='linux'?0:37820+index,{testLanguage:locale,orderlyQuit:true});
+  let s;
+  try{s=await launch()}catch(err){
+    if(process.platform!=='linux'||err.code!=='LOCALE_START_TIMEOUT')throw err;
+    console.warn(err.message,'retrying once with a fresh profile');
+    profile+='-retry';
+    assert.ok(!fs.existsSync(profile));
+    s=await launch();
+  }
   try {
    await require("../check-startup.cjs")(s,locale);
    await require("../check-ublock.cjs")(s,locale);

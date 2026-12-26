@@ -3,6 +3,9 @@ const {spawn,execFileSync} = require('child_process');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 module.exports = async function start(binary, profile, port=2844, options={}) {
   if(options.testLanguage && !/^[a-z]{2}(-[A-Z]{2})?$/.test(options.testLanguage))throw Error('Invalid test locale');
+  const dynamic=port===0 && process.platform==='linux' && !!options.testLanguage;
+  const activePort=path.join(profile,'MarionetteActivePort');
+  if(dynamic && fs.existsSync(profile))throw Error('Fresh automation profile required');
   fs.mkdirSync(profile,{recursive:true});
   fs.writeFileSync(path.join(profile,'user.js'), `user_pref("marionette.port", ${port});\nuser_pref("marionette.prefs.recommended", false);\nuser_pref("remote.prefs.recommended", false);\nuser_pref("app.update.disabledForTesting", false);\nuser_pref("browser.shell.checkDefaultBrowser", false);\nuser_pref("app.update.background.enabled", false);\nuser_pref("app.update.log", true);\nuser_pref("app.update.staging.enabled", ${process.env.ROSAVIO_PRODUCTION_TEST === "1"});\n`);
   if(options.testLanguage)fs.appendFileSync(path.join(profile,'user.js'), 'user_pref("intl.locale.requested", "' + options.testLanguage + '");\n');
@@ -18,11 +21,23 @@ module.exports = async function start(binary, profile, port=2844, options={}) {
   proc.stderr.on('data',data=>fs.appendFileSync(path.join(profile,'browser.log'),data));
   let socket, buffer=Buffer.alloc(0), sequence=0, queue=[], waiters=[];
   try {
-  for(let i=0;i<200;i++){
+  for(let i=0;i<(dynamic?450:200);i++){
+    if(dynamic){
+      if(launchError)throw launchError;
+      if(proc.exitCode!==null||proc.signalCode)throw Error('Browser exited before connection: '+options.testLanguage+' '+(proc.signalCode||proc.exitCode));
+      let raw='';
+      try{raw=fs.readFileSync(activePort,'utf8').trim()}catch(e){if(e.code!=='ENOENT')throw e}
+      if(!raw){await pause(200);continue;}
+      if(!/^[1-9][0-9]{0,4}$/.test(raw)||Number(raw)>65535)throw Error('Invalid browser port');
+      port=Number(raw);
+    }
     try{socket=await new Promise((resolve,reject)=>{const sock=net.connect(port,'127.0.0.1',()=>resolve(sock));sock.once('error',reject)});break;}
     catch{if(launchError)throw launchError;await pause(200);}
   }
-  if(!socket){proc.kill();throw Error('Browser did not open automation port');}
+  if(!socket){
+    if(dynamic)throw Object.assign(Error('Browser startup timeout: '+options.testLanguage+' portAssigned='+!!port),{code:'LOCALE_START_TIMEOUT'});
+    proc.kill();throw Error('Browser did not open automation port');
+  }
   socket.on('data',data=>{buffer=Buffer.concat([buffer,data]);while(true){const colon=buffer.indexOf(58);if(colon<0)return;const length=Number(buffer.subarray(0,colon));if(buffer.length<colon+1+length)return;const message=JSON.parse(buffer.subarray(colon+1,colon+1+length));buffer=buffer.subarray(colon+1+length);if(waiters.length)waiters.shift()(message);else queue.push(message);}});
   const receive=()=>queue.length?Promise.resolve(queue.shift()):new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Automation command timed out')),60000);waiters.push(value=>{clearTimeout(timer);resolve(value)});});
   const command=async(name,args={})=>{const id=++sequence, body=JSON.stringify([0,id,name,args]);socket.write(Buffer.byteLength(body)+':'+body);const message=await receive();if(message[2])throw Error(JSON.stringify(message[2]));return message[3];};
@@ -47,6 +62,7 @@ module.exports = async function start(binary, profile, port=2844, options={}) {
     // start() has not returned a session: callers cannot close its child/socket.
     if(socket)socket.destroy();
     if(proc.exitCode===null){proc.kill();await new Promise(resolve=>{const timer=setTimeout(resolve,3000);proc.once('exit',()=>{clearTimeout(timer);resolve();});});}
+    if(dynamic && error.code==="LOCALE_START_TIMEOUT" && proc.exitCode===null && !proc.signalCode)throw Error("Browser did not stop after timeout");
     throw error;
   }
 };
