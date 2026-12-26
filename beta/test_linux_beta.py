@@ -23,7 +23,7 @@ class LinuxBeta(unittest.TestCase):
                      gate.API + "actions/runs/123": dict(status="completed", conclusion="success",
                                                         head_repository=dict(full_name=gate.REPO)),
                      gate.API + "git/matching-refs/tags/rosavio-beta-linux-x64-": [
-                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224194640"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224224254"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225041323"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225121804"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225174257"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226110826"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
+                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224194640"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224224254"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225041323"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225121804"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225174257"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
         h = "a"*128
         self.xml = (f'<updates><update appVersion="{self.version}" buildID="{self.build}">'
                     f'<patch type="complete" URL="{self.base+self.mar}" hashFunction="SHA512" '
@@ -76,9 +76,11 @@ class LinuxBeta(unittest.TestCase):
             self.verify()
 
     def prior_data(self):
+        self.data[gate.API+"actions/runs/51952555306"]=dict(head_repository=dict(full_name=gate.REPO),head_branch="prepared/recover-linux26",head_sha="b026bf9b1f2f58309bf9612da5f2964a240bed13",path=".github/workflows/recover-linux26.yml",run_attempt=1,status="completed",conclusion="success")
+        self.data[gate.API+"actions/runs/51938750448/jobs"]=dict(jobs=[dict(id=i,name=n,conclusion=c) for i,n,c in [(160584219953,"admission","success"),(160584300938,"linux","success"),(160620516019,"prerelease","failure")]])
         for target, branch, feed, sha, run in [
-            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51961467728"),
-            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51961493248")
+            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51938733291"),
+            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51938750448")
         ]:
             head = ("b" if target=="linux-x64" else "c")*40
             build = "20261222000000"
@@ -90,7 +92,7 @@ class LinuxBeta(unittest.TestCase):
                     f'<patch type="complete" URL="{base+mar}" hashFunction="sha512" '
                     f'hashValue="{"b"*128}" size="3"/></update></updates>').encode()
             self.data[gate.API+"actions/runs/"+run] = dict(head_repository=dict(full_name=gate.REPO),
-                head_sha=sha, head_branch=branch, run_attempt=1, status="completed", conclusion="success")
+                head_sha=sha, head_branch=branch, run_attempt=1, status="completed", conclusion="failure" if target=="linux-x64" else "success")
             self.data[gate.API+"git/ref/heads/"+feed] = dict(object=dict(sha=head))
             self.data[f"https://raw.githubusercontent.com/{gate.REPO}/{head}/{xml}"] = data
             assets = []
@@ -169,7 +171,7 @@ class LinuxBeta(unittest.TestCase):
     def test_parallel_windows_only_after_success(self):
         self.prior_data()
         self.data[gate.API+"releases/tags/rosavio-beta-win64-20261222000000"]["target_commitish"] = gate.NEXT_WINDOWS
-        run = dict(self.data[gate.API+"actions/runs/51961467728"], head_sha=gate.NEXT_WINDOWS)
+        run = dict(self.data[gate.API+"actions/runs/51938733291"], head_sha=gate.NEXT_WINDOWS)
         self.data[gate.API+"actions/workflows/rosavio-windows-beta.yml/runs?head_sha="+gate.NEXT_WINDOWS] = {
             "workflow_runs":[dict(run, id=51361747926)]}
         self.data[gate.API+"actions/runs/51361747926"] = run
@@ -186,7 +188,7 @@ class LinuxBeta(unittest.TestCase):
             self.prior()
 
     def test_both_successful_runs_required(self):
-        for run in ("51961467728", "51961493248"):
+        for run in ("51938733291", "51952555306"):
             self.prior_data()
             self.data[gate.API+"actions/runs/"+run]["conclusion"] = "failure"
             with self.assertRaises(ValueError):

@@ -19,15 +19,34 @@ for(const [name,url,ok,reloads] of [['direct',tag,true,0],['slow',base+'latest',
 for(const scenario of ['lost click','second miss','existing tag','late blank','duplicate tag']){
  test('PDF link '+scenario,async()=>{
   let t=0,retries=0;
-  const tab=(spec,id)=>({linkedBrowser:{currentURI:{spec},browsingContext:{id}}});
+  const tab=(spec,id)=>({linkedBrowser:{currentURI:{spec},browserId:id}});
   const tabs=[tab('about:rosavio-home',1),tab(tag,2)];
   if(scenario==='late blank')tabs.push(tab('about:blank',3));
   if(scenario==='duplicate tag')tabs.push(tab(tag,3),tab(tag,4));
-  const gBrowser={tabs,removeTab(x){assert.equal(x.linkedBrowser.browsingContext.id,3)}};
+  const gBrowser={tabs,removeTab(x){assert.equal(x.linkedBrowser.browserId,3)}};
   const s={script:code=>vm.runInNewContext('(async()=>{'+code+'})()',{gBrowser,Date:{now:()=>t},setTimeout:f=>{t+=250;if(scenario==='late blank'&&t>20500)tabs[2].linkedBrowser.currentURI.spec=tag;f()}})};
   const result=wait(s,async()=>{retries++;if(scenario==='lost click')tabs.push(tab(tag,3))},[1,2]);
   if(['lost click','late blank'].includes(scenario))assert.equal(await result,tag);
   else await assert.rejects(result,/release did not open/);
   assert.equal(retries,['late blank','duplicate tag'].includes(scenario)?0:1);
+ });
+}
+
+for(const scenario of ['background','redirect with background','stale','two release tabs','wrong host only']){
+ test('PDF link isolates '+scenario,async()=>{
+  let t=0,reloads=0;
+  const tab=(spec,browserId)=>({linkedBrowser:{currentURI:{spec},browserId}});
+  const tabs=[tab('about:rosavio-home',1),tab(tag,2),tab('https://www.mozilla.org/privacy/',3)];
+  if(scenario!=='stale'&&scenario!=='wrong host only')tabs.push(tab(scenario==='redirect with background'?base+'latest':tag,4));
+  if(scenario==='two release tabs')tabs.push(tab(base+'latest',5));
+  if(scenario==='wrong host only')tabs.push(tab('https://example.org/releases/tag/v1.108.0',4));
+  for(const x of tabs)x.linkedBrowser.reload=function(){reloads++;this.currentURI.spec=tag};
+  const gBrowser={tabs,removeTab(x){assert.equal(x.linkedBrowser.browserId,4);tabs.splice(tabs.indexOf(x),1)}};
+  const session={script:code=>vm.runInNewContext('(async()=>{'+code+'})()',{gBrowser,Date:{now:()=>t},setTimeout:f=>{t+=250;f()}})};
+  const result=wait(session,()=>assert.fail('duplicate click'),[1,2]);
+  if(scenario.endsWith('background')){
+   assert.equal(await result,tag);assert.deepEqual(tabs.map(x=>x.linkedBrowser.browserId),[1,2,3]);
+  }else await assert.rejects(result,/release did not open/);
+  assert.equal(reloads,Number(scenario==='redirect with background'));
  });
 }

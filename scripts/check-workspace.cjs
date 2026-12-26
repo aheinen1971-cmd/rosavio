@@ -7,15 +7,16 @@ async function waitForPdfRelease(s,clickAgain,existing=[]){
    const home=gBrowser.tabs.find(t=>t.linkedBrowser.currentURI.spec==='about:rosavio-home');
    if(!home)throw Error('Rosavio home tab was not preserved');
    const before=new Set(${JSON.stringify(existing)});
-   const fresh=()=>gBrowser.tabs.filter(t=>!before.has(t.linkedBrowser.browsingContext?.id) && t!==home);
+   const fresh=()=>gBrowser.tabs.filter(t=>t.linkedBrowser && !t.closing && !before.has(t.linkedBrowser.browserId) && t!==home);
    const base='https://github.com/aheinen1971-cmd/pdf-digital/releases/';
+   const releases=()=>fresh().filter(t=>t.linkedBrowser.currentURI.spec.startsWith(base));
    const deadline=Date.now()+20000;
    while(Date.now()<deadline){
-    const target=fresh().find(t=>{
+    const target=releases().find(t=>{
      const url=t.linkedBrowser.currentURI.spec;
      return url.startsWith(base+'tag/v')&&/^[0-9]+(?:[.][0-9]+){1,3}$/.test(url.slice((base+'tag/v').length));
     });
-    if(target && fresh().length===1){
+    if(target && releases().length===1){
      const url=target.linkedBrowser.currentURI.spec;
      gBrowser.removeTab(target);
      gBrowser.selectedTab=home;
@@ -24,7 +25,7 @@ async function waitForPdfRelease(s,clickAgain,existing=[]){
     await new Promise(resolve=>setTimeout(resolve,250));
    }
    const pending=fresh().filter(t=>t.linkedBrowser.currentURI.spec===base+'latest');
-   if(${attempt}===0&&fresh().length===1&&pending.length===1){
+   if(${attempt}===0&&releases().length===1&&pending.length===1){
     pending[0].linkedBrowser.reload();
     return 'retry-latest';
    }
@@ -59,8 +60,8 @@ async function checkWorkspace(s,root,options={}){
  const pdfTile=await s.script("const a=document.querySelector('.project-tile');return {url:a?.href,visible:!!a?.getClientRects().length};");
  assert.deepEqual(pdfTile,{url:'https://github.com/aheinen1971-cmd/pdf-digital/releases/latest',visible:true});
  await s.command('Marionette:SetContext',{value:'chrome'});
- const existing=await s.script('return gBrowser.tabs.map(t=>t.linkedBrowser.browsingContext.id);');
- assert.ok(Array.isArray(existing)&&existing.length>0);
+ const existing=await s.script('return gBrowser.tabs.map(t=>t.linkedBrowser.browserId);');
+ assert.ok(Array.isArray(existing)&&existing.length>0 && existing.every(Number.isSafeInteger));
  async function clickTile(){
   if(!await s.script('return gBrowser.selectedBrowser.currentURI.spec==="about:rosavio-home" && gBrowser.tabs.length==='+existing.length+';'))return;
   await select(s);
