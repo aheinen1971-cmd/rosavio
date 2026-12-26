@@ -76,7 +76,8 @@ const [binary,root]=process.argv.slice(2);
      const heading=buttons()[1].textContent;
      buttons()[1].click();
      if(!dialog.querySelector(".rv-protection") || !heading || dialog.querySelector("h2")?.textContent!==heading)throw Error("Protection overview");
-     buttons()[3].click();
+     if(!dialog.querySelector(".rv-engine[data-active]") || !dialog.querySelector(".rv-filter-lists") || !heading.includes("Rosavio"))throw Error("Rosavio ad protection");
+     dialog.querySelector(".rv-site-help").click();
      const help=dialog.querySelector("p")?.textContent;
      const ok=dialog.lang===Services.locale.appLocaleAsBCP47 && help?.length>20 &&
        dialog.dir===(["ar","he"].includes(dialog.lang)?"rtl":"ltr");
