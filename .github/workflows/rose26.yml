@@ -1,0 +1,22 @@
+name: Prepare blue rose for next Beta update
+on:
+  push:
+    branches: [prepared/rose26-gate]
+permissions: {}
+jobs:
+  prepare:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_rose26.py
+      # Only the built-in token. Ref updates must not trigger push builds.
+      - run: python3 scripts/rose26.py
+        env:
+          GH_TOKEN: ${{ github.token }}
