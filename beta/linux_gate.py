@@ -75,7 +75,7 @@ def checked_asset(release, name, download=True, *, fetch=read):
 
 PREVIOUS = "50dad74ad759a2e232392edbef2a5b24b5a0f84d"
 WINDOWS = "96a6d0dde002db6875302720660d38b8e2ae14c5"
-NEXT_WINDOWS = "91325f5b9c5a407ab02a6746b320d27a05502708"
+NEXT_WINDOWS = "e13e2fe52ad6ffcdc8a0db16e516a3e5fe9df7d3"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
