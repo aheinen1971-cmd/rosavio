@@ -147,7 +147,7 @@ class VideoFinder(unittest.TestCase):
         for item,num in next26.pairs:
             platform,branch,base,candidate=item
             self.refs[branch]=base
-            self.refs["prepared/next26-"+platform]=candidate
+            self.refs["prepared/shield26-"+platform]=candidate
             self.history[platform]=[self.row(base,num)]
         with patch.object(next26,"verify",return_value="waiting"):
             self.assertFalse(next26.check(self))

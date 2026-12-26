@@ -3,7 +3,7 @@ from beta_video_handoff import NEXT_W, NEXT_L, transfer
 from beta_plus_handoff import PREREQS, verify
 from beta_watch import Client, stable
 
-pairs = ((NEXT_W,51938733291),(NEXT_L,51938750448))
+pairs = ((NEXT_W,51961467728),(NEXT_L,51961493248))
 
 def check(c):
     for i,(item,num) in enumerate(pairs):

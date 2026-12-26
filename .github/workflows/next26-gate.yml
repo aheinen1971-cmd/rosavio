@@ -1,14 +1,14 @@
-name: Beta next26 verified handoff
+name: Beta protection and status verified handoff
 on:
   push:
-    branches: [prepared/next26-gate]
+    branches: [prepared/shield26-gate]
 permissions: {}
 concurrency:
-  group: rosavio-next26-handoff
+  group: rosavio-shield26-handoff
   cancel-in-progress: false
 jobs:
   handoff:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.ref == 'refs/heads/prepared/next26-gate'
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.ref == 'refs/heads/prepared/shield26-gate'
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     permissions:
