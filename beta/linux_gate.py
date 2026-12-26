@@ -1,5 +1,6 @@
 """MPL-2.0. Read-only admission for the Linux Beta control center, before any compilation."""
-import hashlib
+import hashlib, base64
+from proof26 import recovered
 import json
 import os
 import re
@@ -42,6 +43,14 @@ _API_TOKEN = os.environ.pop("BETA_FEED_TOKEN", "") or os.environ.get("GH_TOKEN",
 
 
 def read_once(url):
+    prefix=f"https://raw.githubusercontent.com/{REPO}/"
+    if url.startswith(prefix) and re.fullmatch(r"[a-f0-9]{40}/rosavio-beta-(linux-x64|win64)\.xml",url[len(prefix):]):
+        head,name=url[len(prefix):].split("/")
+        require(re.fullmatch("[a-f0-9]{40}",head) and name in (BETA_XML,"rosavio-beta-win64.xml"),"Feed path")
+        blob=json.loads(read_once(API+"contents/"+name+"?ref="+head))
+        data=base64.b64decode(blob["content"])
+        require(blob["path"]==name and blob["sha"]==hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest(),"Feed blob")
+        return data
     request = urllib.request.Request(url, headers={"User-Agent": "Rosavio-Linux-Beta"})
     if _API_TOKEN and url.startswith(API):
         request.add_unredirected_header("Authorization", "Bearer " + _API_TOKEN)
@@ -67,7 +76,7 @@ def checked_asset(release, name, download=True, *, fetch=read):
 
 PREVIOUS = "27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0"
 WINDOWS = "80ada2479b2f919444dd99e3c54d2cf2f95815e6"
-NEXT_WINDOWS = "3a671e820d39dd9d5b0be4c61eedf685bdbf4606"
+NEXT_WINDOWS = "96a6d0dde002db6875302720660d38b8e2ae14c5"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
@@ -98,9 +107,13 @@ def previous(fetch=read):
             candidate, = [r for r in runs if r["head_branch"] == branch and r["conclusion"] == "success"]
             sha, run_id = NEXT_WINDOWS, str(candidate["id"])
         run = api("actions/runs/" + run_id)
+        expected="success"
+        if run_id=="51938750448" and sha==PREVIOUS:
+            recovered(api)
+            expected="failure"
         require(run["head_repository"]["full_name"] == REPO and run["head_sha"] == sha
                 and run["head_branch"] == branch and run["status"] == "completed"
-                and run["conclusion"] == "success" and run["run_attempt"] == 1, "Prerequisite " + branch)
+                and run["conclusion"] == expected and run["run_attempt"] == 1, "Prerequisite " + branch)
         require(rel["tag_name"] == tag and rel["target_commitish"] == sha and rel["prerelease"] is True
                 and rel["draft"] is False and rel["published_at"], "Wrong Beta release")
         published = checked_asset(rel, xml, fetch=fetch)

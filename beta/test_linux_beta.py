@@ -76,6 +76,8 @@ class LinuxBeta(unittest.TestCase):
             self.verify()
 
     def prior_data(self):
+        self.data[gate.API+"actions/runs/51952555306"]=dict(head_repository=dict(full_name=gate.REPO),head_branch="prepared/recover-linux26",head_sha="b026bf9b1f2f58309bf9612da5f2964a240bed13",path=".github/workflows/recover-linux26.yml",run_attempt=1,status="completed",conclusion="success")
+        self.data[gate.API+"actions/runs/51938750448/jobs"]=dict(jobs=[dict(id=i,name=n,conclusion=c) for i,n,c in [(160584219953,"admission","success"),(160584300938,"linux","success"),(160620516019,"prerelease","failure")]])
         for target, branch, feed, sha, run in [
             ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"51938733291"),
             ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"51938750448")
@@ -90,7 +92,7 @@ class LinuxBeta(unittest.TestCase):
                     f'<patch type="complete" URL="{base+mar}" hashFunction="sha512" '
                     f'hashValue="{"b"*128}" size="3"/></update></updates>').encode()
             self.data[gate.API+"actions/runs/"+run] = dict(head_repository=dict(full_name=gate.REPO),
-                head_sha=sha, head_branch=branch, run_attempt=1, status="completed", conclusion="success")
+                head_sha=sha, head_branch=branch, run_attempt=1, status="completed", conclusion="failure" if target=="linux-x64" else "success")
             self.data[gate.API+"git/ref/heads/"+feed] = dict(object=dict(sha=head))
             self.data[f"https://raw.githubusercontent.com/{gate.REPO}/{head}/{xml}"] = data
             assets = []
@@ -186,7 +188,7 @@ class LinuxBeta(unittest.TestCase):
             self.prior()
 
     def test_both_successful_runs_required(self):
-        for run in ("51938733291", "51938750448"):
+        for run in ("51938733291", "51952555306"):
             self.prior_data()
             self.data[gate.API+"actions/runs/"+run]["conclusion"] = "failure"
             with self.assertRaises(ValueError):
