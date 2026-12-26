@@ -163,7 +163,11 @@ function host({privateWindow=false, assigned=true}={}) {
     Services:{locale:{appLocaleAsBCP47:"de"},obs:{addObserver(){},removeObserver(){}},prompt},
     openWebLinkIn:(...args)=>calls.push(args), setTimeout:(f,n)=>{timers.set(f,n);return f;},
     clearTimeout:f=>timers.delete(f)};
-  vm.runInNewContext(read("beta/control/rosavio-control-host.js"),context);
+  const words=Object.fromEntries(read("beta/control/center.txt").trim().split(/\r?\n/).map(line=>{
+    const [locale,...labels]=line.split("|");
+    return [locale,labels];
+  }));
+  vm.runInNewContext(read("beta/control/rosavio-control-host.js").replace("null /*CENTER*/",JSON.stringify(words)),context);
   return {window,document,browser,gBrowser,nodes,calls,timers,prompt,layout,load:window.events.load,
     prepare:window.RosavioControlHost.prepare};
 }

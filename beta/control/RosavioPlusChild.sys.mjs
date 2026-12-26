@@ -10,6 +10,20 @@ export class RosavioPlusChild extends JSWindowActorChild {
       return !this.edited && doc.hidden && !doc.hasFocus() && doc.designMode==="off" &&
         !doc.querySelector("form,input,textarea,select,[contenteditable],[role=textbox],iframe,frame,video,audio,canvas,object,embed");
     }
+    if(name==="RosavioPlus:Page"){
+      if(doc.hidden||!doc.body||doc.designMode!=="off"||this.browsingContext.parent)return null;
+      const root=doc.querySelector("article,main")||doc.body;
+      const walker=doc.createTreeWalker(root,4);
+      let value="",n,visited=0;
+      while((n=walker.nextNode())&&++visited<16000&&value.length<4000){
+        const el=n.parentElement;
+        if(!el||el.isContentEditable||el.closest("script,style,noscript,template,form,input,textarea,select,button,[contenteditable],[role=textbox],[hidden],[aria-hidden=true],nav,aside,footer,iframe,canvas,svg")||
+           !el.checkVisibility({visibilityProperty:true,opacityProperty:true}))continue;
+        const part=n.data.slice(0,8000).replace(/\s+/gu," ").trim();
+        if(part)value+=(value?" ":"")+part.slice(0,4000-value.length);
+      }
+      return value.slice(0,4000).replace(/[\uD800-\uDBFF]$/u,"");
+    }
     if(name!=="RosavioPlus:Find" || typeof data?.term!=="string" || !data.term.trim() ||
        data.term.length>160 || !doc.body) return null;
     const fold=s=>s.normalize("NFKC").toLocaleLowerCase(data.locale).replace(/\s+/gu," ");

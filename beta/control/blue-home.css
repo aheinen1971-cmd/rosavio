@@ -5,3 +5,8 @@
  :is(#trail-search,#rv-link-search) { border-radius:24px; padding-inline:1em; box-shadow:inset 0 0 0 1px #4288df66; }
  :is(#trail-search,#rv-link-search):focus-visible { box-shadow:0 0 0 4px #3884ee33; }
 }
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .edition.workspace header .bloom { transform-origin:50% 95%; animation:rv-arrive 1.6s ease-out 1; }
+  @keyframes rv-arrive { from {opacity:.55;transform:translateY(4px) rotate(-5deg)} 65% {transform:rotate(1.6deg)} to {opacity:1;transform:none} }
+}

@@ -53,6 +53,12 @@ def install(browser, change):
         host.write(b"\n"+(HERE/"assistant.js").read_bytes().replace(b"null /*ASSISTANT_WORDS*/",json.dumps(ai_words).encode("ascii")))
     with (content/"rosavio-control-bar.css").open("ab") as style:
         style.write(b"\n"+(HERE/"assistant.css").read_bytes())
+    rows=[line.split("|") for line in (HERE/"center.txt").read_text("utf8").splitlines()]
+    center={r[0]:r[1:] for r in rows}
+    if set(center)!=set(ai_words) or len(rows)!=20 or any(len(r)!=53 or not all(r) or r[42].count("%")!=1 for r in rows):
+        raise ValueError("Incomplete control center translations")
+    for js in ("rosavio-control.js","beta-library.js","rosavio-control-host.js"):
+        change(content/js, "null /*CENTER*/", json.dumps(center,ensure_ascii=True))
     studio = [row.split("|") for row in (HERE/"appearance.txt").read_text(encoding="utf8").splitlines()]
     labels = {row[0]:row[1:] for row in studio}
     if (len(studio)!=20 or set(labels)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])

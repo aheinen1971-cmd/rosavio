@@ -24,8 +24,9 @@
   window.addEventListener("unload", () => Services.obs.removeObserver(observer, topic), {once:true});
 })();
 window.RosavioControlHost = (() => {
-  const de = Services.locale.appLocaleAsBCP47.startsWith("de");
-  const title = de ? "Rosavio · Schaltzentrum" : "Rosavio · Control center";
+  const words=(null /*CENTER*/)[Services.locale.appLocaleAsBCP47];
+  window.rosavioCenterWords=words;
+  const title = "Rosavio · "+words[29];
   const byId = id => document.getElementById(id);
   const xul = tag => document.createXULElement(tag);
   const tab = () => gBrowser.selectedBrowser;
@@ -35,7 +36,7 @@ window.RosavioControlHost = (() => {
   function run(index, revision, selection = "") {
     actions.run(window, index, selection, revision).catch(() => {
       if (!window.closed) Services.prompt.alert(window, title,
-        de ? "Aktion nicht verfügbar." : "Action unavailable.");
+        words[38]);
     });
   }
 
@@ -68,7 +69,7 @@ window.RosavioControlHost = (() => {
       if (timer === job) job.id = setTimeout(tick, seconds * 1000);
     }
     job.id = setTimeout(tick, seconds * 1000);
-    stopButton.setAttribute("label", "■ " + (de ? "Neuladen stoppen" : "Stop reload") +
+    stopButton.setAttribute("label", "■ " + (words[39]) +
       " · " + seconds / 60 + " min");
     stopButton.hidden = false;
     update();
@@ -81,15 +82,13 @@ window.RosavioControlHost = (() => {
       const u = new URL(url);
       if (!["http:","https:"].includes(u.protocol) || u.username || u.password) return null;
       const interval = settings.interval;
-      const question = de ?
-        "Diese Seite alle " + interval / 60 + " Min. neu öffnen? Ungespeicherte Eingaben können verloren gehen. Ein Tabwechsel beendet den Timer." :
-        "Reopen this page every " + interval / 60 + " min? Unsaved input may be lost. Switching tabs stops the timer.";
+      const question = words[41].replace("%",String(interval/60));
       if (!Services.prompt.confirm(window, title, question + "\n\n" + u.origin)) return null;
       return () => start(browser, url, interval);
     }
     if (action !== "search") return null;
     const query = {value:selection};
-    const prompt = (de ? "Suchbegriff senden an " : "Send search terms to ") + settings.engines.join(", ");
+    const prompt = (words[40]+" ") + settings.engines.join(", ");
     if (!Services.prompt.prompt(window, title, prompt, query, null, {}) || !query.value.trim()) return null;
     const urls = Control.search(settings.engines, query.value);
     const userContextId = browser.browsingContext.originAttributes.userContextId;
