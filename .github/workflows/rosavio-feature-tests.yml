@@ -1,7 +1,7 @@
 name: Rosavio isolated feature qualification
 on:
   push:
-    branches: [feature/windows-log-51114260283, feature/shortcut-recovery-51083289794, feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
+    branches: [feature/stableclick26, feature/windows-log-51114260283, feature/shortcut-recovery-51083289794, feature/quick-actions-phase1, feature/windows-recovery-51040168624, feature/comfort22, feature/linux-recovery-50910291383, feature/rosavio-preferences-roses, feature/windows-recovery-50679375758, feature/queue-backup20, feature/local-comfort-19, feature/queue-quick-access, feature/about-rosavio, feature/youtube-speed, feature/downloads-20261218, feature/rosavio-trash-20261217]
 env:
   ROSAVIO_CHECK_ABOUT: '1'
   RECOVER_509: ${{ github.ref == 'refs/heads/feature/linux-recovery-50910291383' }}
@@ -39,7 +39,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ($env:GITHUB_REF -in @('refs/heads/feature/shortcut-recovery-51083289794','refs/heads/feature/windows-log-51114260283')) {
+          if ($env:GITHUB_REF -eq 'refs/heads/feature/stableclick26') {
+            python scripts/recover-windows-51937769915.py
+            if ($LASTEXITCODE) { exit 1 }
+            'mode=reuse' >> $env:GITHUB_OUTPUT
+          } elseif ($env:GITHUB_REF -in @('refs/heads/feature/shortcut-recovery-51083289794','refs/heads/feature/windows-log-51114260283')) {
             python -m unittest discover -s tests -p test_quick_recovery.py
             if ($LASTEXITCODE) { exit 1 }
             python scripts/recover_quick_windows.py
@@ -69,7 +73,10 @@ jobs:
           ROSAVIO_UPDATE_KEY: ${{ env.RECOVER_509 != 'true' && steps.candidate.outputs.mode != 'reuse' && secrets.ROSAVIO_UPDATE_KEY || '' }}
           ROSAVIO_SIGNING_PASSWORD: ${{ env.RECOVER_509 != 'true' && steps.candidate.outputs.mode != 'reuse' && secrets.ROSAVIO_SIGNING_PASSWORD || '' }}
         run: |
-          if ($env:GITHUB_REF -in @('refs/heads/feature/shortcut-recovery-51083289794','refs/heads/feature/windows-log-51114260283')) {
+          if ($env:GITHUB_REF -eq 'refs/heads/feature/stableclick26') {
+            if ($env:CANDIDATE_MODE -ne 'reuse') { throw 'Missing Windows reuse proof' }
+            python scripts/recover-windows-51937769915.py verify
+          } elseif ($env:GITHUB_REF -in @('refs/heads/feature/shortcut-recovery-51083289794','refs/heads/feature/windows-log-51114260283')) {
             if ($env:CANDIDATE_MODE -eq 'reuse') {
               if (!(Test-Path D:/rv/release/local-update-test.json)) { throw 'Missing Windows evidence' }
             } elseif ($env:CANDIDATE_MODE -eq 'corrected') {

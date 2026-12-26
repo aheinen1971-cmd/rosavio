@@ -15,3 +15,17 @@ for(const [name,url,ok,reloads] of [['direct',tag,true,0],['slow',base+'latest',
  assert.equal(count,reloads);
  });
 }
+
+for(const scenario of ['late','old','wrong','missing']){
+ test('isolated tab '+scenario,async()=>{
+  let time=0;
+  const home={linkedBrowser:{browserId:1,currentURI:{spec:'about:rosavio-home'}}};
+  const old={linkedBrowser:{browserId:2,currentURI:{spec:tag}}};
+  const fresh={linkedBrowser:{browserId:3,currentURI:{spec:scenario==='wrong'?'https://example.org/':tag}}};
+  const gBrowser={tabs:[home,old],removeTab(tab){assert.equal(tab,fresh)}};
+  if(scenario==='wrong')gBrowser.tabs.push(fresh);
+  const s={script:code=>vm.runInNewContext('(async()=>{'+code+'})()',{gBrowser,Date:{now:()=>time},setTimeout:f=>{time+=250;if(time===21500&&scenario==='late')gBrowser.tabs.push(fresh);f()}})};
+  if(scenario==='late')assert.equal(await wait(s,[1,2]),tag);
+  else await assert.rejects(wait(s,[1,2]),/release did not open/);
+ });
+}

@@ -1,34 +1,42 @@
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const select=require('./select-test-content.cjs');
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
-async function waitForPdfRelease(s){
+async function waitForPdfRelease(s,existing=[]){
  for(let attempt=0;attempt<2;attempt++){
   const result=await s.script(`
    const home=gBrowser.tabs.find(t=>t.linkedBrowser.currentURI.spec==='about:rosavio-home');
    if(!home)throw Error('Rosavio home tab was not preserved');
    const base='https://github.com/aheinen1971-cmd/pdf-digital/releases/';
+   const before=new Set(${JSON.stringify(existing)});
    const deadline=Date.now()+20000;
+   let target=null;
    while(Date.now()<deadline){
-    const target=gBrowser.tabs.find(t=>{
-     const url=t.linkedBrowser.currentURI.spec;
-     return url.startsWith(base+'tag/v')&&/^[0-9]+(?:[.][0-9]+){1,3}$/.test(url.slice((base+'tag/v').length));
+    const candidates=gBrowser.tabs.filter(t=>{
+     const b=t.linkedBrowser;
+     if(!b||before.has(b.browserId)||t.closing)return false;
+     return [b.currentURI?.spec,b.documentURI?.spec].some(url=>url?.startsWith(base));
     });
-    if(target){
+    if(candidates.length>1)throw Error('PDF Digital release did not open: ambiguous tabs');
+    if(candidates.length===1){
+     if(target&&target!==candidates[0])throw Error('PDF Digital tab changed');
+     target=candidates[0];
      const url=target.linkedBrowser.currentURI.spec;
-     gBrowser.removeTab(target);
-     gBrowser.selectedTab=home;
-     return url;
+     if(url.startsWith(base+'tag/v')&&/^[0-9]+(?:[.][0-9]+){1,3}$/.test(url.slice((base+'tag/v').length))){
+      gBrowser.removeTab(target);gBrowser.selectedTab=home;return url;
+     }
     }
     await new Promise(resolve=>setTimeout(resolve,250));
    }
-   const pending=gBrowser.tabs.filter(t=>t.linkedBrowser.currentURI.spec===base+'latest');
-   if(${attempt}===0&&pending.length===1){
-    pending[0].linkedBrowser.reload();
-    return 'retry-latest';
+   const b=target?.linkedBrowser;
+   if(${attempt}===0){
+    if(b?.currentURI?.spec===base+'latest'){
+     b.reload();return 'retry-latest';
+    }
+    if(!target||b?.currentURI?.spec==='about:blank')return 'wait-tab';
    }
-   throw Error('PDF Digital release did not open. Pending redirects: '+pending.length);
+   throw Error('PDF Digital release did not open. State: '+(!target?'missing':b?.currentURI?.spec===base+'latest'?'pending':'unexpected'));
   `);
-  if(result==='retry-latest'&&attempt===0)continue;
+  if((result==='retry-latest'||result==='wait-tab')&&attempt===0)continue;
   if(typeof result!=='string')throw Error(result?.error||'PDF Digital release check failed');
   return result;
  }
@@ -49,11 +57,15 @@ async function checkWorkspace(s,root,options={}){
  await wait("return document.getElementById('add')?.disabled===false;");
  const pdfTile=await s.script("const a=document.querySelector('.project-tile');return {url:a?.href,visible:!!a?.getClientRects().length};");
  assert.deepEqual(pdfTile,{url:'https://github.com/aheinen1971-cmd/pdf-digital/releases/latest',visible:true});
+ await s.command('Marionette:SetContext',{value:'chrome'});
+ const existing=await s.script("return gBrowser.tabs.map(t=>t.linkedBrowser.browserId);");
+ assert(Array.isArray(existing)&&existing.length&&existing.every(Number.isSafeInteger),'Cannot identify original tabs');
+ await select(s);
  const tile=await s.command('WebDriver:FindElement',{using:'css selector',value:'.project-tile'});
  const tileElement=(tile.value||tile)['element-6066-11e4-a52e-4f735466cecf'];
  await s.command('WebDriver:ElementClick',{id:tileElement});
  await s.command('Marionette:SetContext',{value:'chrome'});
- const pdfDigitalRelease=await waitForPdfRelease(s);
+ const pdfDigitalRelease=await waitForPdfRelease(s,existing);
  assert.match(pdfDigitalRelease,/^https:\/\/github\.com\/aheinen1971-cmd\/pdf-digital\/releases\/tag\/v[0-9.]+$/);
  await select(s);
  await s.script(`document.getElementById('link-title').value='Example';document.getElementById('link-url').value='https://example.com/';document.getElementById('add').click();document.getElementById('save').click();return true;`);
