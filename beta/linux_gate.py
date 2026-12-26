@@ -1,6 +1,5 @@
 """MPL-2.0. Read-only admission for the Linux Beta control center, before any compilation."""
 import hashlib, base64
-from proof26 import recovered
 import json
 import os
 import re
@@ -74,9 +73,9 @@ def checked_asset(release, name, download=True, *, fetch=read):
     return data
 
 
-PREVIOUS = "27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0"
-WINDOWS = "80ada2479b2f919444dd99e3c54d2cf2f95815e6"
-NEXT_WINDOWS = "96a6d0dde002db6875302720660d38b8e2ae14c5"
+PREVIOUS = "50dad74ad759a2e232392edbef2a5b24b5a0f84d"
+WINDOWS = "96a6d0dde002db6875302720660d38b8e2ae14c5"
+NEXT_WINDOWS = "91325f5b9c5a407ab02a6746b320d27a05502708"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
@@ -107,13 +106,9 @@ def previous(fetch=read):
             candidate, = [r for r in runs if r["head_branch"] == branch and r["conclusion"] == "success"]
             sha, run_id = NEXT_WINDOWS, str(candidate["id"])
         run = api("actions/runs/" + run_id)
-        expected="success"
-        if run_id=="51938750448" and sha==PREVIOUS:
-            recovered(api)
-            expected="failure"
         require(run["head_repository"]["full_name"] == REPO and run["head_sha"] == sha
                 and run["head_branch"] == branch and run["status"] == "completed"
-                and run["conclusion"] == expected and run["run_attempt"] == 1, "Prerequisite " + branch)
+                and run["conclusion"] == "success" and run["run_attempt"] == 1, "Prerequisite " + branch)
         require(rel["tag_name"] == tag and rel["target_commitish"] == sha and rel["prerelease"] is True
                 and rel["draft"] is False and rel["published_at"], "Wrong Beta release")
         published = checked_asset(rel, xml, fetch=fetch)
@@ -133,7 +128,7 @@ def previous(fetch=read):
             checked_asset(rel, "Rosavio-Beta-Setup.exe", False)
             return
         tags = api("git/matching-refs/tags/rosavio-beta-linux-x64-")
-        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261224224254", "refs/tags/rosavio-beta-linux-x64-20261225041323", "refs/tags/rosavio-beta-linux-x64-20261225121804","refs/tags/rosavio-beta-linux-x64-20261225174257", "refs/tags/rosavio-beta-linux-x64-20261224194640", "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
+        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261224224254", "refs/tags/rosavio-beta-linux-x64-20261225041323", "refs/tags/rosavio-beta-linux-x64-20261225121804","refs/tags/rosavio-beta-linux-x64-20261225174257","refs/tags/rosavio-beta-linux-x64-20261226110826", "refs/tags/rosavio-beta-linux-x64-20261224194640", "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
         archive = checked_asset(rel, ARCHIVE, False)
         checks = json.loads(checked_asset(rel, "checks.json", fetch=fetch))
         require(checks["run"] == run_id and checks["commit"] == sha and checks["buildID"] == build
@@ -144,8 +139,8 @@ def previous(fetch=read):
         return dict(head=head, buildID=build, version=version, url=archive["browser_download_url"],
                     size=archive["size"], sha256=checks["archive"])
 
-    verify("win64", "beta/windows", WINDOWS, "51938733291", "rosavio-beta-feed")
-    return verify("linux-x64", BRANCH, PREVIOUS, "51938750448", BETA_FEED)
+    verify("win64", "beta/windows", WINDOWS, "51961467728", "rosavio-beta-feed")
+    return verify("linux-x64", BRANCH, PREVIOUS, "51961493248", BETA_FEED)
 
 
 def check(fetch=read):
