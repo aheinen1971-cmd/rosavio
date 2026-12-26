@@ -11,6 +11,20 @@ from control.install import install
 
 
 class ControlOverlay(unittest.TestCase):
+    def test_beta_about(self):
+        root = Path(__file__).resolve().parents[1]
+        js = prepare.modern_about("js", (root/"scripts/rosavio-about.js").read_text(encoding="utf-8"))
+        css = prepare.modern_about("css", (root/"scripts/rosavio-about.css").read_text(encoding="utf-8"))
+        self.assertIn("chrome://browser/content/beta-bloom.webp", css)
+        self.assertEqual((root/"docs/beta/blue-bloom.webp").read_bytes()[8:12], b"WEBP")
+        self.assertIn("forced-colors", css)
+        self.assertIn("Intl.NumberFormat", js)
+        self.assertIn('percent.textContent = ""', js)
+        self.assertIn("updater.removeListener(render)", js)
+        self.assertIn("gAppUpdater.checkForUpdates()", js)
+        with self.assertRaises(ValueError):
+            prepare.modern_about("js", "no progress anchor")
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

@@ -1,0 +1,57 @@
+/* MPL-2.0 | Rosavio Beta */
+#aboutDialog #aboutDialogContainer {
+  --rose: light-dark(#1548a6,#a6cdff);
+  color: light-dark(#102949,#eff6ff);
+  background: radial-gradient(ellipse at 16% 34%,#3889ff36,transparent 46%),
+    linear-gradient(135deg,light-dark(#e1efff,#0b2551),light-dark(#f8fbff,#08142c));
+}
+#aboutDialog #leftBox {
+  background: url("chrome://browser/content/beta-bloom.webp") center 24px / 220px auto no-repeat;
+  filter: drop-shadow(0 10px 14px #145de843);
+}
+#aboutDialog #updateBox {
+  --state: light-dark(#144fb3,#88caff);
+  color: var(--state);
+  background: light-dark(#fff,#0c1a34);
+  border: 1px solid color-mix(in srgb,var(--state) 32%,transparent);
+  border-inline-start: 5px solid var(--state);
+  box-shadow: 0 5px 16px #042c6812;
+  font-weight: 600;
+}
+#aboutDialog #updateBox:has(#updateIcon:is(.apply,.noUpdatesFound)) { --state: light-dark(#006443,#69efc5); }
+#aboutDialog #updateBox:has(#updateIcon.applying) { --state: light-dark(#6b32b3,#d8baff); }
+#aboutDialog #updateBox:has(#updateIcon:is(.downloadFailed,.manualUpdate,.unsupportedSystem,.internalError)) { --state: light-dark(#aa1637,#ff9cad); }
+#aboutDialog #updateBox #updateIcon { color:var(--state); fill:currentColor; }
+#aboutDialog #updateBox #noUpdatesFound { color:var(--state); }
+#rosavio-meter {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-block:10px 4px;
+  color:var(--rose);
+  font:700 15px system-ui;
+  font-variant-numeric:tabular-nums;
+}
+#detailsBox:not(:has(#updateIcon.downloading)) #rosavio-meter { display:none; }
+#rosavio-meter #rosavio-transfer {
+  appearance:none;
+  flex:1;
+  min-width:0;
+  margin:0;
+  height:12px;
+  border:none;
+  border-radius:8px;
+  overflow:hidden;
+  background:light-dark(#d5e4fa,#283e5b);
+}
+#rosavio-meter #rosavio-transfer::-moz-progress-bar {
+  border-radius:8px;
+  background:linear-gradient(90deg,light-dark(#1439ae,#478fff),light-dark(#006bc4,#50e6ff));
+}
+#rosavio-transfer:indeterminate::-moz-progress-bar {
+  background:repeating-linear-gradient(120deg,#1855ae 0 8px,#55caff 8px 16px) !important;
+}
+@media (forced-colors:active) {
+  #rosavio-meter #rosavio-transfer { appearance:auto; }
+  #aboutDialog #updateBox { border-color:CanvasText; }
+}
