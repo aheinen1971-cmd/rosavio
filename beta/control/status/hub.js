@@ -38,6 +38,34 @@ function choose(value){
  $('extra').hidden=local||l!=='de';
  render()
 }
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function meter(c,box,value,mode){
+ const identity=[c.run.id,c.run.run_attempt,c.run.head_sha].join('/');
+ const old=c.meter;
+ const from=old?.identity===identity&&old.value!=null&&old.value<=value?old.value:value;
+ const label=node('b','','pct'),track=node('div','','phase-track'),fill=node('span');
+ box.dataset.phase=mode;
+ track.append(fill);track.setAttribute('aria-hidden','true');
+ const text=n=>n==null?'—':n+'%';
+ label.setAttribute('aria-label',c.p.label+' · '+text(value));
+ label.dir='ltr';
+ box.append(label);
+ const draw=n=>{
+  c.meter={identity,value:n};
+  label.textContent=text(n);
+  fill.style.width=(n||0)+'%';
+ };
+ function frame(now){
+  const u=motion.matches||document.hidden?1:Math.min(1,Math.max(0,(now-start)/650));
+  draw(u===1?value:Math.floor(from+(value-from)*(1-(1-u)**3)));
+  if(u<1)c.frame=requestAnimationFrame(frame);
+ }
+ const start=performance.now();
+ if(from<value&&!motion.matches&&!document.hidden&&mode!=='failed'){
+  draw(from);c.frame=requestAnimationFrame(frame);
+ }else draw(value);
+ return track;
+}
 function render(){
  const date=n=>new Intl.DateTimeFormat(l,{dateStyle:'medium',timeStyle:'short'}).format(n);
  const own=channels.find(c=>c.key===info?.platform),pub=own?.pub;
@@ -52,21 +80,32 @@ function render(){
  $('history').replaceChildren();$('chart').replaceChildren();
  for(const c of channels){
   const {p,run,steps,pub,key}=c,box=$(key),open=box.querySelector('details')?.open;
+  cancelAnimationFrame(c.frame);
+  delete box.dataset.phase;
+  if(!run||!steps)c.meter=null;
   box.dataset.shield=pub?.features?.startsWith('uBlock Origin ·')?'verified':'';
   box.replaceChildren(node('h3',p.label+' · x64'));
   if(!local)box.append(link(t[0]+' ↗','status/?platform='+key+'&lang='+l));
   if(run&&steps){
    const count=steps.filter(s=>s?.conclusion==='success').length;
-   const complete=run.conclusion==='success'&&run.head_sha===pub?.sha&&count===7;
-   const pct=count===7&&!complete?'—':Math.floor(count*100/7)+'%';
+   const failed=[run,...steps].some(s=>['failure','timed_out','action_required','startup_failure'].includes(s?.conclusion));
+   const complete=!failed&&run.status==='completed'&&run.conclusion==='success'&&run.head_sha===pub?.sha&&count===7;
+   const pct=count===7&&!complete?null:Math.floor(count*100/7);
    const titles=[w[9],pw[4],pw[0],w[7],key==='windows'?pw[6]:w[7],pw[5],w[6]];
    const index=steps.findIndex(s=>s?.status==='in_progress'||s?.conclusion==='failure');
    const d=node('details'),ol=node('ol');d.open=!!open;
    d.append(node('summary',pw[0]+' · '+count+'/7'+(index>=0?' · '+titles[index]:'')),ol);
    steps.forEach((s,i)=>ol.append(node('li',(phaseIcons[s?.conclusion||s?.status]||'—')+' '+titles[i])));
-   const running=run.status==='in_progress';
-   const state=complete?'✓ '+w[6]:running?'◉ '+w[13]:run.status==='completed'?'⚠ '+t[4]:'◷ '+w[9];
-   box.append(node('b',pct,'pct'),node('p',state,'state'));
+   const running=!failed&&run.status==='in_progress';
+   const mode=failed?'failed':complete?'published':running?'running':'waiting';
+   const track=meter(c,box,pct,mode);
+   const state=node('p',failed?'⚠ '+w[15]:complete?'✓ '+w[6]:running?w[13]:run.status==='completed'?'⚠ '+t[4]:'◷ '+w[9],'state');
+   if(running){
+    const rose=node('img','','phase-rose');
+    rose.alt='';rose.src=document.querySelector('.hero img').src;
+    state.prepend(rose);
+   }
+   box.append(state,track);
    const mins=Math.floor((run.checkedAt-Date.parse(run.run_started_at))/60000);
    if(running&&mins>=0)box.append(node('small',w[5]+' · '+new Intl.NumberFormat(l,{style:'unit',unit:'minute'}).format(mins)));
    box.append(d,link(w[9]+' · '+date(run.checkedAt)+' ↗','https://github.com/aheinen1971-cmd/rosavio/actions/runs/'+run.id));
@@ -101,15 +140,16 @@ function render(){
 }
 async function refresh(c){
  if(c.busy||document.hidden)return;
- c.busy=true;c.run=c.steps=c.pub=null;render();
+ c.busy=true;$('refresh').disabled=true;
  try{
   const list=await c.p.runs(),run=list[0],jobs=await c.p.jobsFor(run);
-  c.run=run;c.steps=c.p.phases.map((name,i)=>jobs.jobs.find(j=>j.name===c.p.job(i))?.steps?.find(s=>s.name===name));
-  c.pub=await c.p.verified(list,jobs);
- }catch{}finally{c.busy=false;c.at=Date.now();render()}
+  const steps=c.p.phases.map((name,i)=>jobs.jobs.find(j=>j.name===c.p.job(i))?.steps?.find(s=>s.name===name));
+  const pub=await c.p.verified(list,jobs).catch(()=>null);
+  Object.assign(c,{run,steps,pub});
+ }catch{c.run=c.steps=c.pub=null}finally{c.busy=false;c.at=Date.now();render()}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted){channels.forEach(refresh);if(local)document.dispatchEvent(new Event('BetaStatusRead'))}});
-function due(){for(const c of channels)if(!c.at||Date.now()-c.at>=600000)refresh(c)}
+function due(){for(const c of channels)if(!c.at||Date.now()-c.at>=(c.run?.status==='in_progress'?300000:600000))refresh(c)}
 selector.addEventListener('change',()=>{choose(selector.value);if(!local){const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}});
 $('refresh').onclick=()=>{channels.forEach(refresh);if(local)document.dispatchEvent(new Event('BetaStatusRead'))};
 choose(new URLSearchParams(location.search).get('lang')||navigator.language);
