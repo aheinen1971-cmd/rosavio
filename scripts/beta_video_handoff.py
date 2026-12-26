@@ -16,6 +16,9 @@ def runs(c, item, sha=None):
     return c.pages(query, "workflow_runs")
 
 
+NEXT_W=("windows","beta/windows","80ada2479b2f919444dd99e3c54d2cf2f95815e6","3a671e820d39dd9d5b0be4c61eedf685bdbf4606")
+NEXT_L=("linux","beta/linux-x64","27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0","76b3acedf59f64919ea22a913d1c3f61ed259bf5")
+
 def transfer(c, current, item, previous, apply):
     platform, branch, base, candidate = item
     marker = "rosavio-vf-"+("win" if item == W else "linux")+"-51655208764"
@@ -29,6 +32,9 @@ def transfer(c, current, item, previous, apply):
     if item in (BLUE_W, BLUE_L):
         marker = "rosavio-blue8-"+("win" if item == BLUE_W else "linux")+"-51779344427"
         prep = "prepared/blue8-"+platform
+    if item in (NEXT_W,NEXT_L):
+        marker = "rosavio-next26-"+("win" if item == NEXT_W else "linux")+"-51938733291"
+        prep = "prepared/next26-"+platform
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):

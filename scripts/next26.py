@@ -1,0 +1,36 @@
+import time, urllib.error
+from beta_video_handoff import NEXT_W, NEXT_L, transfer
+from beta_plus_handoff import PREREQS, verify
+from beta_watch import Client, stable
+
+pairs = ((NEXT_W,51938733291),(NEXT_L,51938750448))
+
+def check(c):
+    for i,(item,num) in enumerate(pairs):
+        state=verify(c,(num,item[2],*PREREQS[i][2:]))
+        if state=="waiting":
+            return False
+        if state!="ready":
+            raise ValueError(item[0]+" prerequisite failed")
+    for item,num in pairs:
+        if transfer(c,stable,item,num,False)!="ready":
+            raise ValueError(item[0]+" preflight blocked")
+    return True
+
+if __name__=="__main__":
+    c=Client()
+    for attempt in range(66):
+        try:
+            if check(c):
+                break
+        except (urllib.error.URLError,TimeoutError) as err:
+            print("Read failed",type(err).__name__,flush=True)
+        print("Waiting for both published prerequisites",attempt,flush=True)
+        time.sleep(300)
+    else:
+        raise TimeoutError("Prerequisites not confirmed")
+    for item,num in pairs:
+        result=transfer(c,stable,item,num,True)
+        print(item[0],result,flush=True)
+        if result!="dispatched":
+            raise ValueError(result)
