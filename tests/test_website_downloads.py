@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import sys,re
 import importlib.util,pathlib,unittest
 sys.path.insert(0,str(pathlib.Path(__file__).parents[1]/"scripts"))
@@ -76,3 +77,30 @@ class ReleaseNewsTests(unittest.TestCase):
   linux={'url':m.BASE+tag+'/Rosavio-Linux-x64.tar.xz','build':'20261220000000'}
   self.assertIsNone(m.published_edition(None,win,linux,{'newNativeRelease':'old'},'old'))
   self.assertIsNone(m.published_edition(None,win,linux,{'newNativeRelease':tag},'old'))
+
+@patch.object(m.time, "sleep")
+@patch.object(m, "read_url")
+class ReportWait(unittest.TestCase):
+    def error(self, code=404):
+        return m.urllib.error.HTTPError("url", code, "test", {}, None)
+
+    def test_delayed_upload(self, read, sleep):
+        read.side_effect = [self.error() for _ in range(3)] + [b'{"passed":true}']
+        self.assertTrue(m.read_public_report("url")["passed"])
+        self.assertEqual([x.args[0] for x in sleep.call_args_list], [5, 10, 20])
+
+    def test_missing(self, read, sleep):
+        read.side_effect = self.error()
+        with self.assertRaises(m.urllib.error.HTTPError):
+            m.read_public_report("url")
+        self.assertEqual(read.call_count, 7)
+        self.assertEqual(sleep.call_count, 6)
+
+    def test_no_retry_for_other_errors(self, read, sleep):
+        read.side_effect = [self.error(403), b"invalid", b'{"passed":false}']
+        with self.assertRaises(m.urllib.error.HTTPError):
+            m.read_public_report("url")
+        with self.assertRaises(ValueError):
+            m.read_public_report("url")
+        self.assertFalse(m.read_public_report("url")["passed"])
+        sleep.assert_not_called()

@@ -1,6 +1,18 @@
 """Refresh package links and version headings from publicly tested releases."""
 from maintenance_http import read_url, run_gh
+import time, urllib.error
 import json,pathlib,re,subprocess,urllib.request
+
+def read_public_report(url):
+    # A release can be visible before the public trial uploads its proof.
+    for delay in (5, 10, 20, 30, 45, 60, None):
+        try:
+            return json.loads(read_url(url, timeout=60))
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or delay is None:
+                raise
+            print(f"Public report pending (404). Retrying in {delay}s: {url}", flush=True)
+            time.sleep(delay)
 
 LABELS=dict(zip('de en fr es nl it pt-PT pl cs da sv-SE nb-NO fi tr uk el ja ko ar he'.split(),['Aktuelle Version','Current version','Version actuelle','Versión actual','Huidige versie','Versione attuale','Versão atual','Aktualna wersja','Aktuální verze','Aktuel version','Aktuell version','Gjeldende versjon','Nykyinen versio','Güncel sürüm','Поточна версія','Τρέχουσα έκδοση','現在のバージョン','현재 버전','الإصدار الحالي','הגרסה הנוכחית']))
 VERSION_BLOCK=re.compile(r'<!-- rosavio-versions -->.*?<!-- /rosavio-versions -->',re.S)
@@ -148,11 +160,11 @@ def main():
     pdf_version=verified_pdf(pdf_release,read_url)
     def api(route):return json.loads(run_gh(['gh','api',f'repos/{REPO}/'+route]).stdout)
     def report(tag):
-        return json.loads(read_url(BASE+tag+'/public-update-test.json',timeout=60))
+        return read_public_report(BASE+tag+'/public-update-test.json')
     releases=api('releases?per_page=100');targets={};builds={}
     win=api('releases/latest')
     versions={'Windows':windows_version(win,report(win['tag_name']))}
-    flatpak=json.loads(read_url(BASE+'rosavio-flatpak-repository/public-update-report.json',timeout=60))
+    flatpak=read_public_report(BASE+'rosavio-flatpak-repository/public-update-report.json')
     if not all(flatpak.get(k) is True for k in ('passed','publicUpdateTestPassed','gpgVerificationRequired','browserPagesAfterUpdatePassed')):raise ValueError('Verified Flatpak release required')
     versions['Flatpak']=version_of(flatpak['newNativeRelease'])
     for platform,filename in [('linux-x64','Rosavio-Linux-x64.tar.xz')]:
