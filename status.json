@@ -1,36 +1,23 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-26T19:39:19.443551+00:00",
+  "checkedAt": "2026-12-26T19:42:39.244483+00:00",
   "rows": [
     {
       "label": "Windows",
-      "state": "green",
-      "version": "162.0.2",
-      "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio.51810278348",
-      "progress": {
-        "percent": 100,
-        "note": "Geprüft und veröffentlicht"
-      },
-      "available": {
-        "version": "162.0.2",
-        "build": "51810278348"
-      },
-      "features": {
-        "reading": true,
-        "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio.51810278348/Rosavio-Setup-Deutsch.exe"
-      },
+      "state": "gray",
+      "version": "—",
+      "detail": "Prüfung derzeit nicht möglich",
+      "url": "",
       "roseChange": {
         "key": [
-          true,
-          "green",
-          "Öffentliches Update geprüft und veröffentlicht",
+          null,
+          "gray",
+          "Prüfung derzeit nicht möglich",
           null,
           null,
-          "51810278348"
+          null
         ],
-        "at": "2026-12-25T16:09:31.781441+00:00"
+        "at": "2026-12-26T19:42:39.244483+00:00"
       }
     },
     {
@@ -171,7 +158,9 @@
       "url": ""
     }
   ],
-  "errors": [],
+  "errors": [
+    "Windows: HTTPError"
+  ],
   "upstream": "162.0.2",
   "downloadHistory": [
     {
