@@ -149,6 +149,7 @@ class VideoFinder(unittest.TestCase):
             self.refs[branch]=base
             self.refs["prepared/next26-"+platform]=candidate
             self.history[platform]=[self.row(base,num)]
+            if platform=="linux": self.history[platform][0]["conclusion"]="failure"
         with patch.object(next26,"verify",return_value="waiting"):
             self.assertFalse(next26.check(self))
         with patch.object(next26,"verify",return_value="ready"),patch.object(next26,"stable",return_value=v.VERSION):

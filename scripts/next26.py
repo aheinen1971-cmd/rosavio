@@ -6,7 +6,8 @@ from beta_watch import Client, stable
 pairs = ((NEXT_W,51938733291),(NEXT_L,51938750448))
 
 def check(c):
-    for i,(item,num) in enumerate(pairs):
+    for i in (1,0):
+        item,num=pairs[i]
         state=verify(c,(num,item[2],*PREREQS[i][2:]))
         if state=="waiting":
             return False

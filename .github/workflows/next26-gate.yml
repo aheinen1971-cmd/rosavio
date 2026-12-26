@@ -1,14 +1,14 @@
-name: Beta next26 verified handoff
+name: Beta next26 verified recovery handoff
 on:
   push:
-    branches: [prepared/next26-gate]
+    branches: [prepared/next26-recovered]
 permissions: {}
 concurrency:
-  group: rosavio-next26-handoff
+  group: rosavio-next26-recovered
   cancel-in-progress: false
 jobs:
   handoff:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.ref == 'refs/heads/prepared/next26-gate'
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.ref == 'refs/heads/prepared/next26-recovered'
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     permissions:
