@@ -1,0 +1,60 @@
+name: Recover verified Linux Beta 51938750448
+on:
+  push:
+    branches: [prepared/recover-linux26]
+concurrency:
+  group: rosavio-beta-linux-x64
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0
+          persist-credentials: false
+      - name: Authenticate original run and artifact, publish and check feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/aheinen1971-cmd/rosavio/actions/artifacts/17912798686/zip > verified.zip
+          echo '5a9873a7ba2efc750a5b5bbbf351815fe390f12bed7d6348ae4f1c511c525748  verified.zip' | sha256sum -c -
+          unzip -q verified.zip -d verified
+          python3 - <<'PY'
+          import sys, json, base64, hashlib, subprocess
+          from pathlib import Path
+          sys.path.insert(0,'beta')
+          import linux_gate as g
+          from release import api
+          sha='27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0'
+          rid='51938750448'
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==sha
+          run=api('actions/runs/'+rid)
+          assert run['head_sha']==sha and run['head_branch']==g.BRANCH and run['conclusion']=='failure' and run['run_attempt']==1
+          assert {(j['id'],j['name'],j['conclusion']) for j in api('actions/runs/'+rid+'/jobs')['jobs']}=={(160584219953,'admission','success'),(160584300938,'linux','success'),(160620516019,'prerelease','failure')}
+          a=api('actions/artifacts/17912798686')
+          assert a['workflow_run']['id']==int(rid) and a['name']=='linux-beta-'+rid+'-'+sha and not a['expired']
+          def fetch(url):
+              if not url.startswith('https://raw.githubusercontent.com/'+g.REPO+'/'):
+                  return g.read(url)
+              head,name=url.split('/')[-2:]
+              blob=json.loads(g.read(g.API+'contents/'+name+'?ref='+head))
+              data=base64.b64decode(blob['content'])
+              assert blob['path']==name and blob['sha']==hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              return data
+          p=Path('beta/linux_release.py')
+          s=p.read_text().replace('def publish(folder):','def publish(folder, sha, rid):').replace('    sha = os.environ["GITHUB_SHA"]','').replace('info["run"] == os.environ["GITHUB_RUN_ID"]','info["run"] == rid')
+          p.write_text(s)
+          import linux_release as r
+          r.previous=lambda:g.previous(fetch)
+          folder=Path('verified')
+          tag=r.tag(json.loads((folder/r.DATA).read_text()))
+          assert not any(i['tag_name']==tag for i in api('releases?per_page=100'))
+          r.publish(folder,sha,rid)
+          PY
