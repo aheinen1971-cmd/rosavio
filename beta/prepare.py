@@ -12,6 +12,25 @@ FEED = "https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/rosavio-beta-f
 STABLE = "https://github.com/aheinen1971-cmd/rosavio/releases/latest/download/rosavio-win64-update.xml"
 
 
+def modern_about(ext, overlay):
+    if ext == "css":
+        css = (ROOT / "beta/about-beta.css").read_text(encoding="utf-8")
+        return overlay + "\n" + css
+    anchor = "actions.before(bar);"
+    if overlay.count(anchor) != 1 or overlay.count("bar.value = received;") != 1:
+        raise ValueError("Check Beta update progress integration")
+    return overlay.replace(anchor, """
+  const meter = html("div");
+  meter.id = "rosavio-meter";
+  const percent = html("bdi");
+  percent.setAttribute("aria-hidden", "true");
+  const format = new Intl.NumberFormat(Services.locale.appLocaleAsBCP47, {style: "percent"});
+  meter.append(bar, percent);
+  actions.before(meter);""").replace("bar.value = received;", """bar.value = received;
+      percent.textContent = format.format(Math.floor(bar.value * 100 / bar.max) / 100);""").replace(
+        'bar.removeAttribute("value");', 'bar.removeAttribute("value"); percent.textContent = "";')
+
+
 def change(file, old, new, count=1):
     text = file.read_text(encoding="utf-8")
     if text.count(old) != count:
@@ -83,6 +102,8 @@ def prepare(source):
     runpy.run_path(str(ROOT / "beta/control/install.py"))["install"](browser, change)
     content = browser / "base/content"
     runpy.run_path(str(ROOT / "beta/control/comparison.py"))["install"](content)
+    (content / "beta-bloom.webp").write_bytes((ROOT / "docs/beta/blue-bloom.webp").read_bytes())
+    change(browser / "base/jar.mn", "browser.jar:", "browser.jar:\n        content/browser/beta-bloom.webp (content/beta-bloom.webp)")
     for ext in ("js", "css"):
         name = "aboutDialog." + ext
         file = content / name
@@ -94,6 +115,7 @@ def prepare(source):
             overlay = re.sub(r'news\.setAttribute\("href", .*?\);', f'news.setAttribute("href", "{SITE}");', overlay)
         else:
             overlay = re.sub(r"#([0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\b", blue, overlay)
+        overlay = modern_about(ext, overlay)
         file.write_text(original + "/* Rosavio About */" + overlay, encoding="utf-8", newline="\n")
     for file in content.glob("rosavio-*.js"):
         text = file.read_text(encoding="utf-8")
