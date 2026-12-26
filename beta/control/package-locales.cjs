@@ -147,7 +147,7 @@ const [binary,root]=process.argv.slice(2);
      return [document.documentElement.lang,document.getElementById("heading").textContent,
        document.body.dataset.ready,document.querySelectorAll("#compareRows article").length,
        !document.getElementById("filters").hidden,
-       Array.from(document.styleSheets).some(sheet=>Array.from(sheet.cssRules).some(rule=>rule.selectorText===".phase-track"))];`);
+       (()=>{const probe=document.createElement("div");probe.className="phase-track";document.body.append(probe);const ok=getComputedStyle(probe).height==="9px";probe.remove();return ok})()];`);
    assert.equal(status[0].split("-")[0],locale.split("-")[0]);
    assert.deepEqual(menu,Array(2).fill("Rosavio Beta · "+status[1]));
    assert.deepEqual(status.slice(2),["true",6,true,true]);
