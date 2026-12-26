@@ -32,6 +32,8 @@ jobs:
       - name: Test Stable release gate
         run: python3 beta/test_stable_first.py
       - name: Wait for verified Windows Stable
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 beta/stable_first.py --wait
 
       - name: Check Beta source, reservation and feed before automatic build
