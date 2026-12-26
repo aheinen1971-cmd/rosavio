@@ -44,11 +44,17 @@ function makeTrackTimer() {
       const elapsed = (now - estimate.time) / 1000;
       const countdown = Math.max(0, estimate.seconds - elapsed);
       const change = Math.max(2, estimate.seconds * 0.02) * elapsed;
-      next = Math.max(countdown - change, Math.min(countdown + change, seconds));
+      // Smooth a moving finish time, independently of the helper's event rate.
+      // A stalled track may gain one second per second; a moving one rises slowly.
+      const stalled = percent === estimate.percent;
+      const weight = 1 - Math.exp(-elapsed / (seconds > countdown ? 6 : 3));
+      const filtered = stalled ? seconds : countdown + (seconds - countdown) * weight;
+      const ceiling = estimate.seconds + (stalled ? 1 : 0.35) * elapsed;
+      next = Math.max(countdown - change, Math.min(ceiling, filtered));
       if (percent > 95) next = Math.min(next, seconds * 1.25);
     }
-    estimate = {time:now, seconds:next};
-    return Math.ceil(next);
+    estimate = {time:now, seconds:next, percent};
+    return Math.max(1, Math.ceil(next - 1e-8));
   };
 }
 
@@ -60,6 +66,8 @@ function getYouTubeController(windowId, privateWindow=true) {
   let port = null;
   let closed = false;
   const completed = new Set();
+  const recentNames = [];
+  let sortMode="off";
   let downloadKey;
   let state = {phase:'idle', busy:false, choices:[], title:'', url:'', percent:null, path:''};
   // The native helper is single-task. Only an explicit click adds a URL.
@@ -129,11 +137,15 @@ function getYouTubeController(windowId, privateWindow=true) {
         case 'retry': received.clear(); projectedRate=0; state = {...state,phase:'retrying',percent:null}; break;
         case 'processing': state = {...state,phase:message.stage === 'verifying' ? 'verifying' : 'processing',percent:null}; break;
         case 'saved':
+          if (!privateWindow && downloadKey && typeof message.path === 'string') {
+            const name = message.path.split(/[\\/]/).pop();
+            if (name) recentNames.splice(0,recentNames.length,name,...recentNames.filter(n=>n!==name).slice(0,49));
+          }
           if(downloadKey){
             completed.add(downloadKey);
             if(completed.size>100)completed.delete(completed.values().next().value);
           }
-          state = {...state, phase:'saved', path:String(message.path), percent:100,openFailed:false}; break;
+          state = {...state, phase:'saved', path:String(message.path), filenameTitle:undefined, percent:100,openFailed:false}; break;
         case 'cancelled': state = {...state, phase:message.cleaned ? 'cancelled' : 'cleanup',percent:null}; break;
         case 'error': state = {...state, phase:'error',code:message.code || 'youtubeFailed'}; break;
         case 'failed': if (state.phase !== 'error') state = {...state,phase:'error',code:'youtubeFailed'}; break;
@@ -165,6 +177,8 @@ function getYouTubeController(windowId, privateWindow=true) {
     return current;
   }
   const controller = {
+    recentNames: () => recentNames.slice(),
+    setSortMode(mode) { if (!privateWindow && ["off","site","date"].includes(mode)) sortMode=mode; },
     refresh() { notify(); },
     remember(enable, restore=false) {
       if (privateWindow || closed || (queueOwner!==null && queueOwner!==windowId)) return;
@@ -241,7 +255,7 @@ function getYouTubeController(windowId, privateWindow=true) {
       downloadKey=JSON.stringify([state.url,selector]);
       state = {...state,selected:selector,busy:true,phase:'downloading',percent:null,path:'',speed:null,eta:null,track:'unknown'}; notify();
       const filenameTitle = (state.filenameTitle || '').trim() || state.title;
-      try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle}); } catch { fail('youtubeHelperUnavailable'); }
+      try { connect().postMessage({action:'download',url:state.url,selector,filenameTitle,...(sortMode==='off'?{}:{sortMode})}); } catch { fail('youtubeHelperUnavailable'); }
       return true;
     },
     cancel() {

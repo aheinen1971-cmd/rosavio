@@ -98,6 +98,7 @@ if a.platform.startswith('macos'):
 else:package=dist/'rosavio';binary=package/'rosavio'
 if not binary.is_file():raise SystemExit(f'Native binary missing: {binary}')
 run(python,project/'scripts/verify-video-finder-package.py',package)
+if a.platform=='linux-x64':run(python,project/'stable/bundle.py',package)
 with ui_binary(binary,a.platform,root) as probe:
     run('node',project/'scripts/check-locales.cjs',probe,out/'locale-check','--rosavio-pages','--workspace')
     run('node',project/'scripts/check-unix-native.cjs',probe,out/'native-check',a.platform)
@@ -123,6 +124,7 @@ if not (restored and checkpoint('restore',*inputs,'2',old_build)):
     run(python,'mach','--no-interactive','package-multi-locale','--locales',*translations,cwd=source)
     if a.platform=='linux-x64':checkpoint('save',*inputs,'2',old_build)
 if os.environ['MOZ_BUILD_DATE']<=old_build:raise SystemExit('Stale update checkpoint')
+if a.platform=='linux-x64':run(python,project/'stable/bundle.py',package)
 with ui_binary(binary,a.platform,root) as probe:
     run('node',project/'scripts/check-locales.cjs',probe,out/'updated-locale-check','--rosavio-pages','--workspace')
     run('node',project/'scripts/check-unix-native.cjs',probe,out/'native-check',a.platform)

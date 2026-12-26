@@ -3,17 +3,17 @@
 <header><h1 data-i18n="media">Medien</h1><button id="scan" data-i18n="scan">Erneut suchen</button></header>
 <label><input id="ask-folder" type="checkbox"> <span data-i18n="askVideoFolder"></span></label>
 <section id="youtube" hidden>
-<h2>YouTube</h2><p id="youtube-title"></p>
+<h2 dir="ltr">YouTube</h2><img id="vf-frame" alt="" hidden><p dir="auto" id="youtube-title"></p>
 <button id="youtube-detect" data-i18n="youtubeDetect"></button>
-<label for="youtube-quality" data-i18n="quality"></label><select id="youtube-quality" disabled></select>
+<label id="vf-quality" for="youtube-quality" data-i18n="quality"></label><select id="youtube-quality" disabled></select><div id="vf-format"></div><div id="vf-presets" role="group" aria-labelledby="vf-quality"></div>
 <label for="youtube-filename" data-i18n="filenameTitle"></label><input id="youtube-filename" type="text" maxlength="180" dir="auto" disabled>
 <button id="youtube-save" data-i18n="save" disabled></button>
-<button id="youtube-cancel" data-i18n="cancel" disabled></button>
-<progress id="youtube-progress" max="100" hidden></progress>
+<div dir="auto" id="vf-active" hidden></div><button id="youtube-cancel" data-i18n="cancel" disabled></button>
+<span id="vf-percent" aria-hidden="true" hidden></span><progress aria-labelledby="youtube-title" aria-describedby="youtube-status" id="youtube-progress" max="100" hidden></progress>
 <p role="status" id="youtube-status"></p>
 <div id="youtube-result" hidden><button id="youtube-open" data-i18n="openVideo"></button><button id="youtube-folder" data-i18n="openFolder"></button><p id="youtube-open-error" role="status"></p></div>
 </section>
 <p role="status" id="status"></p><ul id="list"></ul>
 <details id="more" hidden><summary data-i18n="more">Weitere Treffer</summary><ul id="alternatives"></ul></details>
 <h2 data-i18n="downloads">Downloads</h2><main></main><button id="folder" data-i18n="folder">Downloadordner öffnen</button>
-<script src="l10n.js"></script><script src="filename.js"></script><script src="time.js"></script><script src="sidebar.js"></script><script src="youtube-sidebar.js"></script></html>
+<script src="l10n.js"></script><script src="filename.js"></script><script src="time.js"></script><script src="sidebar.js"></script><script src="youtube-sidebar.js"></script><script src="beta-history.js"></script></html>

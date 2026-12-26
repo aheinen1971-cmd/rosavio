@@ -32,11 +32,15 @@ async function verifyLocale(locale, label, profile) {
   }
   if (process.argv.includes('--workspace')) {
    result.workspace = await require('./check-workspace-locales.cjs')(session, locale);
-   result.quickActions = await require('./check-quick-actions.cjs')(session, locale);
+   result.quickActions = await require('./check-quick-actions.cjs')(session, locale, 32);
+   await require('../stable/check-ublock.cjs')(session,locale);
    result.downloadErrorActions = await require('./check-media-error-locales.cjs')(session, locale);
   }
   result.preferences = await require('./check-preferences-package.cjs')(session, locale);
   result.settingsModes = await require("./check-settings-modes.cjs")(session);
+  if (process.argv.includes('--workspace')) {
+   result.stableCenter = await require('../stable/control/qualify.cjs')(session, locale);
+  }
   return result;
  } finally {
   if (session) await require('./finish-locale.cjs')(session, profile);

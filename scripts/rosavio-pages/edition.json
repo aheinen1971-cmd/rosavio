@@ -2,84 +2,84 @@
   "version": "162.0.2",
   "notes": {
     "de": [
-      "Die Einstellungssuche zeigt direkte Wege zu Schriftgröße, Startseite, Downloads und Passwörtern. Unter „Tabs aufräumen“ findest du doppelte und seit sieben Tagen ungenutzte Tabs.",
-      "Der Updateverlauf zeigt bis zu 20 lokal erfasste Installationen mit Datum und Uhrzeit. „Mehr von Rosavio“ erklärt die Firefox-Technik."
+      "uBlock Origin schützt vor Werbung und Trackern. Im Statuscenter findest du die Filterlisten und den Paketstand.",
+      "Gestalte Tabs, Downloads und bis zu 32 Schnellaktionen. Der KI-Assistent verarbeitet eingefügten Text offline mit einem lokal eingerichteten Modell."
     ],
     "en-US": [
-      "Settings search offers shortcuts to text size, home, downloads and passwords. Review duplicate tabs and tabs idle for seven days.",
-      "Update history shows dates and times for up to 20 installations recorded locally. More from Rosavio explains the Firefox technology."
+      "uBlock Origin blocks ads and trackers. The status center shows package status and links to filter lists.",
+      "Customize tabs, downloads and up to 32 quick actions. The AI assistant processes pasted text offline with a locally configured model."
     ],
     "fr": [
-      "La recherche facilite l’accès à la taille du texte, à l’accueil, aux téléchargements et aux mots de passe. Repérez les onglets en double ou inactifs depuis sept jours.",
-      "L’historique indique la date et l’heure de 20 installations locales au maximum. La rubrique Rosavio explique le rôle de Firefox."
+      "uBlock Origin bloque les publicités et les traqueurs. Le centre de suivi donne accès aux filtres et à l’état des paquets.",
+      "Personnalisez les onglets, les téléchargements et jusqu’à 32 actions rapides. L’assistant IA traite le texte collé hors ligne avec un modèle configuré localement."
     ],
     "es-ES": [
-      "La búsqueda de ajustes ofrece accesos al tamaño del texto, inicio, descargas y contraseñas. Revisa las pestañas duplicadas o inactivas desde hace siete días.",
-      "El historial muestra la fecha y hora de hasta 20 instalaciones registradas localmente. Más de Rosavio explica la tecnología de Firefox."
+      "uBlock Origin bloquea anuncios y rastreadores. El centro de estado muestra los paquetes y da acceso a los filtros.",
+      "Personaliza las pestañas, las descargas y hasta 32 acciones rápidas. El asistente de IA procesa el texto pegado sin conexión con un modelo local configurado."
     ],
     "nl": [
-      "Zoek in de instellingen naar tekstgrootte, startpagina, downloads en wachtwoorden. Bekijk dubbele tabbladen en tabbladen die al zeven dagen niet zijn gebruikt.",
-      "De geschiedenis toont datum en tijd van maximaal 20 lokaal geregistreerde installaties. Meer van Rosavio legt de rol van Firefox uit."
+      "uBlock Origin blokkeert advertenties en trackers. Het statuscentrum toont de pakketstatus en biedt toegang tot filterlijsten.",
+      "Pas tabbladen, downloads en maximaal 32 snelle acties aan. De AI-assistent verwerkt geplakte tekst offline met een lokaal ingesteld model."
     ],
     "it": [
-      "La ricerca nelle impostazioni offre scorciatoie per caratteri, pagina iniziale, download e password. Controlla le schede duplicate o inattive da sette giorni.",
-      "La cronologia mostra data e ora di 20 installazioni locali al massimo. La sezione Rosavio spiega il ruolo di Firefox."
+      "uBlock Origin blocca annunci e traccianti. Il centro di stato mostra lo stato dei pacchetti e dà accesso ai filtri.",
+      "Personalizza schede, download e fino a 32 azioni rapide. L’assistente IA elabora il testo incollato offline con un modello configurato in locale."
     ],
     "pt-PT": [
-      "Pesquise o tamanho do texto, a página inicial, as transferências e as palavras-passe nas definições. Reveja separadores duplicados ou inativos há sete dias.",
-      "O histórico mostra a data e hora de até 20 instalações registadas localmente. A secção Rosavio explica a tecnologia do Firefox."
+      "O uBlock Origin bloqueia anúncios e rastreadores. O centro de estado mostra os pacotes e dá acesso aos filtros.",
+      "Personalize os separadores, as transferências e até 32 ações rápidas. O assistente de IA processa o texto colado offline com um modelo configurado localmente."
     ],
     "pl": [
-      "W ustawieniach wyszukasz rozmiar tekstu, stronę startową, pobieranie i hasła. Przejrzyj powielone karty i te nieużywane od siedmiu dni.",
-      "Historia pokazuje datę i godzinę do 20 lokalnie zarejestrowanych instalacji. Sekcja Rosavio wyjaśnia rolę przeglądarki Firefox."
+      "uBlock Origin blokuje reklamy i elementy śledzące. Centrum stanu pokazuje stan pakietów i umożliwia dostęp do filtrów.",
+      "Dostosuj karty, pobieranie i maksymalnie 32 szybkie działania. Asystent AI przetwarza wklejony tekst offline za pomocą lokalnie skonfigurowanego modelu."
     ],
     "cs": [
-      "V nastavení najdete zkratky k velikosti písma, domovské stránce, stahování a heslům. Projděte duplicitní panely a panely nepoužité sedm dní.",
-      "Historie ukazuje datum a čas až 20 místně zaznamenaných instalací. Část Rosavio vysvětluje roli Firefoxu."
+      "uBlock Origin blokuje reklamy a sledovací prvky. Centrum stavu ukazuje stav balíčků a odkazuje na filtry.",
+      "Přizpůsobte si panely, stahování a až 32 rychlých akcí. Asistent AI zpracuje vložený text offline pomocí místně nastaveného modelu."
     ],
     "da": [
-      "Søg efter tekststørrelse, startside, downloads og adgangskoder i indstillingerne. Gennemgå dubletter og faneblade, der ikke har været brugt i syv dage.",
-      "Historikken viser dato og tid for op til 20 lokalt registrerede installationer. Mere fra Rosavio forklarer Firefox-teknologien."
+      "uBlock Origin blokerer reklamer og sporing. Statuscenteret viser pakkestatus og giver adgang til filterlister.",
+      "Tilpas faneblade, downloads og op til 32 hurtige handlinger. AI-assistenten behandler indsat tekst offline med en lokalt konfigureret model."
     ],
     "sv-SE": [
-      "Sök efter textstorlek, startsida, hämtningar och lösenord i inställningarna. Granska dubbletter och flikar som inte använts på sju dagar.",
-      "Historiken visar datum och tid för upp till 20 lokalt registrerade installationer. Mer från Rosavio förklarar tekniken från Firefox."
+      "uBlock Origin blockerar annonser och spårare. Statuscentret visar paketstatus och länkar till filterlistor.",
+      "Anpassa flikar, hämtningar och upp till 32 snabbåtgärder. AI-assistenten behandlar inklistrad text offline med en lokalt konfigurerad modell."
     ],
     "nb-NO": [
-      "Søk etter tekststørrelse, startside, nedlastinger og passord i innstillingene. Se gjennom duplikater og faner som ikke er brukt på sju dager.",
-      "Historikken viser dato og tid for opptil 20 lokalt registrerte installasjoner. Mer fra Rosavio forklarer Firefox-teknologien."
+      "uBlock Origin blokkerer annonser og sporing. Statussenteret viser pakkestatus og gir tilgang til filterlister.",
+      "Tilpass faner, nedlastinger og opptil 32 hurtighandlinger. KI-assistenten behandler innlimt tekst frakoblet med en lokalt konfigurert modell."
     ],
     "fi": [
-      "Etsi asetuksista tekstikoko, aloitussivu, lataukset ja salasanat. Tarkista päällekkäiset ja seitsemän päivää käyttämättä olleet välilehdet.",
-      "Historia näyttää enintään 20 paikallisesti kirjatun asennuksen päivämäärän ja kellonajan. Rosavio-osio kertoo Firefoxin tekniikasta."
+      "uBlock Origin estää mainoksia ja seurantaa. Tilakeskus näyttää pakettien tilan ja linkit suodatinlistoihin.",
+      "Mukauta välilehtiä, latauksia ja jopa 32 pikatoimintoa. Tekoälyavustaja käsittelee liitetyn tekstin ilman verkkoyhteyttä paikallisesti määritetyllä mallilla."
     ],
     "tr": [
-      "Ayarlarda yazı boyutunu, giriş sayfasını, indirmeleri ve parolaları arayın. Yinelenen ve yedi gündür kullanılmayan sekmeleri inceleyin.",
-      "Geçmiş, yerel olarak kaydedilmiş en fazla 20 kurulumun tarih ve saatini gösterir. Rosavio bölümü Firefox teknolojisini açıklar."
+      "uBlock Origin reklamları ve izleyicileri engeller. Durum merkezi paket durumunu gösterir ve filtre listelerine erişim sağlar.",
+      "Sekmeleri, indirmeleri ve 32 adede kadar hızlı eylemi özelleştirin. Yapay zekâ asistanı yapıştırılan metni yerel olarak yapılandırılmış bir modelle çevrimdışı işler."
     ],
     "uk": [
-      "У налаштуваннях можна знайти розмір шрифту, домашню сторінку, завантаження й паролі. Переглядайте дублікати та вкладки, неактивні сім днів.",
-      "Історія показує дату й час до 20 локально записаних інсталяцій. У розділі Rosavio пояснено роль Firefox."
+      "uBlock Origin блокує рекламу й стеження. Центр стану показує стан пакунків і надає доступ до фільтрів.",
+      "Налаштуйте вкладки, завантаження й до 32 швидких дій. ШІ-помічник обробляє вставлений текст без інтернету за допомогою локально налаштованої моделі."
     ],
     "el": [
-      "Αναζητήστε μέγεθος κειμένου, αρχική σελίδα, λήψεις και κωδικούς στις ρυθμίσεις. Ελέγξτε διπλές καρτέλες και όσες είναι ανενεργές για επτά ημέρες.",
-      "Το ιστορικό εμφανίζει την ημερομηνία και ώρα έως 20 τοπικά καταγεγραμμένων εγκαταστάσεων. Η ενότητα Rosavio εξηγεί την τεχνολογία του Firefox."
+      "Το uBlock Origin αποκλείει διαφημίσεις και ιχνηλάτες. Το κέντρο κατάστασης δείχνει την κατάσταση των πακέτων και παρέχει πρόσβαση στα φίλτρα.",
+      "Προσαρμόστε καρτέλες, λήψεις και έως 32 γρήγορες ενέργειες. Ο βοηθός τεχνητής νοημοσύνης επεξεργάζεται το επικολλημένο κείμενο εκτός σύνδεσης με τοπικά ρυθμισμένο μοντέλο."
     ],
     "ja": [
-      "設定検索から文字サイズ、ホームページ、ダウンロード、パスワードに移動できます。重複したタブや7日間使っていないタブも確認できます。",
-      "更新履歴には端末に記録された最大20件のインストール日時が表示されます。Rosavio の紹介欄で Firefox の技術について説明しています。"
+      "uBlock Origin が広告やトラッカーをブロックします。ステータスセンターでパッケージの状態を確認し、フィルターリストを開けます。",
+      "タブ、ダウンロード、最大32件のクイックアクションをカスタマイズできます。AI アシスタントはローカルに設定したモデルで貼り付けたテキストをオフライン処理します。"
     ],
     "ko": [
-      "설정에서 글자 크기, 홈페이지, 다운로드, 비밀번호를 검색할 수 있습니다. 중복 탭과 7일간 사용하지 않은 탭을 확인하세요.",
-      "업데이트 기록에 로컬로 저장된 설치 날짜와 시간이 최대 20개까지 표시됩니다. Rosavio 소개에서 Firefox 기술을 설명합니다."
+      "uBlock Origin이 광고와 추적기를 차단합니다. 상태 센터에서 패키지 상태를 확인하고 필터 목록을 열 수 있습니다.",
+      "탭, 다운로드, 최대 32개의 빠른 작업을 맞춤 설정하세요. AI 도우미는 로컬에 설정한 모델로 붙여넣은 텍스트를 오프라인에서 처리합니다."
     ],
     "ar": [
-      "ابحث في الإعدادات عن حجم الخط والصفحة الرئيسية والتنزيلات وكلمات المرور. راجع الألسنة المكررة وغير المستخدمة منذ سبعة أيام.",
-      "يعرض السجل وقت وتاريخ آخر 20 عملية تثبيت مسجلة محليًا كحد أقصى. يوضح قسم Rosavio دور تقنية Firefox."
+      "يحظر uBlock Origin الإعلانات وأدوات التتبع. يعرض مركز الحالة حالة الحزم ويتيح الوصول إلى قوائم التصفية.",
+      "خصّص علامات التبويب والتنزيلات وما يصل إلى 32 إجراءً سريعًا. يعالج مساعد الذكاء الاصطناعي النص الملصق دون اتصال باستخدام نموذج مُعدّ محليًا."
     ],
     "he": [
-      "אפשר לחפש בהגדרות את גודל הטקסט, דף הבית, ההורדות והסיסמאות ולסקור לשוניות כפולות או כאלה שלא היו בשימוש שבעה ימים.",
-      "ההיסטוריה מציגה תאריך ושעה של עד 20 התקנות שתועדו במחשב. אזור Rosavio מסביר את השימוש בטכנולוגיה של Firefox."
+      "uBlock Origin חוסם פרסומות ורכיבי מעקב. מרכז המצב מציג את מצב החבילות ומאפשר גישה לרשימות הסינון.",
+      "אפשר להתאים אישית לשוניות, הורדות ועד 32 פעולות מהירות. עוזר הבינה המלאכותית מעבד טקסט מודבק ללא חיבור לרשת בעזרת מודל שהוגדר במחשב."
     ]
   }
 }

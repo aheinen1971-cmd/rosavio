@@ -198,6 +198,21 @@ def friendly_error(raw):
     return 'Der Vorgang ist fehlgeschlagen. Technische Einzelheiten stehen unten.'
 
 
+def sorted_target(root, mode):
+    if mode == "off":
+        return root
+    if mode not in ("site", "date"):
+        raise ValueError("Invalid sorting mode")
+    root.mkdir(parents=True, exist_ok=True)
+    root = root.resolve(strict=True)
+    name = "youtube.com" if mode == "site" else time.strftime("%Y-%m-%d")
+    folder = root / name
+    folder.mkdir(exist_ok=True)
+    if folder.is_symlink() or folder.resolve(strict=True) != folder or not folder.is_dir():
+        raise ValueError("Invalid video subdirectory")
+    return folder
+
+
 class Operation:
     def __init__(self, output=None):
         self.events = queue.Queue()
@@ -224,7 +239,9 @@ class Operation:
                 subprocess.run(['xdg-open', str(target)], check=True, timeout=10,
                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    def start(self, mode, url, selector=None, filename_title=None):
+    def start(self, mode, url, selector=None, filename_title=None, sort_mode="off"):
+        if sort_mode not in ("off","date","site") or (mode != "download" and sort_mode != "off"):
+            raise ValueError("Invalid sorting mode")
         url = normalize_url(url)
         if mode not in ('inspect', 'download'):
             raise ValueError('Unbekannter Vorgang.')
@@ -237,7 +254,7 @@ class Operation:
                 raise ValueError('Es läuft bereits ein Vorgang.')
             self.busy, self.cancelled = True, False
             self.settled = False
-        threading.Thread(target=self._run, args=(mode, url, selector, filename_title), daemon=True).start()
+        threading.Thread(target=self._run, args=(mode, url, selector, filename_title, sort_mode), daemon=True).start()
 
     def cancel(self):
         with self.lock:
@@ -250,7 +267,7 @@ class Operation:
                 stop_process(p)
             return True
 
-    def _run(self, mode, url, selector, filename_title=None):
+    def _run(self, mode, url, selector, filename_title=None, sort_mode="off"):
         staging = None
         complete = False
         worker_error = False
@@ -297,7 +314,7 @@ class Operation:
                     files = [x for x in staging.iterdir() if x.suffix.lower() in ('.mp4', '.mkv', '.webm')]
                     if len(files) != 1 or not files[0].stat().st_size:
                         raise ValueError('Kein vollständiges Video erzeugt.')
-                    output = self.output
+                    output = sorted_target(self.output, sort_mode)
                     target = publish_video(files[0], output, filename_title or files[0].stem)
                     target = target.resolve()
                     stat = target.stat()

@@ -37,14 +37,22 @@
   const bar = html("progress");
   bar.id = "rosavio-transfer";
   bar.setAttribute("aria-labelledby", "downloading");
-  actions.before(bar);
+
+  const meter = html("div");
+  meter.id = "rosavio-meter";
+  const percent = html("bdi");
+  percent.setAttribute("aria-hidden", "true");
+  const format = new Intl.NumberFormat(Services.locale.appLocaleAsBCP47, {style: "percent"});
+  meter.append(bar, percent);
+  actions.before(meter);
   const render = (status, received, total) => {
     if (status === window.AppUpdater.STATUS.DOWNLOADING &&
         Number.isFinite(total) && total > 0 && Number.isFinite(received)) {
       bar.max = total;
       bar.value = received;
+      percent.textContent = format.format(Math.floor(bar.value * 100 / bar.max) / 100);
     } else {
-      bar.removeAttribute("value");
+      bar.removeAttribute("value"); percent.textContent = "";
     }
   };
   updater.addListener(render);

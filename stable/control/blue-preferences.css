@@ -1,0 +1,8 @@
+
+@media (forced-colors:none) {
+ #preferences-root setting-group:has(> .rv-fold) {
+   border-radius:16px; box-shadow:0 3px 14px #6d002b12;
+ }
+ #preferences-root setting-group:focus-within {box-shadow:0 0 0 2px #ba45785c;}
+ #preferences-root setting-group :is(description,.description) {line-height:1.55;overflow-wrap:anywhere;}
+}

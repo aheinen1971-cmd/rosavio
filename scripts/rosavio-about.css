@@ -53,3 +53,61 @@
 #aboutDialog #bottomBox { background: #b34a720e; border-top: 1px solid #bd597b44; }
 #bottomBox > hbox { flex-wrap: wrap; }
 #bottomBox .bottom-link { margin: 0 14px; }
+
+/* MPL-2.0 | Rosavio */
+#aboutDialog #aboutDialogContainer {
+  --rose: light-dark(#861543,#ffa6c2);
+  color: light-dark(#3b1022,#ffeff4);
+  background: radial-gradient(ellipse at 16% 34%,#ce387736,transparent 46%),
+    linear-gradient(135deg,light-dark(#ffe1ea,#410b21),light-dark(#fff8fa,#230813));
+}
+#aboutDialog #leftBox {
+  background: url("chrome://browser/content/rvhub-bloom.webp") center 24px / 220px auto no-repeat;
+  filter: drop-shadow(0 10px 14px #bb145743);
+}
+#aboutDialog #updateBox {
+  --state: light-dark(#901446,#ff88ae);
+  color: var(--state);
+  background: light-dark(#fff,#2a0c18);
+  border: 1px solid color-mix(in srgb,var(--state) 32%,transparent);
+  border-inline-start: 5px solid var(--state);
+  box-shadow: 0 5px 16px #54042412;
+  font-weight: 600;
+}
+#aboutDialog #updateBox:has(#updateIcon:is(.apply,.noUpdatesFound)) { --state: light-dark(#006443,#69efc5); }
+#aboutDialog #updateBox:has(#updateIcon.applying) { --state: light-dark(#b36b82,#ffd8e4); }
+#aboutDialog #updateBox:has(#updateIcon:is(.downloadFailed,.manualUpdate,.unsupportedSystem,.internalError)) { --state: light-dark(#aa1637,#ff9cad); }
+#aboutDialog #updateBox #updateIcon { color:var(--state); fill:currentColor; }
+#aboutDialog #updateBox #noUpdatesFound { color:var(--state); }
+#rosavio-meter {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-block:10px 4px;
+  color:var(--rose);
+  font:700 15px system-ui;
+  font-variant-numeric:tabular-nums;
+}
+#detailsBox:not(:has(#updateIcon.downloading)) #rosavio-meter { display:none; }
+#rosavio-meter #rosavio-transfer {
+  appearance:none;
+  flex:1;
+  min-width:0;
+  margin:0;
+  height:12px;
+  border:none;
+  border-radius:8px;
+  overflow:hidden;
+  background:light-dark(#fad5e0,#492838);
+}
+#rosavio-meter #rosavio-transfer::-moz-progress-bar {
+  border-radius:8px;
+  background:linear-gradient(90deg,light-dark(#8c1445,#ce4781),light-dark(#9e003e,#ce5088));
+}
+#rosavio-transfer:indeterminate::-moz-progress-bar {
+  background:repeating-linear-gradient(120deg,#8c1848 0 8px,#ce558b 8px 16px) !important;
+}
+@media (forced-colors:active) {
+  #rosavio-meter #rosavio-transfer { appearance:auto; }
+  #aboutDialog #updateBox { border-color:CanvasText; }
+}

@@ -18,7 +18,7 @@ module.exports = async function checkAbout(session, locale) {
         .every(id => markup.includes('id="' + id + '"')),
       actions: ["checkForUpdates()", "startDownload()", "buttonRestartAfterDownload()", "#rosavio-news"]
         .every(action => js.includes(action)),
-      progress: css.includes("#rosavio-transfer") && js.includes("rosavio-transfer"),
+      progress: js.includes("rosavio-meter") && css.includes("rvhub-bloom.webp") && css.includes("#rosavio-transfer") && js.includes("rosavio-transfer"),
       build: Services.appinfo.appBuildID
     };
   `);

@@ -17,6 +17,15 @@ test('ignore sudden fragment ETA spikes and respond to sustained slowdowns', () 
   const slower = timer(point(60.5),31000);
   assert.ok(slower > 48 && slower <= 79);
 });
+test('moving track dampens rising estimates even at high event rates', () => {
+ for(const step of [50,250,1000]){
+  const timer=makeTimer();
+  for(let t=0;t<=10000;t+=step)timer(point(t/1000),t);
+  let value;
+  for(let t=step;t<=8000;t+=step)value=timer(point(10+t/5000),10000+t);
+  assert.ok(value>90 && value<=93,String(value));
+ }
+});
 test('track changes, progress resets, unknown totals, gaps and completion', () => {
   const timer = makeTimer();
   timer(point(20),0);

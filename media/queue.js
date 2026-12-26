@@ -226,7 +226,8 @@ function setupDownload(row, mediaURL, videoTitle, pageURL, ask=false) {
         const suffix = result.length > 1 ? '-'+mediaText('part')+'-'+String(index+1).padStart(2,'0') : '';
         const filename = videoFilename(downloadTitle, heights.get(quality.value), suffix, file.ext);
         try {
-          const id = await browser.downloads.download({url,filename,saveAs:ask,conflictAction:'uniquify'});
+          const id = await browser.downloads.download({url,filename:typeof sortedVideoPath==="function"
+            ? sortedVideoPath(filename,pageURL,ask,window.rosavioSortMode) : filename,saveAs:ask,conflictAction:'uniquify'});
           await waitForFile(id);
           await savedActions(files, id);
           submitted++;
@@ -293,7 +294,8 @@ function queueDirect(url, filename, title, pageURL, ask=false) {
     try {
       await pause.wait();
       pause.finish(); cancel.disabled = true;
-      const id = await browser.downloads.download({url,filename,saveAs:ask,conflictAction:'uniquify'});
+      const id = await browser.downloads.download({url,filename:typeof sortedVideoPath==="function"
+            ? sortedVideoPath(filename,pageURL,ask,window.rosavioSortMode) : filename,saveAs:ask,conflictAction:'uniquify'});
       row.remove();
       await trackDirect(id,title,pageURL,url,true);
     } catch (error) {
@@ -320,6 +322,7 @@ async function trackDirect(id, title, pageURL, url, autoResume=false) {
   const toggle = document.createElement('button');
   const cancel = document.createElement('button');
   cancel.textContent = mediaText('cancel');
+  const delays = autoResume ? [2000,5000,10000] : [];
   let cancelled = false;
   cancel.onclick = () => {
     cancelled = true;
@@ -329,13 +332,14 @@ async function trackDirect(id, title, pageURL, url, autoResume=false) {
   document.querySelector('main').append(row);
   for (;;) {
     const [file] = await browser.downloads.search({id});
-    // Retry once, on the same browser download only. Never restart a file.
+    // Bounded retries, on the same browser download only. Never restart a file.
     const transient = item => directResumable(item) && item.error.startsWith('NETWORK_') && !item.paused;
-    if (autoResume && !cancelled && transient(file)) {
-      autoResume = false;
+    if (delays.length && !cancelled && transient(file)) {
+      const delay = delays.shift();
       toggle.disabled = true;
-      status.textContent = mediaText('youtubeRetrying');
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      status.textContent = mediaText('youtubeRetrying')+' · '+(3-delays.length)+'/3';
+      await new Promise(resolve => setTimeout(resolve, delay));
+      if(cancelled) { row.remove(); return; }
       toggle.disabled = false;
       const [latest] = await browser.downloads.search({id});
       if (!cancelled && transient(latest)) {

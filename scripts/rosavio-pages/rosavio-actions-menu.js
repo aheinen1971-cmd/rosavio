@@ -23,12 +23,12 @@ window.addEventListener("load", async () => {
     });
   }
   function editor() {
-    openTrustedLinkIn("about:rosavio-actions", "tab");
+    openTrustedLinkIn(window.RosavioControlHost ? "about:rosavio-control" : "about:rosavio-actions", "tab");
   }
   bind(manage, editor);
   bind(keyboard, () => openTrustedLinkIn("about:keyboard", "tab"));
 
-  const commands = Array.from({length:8}, (_, index) => {
+  const commands = Array.from({length:actions.slotCount}, (_, index) => {
     const command = byId("cmd_rosavioAction" + (index + 1));
     bind(command, () => actions.run(window, index).catch(() => {
       if (!window.closed) Services.prompt.alert(window, title, words.failed);
@@ -62,7 +62,7 @@ window.addEventListener("load", async () => {
   }
   await PanelUI.ensureReady();
   const button = PanelUI.mainView.querySelector("#appMenu-rosavio-actions");
-  button.setAttribute("label", words.title);
+  button.setAttribute("label", window.RosavioControlHost?.title || words.title);
   button.disabled = isPrivate;
   bind(button, () => {
     PanelUI.hide();

@@ -146,6 +146,7 @@ $env:ROSAVIO_EXPECT_LOCALE = 'de'
 $env:ROSAVIO_PYTHON = $rosavioPython
 $env:ROSAVIO_NODE = (Get-Command node).Source.Replace('\','/')
 $env:ROSAVIO_RELEASE_DIR = $rosavioReleaseDir
+Invoke-Checked { & $rosavioPython "$rosavioProject/stable/bundle.py" "$rosavioPackage" }
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/verify-video-finder-package.py" "$rosavioPackage" }
 # UI probes restart the same installation repeatedly. Keep live updates away
 # from this disposable copy. The signed package and update tests use the original.

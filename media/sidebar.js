@@ -21,12 +21,14 @@ function findVideos() {
     found.set(url.href, {
       url: url.href, playlist, fragment, pageURL:location.href,
       title: title || previous?.title || document.title,
-      height: height || previous?.height,
+      height: height || previous?.height, preview:previous?.preview,
       seconds: Number.isFinite(seconds) && seconds > 0 ? seconds : previous?.seconds,
       name: url.pathname.split('/').pop() || 'Video',
       playing: playing || Boolean(previous?.playing)
     });
   }
+  // At most one local frame per scan and frame. No external images or page screenshots.
+  let attempted = false;
   for (const video of document.querySelectorAll('video')) {
     const rect = video.getBoundingClientRect();
     const visible = Math.min(rect.right, innerWidth) > Math.max(rect.left, 0)
@@ -36,6 +38,18 @@ function findVideos() {
     const title = video.title || video.getAttribute('aria-label') ||
       document.querySelector('meta[property="og:title"]')?.content || document.title;
     add(video.currentSrc, true, active, video.duration, title, video.videoHeight);
+    const hit = found.get(video.currentSrc);
+    if (!attempted && active && hit && video.videoWidth && video.videoHeight && !video.mediaKeys) {
+      attempted = true;
+      try {
+        const c = document.createElement('canvas');
+        c.width=480; c.height=270;
+        const scale=Math.min(c.width/video.videoWidth,c.height/video.videoHeight);
+        const w=video.videoWidth*scale, h=video.videoHeight*scale;
+        c.getContext('2d').drawImage(video,(480-w)/2,(270-h)/2,w,h);
+        hit.preview=c.toDataURL('image/jpeg',0.78);
+      } catch {} // Cross-origin canvas protection stays in effect.
+    }
     add(video.src, true);
     for (const source of video.querySelectorAll('source[src]')) {
       if (!/dash\+xml/i.test(source.type)) add(source.src, true);
@@ -55,8 +69,17 @@ function requestServer(origin) {
 
 function renderRow(video, container) {
   const row = document.createElement('li');
+  if (video.preview?.startsWith('data:image/jpeg;base64,')) {
+    const frame=document.createElement('img');
+    frame.alt=''; frame.src=video.preview; frame.className='vf-frame';
+    row.append(frame);
+  }
+  if (video.title && video.title !== video.name) {
+    const heading=document.createElement('strong');
+    heading.dir='auto'; heading.textContent=video.title; row.append(heading);
+  }
   const displayName = video.name === 'Video' ? mediaText('video') : video.name;
-  row.textContent = video.playlist ? mediaText('playlist', {name:displayName}) : displayName;
+  row.append(video.playlist ? mediaText('playlist', {name:displayName}) : displayName);
   if (video.seconds) row.append(' · ' + formatDuration(video.seconds));
   if (video.height) row.append(' · ' + video.height + 'p');
   const label = document.createElement('label');
@@ -66,6 +89,7 @@ function renderRow(video, container) {
   name.value = video.title || mediaText('video');
   label.append(name); row.append(label);
   const save = document.createElement('button');
+  save.className='vf-primary';
   save.textContent = mediaText('save');
   if (video.playlist) save.textContent = mediaText('details');
   save.onclick = async () => {
@@ -113,6 +137,7 @@ function display(frames) {
   }
   const all = [...unique.values()];
   const videos = all.filter(video => !video.fragment);
+  statusLine.classList.toggle('vf-empty', !videos.length && !all.length);
   const playing = videos.filter(video => video.playing);
   const main = !unknownPlayer && playing.length === 1 ? playing[0] : null;
   if (main) {
@@ -137,6 +162,7 @@ async function scan() {
   alternatives.replaceChildren();
   more.open = false;
   more.hidden = true;
+  statusLine.classList.remove('vf-empty');
   statusLine.textContent = mediaText('searching');
   try {
     const [tab] = await browser.tabs.query({active:true, windowId:await windowId});
