@@ -166,6 +166,14 @@ const [binary,root]=process.argv.slice(2);
 
    await s.command("Marionette:SetContext",{value:"content"});
    await s.command("WebDriver:Navigate",{url:"about:rosavio-updates"});
+   const roseOK=await s.script(`
+     const img=document.querySelector('header .updates-bloom');
+     await img.decode();
+     const rect=img.getBoundingClientRect();
+     return img.src==='chrome://browser/content/beta-bloom.webp' && img.naturalWidth>0 &&
+       rect.width>0 && rect.height>0 && !document.querySelector('header .bloom').getClientRects().length;
+   `);
+   assert.equal(roseOK,true,"Blue updates rose "+locale);
    const proof=await s.script(`
      for(let i=0;i<100;i++){
        const panel=document.querySelector("#beta-comparison");

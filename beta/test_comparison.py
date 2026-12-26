@@ -11,6 +11,23 @@ compare = runpy.run_path(str(ROOT / "beta/control/comparison.py"))
 
 
 class Comparison(unittest.TestCase):
+    def test_updates_rose(self):
+        install = runpy.run_path(str(ROOT / "beta/prepare.py"))["updates_rose"]
+        with tempfile.TemporaryDirectory() as folder:
+            temp = Path(folder)
+            page = temp / "rosavio-details.html"
+            shutil.copy(ROOT / "scripts/rosavio-pages" / page.name, page)
+            install(temp)
+            html = page.read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="updates-bloom"'), 1)
+            self.assertIn("img-src chrome://browser/content/beta-bloom.webp;", html)
+            self.assertIn("connect-src 'none'", html)
+            css = (temp / "rosavio-details.css").read_text(encoding="utf-8")
+            self.assertIn('#updates-link[aria-current="page"]', css)
+            self.assertIn("prefers-reduced-motion", css)
+            with self.assertRaises(ValueError):
+                install(temp)
+
     def test_build(self):
         with tempfile.TemporaryDirectory() as folder:
             temp = Path(folder)
