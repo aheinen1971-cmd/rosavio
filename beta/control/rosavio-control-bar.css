@@ -223,6 +223,18 @@
    background:linear-gradient(115deg,#3884df28,#2d92c508);
    overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
  }
+ #rosavio-beta-library .rv-engine {
+   padding:10px 14px; border-radius:12px; margin-block:12px; background:#24385c; color:#fff;
+ }
+ #rosavio-beta-library .rv-engine[data-active] {
+   background:linear-gradient(115deg,#082762,#074e9e); border:1px solid #65beff;
+ }
+ #rosavio-beta-library .rv-engine[data-active]::before {
+   content:""; display:inline-block; width:.9em; height:1em; margin-inline-end:.65em;
+   background:#90f4dd; clip-path:polygon(50% 0,100% 18%,92% 70%,50% 100%,8% 70%,0 18%);
+ }
+ #rosavio-beta-library .rv-ad-shield {font-weight:700;border-inline-start:4px solid #348aff}
+ #rosavio-beta-library .rv-protection button {white-space:normal;overflow-wrap:anywhere}
  #rosavio-beta-library .rv-protection bdi { display:block; font-weight:600; }
  #rosavio-beta-library .rv-block-count { font-size:1.15em; font-weight:650; }
  #rosavio-ai textarea { border-radius:14px; border-end-end-radius:3px; }

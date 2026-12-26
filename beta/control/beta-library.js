@@ -300,32 +300,73 @@
     "he": "סקירת ההגנה|עזרה לאתר|בקשות שנחסמו|אם הדף לא פועל, יש לפתוח את המגן ולכבות את ההגנה רק לאתר זה. יש לרענן את הדף ולהפעיל שוב את ההגנה אחרי הבדיקה.|זיכרון לכל תהליך · ייתכן שכמה לשוניות חולקות אותו|נשמר מספר פעמים|הצגה בקבוצה"
 };
       const m = (words[locale] || words['en-US']).split('|');
+      const shieldLabels = {
+        "de": "Rosavio-Werbeschutz|Erweiterung aktiv|Erweiterung nicht verfügbar|Schutz für diese Website prüfen|Filterlisten|Kein Zähler verfügbar",
+        "en-US": "Rosavio Ad Protection|Extension active|Extension unavailable|Check protection for this site|Filter lists|Count unavailable",
+        "fr": "Protection antipub Rosavio|Extension active|Extension indisponible|Vérifier la protection de ce site|Listes de filtres|Compteur indisponible",
+        "es-ES": "Protección contra anuncios de Rosavio|Extensión activa|Extensión no disponible|Comprobar la protección de este sitio|Listas de filtros|Contador no disponible",
+        "nl": "Rosavio-advertentieblokkering|Extensie actief|Extensie niet beschikbaar|Bescherming voor deze website controleren|Filterlijsten|Teller niet beschikbaar",
+        "it": "Blocco pubblicità di Rosavio|Estensione attiva|Estensione non disponibile|Verifica la protezione per questo sito|Elenchi di filtri|Contatore non disponibile",
+        "pt-PT": "Proteção contra anúncios do Rosavio|Extensão ativa|Extensão indisponível|Verificar proteção deste site|Listas de filtros|Contador indisponível",
+        "pl": "Blokowanie reklam w Rosavio|Rozszerzenie aktywne|Rozszerzenie niedostępne|Sprawdź ochronę tej witryny|Listy filtrów|Licznik niedostępny",
+        "cs": "Blokování reklam Rosavio|Rozšíření je aktivní|Rozšíření není dostupné|Zkontrolovat ochranu tohoto webu|Seznamy filtrů|Počítadlo není dostupné",
+        "da": "Rosavio-reklameblokering|Udvidelse aktiv|Udvidelse ikke tilgængelig|Kontrollér beskyttelsen af dette websted|Filterlister|Tæller ikke tilgængelig",
+        "sv-SE": "Rosavios annonsblockering|Tillägget är aktivt|Tillägget är inte tillgängligt|Kontrollera skyddet för webbplatsen|Filterlistor|Räknare saknas",
+        "nb-NO": "Rosavios annonseblokkering|Utvidelsen er aktiv|Utvidelsen er utilgjengelig|Sjekk beskyttelsen for dette nettstedet|Filterlister|Telleren er utilgjengelig",
+        "fi": "Rosavion mainosten esto|Laajennus käytössä|Laajennus ei ole käytettävissä|Tarkista tämän sivuston suojaus|Suodatinlistat|Laskuri ei ole käytettävissä",
+        "tr": "Rosavio reklam engelleme|Uzantı etkin|Uzantı kullanılamıyor|Bu sitenin korumasını denetle|Filtre listeleri|Sayaç kullanılamıyor",
+        "uk": "Блокування реклами в Rosavio|Розширення активне|Розширення недоступне|Перевірити захист цього сайту|Списки фільтрів|Лічильник недоступний",
+        "el": "Αποκλεισμός διαφημίσεων Rosavio|Η επέκταση είναι ενεργή|Η επέκταση δεν είναι διαθέσιμη|Έλεγχος προστασίας για αυτόν τον ιστότοπο|Λίστες φίλτρων|Μη διαθέσιμος μετρητής",
+        "ja": "Rosavio 広告ブロック|拡張機能は有効です|拡張機能を利用できません|このサイトの保護を確認|フィルターリスト|件数を取得できません",
+        "ko": "Rosavio 광고 차단|확장 기능 활성화됨|확장 기능을 사용할 수 없음|이 사이트의 보호 상태 확인|필터 목록|차단 건수를 확인할 수 없음",
+        "ar": "حماية Rosavio من الإعلانات|الإضافة نشطة|الإضافة غير متاحة|التحقق من الحماية لهذا الموقع|قوائم التصفية|العدّاد غير متاح",
+        "he": "חסימת פרסומות ב־Rosavio|ההרחבה פעילה|ההרחבה אינה זמינה|בדיקת ההגנה באתר זה|רשימות סינון|המונה אינו זמין"
+};
+      const shield=shieldLabels[locale].split("|");
       function protection(help=false) {
         page();
         button(body,"‹ Rosavio Beta",home);
         body.classList.add("rv-protection");
-        add("h2",body,m[help?1:0]);
-        const site = cleanURL(gBrowser.selectedBrowser.currentURI.spec);
-        if(site) add("bdi",body,site.hostname);
-        const id = "uBlock0@raymondhill.net";
-        const policy = WebExtensionPolicy.getByID(id);
-        const widget = document.getElementById("ublock0_raymondhill_net-browser-action");
-        const count = widget?.getAttribute("badge") || widget?.querySelector("[badge]")?.getAttribute("badge");
-        if (!policy?.active) {
-          add("p",body,"uBlock Origin · "+t[12]);
-          button(body,"about:addons",()=>{open("about:addons");close();});
+        add("h2",body,help?m[1]:shield[0]);
+        const browser=gBrowser.selectedBrowser;
+        const site=cleanURL(browser.currentURI.spec);
+        const id="uBlock0@raymondhill.net";
+        const policy=WebExtensionPolicy.getByID(id);
+        const active=()=>policy?.active && WebExtensionPolicy.getByID(id)===policy &&
+          (!PrivateBrowsingUtils.isWindowPrivate(window)||policy.privateBrowsingAllowed);
+        if(help)add("p",body,m[3]);
+        const engine=add("div",body,"uBlock Origin · "+(active()?shield[1]:shield[2]));
+        engine.className="rv-engine";
+        if(!active()){
+          button(body,"about:addons",()=>{close();open("about:addons");});
           return;
         }
-        if(help) add("p",body,m[3]);
-        else if(site && count) add("p",body,m[2]+" · "+count).className="rv-block-count";
-        button(body,"uBlock Origin · "+m[2],()=>{
-          const {ExtensionParent} = ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
-          const action = ExtensionParent.apiManager.global.browserActionFor(policy.extension);
-          if(!action) { status.textContent=t[12];return; }
+        engine.dataset.active="true";
+        if(site){
+          add("bdi",body,site.hostname);
+          const widget=document.getElementById("ublock0_raymondhill_net-browser-action");
+          const count=widget?.getAttribute("badge")||widget?.querySelector("[badge]")?.getAttribute("badge");
+          add("div",body,m[2]+" · "+(count||shield[5])).className="rv-block-count";
+        }
+        const guard=fn=>()=>{
+          if(!active()||browser!==gBrowser.selectedBrowser||site?.hostname!==cleanURL(browser.currentURI.spec)?.hostname){
+            protection();return;
+          }
+          fn();
+        };
+        if(site)button(body,shield[3],guard(()=>{
+          const {ExtensionParent}=ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
+          const action=ExtensionParent.apiManager.global.browserActionFor(policy.extension);
+          if(!action){status.textContent=t[12];return}
           close();
           action.triggerAction(window);
-        });
-        if(!help) button(body,m[1],()=>protection(true));
+        })).className="rv-site-shield";
+        if(!help)button(body,m[1],()=>protection(true)).className="rv-site-help";
+        button(body,shield[4]+" ↗",guard(()=>{
+          const target=policy.getURL("dashboard.html#3p-filters.html");
+          close();
+          window.openTrustedLinkIn(target,"tab");
+        })).className="rv-filter-lists";
       }
       async function memory(){
         page(3);
@@ -481,7 +522,7 @@
           add("small",box,"80 px · 2.5 s · Alt + "+tools[5]+" → "+tools[17]);
           button(box,tools[17],()=>{open("about:rosavio-actions");close();});
         }else if(index===1){
-          button(box,"uBlock Origin · "+m[0],()=>protection());
+          button(box,shield[0],()=>protection());
           const b=gBrowser.selectedBrowser, key=siteKey(b);
           if(!key){add("p",box,"HTTP(S) · "+t[12]);return;}
           add("bdi",box,cleanURL(b.currentURI.spec).origin);
@@ -633,7 +674,7 @@
         add("p",body,"Tabs · "+tabs.length+" · 💤 "+tabs.filter(tab=>tab.hasAttribute("pending")).length);
         button(body,t[3],()=>memory().catch(()=>status.textContent=t[12]));
         button(body,center[51],()=>{close();open("about:addons")});
-        button(body,"uBlock Origin",protection);
+        button(body,shield[0],protection);
         button(body,"about:processes",()=>{close();open("about:processes")});
         const {AddonManager}=ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
         const info=add("p",body);
@@ -680,7 +721,7 @@
       function home() {
         body.classList.remove("rv-protection");
         body.replaceChildren();
-        button(body,m[0],()=>protection());
+        button(body,shield[0],()=>protection()).className="rv-ad-shield";
         const actions = {0:timeline,2:groupPage,3:()=>memory().catch(()=>status.textContent=t[12]),
           7:()=>{open("about:rosavio-notes");close();},4:editor};
         for (const id of [...read(),4]) button(body,t[id],actions[id]);
