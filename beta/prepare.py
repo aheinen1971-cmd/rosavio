@@ -12,6 +12,20 @@ FEED = "https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/rosavio-beta-f
 STABLE = "https://github.com/aheinen1971-cmd/rosavio/releases/latest/download/rosavio-win64-update.xml"
 
 
+def updates_rose(content):
+    page = content / "rosavio-details.html"
+    html = page.read_text(encoding="utf-8")
+    start = '<header><svg class="bloom"'
+    if html.count(start) != 1 or html.count("default-src 'none';") != 1 or 'img-src' in html:
+        raise ValueError("Unexpected Beta updates template")
+    url = "chrome://browser/content/beta-bloom.webp"
+    html = html.replace("default-src 'none';", f"default-src 'none'; img-src {url};")
+    html = html.replace(start, f'<header><img class="updates-bloom" alt="" aria-hidden="true" src="{url}"><svg class="bloom"')
+    page.write_text(html, encoding="utf-8", newline="\n")
+    with (content / "rosavio-details.css").open("a", encoding="utf-8") as css:
+        css.write("\n" + (ROOT / "beta/control/updates-rose.css").read_text(encoding="utf-8"))
+
+
 def modern_about(ext, overlay):
     if ext == "css":
         css = (ROOT / "beta/about-beta.css").read_text(encoding="utf-8")
@@ -143,6 +157,8 @@ def prepare(source):
         text = re.sub(r"#([0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\b", blue, text)
         text = text.replace(">Rosavio<", ">Rosavio Beta<").replace(">ROSAVIO<", ">ROSAVIO BETA<")
         file.write_text(text, encoding="utf-8", newline="\n")
+
+    updates_rose(content)
 
     for target, overlay in (
         ("rosavio-workspace.js", "home-search.js"),
