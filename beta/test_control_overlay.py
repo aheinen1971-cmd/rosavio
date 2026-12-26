@@ -11,6 +11,16 @@ from control.install import install
 
 
 class ControlOverlay(unittest.TestCase):
+    def test_menu_identity(self):
+        for locale, name, original, expected in [
+            ("fi", "brandings.ftl", "-firefoxview-brand-name = Firefox-näkymä", "-firefoxview-brand-name = Rosavio Beta -näkymä"),
+            ("en-US", "default-bookmarks.ftl", "default-bookmarks-firefox-heading = Rosavio", "default-bookmarks-firefox-heading = Rosavio Beta"),
+        ]:
+            self.assertEqual(prepare.menu_identity(original, name, locale), expected)
+            self.assertEqual(prepare.menu_identity(expected, name, locale), expected)
+            self.assertEqual(prepare.menu_identity(original, name, "de"), original)
+            self.assertEqual(prepare.menu_identity(original, "other.ftl", locale), original)
+
     def test_beta_about(self):
         root = Path(__file__).resolve().parents[1]
         js = prepare.modern_about("js", (root/"scripts/rosavio-about.js").read_text(encoding="utf-8"))

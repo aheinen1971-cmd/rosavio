@@ -42,12 +42,21 @@ import runpy
 brand_text = runpy.run_path(str(ROOT / 'scripts/locale_brand.py'))['brand_text']
 
 
+def menu_identity(text, name, locale):
+    if locale == "fi" and name == "brandings.ftl":
+        return re.sub(r"(?m)^(-firefoxview-brand-name = )Firefox-näkymä$", r"\1Rosavio Beta -näkymä", text)
+    if locale == "en-US" and name == "default-bookmarks.ftl":
+        return re.sub(r"(?m)^(default-bookmarks-firefox-heading = )Rosavio$", r"\1Rosavio Beta", text)
+    return text
+
+
 def localize(directory):
     for file in directory.rglob("*"):
         if file.suffix not in (".ftl", ".properties", ".dtd"):
             continue
         text = file.read_text(encoding="utf-8")
         updated = brand_text(text, file.suffix, "Rosavio Beta")
+        updated = menu_identity(updated, file.name, directory.name)
         if updated != text:
             file.write_text(updated, encoding="utf-8", newline="\n")
 
@@ -95,6 +104,11 @@ def prepare(source):
         if n != 1:
             raise ValueError(key)
     nsi.write_text(text, encoding="utf-8", newline="\n")
+    for file in (browser / "locales/en-US").rglob("default-bookmarks.ftl"):
+        original = file.read_text(encoding="utf-8")
+        updated = menu_identity(original, file.name, "en-US")
+        if updated != original:
+            file.write_text(updated, encoding="utf-8", newline="\n")
     localize(branding / "locales")
     subprocess.run([sys.executable, str(ROOT / "scripts/create-icons.py"), str(branding),
                     str(ROOT / "docs/beta/rose.png")], check=True)
