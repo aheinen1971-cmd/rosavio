@@ -146,10 +146,11 @@ const [binary,root]=process.argv.slice(2);
      for(let i=0;i<100&&!document.body.dataset.ready;i++)await new Promise(r=>setTimeout(r,100));
      return [document.documentElement.lang,document.getElementById("heading").textContent,
        document.body.dataset.ready,document.querySelectorAll("#compareRows article").length,
-       !document.getElementById("filters").hidden];`);
+       !document.getElementById("filters").hidden,
+       Array.from(document.styleSheets).some(sheet=>Array.from(sheet.cssRules).some(rule=>rule.selectorText===".phase-track"))];`);
    assert.equal(status[0].split("-")[0],locale.split("-")[0]);
    assert.deepEqual(menu,Array(2).fill("Rosavio Beta · "+status[1]));
-   assert.deepEqual(status.slice(2),["true",6,true]);
+   assert.deepEqual(status.slice(2),["true",6,true,true]);
    const updatesTab=await openPage(s,"about:rosavio-updates");
    const proof=await s.script(`
      for(let i=0;i<100;i++){

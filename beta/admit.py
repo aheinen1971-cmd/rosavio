@@ -1,18 +1,17 @@
 """Consume an automatic Beta reservation once, before allocating Windows."""
 import base64, json, os, urllib.request
-from proof26 import recovered
 from release import api, previous, version
 
 STATE = "rosavio-beta-watch-state"
 
-HANDOFF = "rosavio-next26-win-51938733291"
-PRIOR = "80ada2479b2f919444dd99e3c54d2cf2f95815e6"
+HANDOFF = "rosavio-shield26-win-51961467728"
+PRIOR = "96a6d0dde002db6875302720660d38b8e2ae14c5"
 
 
 def consume_video_finder(sha):
     # This is a separate, one-use same-version authorization. No regular
     # Firefox reservation can authorize it, or be consumed by it.
-    for ref in ("prepared/next26-windows", HANDOFF+"-reserved", "beta/windows"):
+    for ref in ("prepared/shield26-windows", HANDOFF+"-reserved", "beta/windows"):
         if api("git/ref/heads/"+ref)["object"]["sha"] != sha:
             raise ValueError("Unexpected handoff revision")
     old = previous()
@@ -22,13 +21,11 @@ def consume_video_finder(sha):
     if rel["target_commitish"] != PRIOR or rel["draft"] or not rel["prerelease"]:
         raise ValueError("Unexpected previous Beta release")
     for branch, revision in (("beta/windows", PRIOR),
-                             ("beta/linux-x64", "27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0")):
+                             ("beta/linux-x64", "50dad74ad759a2e232392edbef2a5b24b5a0f84d")):
         runs = api("actions/runs?head_sha="+revision+"&branch="+branch.replace("/", "%2F"))["workflow_runs"]
-        result, = [r for r in runs if r["head_branch"]==branch and r["id"]==(51938733291 if branch=="beta/windows" else 51938750448) and
+        result, = [r for r in runs if r["head_branch"]==branch and r["id"]==(51961467728 if branch=="beta/windows" else 51961493248) and
                    r["path"]==".github/workflows/rosavio-"+("windows" if branch=="beta/windows" else "linux")+"-beta.yml"]
-        expected="success" if branch=="beta/windows" else "failure"
-        if branch=="beta/linux-x64": recovered(api)
-        if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (revision, 1, "completed", expected):
+        if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (revision, 1, "completed", "success"):
             raise ValueError("Prior Beta checks not complete")
     # POST cannot overwrite an existing ref. Even a replay stops before Windows.
     api("git/refs", {"ref":"refs/heads/"+HANDOFF+"-started","sha":sha}, "POST")

@@ -121,8 +121,9 @@ def publish(out):
     sums = {file: digest(out / file) for file in files}
     (out / SUMS).write_text("".join(f"{h}  {f}\n" for f, h in sums.items()), encoding="utf-8")
     sums[SUMS] = digest(out / SUMS)
-    notes = (f"Testversion für Windows x64 mit eigenem Profil. Das Setup hat keine Authenticode-Signatur. "
-             f"Der lokale KI-Assistent wartet beim ersten Start in allen 20 Sprachen, bis das Modell bereit ist. KI-Assistent in 20 Sprachen zum Zusammenfassen, Erklären und Beantworten von Fragen zu selbst eingefügtem Text. "
+    notes = ("Neu in 20 Sprachen: Rosavio-Werbeschutz mit uBlock Origin, Website-Hilfe und Filterlisten. Das Statuscenter animiert bestätigte Bauphasen und beachtet reduzierte Bewegung. "
+             f"Testversion für Windows x64 mit eigenem Profil. Das Setup hat keine Authenticode-Signatur. "
+             f"Der lokale KI-Assistent wartet beim ersten Start in allen 20 Sprachen, bis das Modell bereit ist. KI-Assistent in 20 Sprachen zum Zusammenfassen, Erklären und Beantworten von Fragen zu selbst eingefügtem oder bewusst übernommenem Seitentext. "
              f"Mit installiertem PDF Digital ab 1.110.0 und lokalem Qwen3.8-27B startet die KI bei Bedarf auch bei geschlossenem PDF Digital. Nach drei Minuten Leerlauf endet der Hintergrunddienst. Keine automatische Seitenübernahme. Antworten prüfen. Browser-Updates sind als MAR signiert. "
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen): https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{app}/source/ . "
