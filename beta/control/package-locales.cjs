@@ -17,6 +17,19 @@ const [binary,root]=process.argv.slice(2);
   try {
    await require("../check-startup.cjs")(s,locale);
    await require("../check-ublock.cjs")(s,locale);
+   const about=await s.script(`
+     const read=async ext=>(await window.fetch("chrome://browser/content/aboutDialog."+ext)).text();
+     const [js,css,markup]=await Promise.all(["js","css","xhtml"].map(read));
+     const rose=new window.Image();
+     rose.src="chrome://browser/content/beta-bloom.webp";
+     await rose.decode();
+     return [Services.locale.appLocaleAsBCP47,rose.naturalWidth>0,
+       css.includes(rose.src)&&css.includes("#rosavio-meter"),
+       js.includes("rosavio-meter")&&js.includes("percent.textContent")&&js.includes("Rosavio Beta"),
+       ["checkForUpdatesButton","downloadAndInstallButton","updateButton","updateDeck"].every(id=>markup.includes(id)),
+       ["checkForUpdates()", "startDownload()", "buttonRestartAfterDownload()"].every(a=>js.includes(a))];
+   `);
+   assert.deepEqual(about,[locale,true,true,true,true,true],"About Beta resources and updater "+locale);
    const result=await s.script(`
      await document.l10n.ready;
      await PanelUI.ensureReady();

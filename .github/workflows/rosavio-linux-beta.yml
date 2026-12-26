@@ -34,7 +34,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          marker=rosavio-blue8-linux-51779344427
+          marker=rosavio-about26-linux-51850886305
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$marker-reserved" --jq .object.sha)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/beta/linux-x64" --jq .object.sha)" = "$GITHUB_SHA"
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$marker-started" -f sha="$GITHUB_SHA"
