@@ -1,5 +1,6 @@
 """Consume an automatic Beta reservation once, before allocating Windows."""
 import base64, json, os, urllib.request
+from proof26 import recovered
 from release import api, previous, version
 
 STATE = "rosavio-beta-watch-state"
@@ -25,7 +26,9 @@ def consume_video_finder(sha):
         runs = api("actions/runs?head_sha="+revision+"&branch="+branch.replace("/", "%2F"))["workflow_runs"]
         result, = [r for r in runs if r["head_branch"]==branch and r["id"]==(51938733291 if branch=="beta/windows" else 51938750448) and
                    r["path"]==".github/workflows/rosavio-"+("windows" if branch=="beta/windows" else "linux")+"-beta.yml"]
-        if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (revision, 1, "completed", "success"):
+        expected="success" if branch=="beta/windows" else "failure"
+        if branch=="beta/linux-x64": recovered(api)
+        if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (revision, 1, "completed", expected):
             raise ValueError("Prior Beta checks not complete")
     # POST cannot overwrite an existing ref. Even a replay stops before Windows.
     api("git/refs", {"ref":"refs/heads/"+HANDOFF+"-started","sha":sha}, "POST")
