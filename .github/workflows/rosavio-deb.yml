@@ -25,6 +25,8 @@ jobs:
           persist-credentials: false
       - name: Check release request credential scope
         run: python3 tests/test_deb_requests.py
+      - name: Test APT signature recovery and rejection with temporary test key
+        run: python3 tests/test_deb_sign.py
       - id: plan
         name: Skip unchanged Linux releases
         env:

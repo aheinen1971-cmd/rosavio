@@ -30,10 +30,21 @@ def feed():
     return link[len(base):].split('/')[0],build
 def check(ok,message):
     if not ok: raise RuntimeError(message)
+class InvalidSignature(RuntimeError):
+    pass
+
+def signed_payload(path):
+    with tempfile.TemporaryDirectory() as home:
+        result=sp.run(['gpgv','--homedir',home,'--status-fd','2','--output','-',
+                       '--keyring',str(work/'public.gpg'),str(path)],capture_output=True)
+    codes=re.findall(rb'^\[GNUPG:\] ([A-Z_]+)',result.stderr,re.M)
+    if result.returncode or codes.count(b'VALIDSIG')!=1:
+        reason=' '.join(code.decode() for code in codes) or 'no status'
+        raise InvalidSignature(f'APT verification failed ({result.returncode}): {reason}')
+    return result.stdout
+
 def verify(folder):
-    sp.run(['gpgv','--keyring',str(work/'public.gpg'),str(folder/'InRelease')],check=True,
-           stdout=sp.DEVNULL,stderr=sp.DEVNULL)
-    data=(folder/'InRelease').read_text()
+    data=signed_payload(folder/'InRelease').decode()
     index=folder/'Packages.gz'
     check(re.search(r'^ '+sha(index)+r'\s+'+str(index.stat().st_size)+r' Packages\.gz$',data,re.M),'Wrong index digest')
     info=gzip.decompress(index.read_bytes()).decode()
@@ -141,8 +152,22 @@ def sign():
             check(result.returncode==0,'Signing failed')
         try:
             gpg('--import',data=key.encode())
-            gpg('--pinentry-mode','loopback','--passphrase-fd','0','--local-user',fp,
-                '--digest-algo','SHA512','--output','repo/InRelease','--clearsign','Release',data=(password+'\n').encode())
+            candidate=Path('repo/InRelease.pending')
+            release=Path('Release').read_bytes()
+            for attempt in range(3):
+                gpg('--pinentry-mode','loopback','--passphrase-fd','0','--local-user',fp,
+                    '--digest-algo','SHA512','--output',str(candidate),'--clearsign','Release',data=(password+'\n').encode())
+                try:
+                    check(signed_payload(candidate)==release,'Signed APT content changed')
+                except InvalidSignature as error:
+                    candidate.unlink()
+                    if attempt==2 or 'BADSIG' not in str(error):
+                        raise
+                    print(f'{error}. Creating a fresh signature.',flush=True)
+                    time.sleep(2)
+                    continue
+                candidate.replace('repo/InRelease')
+                break
         finally:
             sp.run(['gpgconf','--homedir',home,'--kill','gpg-agent'],check=True)
     verify(Path('repo'))
