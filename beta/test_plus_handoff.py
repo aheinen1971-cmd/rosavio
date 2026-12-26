@@ -15,10 +15,10 @@ class Handoff(unittest.TestCase):
         if path.startswith("actions/"):
             win="branch=beta%2Fwindows" in path
             platform="windows" if win else "linux"
-            return {"workflow_runs":[dict(head_sha=a.PRIOR if win else "d2398ed6ae230d2d234c9aa49408504e8fa70661",
+            return {"workflow_runs":[dict(id=51938733291 if win else 51938750448,head_sha=a.PRIOR if win else "27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0",
                         head_branch="beta/windows" if win else "beta/linux-x64",
                         path=".github/workflows/rosavio-"+platform+"-beta.yml",
-                        status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1)]}
+                        status="completed",conclusion="failure" if self.bad=="job" else "success",run_attempt=1),dict(id=51938727950,conclusion="skipped",head_branch="beta/linux-x64")]}
         self.assertEqual((path,method),("git/refs","POST"))
         if data["ref"] in self.refs: raise ValueError("duplicate")
         self.refs[data["ref"]]=data["sha"]
