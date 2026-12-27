@@ -25,17 +25,11 @@ class StableChangesTests(unittest.TestCase):
             news=web['localized_news'](html,edition)
             self.assertEqual(news,web['localized_news'](news,edition))
             self.assertIn(rows[lang][0][0],news)
-            visible=sc.firefox_section(news,{'Windows':v,'Linux':v},S)
-            self.assertEqual(visible,sc.firefox_section(visible,{'Windows':v},S))
-            self.assertIn('Grammarly 8.941.0',visible)
-            self.assertNotIn('Grammarly 8.941.0',sc.firefox_section(visible,{'Windows':'999.1'},S))
-            self.assertEqual(visible.count('<!-- firefox-notes -->'),1)
-            self.assertIn('rosavio-ublock-faq',visible)
+            self.assertIn('rosavio-ublock-faq',news)
         with patch.object(Path,'read_text',return_value=news):
             self.assertFalse(sc.packaged(S,'999.1'))
     def test_bundle(self):
         with patch.object(Path,'read_text',return_value=''):
             item=json.loads(en.bundle(en.MARKER,S/'rosavio-pages','162.0.2',stable=True))
-        self.assertEqual(len(item['firefox']),20)
         self.assertEqual(len(item['headings']),20)
         self.assertEqual(item['changeId'],sc.load()[0])

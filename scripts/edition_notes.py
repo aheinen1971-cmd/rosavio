@@ -41,7 +41,6 @@ def bundle(script, assets, version, *, stable=False):
         archive = {}
     data = dict(version=version, notes=current, archive=archive, links=links)
     if stable:
-        from stable_changes import packaged, upstream
-        data["firefox"] = upstream(assets.parent,version)
+        from stable_changes import packaged
         data.update(packaged(assets.parent,version))
     return script.replace(MARKER, json.dumps(data,ensure_ascii=True).replace('<',r'\u003c'))

@@ -79,11 +79,6 @@ function render(s) {
       }
       content.append(grid);
     }
-    if (matches && edition.firefox?.[l10n.locale]) {
-      const section = element('details',null,'archive');
-      section.append(element('summary','Firefox '+s.version+' · Mozilla'),element('p',edition.firefox[l10n.locale]));
-      content.append(section);
-    }
     if (previous) {
       const details=element('details',null,'archive');
       const date=new Intl.DateTimeFormat(l10n.locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(previous[0]));

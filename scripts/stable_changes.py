@@ -38,25 +38,3 @@ def confirmed(win,linux,flatpak,deb_url,version,windows_proof,linux_proof):
         return None
     date=datetime.fromisoformat(win['published_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
     return date,{k:[a+' – '+b for a,b in v] for k,v in rows.items()},f'<!-- stable-notes {digest} {version} -->'
-
-def upstream(folder,version):
-    data=json.loads((folder/'firefox-changes.json').read_bytes()).get(version,{})
-    if data and (set(data)!=set(load(folder)[1]) or not all(isinstance(t,str) and t.strip() for t in data.values())):
-        raise ValueError('Incomplete Firefox notes')
-    return data
-
-def firefox_section(source,versions,folder):
-    import html
-    locale=re.search(r'<html\b[^>]*\blang="([^"]+)"',source)[1]
-    locale={'en':'en-US','es':'es-ES'}.get(locale,locale)
-    source=re.sub(r'<!-- firefox-notes -->.*?<!-- /firefox-notes -->','',source,flags=re.S)
-    blocks=[]
-    for version in dict.fromkeys(versions.values()):
-        if not re.fullmatch(r'\d+(?:\.\d+){1,3}',version):
-            raise ValueError('Invalid Firefox version')
-        text=upstream(folder,version).get(locale)
-        url=f'https://www.firefox.com/en-US/firefox/{version}/releasenotes/'
-        link=f'<a href="{url}" dir="ltr">Mozilla · Firefox {version} ↗</a>'
-        blocks.append(f'<details><summary><bdi>Firefox {version} · Mozilla</bdi></summary><p>{html.escape(text)}</p><p>{link}</p></details>' if text else f'<p>{link}</p>')
-    block='<!-- firefox-notes -->'+''.join(blocks)+'<!-- /firefox-notes -->'
-    return re.sub(r'(<p class="video-finder-news">.*?</p>)',lambda m:m[1]+block,source,count=1,flags=re.S)

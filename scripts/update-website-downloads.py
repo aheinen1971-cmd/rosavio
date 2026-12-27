@@ -195,7 +195,6 @@ def main():
         from stable_changes import confirmed
         linux=targets['linux-x64']
         edition=confirmed(win,linux,flatpak,deb_url,versions['Windows'],winproof,linux['proof']) or edition
-    from stable_changes import firefox_section
     for page in pages:
         source=page.read_text(encoding='utf-8-sig')
         if 'Rosavio.dmg' in source:raise ValueError('Retired Mac download must not be promoted')
@@ -209,7 +208,6 @@ def main():
             updated=show_news_version(updated,versions)
         updated=rewrite_pdf_news(updated,pdf_version)
         updated=localized_news(rewrite_deb(updated,deb_url),edition)
-        updated=firefox_section(updated,versions,pathlib.Path('scripts'))
         if source!=updated:pending.append((page,updated))
     # Validate every page before writing any; all other content remains intact.
     for page,updated in pending:page.write_text(updated,encoding='utf-8')
