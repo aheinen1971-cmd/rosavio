@@ -267,3 +267,12 @@
 #appMenu-mainView [rv-pinned]::before{content:"★";margin-inline-end:4px}
 :root[rosavio-studio] #nav-bar-customization-target>toolbarbutton{margin-inline-end:var(--rv-gap,0px)}
 #rosavio-ai select{max-width:100%;min-width:0}
+
+#rv-atelier > button,#rosavio-beta-library section > button {display:block;width:100%;margin-block:5px;overflow-wrap:anywhere}
+#rosavio-beta-library section label {display:block;padding:7px;overflow-wrap:anywhere}
+#rosavio-beta-library:has(#rv-tool-2) {width:min(72rem,90vw)}
+#rosavio-beta-library section button[aria-pressed=true] {outline:2px solid #4698ff}
+#rv-tool-8 > div {display:flex;flex-wrap:wrap;justify-content:space-between;margin-block:8px}
+#rv-break {inset:0;max-width:none;max-height:none;width:100%;height:100%;box-sizing:border-box;border:none;background:radial-gradient(ellipse at center,#164581,#051630);color:white}
+#rv-break[open] {display:grid;place-items:center}
+#rv-break button {background:#143667;color:white;border:1px solid #82caff;border-radius:20px;padding:12px 30px;font:menu}

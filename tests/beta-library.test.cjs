@@ -90,3 +90,48 @@ test('gestures ignore short, diagonal, stale, synthetic and modified drags and p
  drag(-120,0);drag(120,0);drag(0,-120);drag(0,120);
  assert.deepEqual(events,['back','forward','reload','close']);
 });
+
+test("assistant topic output is inert, unique, bounded and never selects unknown tabs",()=>{
+ const topics=vm.runInNewContext(lib.slice(0,lib.indexOf('window.addEventListener("load"'))+"return readTopics;})();",{URL});
+ const group=(ids,name='Garten')=>({name,ids}),parse=rows=>topics(JSON.stringify(rows),4);
+ assert.deepEqual(JSON.parse(JSON.stringify(parse([group([1,4])]))),[group([0,3])]);
+ for(const rows of [[group([2,2])],[group([1,2]),group([2,3])],[group([0,2])],[group([1,5])],[group([2.5,4])],[group([2,3],'<img>')],[group([1,2],'\u202e')],{},[group([2])]])assert.throws(()=>parse(rows));
+});
+test("all Beta tools have complete translations and parse in the assembled library",()=>{
+ const rows=read('beta/control/atelier.txt').trim().split(/\r?\n/).map(x=>x.split('|'));
+ assert.deepEqual(rows.map(x=>x[0]),JSON.parse(read('scripts/requested-languages.json')).locales);
+ for(const row of rows){assert.equal(row.length,25);assert(row.every(x=>x.trim()));assert.equal(new Set(row.slice(2,10)).size,8)}
+ const code=read('beta/control/atelier.js').replace("null /*ATELIER*/",JSON.stringify(Object.fromEntries(rows.map(([k,...v])=>[k,v]))));
+ new vm.Script(lib.replace("/*ATELIER_CODE*/",code));
+});
+test("pause resumes only media that was playing and stayed connected",async()=>{
+ const Actor=vm.runInNewContext(read('beta/control/RosavioPlusChild.sys.mjs').replace('export class','class')+';RosavioPlusChild',{JSWindowActorChild:class{}});
+ const a=new Actor(),item=paused=>({paused,isConnected:true,pause(){this.paused=true},async play(){this.paused=false}});
+ const items=[item(false),item(true),item(false)];
+ a.document={location:{protocol:'https:'},readyState:'complete',querySelectorAll:()=>items};
+ a.receiveMessage({name:'RosavioPlus:Break'});assert(items.every(i=>i.paused));
+ items[2].isConnected=false;a.receiveMessage({name:'RosavioPlus:Resume'});
+ assert.deepEqual(items.map(i=>i.paused),[false,true,true]);
+});
+
+test("offline grouping retains separate numeric IDs in every language and rejects untrusted extra numbers",async()=>{
+ const code=read("beta/control/assistant.js");
+ const verify=code.slice(code.indexOf("  function verifyAnswer"),code.indexOf("\n  }",code.indexOf("  function verifyAnswer"))+4);
+ const topic=code.slice(code.indexOf("  window.rvLocalTopics"),code.indexOf("  const w = labels[lang]"));
+ const languages=read("beta/control/atelier.txt").trim().split(/\r?\n/).map(x=>x.split('|'));
+ for(const [lang,...words] of languages){
+  let reply,received;
+  const runner=(data)=>{received=data;return {text:reply,clipped:false}};
+  const globals={lang,window:{},offline:runner,localSession:()=>({port:3000,token:"a".repeat(64)}),
+    requestAnswer:(_port,_token,_signal,body)=>({ok:true,json:()=>runner(JSON.parse(body))})};
+  vm.runInNewContext(verify+topic,globals);
+  const titles=words.slice(1,5);
+  reply=JSON.stringify([{name:words[0],ids:[1,3]}]);
+  assert.equal(await globals.window.rvLocalTopics(titles,{}),reply);
+  assert.equal(received.lang,lang);
+  assert.deepEqual(JSON.parse(received.text).map(x=>x.title),titles);
+  reply='[{"name":"X","ids":[1,99]}]';
+  await assert.rejects(globals.window.rvLocalTopics(titles,{}));
+  reply='invalid';await assert.rejects(globals.window.rvLocalTopics(titles,{}));
+ }
+});

@@ -25,6 +25,7 @@ const [binary,root]=process.argv.slice(2);
   }
   try {
    await require("../check-startup.cjs")(s,locale);
+   await require("./check-atelier.cjs")(s,locale);
    await require("../check-ublock.cjs")(s,locale);
    const about=await s.script(`
      const read=async ext=>(await window.fetch("chrome://browser/content/aboutDialog."+ext)).text();
