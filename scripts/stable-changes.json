@@ -7,6 +7,10 @@
     [
       "Windows-Prüfung",
       "Bei automatischen Tests ohne sichtbares Fenster fragt Rosavio nicht mehr nach der Taskleistenverknüpfung der Testkopie. Im normalen Browser bleibt das Anheften unverändert."
+    ],
+    [
+      "Windows-Symbol",
+      "Die große rote Rose auf dem Desktop und in der Taskleiste hilft dir, Stable und Beta auch nach Updates zu unterscheiden."
     ]
   ],
   "en-US": [
@@ -17,6 +21,10 @@
     [
       "Windows testing",
       "Automated tests without a visible window no longer look for a taskbar shortcut for the test copy. Pinning works as before in normal use."
+    ],
+    [
+      "Windows icon",
+      "The large red rose on the desktop and taskbar helps you tell Stable and Beta apart after updates."
     ]
   ],
   "fr": [
@@ -27,6 +35,10 @@
     [
       "Tests Windows",
       "Les tests sans fenêtre visible ne recherchent plus le raccourci de la copie de test dans la barre des tâches. L’épinglage reste inchangé en utilisation normale."
+    ],
+    [
+      "Icône Windows",
+      "La grande rose rouge sur le bureau et dans la barre des tâches distingue la version stable de la bêta après les mises à jour."
     ]
   ],
   "es-ES": [
@@ -37,6 +49,10 @@
     [
       "Pruebas en Windows",
       "Las pruebas sin ventana visible ya no buscan el acceso directo de la copia de prueba en la barra de tareas. El anclaje habitual no cambia."
+    ],
+    [
+      "Icono de Windows",
+      "La rosa roja grande en el escritorio y la barra de tareas distingue la versión estable de la beta tras cada actualización."
     ]
   ],
   "nl": [
@@ -47,6 +63,10 @@
     [
       "Windows-tests",
       "Tests zonder zichtbaar venster zoeken niet meer naar de taakbalksnelkoppeling van de testkopie. Normaal vastmaken blijft ongewijzigd."
+    ],
+    [
+      "Windows-pictogram",
+      "De grote rode roos op het bureaublad en de taakbalk helpt je Stable en Beta ook na updates uit elkaar te houden."
     ]
   ],
   "it": [
@@ -57,6 +77,10 @@
     [
       "Test su Windows",
       "I test senza finestra visibile non cercano più il collegamento della copia di prova nella barra delle applicazioni. Il normale fissaggio alla barra non cambia."
+    ],
+    [
+      "Icona di Windows",
+      "La grande rosa rossa sul desktop e nella barra delle applicazioni distingue la versione stabile dalla beta anche dopo gli aggiornamenti."
     ]
   ],
   "pt-PT": [
@@ -67,6 +91,10 @@
     [
       "Testes no Windows",
       "Os testes sem janela visível já não procuram o atalho da cópia de teste na barra de tarefas. A fixação habitual não muda."
+    ],
+    [
+      "Ícone do Windows",
+      "A rosa vermelha grande no ambiente de trabalho e na barra de tarefas distingue a versão estável da beta após as atualizações."
     ]
   ],
   "pl": [
@@ -77,6 +105,10 @@
     [
       "Testy w systemie Windows",
       "Testy bez widocznego okna nie szukają już skrótu kopii testowej na pasku zadań. Przypinanie działa jak dotychczas."
+    ],
+    [
+      "Ikona systemu Windows",
+      "Duża czerwona róża na pulpicie i pasku zadań pomaga odróżnić wersję stabilną od bety po aktualizacji."
     ]
   ],
   "cs": [
@@ -87,6 +119,10 @@
     [
       "Testy ve Windows",
       "Testy bez viditelného okna už nehledají zástupce testovací kopie na hlavním panelu. Běžné připínání se nemění."
+    ],
+    [
+      "Ikona ve Windows",
+      "Velká červená růže na ploše a na hlavním panelu pomáhá odlišit stabilní verzi od bety i po aktualizaci."
     ]
   ],
   "da": [
@@ -97,6 +133,10 @@
     [
       "Windows-test",
       "Test uden synligt vindue søger ikke længere efter testkopiens genvej på proceslinjen. Du kan fastgøre browseren som før."
+    ],
+    [
+      "Windows-ikon",
+      "Den store røde rose på skrivebordet og proceslinjen gør det nemt at kende forskel på Stable og Beta efter opdateringer."
     ]
   ],
   "sv-SE": [
@@ -107,6 +147,10 @@
     [
       "Windows-tester",
       "Tester utan synligt fönster söker inte längre efter testkopians genväg i aktivitetsfältet. Du kan fästa webbläsaren som tidigare."
+    ],
+    [
+      "Windows-ikon",
+      "Den stora röda rosen på skrivbordet och i aktivitetsfältet gör det lätt att skilja Stable från Beta efter uppdateringar."
     ]
   ],
   "nb-NO": [
@@ -117,6 +161,10 @@
     [
       "Windows-tester",
       "Tester uten synlig vindu ser ikke lenger etter testkopiens snarvei på oppgavelinjen. Du kan feste nettleseren som før."
+    ],
+    [
+      "Windows-ikon",
+      "Den store røde rosen på skrivebordet og oppgavelinjen gjør det lett å skille Stable fra Beta etter oppdateringer."
     ]
   ],
   "fi": [
@@ -127,6 +175,10 @@
     [
       "Windows-testit",
       "Ilman näkyvää ikkunaa tehtävät testit eivät enää etsi testikopion pikakuvaketta tehtäväpalkista. Kiinnitys toimii kuten ennenkin."
+    ],
+    [
+      "Windows-kuvake",
+      "Työpöydän ja tehtäväpalkin suuri punainen ruusu auttaa erottamaan vakaan version beetasta päivitysten jälkeenkin."
     ]
   ],
   "tr": [
@@ -137,6 +189,10 @@
     [
       "Windows testleri",
       "Görünür pencere olmadan çalışan testler artık test kopyasının görev çubuğu kısayolunu aramıyor. Normal kullanımda sabitleme değişmedi."
+    ],
+    [
+      "Windows simgesi",
+      "Masaüstü ve görev çubuğundaki büyük kırmızı gül, güncellemelerden sonra da kararlı sürümü betadan ayırt etmenizi sağlar."
     ]
   ],
   "uk": [
@@ -147,6 +203,10 @@
     [
       "Тести Windows",
       "Тести без видимого вікна більше не шукають ярлик тестової копії на панелі завдань. Закріплення працює як раніше."
+    ],
+    [
+      "Піктограма Windows",
+      "Велика червона троянда на робочому столі й панелі завдань допомагає відрізнити стабільну версію від бета-версії навіть після оновлень."
     ]
   ],
   "el": [
@@ -157,6 +217,10 @@
     [
       "Δοκιμές στα Windows",
       "Οι δοκιμές χωρίς ορατό παράθυρο δεν αναζητούν πλέον τη συντόμευση του δοκιμαστικού αντιγράφου στη γραμμή εργασιών. Το κανονικό καρφίτσωμα δεν αλλάζει."
+    ],
+    [
+      "Εικονίδιο Windows",
+      "Το μεγάλο κόκκινο τριαντάφυλλο στην επιφάνεια εργασίας και στη γραμμή εργασιών ξεχωρίζει τη σταθερή έκδοση από την Beta και μετά τις ενημερώσεις."
     ]
   ],
   "ja": [
@@ -167,6 +231,10 @@
     [
       "Windows のテスト",
       "画面を表示しないテストでは、テスト用コピーのショートカットをタスクバーで検索しなくなりました。通常のピン留め操作は変わりません。"
+    ],
+    [
+      "Windows のアイコン",
+      "デスクトップとタスクバーの大きな赤いバラで、更新後も安定版とベータ版を見分けられます。"
     ]
   ],
   "ko": [
@@ -177,6 +245,10 @@
     [
       "Windows 테스트",
       "창을 표시하지 않는 테스트에서는 작업 표시줄에서 테스트용 복사본의 바로 가기를 찾지 않습니다. 평소처럼 고정할 수 있습니다."
+    ],
+    [
+      "Windows 아이콘",
+      "바탕 화면과 작업 표시줄의 커다란 빨간 장미로 업데이트 후에도 정식 버전과 베타 버전을 구분할 수 있습니다."
     ]
   ],
   "ar": [
@@ -187,6 +259,10 @@
     [
       "اختبارات Windows",
       "لم تعد الاختبارات التي تعمل بلا نافذة ظاهرة تبحث عن اختصار النسخة التجريبية في شريط المهام. يظل التثبيت على الشريط كما كان."
+    ],
+    [
+      "أيقونة Windows",
+      "تساعدك الوردة الحمراء الكبيرة على سطح المكتب وشريط المهام على تمييز الإصدار المستقر عن التجريبي حتى بعد التحديثات."
     ]
   ],
   "he": [
@@ -197,6 +273,10 @@
     [
       "בדיקות Windows",
       "בדיקות ללא חלון גלוי אינן מחפשות עוד קיצור דרך של עותק הבדיקה בשורת המשימות. ההצמדה בשימוש רגיל לא השתנתה."
+    ],
+    [
+      "סמל Windows",
+      "הוורד האדום הגדול בשולחן העבודה ובשורת המשימות עוזר להבחין בין הגרסה היציבה לגרסת הבטא גם אחרי עדכונים."
     ]
   ]
 }
