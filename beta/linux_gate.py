@@ -73,9 +73,9 @@ def checked_asset(release, name, download=True, *, fetch=read):
     return data
 
 
-PREVIOUS = "d8319a244b8e3c0ee59fbda1c5944cc06fa59244"
-WINDOWS = "96a6d0dde002db6875302720660d38b8e2ae14c5"
-NEXT_WINDOWS = "1caa073afb7431fac874a419f408b2424b82d8e5"
+PREVIOUS = "b14c86cbfaa7eb9398b8012e481f004f160bdfab"
+WINDOWS = "1caa073afb7431fac874a419f408b2424b82d8e5"
+NEXT_WINDOWS = "85a0df4dfec58c51d726818f360dfebe562bbd7f"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
@@ -139,8 +139,8 @@ def previous(fetch=read):
         return dict(head=head, buildID=build, version=version, url=archive["browser_download_url"],
                     size=archive["size"], sha256=checks["archive"])
 
-    verify("win64", "beta/windows", WINDOWS, "51961467728", "rosavio-beta-feed")
-    return verify("linux-x64", BRANCH, PREVIOUS, "51990980739", BETA_FEED)
+    verify("win64", "beta/windows", WINDOWS, "52012227564", "rosavio-beta-feed")
+    return verify("linux-x64", BRANCH, PREVIOUS, "52012240674", BETA_FEED)
 
 
 def check(fetch=read):
