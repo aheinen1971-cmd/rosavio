@@ -56,7 +56,7 @@ jobs:
         run: |
           python -m unittest discover -s beta -p test_plus_handoff.py
           if ($LASTEXITCODE) { exit 1 }
-          node --test tests/video-finder-bridge.test.cjs tests/video-finder-eta.test.cjs
+          node --test beta/test-glow.cjs tests/video-finder-bridge.test.cjs tests/video-finder-eta.test.cjs
           if ($LASTEXITCODE) { exit 1 }
           python beta/test_beta.py
           if ($LASTEXITCODE) { exit 1 }
