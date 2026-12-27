@@ -1,0 +1,30 @@
+{
+  "name": "rosavio-live",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BOARD",
+        "class_name": "Board"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Board"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "binding": "READER",
+      "service": "rosavio-status-clock",
+      "entrypoint": "ProgressReader"
+    }
+  ]
+}

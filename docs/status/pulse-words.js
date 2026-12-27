@@ -1,0 +1,22 @@
+const pulseWords={
+de:'GitHub-Aktivität|Wartet|Läuft|Bestanden|Fehlgeschlagen|Abgebrochen|Veröffentlicht|Letzter Abruf|Verzögert|Schritte|Übersprungen|Keine Meldung',
+en:'GitHub activity|Queued|Running|Passed|Failed|Cancelled|Published|Last check|Delayed|Steps|Skipped|No events',
+fr:'Activité GitHub|En attente|En cours|Réussi|Échec|Annulé|Publié|Dernière vérification|Retard|Étapes|Ignoré|Aucun événement',
+es:'Actividad de GitHub|En espera|En curso|Correcto|Fallido|Cancelado|Publicado|Última consulta|Con retraso|Pasos|Omitido|Sin eventos',
+nl:'GitHub-activiteit|In wachtrij|Bezig|Geslaagd|Mislukt|Geannuleerd|Gepubliceerd|Laatst opgehaald|Vertraagd|Stappen|Overgeslagen|Geen meldingen',
+it:'Attività GitHub|In coda|In corso|Superato|Non riuscito|Annullato|Pubblicato|Ultimo controllo|In ritardo|Passaggi|Saltato|Nessun evento',
+'pt-PT':'Atividade no GitHub|Em espera|Em curso|Com êxito|Falhou|Cancelado|Publicado|Última consulta|Com atraso|Passos|Ignorado|Sem eventos',
+pl:'Aktywność GitHub|W kolejce|W toku|Sukces|Błąd|Anulowano|Opublikowano|Ostatnie sprawdzenie|Opóźnienie|Kroki|Pominięto|Brak zdarzeń',
+cs:'Aktivita na GitHubu|Ve frontě|Probíhá|Úspěch|Chyba|Zrušeno|Zveřejněno|Poslední kontrola|Zpoždění|Kroky|Přeskočeno|Žádné události',
+da:'GitHub-aktivitet|I kø|Kører|Bestået|Mislykket|Annulleret|Udgivet|Sidst hentet|Forsinket|Trin|Sprunget over|Ingen hændelser',
+'sv-SE':'GitHub-aktivitet|I kö|Pågår|Godkänd|Misslyckad|Avbruten|Publicerad|Senaste kontroll|Försenad|Steg|Överhoppad|Inga händelser',
+'nb-NO':'GitHub-aktivitet|I kø|Pågår|Bestått|Mislyktes|Avbrutt|Publisert|Sist hentet|Forsinket|Trinn|Hoppet over|Ingen hendelser',
+fi:'GitHub-tapahtumat|Jonossa|Käynnissä|Hyväksytty|Epäonnistui|Peruttu|Julkaistu|Viimeisin tarkistus|Viive|Vaiheet|Ohitettu|Ei tapahtumia',
+tr:'GitHub etkinliği|Sırada|Çalışıyor|Başarılı|Başarısız|İptal edildi|Yayımlandı|Son kontrol|Gecikme|Adımlar|Atlandı|Olay yok',
+uk:'Події GitHub|У черзі|Виконується|Успішно|Помилка|Скасовано|Опубліковано|Остання перевірка|Затримка|Кроки|Пропущено|Немає подій',
+el:'Δραστηριότητα GitHub|Σε αναμονή|Σε εξέλιξη|Επιτυχία|Αποτυχία|Ακυρώθηκε|Δημοσιεύτηκε|Τελευταίος έλεγχος|Καθυστέρηση|Βήματα|Παραλείφθηκε|Χωρίς συμβάντα',
+ja:'GitHub の更新状況|待機中|実行中|成功|失敗|キャンセル|公開済み|最終確認|遅延|ステップ|スキップ|イベントなし',
+ko:'GitHub 활동|대기 중|진행 중|성공|실패|취소됨|게시됨|마지막 확인|지연|단계|건너뜀|이벤트 없음',
+ar:'نشاط GitHub|في الانتظار|قيد التنفيذ|نجح|فشل|أُلغي|نُشر|آخر تحقق|تأخير|الخطوات|تم التخطي|لا توجد أحداث',
+he:'פעילות GitHub|בתור|בתהליך|הצליח|נכשל|בוטל|פורסם|בדיקה אחרונה|עיכוב|שלבים|דולג|אין אירועים'
+};

@@ -1,0 +1,21 @@
+{
+  "name": "rosavio-status-clock",
+  "main": "clock.mjs",
+  "compatibility_date": "2026-11-22",
+  "workers_dev": true,
+  "keep_vars": true,
+  "triggers": {
+    "crons": [
+      "15 13,14 * * *",
+      "9,39 * * * *"
+    ]
+  },
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ENABLED": "true",
+    "DRY_RUN": "false"
+  }
+}
