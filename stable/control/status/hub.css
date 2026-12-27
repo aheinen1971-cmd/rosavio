@@ -24,3 +24,10 @@ details{padding:12px 0;border-top:1px solid var(--border);margin-top:10px}summar
 :focus-visible{outline:3px solid #e29523;outline-offset:3px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}main,header,footer{padding:12px 16px}.hero{flex-direction:column-reverse;align-items:start;gap:4px}.hero img{width:86px}.hero p{font-size:16px}nav{gap:9px}button,select{padding:9px 12px}}
 @media(prefers-reduced-motion:no-preference){.hero img{animation:appear 1.4s ease-out}@keyframes appear{from{transform:translateY(8px);opacity:.45}}}
+
+#downloads .pct{display:block;color:var(--blue);font:700 1.8rem/1.35 system-ui;font-variant-numeric:tabular-nums;margin-block:.6rem .2rem}
+#downloads progress{display:block;width:100%;accent-color:var(--blue);margin-block-end:.6rem}
+#downloads article a{display:block;margin-block-start:.5rem}
+#downloads article[data-phase=running] summary{color:var(--blue);font-weight:700}
+#downloads article[data-phase=failed] summary{font-weight:700;text-decoration:underline}
+#downloads ol{padding-inline-start:1.6rem}

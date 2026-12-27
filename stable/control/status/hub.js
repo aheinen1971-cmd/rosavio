@@ -27,7 +27,165 @@ function choose(value){
  $('theme').title=w[1];$('theme').setAttribute('aria-label',w[1]);
  render();
 }
-let data,busy=false;
+let data,busy=false,qualification=null;
+const repo='aheinen1971-cmd/rosavio', raw='https://raw.githubusercontent.com/'+repo+'/';
+const meters=new Map();
+const stepNames={
+  "de": [
+    "Bedienung prüfen",
+    "Zwischenspeicher prüfen",
+    "Prüfberichte sichern"
+  ],
+  "en": [
+    "Check controls",
+    "Check build cache",
+    "Save test reports"
+  ],
+  "fr": [
+    "Vérifier les commandes",
+    "Vérifier le cache de compilation",
+    "Enregistrer les rapports de test"
+  ],
+  "es": [
+    "Comprobar controles",
+    "Comprobar caché de compilación",
+    "Guardar informes de pruebas"
+  ],
+  "nl": [
+    "Bediening controleren",
+    "Bouwcache controleren",
+    "Testrapporten opslaan"
+  ],
+  "it": [
+    "Verifica dei comandi",
+    "Verifica della cache di compilazione",
+    "Salvataggio dei rapporti di test"
+  ],
+  "pt-PT": [
+    "Verificar controlos",
+    "Verificar a cache de compilação",
+    "Guardar relatórios de testes"
+  ],
+  "pl": [
+    "Sprawdzenie sterowania",
+    "Sprawdzenie pamięci podręcznej kompilacji",
+    "Zapis raportów z testów"
+  ],
+  "cs": [
+    "Ověřit ovládání",
+    "Zkontrolovat mezipaměť sestavení",
+    "Uložit zprávy o testech"
+  ],
+  "da": [
+    "Kontrollér betjening",
+    "Kontrollér bygningens cache",
+    "Gem testrapporter"
+  ],
+  "sv-SE": [
+    "Kontrollera reglage",
+    "Kontrollera byggcache",
+    "Spara testrapporter"
+  ],
+  "nb-NO": [
+    "Kontroller betjening",
+    "Kontroller byggbuffer",
+    "Lagre testrapporter"
+  ],
+  "fi": [
+    "Tarkista toiminnot",
+    "Tarkista koontivälimuisti",
+    "Tallenna testiraportit"
+  ],
+  "tr": [
+    "Denetimleri doğrula",
+    "Derleme önbelleğini denetle",
+    "Test raporlarını kaydet"
+  ],
+  "uk": [
+    "Перевірити елементи керування",
+    "Перевірити кеш збірки",
+    "Зберегти звіти про тести"
+  ],
+  "el": [
+    "Έλεγχος στοιχείων ελέγχου",
+    "Έλεγχος κρυφής μνήμης μεταγλώττισης",
+    "Αποθήκευση αναφορών δοκιμών"
+  ],
+  "ja": [
+    "操作を確認",
+    "ビルドキャッシュを確認",
+    "テスト結果を保存"
+  ],
+  "ko": [
+    "조작 기능 확인",
+    "빌드 캐시 확인",
+    "테스트 보고서 저장"
+  ],
+  "ar": [
+    "فحص عناصر التحكم",
+    "فحص ذاكرة التخزين المؤقت للبناء",
+    "حفظ تقارير الاختبار"
+  ],
+  "he": [
+    "בדיקת פקדים",
+    "בדיקת מטמון הבנייה",
+    "שמירת דוחות הבדיקות"
+  ]
+};
+const plans={
+ Windows:[[/^Verify the internal pages/,16],[/^Look for a compatible/,17],[/^Build or verify the pinned Windows/,4],[/^Verify Windows qualification/,5],[/^Retain candidate and reports/,18]],
+ Linux:[[/^Verify queue consent/,16],[/^Validate reusable packages/,3],[/^Build and test Linux candidate/,4],[/^Verify signed Linux update/,5]],
+ Flatpak:[[/^Verify signed Linux update/,5],[/^Verify isolated signed Flatpak/,0]],
+ DEB:[[/^Verify signed Linux update/,5],[/^Check isolated DEB/,11]]
+};
+async function readJSON(url){
+ const res=await fetch(url,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+ if(!res.ok)throw Error('Unavailable');
+ return res.json();
+}
+async function readBuild(){
+ const a=await readJSON(raw+'main/.github/rosavio-approved.json');
+ if(!a||!Number.isSafeInteger(a.run)||a.run<=0||a.publish!==true||!/^([0-9a-f]{40})$/.test(a.sha))return null;
+ const result=await readJSON('https://api.github.com/repos/'+repo+'/actions/runs/'+a.run+'/jobs?per_page=100');
+ if(result.total_count!==2||result.jobs.length!==2||!['windows','linux-flatpak'].every(name=>result.jobs.some(j=>j.name===name&&j.run_id===a.run&&j.head_sha===a.sha&&j.run_attempt===1)))return null;
+ return {run:a.run,jobs:result.jobs,at:Date.now()};
+}
+function showMeter(box,key,pct,animate){
+ const old=meters.get(box);
+ if(old?.frame)cancelAnimationFrame(old.frame);
+ const start=old?.key===key?old.value:0;
+ const n=node('b','','pct'),bar=node('progress');
+ n.dir='ltr';bar.max=100;bar.setAttribute('aria-label',box.id+' · '+pw[0]);
+ box.append(n,bar);
+ const state={key,value:pct};meters.set(box,state);
+ function draw(v){state.value=v;n.textContent=v+' %';bar.value=v}
+ if(!animate||start>=pct||document.hidden||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return draw(pct);
+ const began=performance.now();
+ function frame(now){
+  const u=document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,(now-began)/650));
+  draw(u===1?pct:Math.floor(start+(pct-start)*(1-(1-u)**3)));
+  if(u<1)state.frame=requestAnimationFrame(frame);
+ }
+ draw(start);state.frame=requestAnimationFrame(frame);
+}
+function showBuild(box,label,q,open){
+ const job=q.jobs.find(j=>j.name===(label==='Windows'?'windows':'linux-flatpak'));
+ const titles=pw.concat(debWords[l].split('|'),stepNames[l]);
+ const phases=plans[label].map(([pattern,i])=>[job.steps?.find(step=>pattern.test(step.name)),titles[i]]);
+ const done=phases.filter(([s])=>s?.conclusion==='success').length;
+ const active=phases.find(([s])=>s?.status==='in_progress');
+ const failed=Boolean(job.conclusion&&job.conclusion!=='success')||phases.some(([s])=>s?.conclusion&&s.conclusion!=='success')||done<phases.length&&job.status==='completed';
+ const known=phases.every(([s])=>s)&&!(failed&&done===phases.length);
+ const mode=failed?'failed':!known?'unknown':done===phases.length?'checked':active?'running':'waiting';
+ box.dataset.phase=mode;
+ const details=node('details'),ol=node('ol');details.open=open;
+ const icon={failed:'⚠',unknown:'—',checked:'✓',running:'▶',waiting:'◷'}[mode];
+ details.append(node('summary',icon+' '+pw[0]+' · '+done+'/'+phases.length+(active?' · '+active[1]:'')),ol);
+ for(const [step,title] of phases)ol.append(node('li',(phaseIcons[step?.conclusion||step?.status]||'—')+' '+title));
+ if(known)showMeter(box,q.run,Math.floor(done*100/phases.length),!failed);
+ else box.append(node('p',t[4]));
+ box.append(details,link('GitHub · #'+q.run+' ↗','https://github.com/'+repo+'/actions/runs/'+q.run),node('small',w[11]+' · '+new Date(q.at).toLocaleTimeString(l)));
+}
 function render(){
  $('local').hidden=false;
  $('local').textContent=t[1]+' · '+(info?info.version+' · '+info.build:'—');
@@ -38,13 +196,19 @@ function render(){
  const fresh=data&&Math.abs(Date.now()-Date.parse(data.checkedAt))<5400000;
  for(const label of ['Windows','Linux','Flatpak','DEB']){
   const box=$(label.toLowerCase()),r=data?.rows.find(x=>x.label===label);
-  box.replaceChildren(node('h3',label),node('strong',r?.available?.version||'—'));
+  const open=!!box.querySelector('details')?.open;
+  box.replaceChildren(node('h3',label),node('strong',r?.available?.version?w[6]+' · '+r.available.version:'—'));
+  delete box.dataset.phase;
   const pct=r?.progress?.percent;
-  if(fresh&&Number.isInteger(pct)&&pct>=0&&pct<=100){
-   const bar=node('progress');bar.max=100;bar.value=pct;
-   bar.setAttribute('aria-label',label);
-   box.append(node('p',(r.state==='green'?w[6]:r.state==='yellow'?w[13]:t[4])+' · '+pct+' %'),bar);
+  const q=qualification&&Date.now()-qualification.at<300000?qualification:null;
+  if(q&&q.jobs.some(j=>j.status!=='completed'||j.conclusion!=='success'))showBuild(box,label,q,open);
+  else if(fresh&&Number.isInteger(pct)&&pct>=0&&pct<=100){
+   showMeter(box,r.available?.build||label,pct,r.state!=='red');
+   box.append(node('p',r.state==='green'?'✓ '+w[6]:r.state==='yellow'?w[13]:'⚠ '+t[4]));
+   if(q)box.append(link('GitHub · #'+q.run+' ↗','https://github.com/'+repo+'/actions/runs/'+q.run));
   }else box.append(node('p',t[4]));
+  if(!box.querySelector('progress'))meters.delete(box);
+  if(!q)box.append(link('GitHub · '+t[4]+' ↗','https://github.com/'+repo+'/actions/workflows/rosavio-feature-tests.yml'));
   box.append(link(w[0]+' ↗',$('summary').href));
  }
  $('history').append(node('p',w[11]+' · '+(data?new Date(data.checkedAt).toLocaleString(l):t[4])));
@@ -58,9 +222,8 @@ async function refresh(){
  busy=true;
  document.dispatchEvent(new Event('BetaStatusRead'));
  try{
-  const res=await fetch('https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/rosavio-status-data/status.json',{credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
-  if(!res.ok)throw Error();
-  const next=await res.json();
+  const [next,current]=await Promise.all([readJSON(raw+'rosavio-status-data/status.json').catch(()=>null),readBuild().catch(()=>null)]);
+  qualification=current;
   if(!Array.isArray(next.rows)||!Array.isArray(next.downloadHistory)||!Number.isFinite(Date.parse(next.checkedAt)))throw Error();
   data=next;
  }catch{data=null}finally{busy=false;render()}
@@ -75,5 +238,5 @@ document.addEventListener('BetaStatusReady',()=>{
 });
 function visible(){if(!document.hidden)refresh()}
 document.addEventListener('visibilitychange',visible);
-setInterval(visible,300000);refresh();
+setInterval(visible,120000);refresh();
 })();
