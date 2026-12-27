@@ -6,6 +6,16 @@ export class RosavioPlusChild extends JSWindowActorChild {
   receiveMessage({name,data}) {
     const doc=this.document;
     if(!doc || !/^https?:$/.test(doc.location.protocol) || doc.readyState!=="complete") return null;
+    if(name==="RosavioPlus:Break"){
+      if(!this.pausedForBreak)this.pausedForBreak=[...doc.querySelectorAll("audio,video")].filter(el=>!el.paused&&!el.ended);
+      for(const el of this.pausedForBreak)el.pause();
+      return;
+    }
+    if(name==="RosavioPlus:Resume"){
+      for(const el of this.pausedForBreak||[])if(el.isConnected&&el.paused&&!el.ended)el.play().catch(()=>{});
+      this.pausedForBreak=null;
+      return;
+    }
     if(name==="RosavioPlus:Idle") {
       return !this.edited && doc.hidden && !doc.hasFocus() && doc.designMode==="off" &&
         !doc.querySelector("form,input,textarea,select,[contenteditable],[role=textbox],iframe,frame,video,audio,canvas,object,embed");

@@ -91,6 +91,21 @@
     } catch {}
     return [...defaults];
   }
+  function readTopics(text,count){
+    if(typeof text!=="string"||text.length>4096)throw Error();
+    const groups=JSON.parse(text.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,""));
+    const seen=new Set();
+    if(!Array.isArray(groups)||groups.length>10)throw Error();
+    return groups.map(({name,ids})=>{
+      if(typeof name!=="string"||!name.trim()||name.length>50||/[<>\u0000-\u001f\u202a-\u202e\u2066-\u2069]/u.test(name)||
+         !Array.isArray(ids)||ids.length<2)throw Error();
+      for(const id of ids){
+        if(!Number.isInteger(id)||id<1||id>count||seen.has(id))throw Error();
+        seen.add(id);
+      }
+      return {name:name.trim(),ids:ids.map(i=>i-1)};
+    });
+  }
   function validate(raw) {
     const items = JSON.parse(raw || "[]");
     if (!Array.isArray(items) || items.length > 10 || !items.every(x =>
@@ -488,7 +503,22 @@
         rows.forEach((row,i)=>{
           const info = add("details",body);
           add("summary",info,new Date(row.at).toLocaleString(locale)+" · "+row.urls.length);
-          for (const url of row.urls) add("div",info,url).dir="auto";
+          const choices=add('select',info);
+          choices.setAttribute('aria-label',t[7]);
+          add('option',choices,t[10]).value='-1';
+          rows.forEach((v,index)=>{if(index!==i)add('option',choices,new Date(v.at).toLocaleString(locale)).value=String(index)});
+          const difference=add('section',info);
+          choices.onchange=()=>{
+          difference.replaceChildren();
+          const source=rows[Number(choices.value)]?.urls||urls;
+          const current=new Set(source);
+          const missing=row.urls.filter(url=>!current.has(url));
+          const newer=source.filter(url=>!row.urls.includes(url));
+          add("p",difference,"＋ "+missing.length+" · − "+newer.length);
+          for(const url of row.urls)add("div",difference,(current.has(url)?"✓ ":"＋ ")+url).dir="auto";
+          for(const url of newer)add("div",difference,"− "+url).dir="auto";
+          };
+          choices.onchange();
           button(info,t[9],()=>{
             const current = new Set(gBrowser.visibleTabs.filter(tab=>!Number(tab.getAttribute("usercontextid"))).map(tab=>tab.linkedBrowser.currentURI.spec));
             for (const url of new Set(row.urls)) if (!current.has(url))
@@ -775,6 +805,7 @@
         };
         body.prepend(box);
       }
+      /*ATELIER_CODE*/
       function home() {
         body.classList.remove("rv-protection");
         body.replaceChildren();
@@ -789,6 +820,7 @@
         window.RosavioPlus?.mount({body,dialog,button,add,home,status,close});
         button(body,center[43],health);
         button(body,center[44],downloads);
+        atelier();
         commands();
       }
 

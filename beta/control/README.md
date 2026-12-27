@@ -41,3 +41,32 @@ node beta/control/measure.cjs "<Pfad zur rosaviobeta oder rosaviobeta.exe>" "<14
 ```
 
 Nach zwei Aufwärmstarts folgen fünf Messpaare in wechselnder Reihenfolge. Die JSON-Ausgabe enthält Einzelwerte und Mediane. `readyMs` misst den Start bis zur Bereitschaft der getesteten Oberfläche einschließlich der Verbindung zur Teststeuerung. `parentBytes` ist der residente Speicher des Hauptprozesses zwei Sekunden danach. Weitere Prozesse und die Zeit bis zur ersten sichtbaren Darstellung sind darin nicht erfasst. Der Vergleich zeigt den Unterschied zwischen leerer und voller Belegung innerhalb derselben Beta.
+
+### Beta · Werkzeuge
+
+Im Beta-Menü stehen die acht Werkzeuge auch über die Befehlssuche bereit.
+Sie arbeiten im normalen Fenster. Für die Tab-Auswahl bleiben angeheftete, geteilte,
+gruppierte, wiedergebende und isolierte Container-Tabs außen vor.
+
+1. **Webseiten nebenan** verbindet zwei geeignete Tabs in der eingebauten geteilten
+   Ansicht. Bis zu acht HTTPS-Startadressen ohne Pfad oder Suchparameter können
+   als Kurzbefehle in der Fenstersitzung gespeichert werden.
+2. **Bildschirmfoto bearbeiten** nimmt den sichtbaren Seitenbereich auf. Mit der Maus
+   lassen sich Pfeile und deckende schwarze Rechtecke zeichnen oder ein Ausschnitt
+   wählen. Rückgängig gilt für den letzten Schritt. PNG wird erst nach Auswahl des
+   Speicherorts geschrieben.
+3. **Lesefokus** hebt einen mit der Maus beweglichen Streifen hervor
+   (1, 3 oder 5 Standardzeilen zu je 24 Pixeln). Esc oder Tabwechsel beendet ihn.
+4. **Pause** überdeckt das aktuelle Fenster und pausiert erreichbare HTML-Medien
+   im Hauptdokument. Die Seite kann die Fortsetzung verhindern. Keine Bildschirmsperre.
+5. **Tabs aufräumen** schlägt doppelte URLs und seit mindestens 24 Stunden inaktive
+   Seiten vor. Auswahl ist freiwillig. Vor dem Schließen werden geschützte Inhalte
+   und veränderte Adressen erneut geprüft.
+6. **KI** verwendet nach Auswahl und Klick auf Vorschau nur die markierten Titel
+   (bis 20, je 120 Zeichen) im lokalen Dienst. Vorschläge gruppieren erst nach
+   Bestätigung. Unbekannte oder doppelte Tabnummern werden verworfen.
+7. **Sicherungen vergleichen** zeigt in der Zeitreise Unterschiede zwischen
+   gespeicherten Tab-Listen oder zum aktuellen Fenster. Öffnen ergänzt fehlende
+   Seiten und entfernt keine anderen Tabs.
+8. **Schutzbericht** zeigt die lokalen Schutzereignisse des Browsers für heute und
+   sieben Tage nach UTC, ohne separate uBlock-Origin-Zählung. Keine neue Telemetrie.
