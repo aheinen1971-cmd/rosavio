@@ -11,7 +11,8 @@ function cleanPlace(place) {
   const url = new URL(place.url);
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
       !url.hash.includes(':~:text=')) throw Error('Invalid reading URL');
-  return {url:url.href, quote:place.quote};
+  const position=place.position;
+  return {url:url.href, quote:place.quote,...(Number.isInteger(position)&&position>=0&&position<=100?{position}:{})};
 }
 function cleanTrail(trail) {
   if (!trail || typeof trail.name !== 'string' || trail.name.length > 80 ||

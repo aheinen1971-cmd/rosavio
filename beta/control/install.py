@@ -44,6 +44,10 @@ def install(browser, change):
         (content / filename).write_bytes((HERE / filename).read_bytes())
     with (content/"rosavio-control-host.js").open("ab") as host:
         host.write(b"\n"+(HERE/"ublock-toolbar.js").read_bytes())
+    extras = {k:v for k,*v in (line.split("|") for line in (HERE/"extra.txt").read_text("utf8").splitlines())}
+    if set(extras)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"]) or any(len(v)!=10 or not all(v) for v in extras.values()):
+        raise ValueError("Invalid Beta tools translations")
+    change(content/"beta-library.js","null /*EXTRA27*/",json.dumps(extras))
     ai_rows = [line.split("|") for line in (HERE/"assistant.txt").read_text(encoding="utf8").splitlines()]
     ai_words = {row[0]:row[1:] for row in ai_rows}
     if (len(ai_rows) != 20 or set(ai_words) != set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])

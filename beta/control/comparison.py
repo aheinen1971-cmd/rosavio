@@ -1,6 +1,7 @@
 """MPL-2.0. Generate the offline comparison from this release's source."""
 import json
 import re
+import os
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -46,6 +47,8 @@ def data(root=ROOT):
     desk = json.JSONDecoder().raw_decode(library.split("const translations = (",1)[1])[0]
     if set(desk) != {lang.split("-")[0] for lang in locales} or any(len(row.split("|")) != 18 for row in desk.values()):
         raise ValueError("Missing desk translations")
+    facts=json.loads(os.environ.get("RV_STABLE_FACTS") or read(controls / "stable_facts.json"))
+    extras={k:v for k,*v in (line.split("|") for line in read(controls/"extra.txt").splitlines())}
     result = {}
     for line in read(controls / "comparison.txt").splitlines():
         p = line.split("|")
@@ -59,6 +62,16 @@ def data(root=ROOT):
             [p[4],p[5].format(h=history),p[6].format(n=count,t=size)],
             p[7:10],p[10:13],p[13:16],["Video Finder",p[16],p[17].format(v=recent+1)]
         ],[plus[p[0]][i] for i in (20,0,4,9,12,17)] + ["uBlock Origin"] + desk[p[0].split("-")[0]].split("|")[:5]]
+        locale=p[0]
+        heading,hint,rows,more=result[locale]
+        rows[0][1]=p[3].format(a=facts["actions"],s=facts["steps"])
+        rows[1][1]=p[6].format(n=facts["count"],t=facts["size"])
+        if facts["groups"]:rows[2][1]=rows[2][2]
+        if facts["memory"]:rows[3][1]+=" · "+rows[3][2]
+        if facts["editor"]:rows[4][1]=rows[4][2]
+        if facts["history"]:rows[5][1]=p[17].format(v=facts["recent"])
+        result[locale][0]="Rosavio Stable ↔ Rosavio Beta"
+        result[locale][3][0]=extras[locale][8]
     if len(result) != 20 or set(result) != set(locales):
         raise ValueError("Missing comparison locale")
     return result
@@ -71,6 +84,9 @@ def install(content):
     if source.count(marker) != 1 or "beta-comparison" in source:
         raise ValueError("Unexpected update page layout")
     js = read(HERE / "comparison.js").replace("null /*DATA*/", json.dumps(data(),ensure_ascii=False))
+    facts=json.loads(os.environ.get("RV_STABLE_FACTS") or read(HERE/"stable_facts.json"))
+    js=js.replace("null /*EXCLUSIVE*/",json.dumps(facts["exclusive"]))
+    js=js.replace("null /*EXTRA27*/",json.dumps({k:v for k,*v in (line.split("|") for line in read(HERE/"extra.txt").splitlines())}))
     target.write_text(source.replace(marker,marker+"\n"+js),encoding="utf-8")
     with (content / "rosavio-details.css").open("a",encoding="utf-8") as css:
         css.write("\n"+read(HERE / "comparison.css"))

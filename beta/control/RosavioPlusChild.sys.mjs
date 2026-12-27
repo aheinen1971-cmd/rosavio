@@ -10,8 +10,13 @@ export class RosavioPlusChild extends JSWindowActorChild {
       return !this.edited && doc.hidden && !doc.hasFocus() && doc.designMode==="off" &&
         !doc.querySelector("form,input,textarea,select,[contenteditable],[role=textbox],iframe,frame,video,audio,canvas,object,embed");
     }
+    if(name==="RosavioPlus:Position"){
+      const w=doc.defaultView;
+      if(doc.hidden||!w.scrollMaxY)return null;
+      return Math.min(100,Math.max(0,Math.round(100*w.scrollY/w.scrollMaxY)));
+    }
     if(name==="RosavioPlus:Page"){
-      if(doc.hidden||!doc.body||doc.designMode!=="off"||this.browsingContext.parent)return null;
+      if((doc.hidden&&data?.compare!==true)||!doc.body||doc.designMode!=="off"||this.browsingContext.parent)return null;
       const root=doc.querySelector("article,main")||doc.body;
       const walker=doc.createTreeWalker(root,4);
       let value="",n,visited=0;
@@ -37,7 +42,11 @@ export class RosavioPlusChild extends JSWindowActorChild {
       text+=" "+node.data.slice(0,500000-text.length);
     }
     const normalized=fold(text), at=normalized.indexOf(needle);
-    return {match:at>=0,excerpt:at<0?"":normalized.slice(Math.max(0,at-45),at+needle.length+55),
+    const parts=needle.trim().split(" ").filter(Boolean);
+    const indexes=parts.length<=12?parts.map(word=>normalized.indexOf(word)):[];
+    const hit=at>=0||indexes.length>1&&indexes.every(i=>i>=0);
+    const start=at>=0?at:Math.min(...indexes);
+    return {match:hit,score:at>=0?3:hit?2:0,excerpt:!hit?"":normalized.slice(Math.max(0,start-45),start+needle.length+55),
       limited:count>=20000 || text.length>=500000};
   }
 }

@@ -68,6 +68,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/build_checkpoint.py fetch beta
+      - name: Read comparison facts from the published Stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python beta/control/stable_facts.py
       - name: Build Windows Beta from verified Firefox source
         env:
           GH_TOKEN: ${{ github.token }}

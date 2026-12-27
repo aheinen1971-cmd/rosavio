@@ -23,7 +23,7 @@ function render(){
  (data.places || []).forEach((place,index)=>{
    const row=document.createElement('li'), link=document.createElement('a'), remove=document.createElement('button');
    link.href=place.url;link.target='_blank';link.rel='noopener noreferrer';link.dir='auto';
-   link.textContent=place.quote+' · '+new URL(place.url).host;
+   link.textContent=(Number.isInteger(place.position)?place.position+" % · ":"")+place.quote+' · '+new URL(place.url).host;
    remove.textContent=t('Entfernen');
    remove.addEventListener('click',()=>{data.places.splice(index,1);render();changed();});
    const add=trailButton('Zum Rosenpfad',()=>addToTrail(place),data.trail?.steps.some(s=>s.url===place.url) || data.trail?.steps.length>=30);
@@ -171,6 +171,11 @@ function renderTrail(){
   open.setAttribute('aria-label',t('Weiterlesen')+' · '+step.quote);
   open.addEventListener('click',()=>visited(step));
   open.hidden=true;row.append(open);
+  if(Number.isInteger(step.position)){
+    const meter=document.createElement("progress");meter.value=step.position;meter.max=100;
+    meter.setAttribute("aria-label",t("Rosenpfad")+" · "+step.position+" %");
+    row.append(meter,document.createTextNode(" "+step.position+" %"));
+  }
   row.children[1].setAttribute('aria-label',t('Nach oben'));row.children[2].setAttribute('aria-label',t('Nach unten'));
   list.append(row);
  });

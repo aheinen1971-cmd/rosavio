@@ -219,6 +219,44 @@
     };
     let active;
     const words=window.rosavioCenterWords;
+    const extra=window.rvBetaLabels;
+    const compare=add("button",extra[6]);
+    compare.id="rv-compare-tabs";
+    const other=add("select","");other.hidden=true;
+    other.setAttribute("aria-label",extra[6]);
+    let candidates=[];
+    const usable=b=>b&&b.isConnected&&["https","http"].includes(b.currentURI.scheme)&&
+      b.browsingContext?.originAttributes.userContextId===gBrowser.selectedBrowser.browsingContext?.originAttributes.userContextId;
+    compare.onclick=e=>{
+      if(!e.isTrusted||active||text.value||question.value)return;
+      other.hidden=!other.hidden;
+      if(other.hidden)return;
+      other.replaceChildren();
+      candidates=gBrowser.visibleTabs.filter(tab=>!tab.closing&&!tab.hasAttribute("pending")&&tab!==gBrowser.selectedTab&&usable(tab.linkedBrowser))
+        .map(tab=>[tab,tab.linkedBrowser.browsingContext.currentWindowGlobal]);
+      add("option","B · "+extra[6],other);
+      for(const [tab] of candidates)add("option",tab.label+" · "+tab.linkedBrowser.currentURI.displayHost,other);
+      if(!candidates.length)status.textContent=words[50];
+    };
+    other.onchange=async e=>{
+      if(!e.isTrusted||active||text.value||question.value||!other.selectedIndex)return;
+      const [tab,b]=candidates[other.selectedIndex-1],source=gBrowser.selectedBrowser;
+      const a=source.browsingContext.currentWindowGlobal;
+      const valid=()=>!active&&!text.value&&!question.value&&dialog.isConnected&&source===gBrowser.selectedBrowser&&
+        usable(source)&&usable(tab.linkedBrowser)&&gBrowser.visibleTabs.includes(tab)&&!tab.closing&&
+        source.browsingContext.currentWindowGlobal===a&&tab.linkedBrowser.browsingContext.currentWindowGlobal===b;
+      other.disabled=true;
+      try{
+        if(!valid())throw Error();
+        const parts=await Promise.all([a,b].map(g=>g.getActor("RosavioPlus").sendQuery("RosavioPlus:Page",{compare:true})));
+        if(!valid()||parts.some(v=>typeof v!=="string"||!v.trim()))throw Error();
+        const clip=v=>v.slice(0,1990).replace(/[\uD800-\uDBFF]$/u,"");
+        text.value="A:\n"+clip(parts[0])+"\n\nB:\n"+clip(parts[1]);
+        question.value=extra[7];choices[2].checked=true;
+        result.textContent="";status.textContent=parts.some(v=>v.length>1990)?"⚠ "+numbers.format(1990)+" × 2":"";
+        other.hidden=true;text.focus();
+      }catch{status.textContent=words[50]}finally{other.disabled=false;refresh()}
+    };
     const page=add("button",words[46]);
     page.id="rv-use-page";
     page.onclick=async event=>{
@@ -241,6 +279,8 @@
       finally{refresh()}
     };
     function refresh(){
+      compare.disabled=!!active||!!text.value||!!question.value;
+      if(compare.disabled)other.hidden=true;
       page.disabled=!!active||!!text.value;
       question.hidden = task() !== "ask";
       run.disabled = !!active || !text.value.trim() || (!question.hidden && !question.value.trim());

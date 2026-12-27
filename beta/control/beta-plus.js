@@ -37,7 +37,7 @@ window.RosavioPlus=(()=>{
         new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2000);})]);
     } catch {return null;} finally {clearTimeout(timer);}
   }
-  const theme={colour:[0,1,2,3],size:[0,13,15,17,19],opacity:[100,90,80],pattern:[0,1,2]};
+  const theme={colour:[0,1,2,3],size:[0,13,15,17,19],opacity:[100,90,80],pattern:[0,1,2],spacing:[0,2,4,6]};
 // SPDX-License-Identifier: MPL-2.0
   const studioLabels=null /*STUDIO_WORDS*/;
   const effects={glass:true,glow:true,address:true,menus:true,compactNav:false};
@@ -111,8 +111,9 @@ window.RosavioPlus=(()=>{
   function apply(){
     applyStudio();
     const root=document.documentElement;
-    const {colour,size,opacity,pattern}=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
-    root.toggleAttribute("rosavio-studio",!!(wallpaper||colour||size||pattern||opacity!==100));
+    const {colour,size,opacity,pattern,spacing}=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
+    root.toggleAttribute("rosavio-studio",!!(spacing||wallpaper||colour||size||pattern||opacity!==100));
+    root.style.setProperty("--rv-gap",spacing+"px");
     root.style.setProperty("--rv-base",colours[colour]);
     root.style.setProperty("--rv-size",size?size+"px":"inherit");
     root.style.setProperty("--rv-opacity",opacity+"%");
@@ -200,7 +201,7 @@ window.RosavioPlus=(()=>{
           if(!win.closed && win.gBrowser && !PrivateBrowsingUtils.isWindowPrivate(win))
             tabs.push(...[...win.gBrowser.tabs].filter(allowed));
         }
-        let count=0,partial=0;
+        let count=0,partial=0;const matches=[];
         for(const [index,tab] of tabs.entries()){
           if(request!==revision||!dialog.open||!list.isConnected)return;
           if(!allowed(tab))continue;
@@ -211,6 +212,11 @@ window.RosavioPlus=(()=>{
           if(!result||result.limited)partial++;
           if(result?.match!==true||!allowed(tab)||tab.linkedBrowser.browsingContext.currentWindowGlobal!==global)continue;
           count++;
+          matches.push({result,tab,global});
+        }
+        if(request!==revision||!dialog.open||!list.isConnected)return;
+        for(const {result,tab,global} of matches.sort((a,b)=>b.result.score-a.result.score)){
+          if(!allowed(tab)||tab.linkedBrowser.browsingContext.currentWindowGlobal!==global){count--;continue;}
           const hit=button(list,tab.label,()=>{
             if(allowed(tab)&&global===tab.linkedBrowser.browsingContext.currentWindowGlobal){const win=tab.ownerGlobal;close();win.gBrowser.selectedTab=tab;win.focus();}
           });
@@ -244,7 +250,11 @@ window.RosavioPlus=(()=>{
       const original={...draft};
       const preview=add("div",body,words[34]+" · Rosavio Beta");
       preview.id="rv-theme-preview";
+      const sample=add("div",preview);
+      sample.style.display="flex";sample.style.flexWrap="wrap";
+      for(const v of [t[0],t[4],t[12]])add("span",sample,v).style.cssText="padding:4px 8px;border:1px solid currentColor;border-radius:8px";
       function paint(){
+        sample.style.gap=draft.spacing+"px";
         preview.style.backgroundColor=colours[draft.colour];
         preview.style.fontSize=draft.size?draft.size+"px":"inherit";
         preview.style.opacity=String(draft.opacity/100);
@@ -252,6 +262,7 @@ window.RosavioPlus=(()=>{
       }
       paint();
       option("colour",t[5],theme.colour,["🔵","🟢","🟣","🔴"],draft,paint);
+      option("spacing",window.rvBetaLabels[1],theme.spacing,["0 px","2 px","4 px","6 px"],draft,paint);
       option("size",t[6],theme.size,["Auto","13 px","15 px","17 px","19 px"],draft,paint);
       option("opacity",t[7],theme.opacity,["100 %","90 %","80 %"],draft,paint);
       option("pattern",t[8],theme.pattern,["◩","●","◈"],draft,paint);

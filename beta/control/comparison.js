@@ -22,5 +22,14 @@
       put(panel, 'h4', more[0]);
       const list = put(panel,'ul');
       for (const item of more.slice(1)) put(list,'li',item);
+      const extras=(null /*EXTRA27*/)[l10n.locale];
+      const exclusive=null /*EXCLUSIVE*/;
+      for(const i of [0,6,5])if(!exclusive.includes(i))put(list,'li',extras[i]);
+      if(exclusive.length){
+      put(panel,'h4',extras[9]);
+      const next=put(panel,'section');
+      next.className="rv-next-tools";
+      for(const i of exclusive)put(next,'p',extras[i]);
+      }
       content.append(panel);
     }
