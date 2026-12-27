@@ -22,6 +22,9 @@ NEXT_L=("linux","beta/linux-x64","27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0","50d
 EIGHT_W=("windows","beta/windows","85a0df4dfec58c51d726818f360dfebe562bbd7f","0884fbbf6debdc4b300992a4af9814112573f5c0")
 EIGHT_L=("linux","beta/linux-x64","38465fafa06d9923fc2741ae394b4cea3b1d4a48","a96649c16d8fefaee3c4967de698b41c781bca73")
 
+ATELIER_W=("windows","beta/windows","5eb444b872d2c9a0c012df7836d49ecac5391225","e9215a5156739e7598318d77d53065e68edffb60")
+ATELIER_L=("linux","beta/linux-x64","13d1523223d66a5aa58bdf7e9e56496039dfb005","804b985dff8cf94afe40e89d8e7147629d8acfd5")
+
 def transfer(c, current, item, previous, apply):
     platform, branch, base, candidate = item
     marker = "rosavio-vf-"+("win" if item == W else "linux")+"-51655208764"
@@ -41,6 +44,9 @@ def transfer(c, current, item, previous, apply):
     if item in (EIGHT_W,EIGHT_L):
         marker = "rosavio-eight27-"+("win" if item == EIGHT_W else "linux")+"-52032059772"
         prep = "prepared/eight27-"+platform
+    if item in (ATELIER_W,ATELIER_L):
+        marker = "rosavio-atelier27-"+("win" if item == ATELIER_W else "linux")+"-52094848135"
+        prep = "prepared/atelier27-"+platform
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):
