@@ -6,3 +6,27 @@
  #preferences-root setting-group:focus-within {box-shadow:0 0 0 2px #4598e65c;}
  #preferences-root setting-group :is(description,.description) {line-height:1.55;overflow-wrap:anywhere;}
 }
+
+@media (forced-colors:none) {
+ #preferences-root {
+  --page-nav-button-background-color-selected:light-dark(#dceeff,#123d66);
+  --page-nav-button-text-color-selected:light-dark(#073f78,#ccf0ff);
+  --page-nav-button-indicator-background-color:light-dark(#0964b6,#72d5ff);
+  --page-nav-button-border-radius:14px;
+ }
+ #preferences-root setting-pane moz-page-header {
+  padding-inline-start:12px;border-inline-start:4px solid light-dark(#1675cc,#62cfff);
+ }
+ #preferences-root setting-group > moz-card {
+  --card-border-color:light-dark(#bfdaf4,#335672);
+ }
+ #preferences-root :is(moz-page-nav-button,[role=tab]):is([selected],[aria-selected="true"]) {
+   font-weight:600;
+ }
+}
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ #preferences-root setting-pane moz-page-header {animation:rv-pane-title .24s ease-out}
+ #preferences-root setting-group:has(> .rv-fold) {transition:box-shadow .16s ease}
+ @keyframes rv-pane-title {from {opacity:.68;transform:translateY(4px)}}
+}

@@ -755,6 +755,7 @@
             if(!all.length)add("p",list,t[8]);
             for(const d of [...active,...recent]){
               const row=add("section",list);row.rvDownload=d;
+              row.dataset.transfer=d.succeeded?"complete":!d.stopped?"active":d.error?"error":"paused";
               add("strong",row,PathUtils.filename(d.target.path)).dir="auto";
               if(!d.stopped&&d.hasPartialData&&d.tryToKeepPartialData){
                 button(row,extra[2],()=>d.cancel().catch(()=>status.textContent=t[12]));

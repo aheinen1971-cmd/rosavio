@@ -341,7 +341,15 @@
         const answer = await response.json();
         if (!verifyAnswer(text.value, task(), answer.text)) throw Error();
         if (active !== request) return;
-        result.textContent = answer.text;
+        // Keep original whitespace and copy text. Never interpret model output as HTML.
+        const parts=document.createDocumentFragment();
+        for(const line of answer.text.split(/(?<=\n)/u)){
+          const part=add("span",line,parts);
+          if(/^\s*(?:#{1,4}\s|\*\*[^*]+\*\*\s*$)/u.test(line))part.className="rv-answer-heading";
+          else if(/^\s*(?:[-*•]|\d+[.)])\s/u.test(line))part.className="rv-answer-item";
+          else part.className="rv-answer-line";
+        }
+        result.replaceChildren(parts);
         status.textContent = (answer.clipped ? w[14]+" · " : "") + w[13];
       } catch {
         if (active === request) status.textContent = request.signal.aborted?w[12]:failure;
