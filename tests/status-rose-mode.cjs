@@ -1,21 +1,15 @@
 // Test the site's own assets without polling GitHub or Cloudflare.
-const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../docs'),base='https://aheinen1971-cmd.github.io/rosavio/';
+const {base,launch,localSite}=require('./status-test-browser.cjs');
+const path=require('node:path'),assert=require('node:assert/strict');
 const locales=require('../scripts/requested-languages.json').locales.map(k=>({'en-US':'en','es-ES':'es'})[k]||k);
 (async()=>{
- const browser=await chromium.launch({channel:process.env.QA_BROWSER||undefined});
+ const browser=await launch();
  try{
  assert.equal(locales.length,20);
  for(const lang of locales){
  const p=await browser.newPage({colorScheme:'dark', viewport:{width:1280,height:770}});
  const errors=[];
- p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/*',r=>{
-  const url=r.request().url();
-  if(!url.startsWith(base))return r.abort();
-  const file=path.resolve(root,new URL(url).pathname.slice('/rosavio/'.length).replace(/\/$/,'/index.html'));
-  return file.startsWith(root+path.sep)&&fs.existsSync(file)?r.fulfill({path:file}):r.abort();
- });
+ await localSite(p,errors);
  p.setDefaultTimeout(4000);
  const goto=async key=>{
    await p.goto(base+'status/?lang='+lang+'&project='+key);

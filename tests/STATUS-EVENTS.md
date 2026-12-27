@@ -21,3 +21,11 @@ Local validation, 5 December 2026:
 
 Not published. The removed Rosenpfad card remains removed; existing links,
 snapshot/live refresh, Cloudflare and browser build workflows are unchanged.
+
+## Local status checks
+Run both suites with `node --test tests/status-events-ui.cjs tests/status-rose-mode.cjs`.
+They use Playwright from the project or the local Node runtime and isolated
+browser contexts. On Windows, installed Edge is selected automatically.
+Otherwise install Playwright and its Chromium browser. QA_BROWSER can
+override the channel. The complete docs tree is served through request
+interception. No public server or network access is required.
