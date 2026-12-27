@@ -134,7 +134,17 @@ class StatusTests(unittest.TestCase):
   js=(root/'status.js').read_text(encoding='utf-8')
   self.assertNotIn('api.github.com',js)
   self.assertIn('rosavio-status-data/status.json',js)
-  self.assertIn('connect-src https://raw.githubusercontent.com',(root/'index.html').read_text(encoding='utf-8'))
+ def test_dashboard_connect_sources(self):
+  import re
+  docs=pathlib.Path(__file__).parents[1]/'docs'
+  common={'https://raw.githubusercontent.com','https://api.github.com',
+          'https://rosavio-live.a-heinen1971.workers.dev','wss://rosavio-live.a-heinen1971.workers.dev'}
+  for page,extra in [('status',{'https://rosavio-status-clock.a-heinen1971.workers.dev'}),('beta/status',set())]:
+   with self.subTest(page=page):
+    html=(docs/page/'index.html').read_text(encoding='utf-8')
+    policy,=re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"',html)
+    sources,=[d.split()[1:] for d in policy.split(';') if d.split()[:1]==['connect-src']]
+    self.assertCountEqual(sources,common|extra)
  def test_patch_version_beats_run_number(self):
   self.assertGreater(m.release_key({'tag_name':'v159.0.1-rosavio.2'}),m.release_key({'tag_name':'v159.0-rosavio.999999'}))
  def test_successful_skip_not_release(self):

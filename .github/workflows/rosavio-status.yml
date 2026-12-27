@@ -8,7 +8,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['scripts/build-status-dashboard.py', 'scripts/maintenance_http.py', '.github/workflows/rosavio-status.yml']
+    paths: ['tests/test_status_dashboard.py', 'scripts/build-status-dashboard.py', 'scripts/maintenance_http.py', '.github/workflows/rosavio-status.yml']
   schedule:
     # Refresh the existing schedule registration after missed schedule events.
     # Existing clock also checks missing regular Windows/Linux version checks.
