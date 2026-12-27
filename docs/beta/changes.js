@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: MPL-2.0
+const betaChanges = {
+  "windows": {
+    "85a0df4dfec58c51d726818f360dfebe562bbd7f": 1,
+    "5eb444b872d2c9a0c012df7836d49ecac5391225": 2,
+    "e9215a5156739e7598318d77d53065e68edffb60": 3
+  },
+  "linux": {
+    "13d1523223d66a5aa58bdf7e9e56496039dfb005": 2,
+    "804b985dff8cf94afe40e89d8e7147629d8acfd5": 3
+  },
+  "texts": {
+    "de": [
+      "Was ist neu in der Beta?",
+      "Im ☰-Menü steht beim Statuscenter kein „null“ mehr. So bleibt der Eintrag auch beim erneuten Öffnen lesbar.",
+      "Favoriten und einstellbare Abstände erleichtern den Zugriff auf häufige Befehle. Pausierte Downloads lassen sich der Reihe nach fortsetzen. Die Schutzansicht zeigt blockierte Quellen, die lokale KI kann zwei Tabs vergleichen. Beim Export bleibt der Lesefortschritt erhalten, damit du später an derselben Stelle weiterlesen kannst.",
+      "Zwei Seiten nebeneinander, bearbeitbare Bildschirmfotos, Lesefokus und eine Pausenansicht helfen beim konzentrierten Arbeiten. Du kannst Tabs aufräumen, Titel lokal von der KI gruppieren lassen und Sicherungen vergleichen, bevor du etwas übernimmst. Der Schutzbericht zeigt die heutigen Ereignisse und die letzten sieben Tage."
+    ],
+    "en": [
+      "What’s new in the Beta?",
+      "The ☰ menu no longer shows “null” beside the status center, so the entry stays readable when reopened.",
+      "Favorites and adjustable spacing put frequent commands within reach. Resume paused downloads in order, see blocked sources and compare two tabs with local AI. Export keeps your reading position so you can pick up where you left off.",
+      "Work with two pages side by side, edit screenshots, focus on a line or pause your view. Tidy tabs, group titles with local AI and compare backups before applying changes. The protection report shows today’s events and the past seven days."
+    ],
+    "fr": [
+      "Nouveautés de la bêta",
+      "Le menu ☰ n’affiche plus « null » près du centre d’état. L’entrée reste lisible à la réouverture.",
+      "Les favoris et l’espacement réglable facilitent l’accès aux commandes. Reprenez les téléchargements en pause dans l’ordre, consultez les sources bloquées et comparez deux onglets avec l’IA locale. L’export conserve votre position de lecture pour reprendre au bon endroit.",
+      "Affichez deux pages côte à côte, modifiez les captures, concentrez-vous sur une ligne ou faites une pause. Triez les onglets, regroupez les titres par IA locale et comparez les sauvegardes avant de choisir. Le rapport de protection couvre aujourd’hui et les sept derniers jours."
+    ],
+    "es": [
+      "Novedades de la beta",
+      "El menú ☰ ya no muestra «null» junto al centro de estado. La entrada sigue siendo legible al volver a abrirlo.",
+      "Los favoritos y el espaciado ajustable acercan los comandos habituales. Reanuda descargas en orden, revisa las fuentes bloqueadas y compara dos pestañas con IA local. La exportación conserva el punto de lectura para continuar donde lo dejaste.",
+      "Pon dos páginas en paralelo, edita capturas, enfoca una línea o haz una pausa. Ordena pestañas, agrupa títulos con IA local y compara copias antes de elegir. El informe de protección muestra los eventos de hoy y de los últimos siete días."
+    ],
+    "nl": [
+      "Nieuw in de bèta",
+      "In het ☰-menu staat geen ‘null’ meer naast het statuscentrum. De tekst blijft leesbaar als je het menu opnieuw opent.",
+      "Favorieten en instelbare tussenruimte maken opdrachten makkelijker bereikbaar. Hervat downloads op volgorde, bekijk geblokkeerde bronnen en vergelijk twee tabbladen met lokale AI. Je leespositie blijft bij export behouden zodat je verder kunt lezen.",
+      "Zet pagina’s naast elkaar, bewerk schermafbeeldingen, volg één regel of pauzeer. Ruim tabbladen op, groepeer titels met lokale AI en vergelijk back-ups voordat je kiest. Het beschermingsrapport toont vandaag en de afgelopen zeven dagen."
+    ],
+    "it": [
+      "Novità della beta",
+      "Il menu ☰ non mostra più «null» accanto al centro di stato. La voce resta leggibile anche riaprendo il menu.",
+      "Preferiti e spaziatura regolabile facilitano l’accesso ai comandi. Riprendi i download in ordine, controlla le fonti bloccate e confronta due schede con l’IA locale. L’esportazione conserva il punto di lettura per riprendere da dove eri rimasto.",
+      "Affianca due pagine, modifica le schermate, segui una riga o fai una pausa. Riordina le schede, raggruppa i titoli con l’IA locale e confronta i backup prima di scegliere. Il rapporto sulla protezione mostra oggi e gli ultimi sette giorni."
+    ],
+    "pt-PT": [
+      "Novidades da beta",
+      "O menu ☰ deixou de mostrar «null» junto ao centro de estado. O texto mantém-se legível ao reabrir o menu.",
+      "Os favoritos e o espaçamento ajustável facilitam o acesso aos comandos. Retome transferências por ordem, veja as fontes bloqueadas e compare dois separadores com IA local. A exportação guarda a posição de leitura para poder continuar onde ficou.",
+      "Coloque páginas lado a lado, edite capturas de ecrã, foque uma linha ou faça uma pausa. Organize separadores, agrupe títulos com IA local e compare cópias antes de escolher. O relatório de proteção mostra hoje e os últimos sete dias."
+    ],
+    "pl": [
+      "Nowości w wersji beta",
+      "W menu ☰ obok centrum stanu nie ma już napisu „null”. Po ponownym otwarciu wpis pozostaje czytelny.",
+      "Ulubione i regulowane odstępy ułatwiają dostęp do poleceń. Wznawiaj pobieranie po kolei, sprawdzaj blokowane źródła i porównuj dwie karty za pomocą lokalnej SI. Eksport zachowuje miejsce czytania, aby można było do niego wrócić.",
+      "Ustaw strony obok siebie, edytuj zrzuty, skup się na wierszu lub zrób przerwę. Uporządkuj karty, pogrupuj tytuły lokalną SI i porównaj kopie przed wyborem. Raport ochrony pokazuje zdarzenia z dziś i ostatnich siedmiu dni."
+    ],
+    "cs": [
+      "Novinky v betaverzi",
+      "V nabídce ☰ se u stavového centra již nezobrazuje „null“. Položka je čitelná i po opětovném otevření.",
+      "Oblíbené položky a nastavitelné rozestupy usnadňují přístup k příkazům. Obnovte stahování postupně, zobrazte blokované zdroje a porovnejte dvě karty pomocí místní AI. Export zachová místo pro pokračování ve čtení.",
+      "Zobrazte stránky vedle sebe, upravte snímky, zaměřte se na řádek nebo si dejte pauzu. Uspořádejte karty, seskupte názvy pomocí místní AI a před výběrem porovnejte zálohy. Přehled ochrany ukazuje dnešek a posledních sedm dní."
+    ],
+    "da": [
+      "Nyt i betaen",
+      "Menuen ☰ viser ikke længere »null« ved statuscentret. Teksten er læselig, når du åbner menuen igen.",
+      "Favoritter og justerbar afstand gør kommandoer lettere at finde. Genoptag downloads i rækkefølge, se blokerede kilder og sammenlign to faner med lokal AI. Eksporten gemmer læsepositionen, så du kan fortsætte samme sted.",
+      "Vis sider ved siden af hinanden, rediger skærmbilleder, fokusér på en linje eller hold pause. Ryd op i faner, gruppér titler med lokal AI og sammenlign sikkerhedskopier før dit valg. Beskyttelsesrapporten viser i dag og de sidste syv dage."
+    ],
+    "sv-SE": [
+      "Nytt i betan",
+      "Menyn ☰ visar inte längre ”null” vid statuscentret. Texten är läsbar även när menyn öppnas igen.",
+      "Favoriter och justerbara avstånd gör kommandon lättare att nå. Återuppta hämtningar i turordning, se blockerade källor och jämför två flikar med lokal AI. Exporten sparar läspositionen så att du kan fortsätta där du slutade.",
+      "Visa sidor sida vid sida, redigera skärmbilder, fokusera på en rad eller ta en paus. Städa bland flikar, gruppera rubriker med lokal AI och jämför säkerhetskopior innan du väljer. Skyddsrapporten visar i dag och de senaste sju dagarna."
+    ],
+    "nb-NO": [
+      "Nytt i betaen",
+      "Menyen ☰ viser ikke lenger «null» ved statussenteret. Teksten er lesbar også når du åpner menyen igjen.",
+      "Favoritter og justerbar avstand gjør kommandoer lettere å nå. Fortsett nedlastinger i rekkefølge, se blokkerte kilder og sammenlign to faner med lokal KI. Eksport lagrer leseposisjonen så du kan fortsette der du slapp.",
+      "Vis sider ved siden av hverandre, rediger skjermbilder, fokuser på en linje eller ta en pause. Rydd i faner, grupper titler med lokal KI og sammenlign sikkerhetskopier før du velger. Beskyttelsesrapporten viser i dag og de siste sju dagene."
+    ],
+    "fi": [
+      "Uutta beetaversiossa",
+      "☰-valikossa tilakeskuksen vieressä ei enää näy tekstiä ”null”. Kohta pysyy selkeänä myös avattaessa valikko uudelleen.",
+      "Suosikit ja säädettävät välit helpottavat komentojen käyttöä. Jatka latauksia järjestyksessä, tarkista estetyt lähteet ja vertaa kahta välilehteä paikallisella tekoälyllä. Vienti säilyttää lukukohdan, jotta voit jatkaa samasta paikasta.",
+      "Aseta sivut rinnakkain, muokkaa kuvakaappauksia, keskity riviin tai pidä tauko. Siisti välilehtiä, ryhmittele otsikoita paikallisella tekoälyllä ja vertaa varmuuskopioita ennen valintaa. Suojausraportti näyttää tämän päivän ja viimeiset seitsemän päivää."
+    ],
+    "tr": [
+      "Beta sürümündeki yenilikler",
+      "☰ menüsünde durum merkezinin yanında artık “null” görünmüyor. Menü yeniden açıldığında da yazı okunaklı kalıyor.",
+      "Favoriler ve ayarlanabilir aralıklar komutlara erişimi kolaylaştırır. İndirmelere sırayla devam edin, engellenen kaynakları görün ve iki sekmeyi yerel yapay zekâyla karşılaştırın. Okumaya kaldığınız yerden devam edebilmeniz için konum dışa aktarılır.",
+      "Sayfaları yan yana açın, ekran görüntülerini düzenleyin, satıra odaklanın veya ara verin. Sekmeleri düzenleyin, başlıkları yerel yapay zekâyla gruplayın ve seçmeden önce yedekleri karşılaştırın. Koruma raporu bugünü ve son yedi günü gösterir."
+    ],
+    "uk": [
+      "Що нового в бета-версії?",
+      "У меню ☰ біля центру стану більше немає напису «null». Після повторного відкриття пункт залишається читабельним.",
+      "Улюблені команди й регульовані відступи полегшують доступ. Відновлюйте завантаження по черзі, переглядайте заблоковані джерела й порівнюйте дві вкладки локальним ШІ. Експорт зберігає місце читання, щоб ви могли продовжити з нього.",
+      "Розмістіть сторінки поруч, редагуйте знімки екрана, зосередьтеся на рядку або зробіть паузу. Упорядкуйте вкладки, згрупуйте назви локальним ШІ та порівняйте копії перед вибором. Звіт про захист показує сьогоднішні події й останні сім днів."
+    ],
+    "el": [
+      "Τι νέο υπάρχει στην έκδοση beta;",
+      "Στο μενού ☰ δεν εμφανίζεται πια «null» δίπλα στο κέντρο κατάστασης. Η καταχώριση παραμένει ευανάγνωστη όταν ανοίγετε ξανά το μενού.",
+      "Τα αγαπημένα και τα ρυθμιζόμενα κενά διευκολύνουν την πρόσβαση στις εντολές. Συνεχίστε λήψεις με τη σειρά, δείτε αποκλεισμένες πηγές και συγκρίνετε δύο καρτέλες με τοπική ΤΝ. Η εξαγωγή διατηρεί τη θέση ανάγνωσης για να συνεχίσετε από εκεί.",
+      "Δείτε σελίδες δίπλα δίπλα, επεξεργαστείτε στιγμιότυπα, εστιάστε σε μια γραμμή ή κάντε παύση. Τακτοποιήστε καρτέλες, ομαδοποιήστε τίτλους με τοπική ΤΝ και συγκρίνετε αντίγραφα πριν επιλέξετε. Η αναφορά προστασίας δείχνει τη σημερινή ημέρα και τις τελευταίες επτά."
+    ],
+    "ja": [
+      "ベータ版の新機能と修正",
+      "☰ メニューのステータスセンターの横に「null」が表示されなくなり、開き直しても項目が読みやすくなりました。",
+      "お気に入りと間隔調整で、よく使う操作を選びやすくしました。ダウンロードの順次再開、ブロック元の確認、ローカル AI によるタブ比較ができます。読んだ位置も書き出され、続きから読めます。",
+      "ページを並べ、画面写真を編集し、特定の行に集中したり一時停止したりできます。タブを整理し、ローカル AI でタイトルを分類し、バックアップを比較してから選べます。保護レポートには今日と過去 7 日間の情報が表示されます。"
+    ],
+    "ko": [
+      "베타의 새로운 기능과 수정 사항",
+      "☰ 메뉴의 상태 센터 옆에 ‘null’이 표시되지 않아 메뉴를 다시 열어도 항목을 쉽게 읽을 수 있습니다.",
+      "즐겨찾기와 간격 조절로 자주 쓰는 명령에 쉽게 접근합니다. 다운로드를 순서대로 재개하고 차단된 출처를 보며 로컬 AI로 두 탭을 비교할 수 있습니다. 내보낼 때 읽던 위치를 저장해 이어서 읽을 수 있습니다.",
+      "두 페이지를 나란히 보고 화면 캡처를 편집하며 한 줄에 집중하거나 잠시 멈출 수 있습니다. 탭을 정리하고 로컬 AI로 제목을 분류하며 백업을 비교한 후 선택할 수 있습니다. 보호 보고서에는 오늘과 지난 7일이 표시됩니다."
+    ],
+    "ar": [
+      "ما الجديد في النسخة التجريبية؟",
+      "لم تعد كلمة «null» تظهر بجانب مركز الحالة في قائمة ☰، لتبقى القراءة واضحة عند فتحها مجددًا.",
+      "تسهّل المفضلة والمسافات القابلة للتعديل الوصول إلى الأوامر. استأنف التنزيلات بالترتيب وراجع المصادر المحظورة وقارن بين لسانين بالذكاء الاصطناعي المحلي. يحفظ التصدير موضع القراءة لتتابع من حيث توقفت.",
+      "اعرض صفحتين جنبًا إلى جنب وعدّل لقطات الشاشة وركّز على سطر أو خذ استراحة. رتّب الألسنة واجمع العناوين بالذكاء الاصطناعي المحلي وقارن النسخ الاحتياطية قبل الاختيار. يعرض تقرير الحماية أحداث اليوم وآخر سبعة أيام."
+    ],
+    "he": [
+      "מה חדש בגרסת הבטא?",
+      "המילה „null” הוסרה ליד מרכז המצב בתפריט ☰ כדי שהפריט יישאר קריא גם בפתיחה חוזרת.",
+      "המועדפים והריווח המתכוונן מקלים על הגישה לפקודות. אפשר לחדש הורדות לפי הסדר, לראות מקורות שנחסמו ולהשוות שתי לשוניות בעזרת בינה מקומית. הייצוא שומר את מיקום הקריאה כדי להמשיך מאותה נקודה.",
+      "אפשר להציג עמודים זה לצד זה, לערוך צילומי מסך, להתמקד בשורה או לקחת הפסקה. אפשר לסדר לשוניות, לקבץ כותרות בעזרת בינה מקומית ולהשוות גיבויים לפני הבחירה. דוח ההגנה מציג את היום ואת שבעת הימים האחרונים."
+    ]
+  }
+};

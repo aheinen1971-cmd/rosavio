@@ -226,7 +226,7 @@ function showInside(){
  const [body,setup]=assistant.querySelectorAll('p');
  const pub=channels[0].pub;
  el.hidden=false;
- el.querySelector('h2').textContent=heading+' · '+new Intl.DateTimeFormat(l,{dateStyle:'long'}).format(new Date(2026,11,25));
+ el.querySelector('h2').textContent=heading;
  tab.querySelector('summary').textContent=tabs+' · Windows & Linux';
  tab.querySelector('p').textContent=changes;
  assistant.querySelector('summary').textContent=ai+' · Windows & Linux';
@@ -260,9 +260,54 @@ function choose(value){
  $('extra').hidden=local||l!=='de';
  render()
 }
+// Read only the release commit already verified by the package and feed checks.
+const changeCache=new Map();
+async function loadChanges(c,pub){
+ if(!pub||typeof betaChanges==='undefined'||betaChanges[c.key]?.[pub.sha]||
+    !/^[a-f0-9]{40}$/.test(pub.sha)||changeCache.has(pub.sha))return;
+ try{
+  const url='https://raw.githubusercontent.com/aheinen1971-cmd/rosavio/'+pub.sha+'/beta/control/changes.json';
+  const response=await fetch(url,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)return;
+  const raw=await response.text();
+  if(raw.length>90000)return;
+  const data=JSON.parse(raw),translations={};
+  if(Object.keys(data).length!==20)return;
+  for(const key of Object.keys(betaChanges.texts)){
+   const row=data[({en:'en-US',es:'es-ES'})[key]||key];
+   if(!Array.isArray(row)||row.length!==2||!row.every(t=>typeof t==='string'&&t.trim()&&t.length<=1800))return;
+   translations[key]=row[1];
+  }
+  changeCache.set(pub.sha,translations);
+  if(c.pub===pub)render();
+ }catch{/* A missing translation file must never affect downloads. */}
+}
+function showChanges(date){
+ const section=$('beta-news');
+ if(!section || typeof betaChanges==='undefined')return;
+ const words=betaChanges.texts[l];
+ if(!words){section.hidden=true;return}
+ section.querySelector('h2').textContent=words[0];
+ const cards=[];
+ for(const {pub,key,p} of channels){
+  if(!pub)continue;
+  const card=node('article');
+  const label=node('bdi',p.label+' · '+pub.version);
+  const title=node('h3');title.append(label);card.append(title);
+  card.append(node('small',date(pub.timestamp)+' · '+pub.build));
+  const index=betaChanges[key]?.[pub.sha];
+  const copy=Number.isInteger(index)&&index>0?words[index]:changeCache.get(pub.sha)?.[l];
+  if(copy)card.append(node('p',copy));
+  card.append(link('GitHub · '+p.label+' ↗',pub.release));
+  cards.push(card);
+ }
+ section.querySelector('.grid').replaceChildren(...cards);
+ section.hidden=!cards.length;
+}
 function render(){
  showInside();
  const date=n=>new Intl.DateTimeFormat(l,{dateStyle:'medium',timeStyle:'short'}).format(n);
+ showChanges(date);
  const own=channels.find(c=>c.key===info?.platform),pub=own?.pub;
  $('local').hidden=!local;
  if(local){
@@ -329,6 +374,7 @@ async function refresh(c){
   const list=await c.p.runs(),run=list[0],jobs=await c.p.jobsFor(run);
   c.run=run;c.steps=c.p.phases.map((name,i)=>jobs.jobs.find(j=>j.name===c.p.job(i))?.steps?.find(s=>s.name===name));
   c.pub=await c.p.verified(list,jobs);
+  void loadChanges(c,c.pub);
  }catch{}finally{c.busy=false;c.at=Date.now();render()}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted){channels.forEach(refresh);if(local)document.dispatchEvent(new Event('BetaStatusRead'))}});
