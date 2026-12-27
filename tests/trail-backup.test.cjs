@@ -37,3 +37,14 @@ test('draft diff keeps both trails and reports added, removed and edited notes',
  assert.equal(JSON.stringify([before,after]),original);
  assert.equal(backup.changes(before,before).length,0);
 });
+
+test('optional reading progress is bounded and round trips alongside older steps',()=>{
+ for(const position of [0,1,68,100]){
+  const t={...trail,steps:[{...step,position},trail.steps[1]]};
+  assert.deepEqual(plain(backup.parse(backup.stringify(t))),t);
+  assert.equal(backup.changes(trail,t).length,1);
+ }
+ for(const position of [-1,101,0.5,null,'68',false,{}]){
+  assert.throws(()=>backup.stringify({...trail,steps:[{...step,position},trail.steps[1]]}));
+ }
+});

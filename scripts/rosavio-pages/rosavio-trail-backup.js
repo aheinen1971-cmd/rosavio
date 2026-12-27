@@ -11,14 +11,15 @@ var RosavioTrailBackup = (() => {
      !Number.isInteger(trail.current) || trail.current<0 || trail.current>=trail.steps.length ||
      Object.keys(trail).some(k=>!['name','current','steps'].includes(k)))throw Error('Invalid trail');
   const steps=trail.steps.map(step=>{
-   if(!step || Object.keys(step).some(k=>!['url','quote','note'].includes(k)) ||
+   if(!step || Object.keys(step).some(k=>!['url','quote','note','position'].includes(k)) ||
+      ('position' in step && (!Number.isInteger(step.position)||step.position<0||step.position>100)) ||
       typeof step.url!=='string' || step.url.length>8192 ||
       typeof step.quote!=='string' || !step.quote.trim() || step.quote.length>1200 ||
       typeof step.note!=='string' || step.note.length>700)throw Error('Invalid step');
    const url=new URL(step.url);
    if(!['https:','http:'].includes(url.protocol) || url.username || url.password ||
       !url.hash.includes(':~:text='))throw Error('Invalid URL');
-   return {url:url.href,quote:step.quote,note:step.note};
+   return {url:url.href,quote:step.quote,note:step.note,...('position' in step?{position:step.position}:{})};
   });
   if(new Set(steps.map(s=>s.url)).size!==steps.length)throw Error('Duplicate step');
   return {name:trail.name.trim(),current:trail.current,steps};
@@ -40,7 +41,7 @@ var RosavioTrailBackup = (() => {
   after.steps.forEach((s,i)=>{
    const old=prior.get(s.url);
    if(!old)rows.push(describe('+',s));
-   else if(old.note!==s.note||old.quote!==s.quote||old.i!==i)rows.push(describe('↔',s));
+   else if(old.position!==s.position||old.note!==s.note||old.quote!==s.quote||old.i!==i)rows.push(describe('↔',s));
    prior.delete(s.url);
   });
   for(const s of prior.values())rows.push(describe('−',s));

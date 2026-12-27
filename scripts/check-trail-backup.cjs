@@ -6,15 +6,22 @@ module.exports=async function checkTrailBackup(s){
  async function ready(){for(let i=0;i<100;i++){if(await content("return document.getElementById('save')?.disabled===false;"))return;await pause(100);}throw Error('Backup UI remained busy');}
  async function disk(){return chrome("return await IOUtils.readJSON(PathUtils.join(PathUtils.profileDir,'rosavio-workspace.json'));");}
  const baseline=await disk();assert.ok(baseline.trail);
- const before=await chrome(`const {Downloads}=ChromeUtils.importESModule('resource://gre/modules/Downloads.sys.mjs');
-  const dir=PathUtils.join(PathUtils.profileDir,'trail-backup-test');await IOUtils.makeDirectory(dir);
+ const folder=await chrome(`
+  const dir=PathUtils.join(PathUtils.profileDir,'trail-backup-test-'+Services.uuid.generateUUID().toString());await IOUtils.makeDirectory(dir);
   Services.prefs.setIntPref('browser.download.folderList',2);Services.prefs.setBoolPref('browser.download.useDownloadDir',true);
   const f=Cc['@mozilla.org/file/local;1'].createInstance(Ci.nsIFile);f.initWithPath(dir);Services.prefs.setComplexValue('browser.download.dir',Ci.nsIFile,f);
-  return (await (await Downloads.getList(Downloads.ALL)).getAll()).length;`);
- await content("document.getElementById('trail-export').click();return true;");
+  return dir;`);
+ assert.equal(typeof folder,'string');
+ await ready();
+ assert.equal(await content("const button=document.getElementById('trail-export');if(!button||button.disabled)return false;button.click();return true;"),true,'Export disabled');
  let exported;
- for(let i=0;i<100;i++){
-  exported=await chrome(`const {Downloads}=ChromeUtils.importESModule('resource://gre/modules/Downloads.sys.mjs');const all=await (await Downloads.getList(Downloads.ALL)).getAll();const d=all[${before}];return d?.succeeded?await IOUtils.readUTF8(d.target.path):null;`);
+ for(let i=0;i<300;i++){
+  exported=await chrome(`const {Downloads}=ChromeUtils.importESModule('resource://gre/modules/Downloads.sys.mjs');const all=await (await Downloads.getList(Downloads.ALL)).getAll();const path=PathUtils.join(${JSON.stringify(folder)},'Rosavio-Rosenpfad.json');
+    const d=all.find(item=>item.target.path===path);
+    if(d?.error||d?.canceled)throw Error('Backup download failed or cancelled');
+    if(d?.succeeded)return await IOUtils.readUTF8(path);
+    return null;`);
+  if(exported?.error)throw Error(exported.error);
   if(exported)break;await pause(100);
  }
  assert.ok(exported,'A real JSON backup must finish downloading');
