@@ -85,6 +85,12 @@ def install(content):
         raise ValueError("Unexpected update page layout")
     js = read(HERE / "comparison.js").replace("null /*DATA*/", json.dumps(data(),ensure_ascii=False))
     facts=json.loads(os.environ.get("RV_STABLE_FACTS") or read(HERE/"stable_facts.json"))
+    changes=json.loads(read(HERE / "changes.json"))
+    if set(changes)!=set(data()) or len(changes)!=20 or any(
+        not isinstance(pair,list) or len(pair)!=2 or not all(isinstance(t,str) and 0<len(t.strip())<=1800 for t in pair)
+        for pair in changes.values()):
+        raise ValueError("Expected Beta change explanations in all 20 languages")
+    js=js.replace("null /*CHANGES*/",json.dumps(changes,ensure_ascii=True))
     js=js.replace("null /*EXCLUSIVE*/",json.dumps(facts["exclusive"]))
     js=js.replace("null /*EXTRA27*/",json.dumps({k:v for k,*v in (line.split("|") for line in read(HERE/"extra.txt").splitlines())}))
     target.write_text(source.replace(marker,marker+"\n"+js),encoding="utf-8")

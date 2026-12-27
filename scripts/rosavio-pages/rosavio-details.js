@@ -59,7 +59,7 @@ function render(s) {
     const note = element('section', null, 'note'); note.append(element('h2', pick('Deine Entscheidungen bleiben bei dir', 'Your choices stay with you')), element('p', pick('Ein privates Fenster löscht nach dem Schließen bestimmte lokale Spuren, macht dich im Internet aber nicht anonym. Erweiterungen können je nach erteilten Berechtigungen auf Webseiten zugreifen. Prüfe deshalb auch ihre Berechtigungen.', 'A private window clears certain local traces after closing, but does not make you anonymous online. Extensions may access sites according to their granted permissions. Review their permissions too.')), link(pick('Erweiterungen verwalten', 'Manage extensions'), 'about:addons')); content.append(note);
   } else {
     const matches = edition?.version === s.version;
-    const notes = matches && edition.notes[l10n.locale];
+    const notes = null; // Beta uses the package-specific change list above its comparison.
     const previous = matches && edition.archive[l10n.locale];
     const headline = element('h2', 'Rosavio ' + s.version, 'version');
     headline.dir = 'ltr';

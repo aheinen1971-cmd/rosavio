@@ -8,6 +8,12 @@
         parent.append(node);
         return node;
       }
+      const [newsTitle,reason]=(null /*CHANGES*/)[l10n.locale];
+      const news=put(content,'section');
+      news.id='beta-news';
+      news.className='note highlight';
+      put(news,'h2',newsTitle);
+      put(news,'p',reason);
       put(panel, 'h2', heading);
       put(panel, 'p', hint);
       for (const [label, stable, beta] of rows) {
