@@ -13,6 +13,7 @@ module.exports = async function start(binary, profile, port=2844, options={}) {
   if(options.desktopEntry){if(process.platform!=='linux')throw Error('Desktop launch is Linux-only');delete browserEnv.MOZ_HEADLESS;}
   if(options.macApp){if(process.platform!=='darwin'||path.resolve(binary)!==path.join(path.resolve(options.macApp),'Contents/MacOS/rosavio'))throw Error('Matching native Mac app required');delete browserEnv.MOZ_HEADLESS;}
   const args=['-no-remote','-profile',profile,'--marionette','--remote-allow-system-access'];
+  const instancesBefore=options.desktopEntry&&options.pidNamespace ? flatpakRows() : null;
   const proc=spawn(options.macApp?'open':options.desktopEntry?'gio':binary,options.macApp?['-n','-W','-a',options.macApp,'--args',...args]:options.desktopEntry?['launch',options.desktopEntry]:['-headless',...args],{env:browserEnv,stdio:['ignore','ignore','pipe']});
   let launchError;proc.on('error',error=>{launchError=error;});
   proc.stderr.on('data',data=>fs.appendFileSync(path.join(profile,'browser.log'),data));
@@ -41,12 +42,38 @@ module.exports = async function start(binary, profile, port=2844, options={}) {
   }
   // A Flatpak PID belongs to its private namespace, not the host /proc tree.
   let desktopPID=options.desktopEntry&&!options.pidNamespace?(await command('WebDriver:ExecuteScript',{script:'return Services.appinfo.processID;',args:[]})).value:null;
-  if(options.desktopEntry&&options.pidNamespace){const rows=execFileSync('flatpak',['ps','--columns=application,pid'],{encoding:'utf8'}).trim().split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>x[0]==='io.github.aheinen1971_cmd.Rosavio');if(rows.length!==1||!/^\d+$/.test(rows[0][1]))throw Error('Cannot identify isolated Flatpak host process');desktopPID=Number(rows[0][1]);}
+  if (instancesBefore) {
+    const identity=(await command('WebDriver:ExecuteScript',{script:'return [Services.env.get("FLATPAK_ID"),Services.dirsvc.get("ProfD",Ci.nsIFile).path];',args:[]})).value;
+    if(identity?.[0]!==flatpakID || identity[1]!==profile) throw Error('Unexpected Flatpak test profile or application');
+    desktopPID=await identifyFlatpak(instancesBefore,flatpakRows,pause);
+  }
   return {proc,command,async script(script){return (await command('WebDriver:ExecuteAsyncScript',{script:`const done=arguments[arguments.length-1];(async()=>{${script}})().then(done,error=>done({error:String(error)}));`,args:[]})).value;},async close(){try{await command('Marionette:Quit',{flags:[options.orderlyQuit?'eAttemptQuit':'eForceQuit']});}catch{}socket.destroy();if(proc.exitCode===null)await new Promise(resolve=>{const timer=setTimeout(()=>{if(proc.exitCode===null)proc.kill();resolve();},10000);proc.once('exit',()=>{clearTimeout(timer);resolve();});});if(desktopPID){const alive=()=>{try{return fs.readFileSync('/proc/'+desktopPID+'/stat','utf8').split(') ')[1][0]!=='Z';}catch{return false;}};for(let i=0;i<100&&alive();i++)await pause(100);if(alive())throw Error('Desktop browser did not exit cleanly');}}};
   } catch(error) {
     // start() has not returned a session: callers cannot close its child/socket.
     if(socket)socket.destroy();
+    if(instancesBefore)proc.stderr.destroy();
     if(proc.exitCode===null){proc.kill();await new Promise(resolve=>{const timer=setTimeout(resolve,3000);proc.once('exit',()=>{clearTimeout(timer);resolve();});});}
     throw error;
   }
 };
+
+const flatpakID='io.github.aheinen1971_cmd.Rosavio';
+function flatpakRows(){
+  return execFileSync('flatpak',['ps','--columns=instance,pid,application'],
+    {encoding:'utf8',timeout:3000,env:{...process.env,LC_ALL:'C'}})
+    .split('\n').map(line=>line.trim().split(/\s+/))
+    .filter(row=>row[2]===flatpakID);
+}
+async function identifyFlatpak(before,read,wait){
+  const known=new Set(before.map(row=>row[0]));
+  let fresh;
+  for(let i=0;i<30;i++){
+    fresh=read().filter(row=>!known.has(row[0]));
+    if(fresh.length===1 && /^\d+$/.test(fresh[0][0]) && /^[1-9]\d*$/.test(fresh[0][1])){
+      return Number(fresh[0][1]);
+    }
+    await wait(200);
+  }
+  throw Error('Cannot identify isolated Flatpak host process: previous='+known.size+', new='+fresh.length);
+}
+module.exports.identifyFlatpak=identifyFlatpak;

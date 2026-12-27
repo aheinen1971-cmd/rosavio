@@ -38,4 +38,4 @@ const profile=path.join(root,'preserved-profile'),report=path.join(root,'before.
  if(typeof browserPagesIncluded!=='boolean')throw Error('Browser information-page capability check failed: '+JSON.stringify(browserPagesIncluded));
  if(browserPagesIncluded===true)await require('./check-browser-pages.cjs')(b,path.join(root,mode+'-browser-pages'));
  fs.writeFileSync(path.join(root,mode+'-report.json'),JSON.stringify({passed:true,identity,state,sandbox,fileIOTest,extensionTest,desktopTest,protectionUI,browserPagesTested:browserPagesIncluded===true,workspaceTested:mode==='verify'&&workspaceIncluded,workspacePreservation},null,2));
- }finally{try{if(b)await b.close();}finally{if(containerServer)await new Promise(r=>containerServer.close(r));}}})().catch(e=>{console.error(e);process.exitCode=1});
+ }finally{try{if(b)await b.close();}finally{if(containerServer)await new Promise(r=>containerServer.close(r));}}})().catch(e=>{console.error(e);process.exitCode=1;setTimeout(()=>process.exit(1),3000).unref()});
