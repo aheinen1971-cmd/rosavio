@@ -1,5 +1,16 @@
 """Read the published Stable tag, never run downloaded code."""
-import os,json,re,urllib.request
+import os,json,re,urllib.request,urllib.error,time
+
+def read_url(request,timeout):
+    for delay in (3,10,25,None):
+        try:
+            return urllib.request.urlopen(request,timeout=timeout)
+        except urllib.error.HTTPError as error:
+            error.close()
+            if delay is None or error.code not in (500,502,503,504):
+                raise
+            time.sleep(delay)
+
 from pathlib import Path
 
 def evidence(read):
@@ -21,7 +32,7 @@ if __name__=="__main__":
     def api(path):
         req=urllib.request.Request("https://api.github.com/repos/"+repo+"/"+path)
         req.add_unredirected_header("Authorization","Bearer "+os.environ["GH_TOKEN"])
-        with urllib.request.urlopen(req,timeout=25) as f:return json.load(f)
+        with read_url(req,timeout=25) as f:return json.load(f)
     release=api("releases/latest")
     tag=release["tag_name"]
     if release["draft"] or release["prerelease"] or not re.fullmatch(r"v[\d.]+-rosavio\.\d+",tag):raise ValueError("Unexpected Stable tag")
@@ -29,7 +40,7 @@ if __name__=="__main__":
     sha=ref["sha"]
     if ref["type"]!="commit" or not re.fullmatch("[0-9a-f]{40}",sha):raise ValueError("Unexpected Stable revision")
     def read(path):
-        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/{sha}/{path}",timeout=30) as f:return f.read(2000000).decode("utf8")
+        with read_url(f"https://raw.githubusercontent.com/{repo}/{sha}/{path}",timeout=30) as f:return f.read(2000000).decode("utf8")
     result=evidence(read)
     result["tag"]=tag
     print(tag,sha,result)
