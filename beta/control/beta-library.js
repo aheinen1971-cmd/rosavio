@@ -138,6 +138,37 @@
   "ar": "إيماءات الفأرة|شريط الخصوصية|شريط الأدوات|التشغيل السريع|مساحات العمل|اسحب بزر الفأرة الأيمن|رجوع|تقدم|إعادة التحميل|إغلاق اللسان|ملفات تعريف الارتباط|الصور|حظر طلبات الشبكة الجديدة في هذه النافذة. أعد تحميل الصفحة.|التباعد|الاسم|حفظ الألسنة الظاهرة|هذه النافذة فقط|إعداد",
   "he": "מחוות עכבר|סרגל פרטיות|סרגל כלים|הפעלה מהירה|סביבות עבודה|גרירה בלחצן הימני|אחורה|קדימה|טעינה מחדש|סגירת לשונית|עוגיות|תמונות|חסימת בקשות רשת חדשות בחלון הזה. יש לרענן את הדף.|מרווח|שם|שמירת לשוניות גלויות|רק בחלון זה|הגדרה"
 });
+    const extraWords=null /*EXTRA27*/;
+    const extra=window.rvBetaLabels=extraWords?.[locale]||extraWords?.["en-US"];
+    // Only resume downloads deliberately queued in this window. Never restart errors.
+    const pendingDownloads=[];
+    let queueBusy=false;
+    const resumable=d=>d.stopped&&d.canceled&&d.hasPartialData&&!d.error&&!d.succeeded;
+    async function pump(){
+      if(queueBusy||!pendingDownloads.length||window.closed)return;
+      queueBusy=true;
+      try{
+        const {Downloads}=ChromeUtils.importESModule("resource://gre/modules/Downloads.sys.mjs");
+        const all=await (await Downloads.getList(Downloads.PUBLIC)).getAll();
+        if(window.closed||all.some(d=>!d.stopped))return;
+        while(pendingDownloads.length){
+          const d=pendingDownloads.shift();
+          if(all.includes(d)&&resumable(d)){d.start().catch(()=>{});break}
+        }
+      }finally{queueBusy=false}
+    }
+    let queueTimer;
+    function prioritize(d){
+      if(!resumable(d))return;
+      const i=pendingDownloads.indexOf(d);
+      if(i>=0)pendingDownloads.splice(i,1);
+      else pendingDownloads.unshift(d);
+      if(!queueTimer)queueTimer=setInterval(()=>{
+        if(!pendingDownloads.length){clearInterval(queueTimer);queueTimer=null;return}
+        pump().catch(Cu.reportError);
+      },1000);
+    }
+    window.addEventListener("unload",()=>{clearInterval(queueTimer);pendingDownloads.length=0},{once:true});
     const center=(null /*CENTER*/)?.[locale];
     const tools = (translations[locale.split("-")[0]] || translations.en).split("|");
     const scope = ({"de":"Nur nachgeladene Inhalte. Cookies werden dabei nicht mitgesendet.","en":"Only subresources. Cookies are omitted from those requests.","fr":"Uniquement les sous-ressources. Les cookies ne sont pas envoyés avec ces requêtes.","es":"Solo recursos secundarios. Estas solicitudes no envían cookies.","nl":"Alleen subbronnen. Deze verzoeken versturen geen cookies.","it":"Solo risorse secondarie. Queste richieste non inviano cookie.","pt":"Apenas recursos secundários. Estes pedidos não enviam cookies.","pl":"Tylko zasoby podrzędne. Te żądania nie wysyłają ciasteczek.","cs":"Jen dílčí zdroje. S požadavky se neodesílají cookies.","da":"Kun underressourcer. Disse anmodninger sender ikke cookies.","sv":"Endast delresurser. Dessa förfrågningar skickar inga kakor.","nb":"Bare underressurser. Disse forespørslene sender ikke informasjonskapsler.","fi":"Vain aliresurssit. Nämä pyynnöt eivät lähetä evästeitä.","tr":"Yalnız alt kaynaklar. Bu isteklerde çerez gönderilmez.","uk":"Лише підресурси. Ці запити не надсилають куки.","el":"Μόνο επιμέρους πόροι. Αυτά τα αιτήματα δεν στέλνουν cookies.","ja":"サブリソースのみ。これらのリクエストには Cookie を送信しません。","ko":"하위 리소스만 해당합니다. 이 요청에는 쿠키를 보내지 않습니다.","ar":"للموارد الفرعية فقط. لا تُرسل ملفات تعريف الارتباط مع هذه الطلبات.","he":"רק משאבי משנה. בקשות אלה אינן שולחות עוגיות."} )[locale.split("-")[0]];
@@ -337,6 +368,13 @@
         if(help)add("p",body,m[3]);
         const engine=add("div",body,"uBlock Origin · "+(active()?shield[1]:shield[2]));
         engine.className="rv-engine";
+        const protectionCount=add("p",body,extra[5]+" · —");
+        protectionCount.id="rv-block-count";
+        try{
+          const log=JSON.parse(browser.getContentBlockingLog());
+          const blocked=Object.values(log).filter(events=>Array.isArray(events)&&events.some(row=>row[1]===true));
+          protectionCount.textContent=extra[5]+" · "+new Intl.NumberFormat(locale).format(blocked.length);
+        }catch{}
         if(!active()){
           button(body,"about:addons",()=>{close();open("about:addons");});
           return;
@@ -643,12 +681,26 @@
             const all=await (await Downloads.getList(Downloads.PUBLIC)).getAll();
             if(!list.isConnected)return;
             const active=all.filter(d=>!d.stopped);
-            const recent=all.filter(d=>d.stopped).slice(-10).reverse();
+            const recent=[...all.filter(resumable),...all.filter(d=>d.stopped&&!resumable(d)).slice(-10).reverse()];
+            const focus=list.contains(document.activeElement)?document.activeElement:null;
+            const prev=focus?.closest("section")?.rvDownload;
             list.replaceChildren();
             if(!all.length)add("p",list,t[8]);
             for(const d of [...active,...recent]){
-              const row=add("section",list);
+              const row=add("section",list);row.rvDownload=d;
               add("strong",row,PathUtils.filename(d.target.path)).dir="auto";
+              if(!d.stopped&&d.hasPartialData&&d.tryToKeepPartialData){
+                button(row,extra[2],()=>d.cancel().catch(()=>status.textContent=t[12]));
+              }else if(resumable(d)){
+                const index=pendingDownloads.indexOf(d);
+                button(row,extra[3],()=>{
+                  if(!resumable(d))return;
+                  const i=pendingDownloads.indexOf(d);
+                  if(i>=0)pendingDownloads.splice(i,1);
+                  d.start().catch(()=>status.textContent=t[12]);
+                });
+                button(row,(index<0?"":"✓ "+(index+1)+" · ")+extra[4],()=>{prioritize(d);status.textContent=pendingDownloads.includes(d)?"✓ "+extra[4]:"";});
+              }
               const bar=add("progress",row);
               bar.setAttribute("aria-label",PathUtils.filename(d.target.path));
               bar.max=100;
@@ -658,6 +710,11 @@
               add("small",row,d.stopped?(d.succeeded?"✓ 100 %":d.error?"⚠":"■"):
                 (d.hasProgress?d.progress+" % · ":"")+(speed>0?fmt.format(speed/1024)+" KiB/s":"—")+
                 (speed>0&&d.hasProgress&&remaining>0?" · ≈ "+time.format(Math.ceil(remaining/speed)):""));
+            }
+            if(prev){
+              const row=Array.from(list.children).find(r=>r.rvDownload===prev);
+              const buttons=Array.from(row?.querySelectorAll("button")||[]);
+              (buttons.find(b=>b.textContent===focus.textContent)||buttons[0])?.focus({preventScroll:true});
             }
           }catch{if(list.isConnected)list.textContent=t[12]}
           finally{busy=false}
@@ -773,6 +830,61 @@
       });
       anchor.after(shortcut);
       addCenter("appMenu-rosavio-status","toolbarbutton",anchor.parentNode,shortcut.nextSibling);
+      const panel=PanelUI.mainView,host=anchor.parentNode;
+      const key="browser.rosavio.beta.pinnedMenu";
+      const html=(tag,parent)=>parent.appendChild(document.createElementNS("http://www.w3.org/1999/xhtml",tag));
+      const tools=document.createXULElement("vbox");
+      tools.id="rv-menu-tools";host.prepend(tools);
+      const input=html("input",tools);
+      input.type="search";input.placeholder=center[42];input.setAttribute("aria-label",center[42]);input.maxLength=80;
+      const fav=html("details",tools),summary=html("summary",fav),options=html("div",fav);
+      const none=html("small",tools);none.textContent=t[8];none.hidden=true;
+      const entries=()=>Array.from(host.children).filter(el=>el.localName==="toolbarbutton"&&el.id&&el.getAttribute("label")&&!el.hidden);
+      const fold=v=>v.normalize("NFKC").toLocaleLowerCase(locale);
+      function filter(){
+        const q=fold(input.value.trim());
+        let count=0;
+        for(const el of host.children){
+          if(el===tools)continue;
+          const name=el.getAttribute("label")||el.textContent;
+          const match=!q||fold(name).includes(q);
+          el.toggleAttribute("rv-filtered",!match);
+          if(match&&!el.hidden&&el.localName==="toolbarbutton")count++;
+        }
+        none.hidden=!q||count>0;
+      }
+      function pins(){
+        let ids=[];
+        try{const a=JSON.parse(Services.prefs.getStringPref(key,"[]"));if(Array.isArray(a))ids=a.filter(x=>typeof x==="string")}catch{}
+        options.replaceChildren();
+        const update=()=>{
+          summary.textContent="★ "+extra[0]+" · "+ids.length;
+          for(const el of entries())el.toggleAttribute("rv-pinned",ids.includes(el.id));
+        };
+        for(const el of entries()){
+          const label=html("label",options),check=html("input",label);
+          check.type="checkbox";check.checked=ids.includes(el.id);
+          check.disabled=Services.prefs.prefIsLocked(key);
+          label.append(document.createTextNode(el.getAttribute("label")));
+          check.onchange=e=>{
+            if(!e.isTrusted||check.disabled)return;
+            ids=ids.filter(id=>id!==el.id);
+            if(check.checked)ids.push(el.id);
+            Services.prefs.setStringPref(key,JSON.stringify(ids));update();
+          };
+        }
+        update();filter();
+      }
+      input.oninput=filter;
+      input.onkeydown=e=>{
+        if(e.key==="Escape"&&input.value){e.preventDefault();e.stopPropagation();input.value="";filter()}
+      };
+      panel.addEventListener("ViewShowing",pins);
+      PanelUI.panel?.addEventListener("popuphidden",e=>{
+        if(e.target!==PanelUI.panel)return;
+        input.value="";fav.open=false;filter();
+      });
+      pins();
     }).catch(error=>Cu.reportError(error));
   },{once:true});
 })();

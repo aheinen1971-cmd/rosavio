@@ -203,7 +203,11 @@ window.addEventListener('load', () => {
       if (target.href.split('#')[0] !== original.href.split('#')[0]) return;
       const {RosavioWorkspaceParent} = ChromeUtils.importESModule('resource:///actors/RosavioWorkspaceParent.sys.mjs');
       const excerpt = quote.slice(0,1000).replace(/[\uD800-\uDBFF]$/, '');
-      await RosavioWorkspaceParent.addPlace(window,{url:target.href,quote:excerpt+(excerpt.length<quote.length?'…':'')});
+      const current=context.browser.browsingContext.currentWindowGlobal;
+      let position=null;
+      try{position=await current.getActor("RosavioPlus").sendQuery("RosavioPlus:Position")}catch{}
+      if(context.browser!==gBrowser.selectedBrowser||context.browser.currentURI.spec!==source||context.browser.browsingContext.currentWindowGlobal!==current)return;
+      await RosavioWorkspaceParent.addPlace(window,{url:target.href,position,quote:excerpt+(excerpt.length<quote.length?'…':'')});
       openTrustedLinkIn('about:rosavio-notes','tab');
     } catch (error) {
       Cu.reportError(error);

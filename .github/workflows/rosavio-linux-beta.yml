@@ -70,6 +70,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y autoconf2.13 build-essential curl git nasm pkg-config libgtk-3-dev libdbus-glib-1-dev libxt-dev libasound2-dev libpulse-dev libdrm-dev libx11-xcb-dev libgl1-mesa-dev libnss3-tools python3-venv unzip zip xvfb dbus-x11 desktop-file-utils
           python -m pip install -r requirements.txt
+      - name: Read comparison facts from the published Stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 beta/control/stable_facts.py
       - name: Build Linux Beta from verified Firefox source
         env:
           STABLE_VERSION: ${{ needs.admission.outputs.version }}

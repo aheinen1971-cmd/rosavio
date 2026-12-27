@@ -79,6 +79,11 @@ const [binary,root]=process.argv.slice(2);
      const dialog=document.getElementById("rosavio-beta-library");
      const command=dialog.querySelector("#rv-commands input");
      const center=window.rosavioCenterWords;
+       const labels27=window.rvBetaLabels;
+       if(labels27?.length!==10||labels27.some(v=>!v.trim())||
+          PanelUI.mainView.querySelector('#rv-menu-tools input')?.placeholder!==center[42]||
+          !PanelUI.mainView.querySelector('#rv-menu-tools details summary'))
+         throw Error("Beta menu search or favorites missing");
      if(!command||command.placeholder!==center[42])throw Error("Missing command search");
      for(const i of [43,44,48,49,51]){
        command.value=center[i];

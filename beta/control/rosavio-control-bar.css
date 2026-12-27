@@ -257,3 +257,13 @@
 #rv-transfers progress {width:100%;accent-color:#3284da}
 #rv-theme-preview {color:white;padding:16px;margin-block:8px;border-radius:12px;background-size:16px 16px;text-shadow:0 1px 3px #000}
 #rv-use-page {white-space:normal;overflow-wrap:anywhere}
+
+#rv-menu-tools{order:-3;padding:6px 12px;color:inherit}
+#rv-menu-tools input[type=search]{box-sizing:border-box;width:100%;padding:6px;border-radius:10px;border:1px solid currentColor;color:inherit;background:transparent}
+#rv-menu-tools details>div{max-height:180px;overflow:auto}
+#rv-menu-tools label{display:block;padding:3px;white-space:normal}
+#appMenu-mainView [rv-filtered]{display:none!important}
+#appMenu-mainView [rv-pinned]{order:-2;background:color-mix(in srgb,#287dde 18%,transparent)}
+#appMenu-mainView [rv-pinned]::before{content:"★";margin-inline-end:4px}
+:root[rosavio-studio] #nav-bar-customization-target>toolbarbutton{margin-inline-end:var(--rv-gap,0px)}
+#rosavio-ai select{max-width:100%;min-width:0}

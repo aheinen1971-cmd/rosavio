@@ -116,3 +116,16 @@ test("Every control label, gesture and confirmation is bundled in all 20 locales
  const markup=read("beta/control/options.html")+read("beta/control/placement.html");
  assert.deepEqual(Array.from(markup.matchAll(/data-center="(\d+)"/g),m=>Number(m[1])),Array.from({length:29},(_,i)=>i));
 });
+
+test('Beta menu, downloads and comparison labels in every locale',()=>{
+ const rows=read('beta/control/extra.txt').trim().split(/\r?\n/).map(x=>x.split('|'));
+ assert.deepEqual(rows.map(x=>x[0]).sort(),Object.keys(words).sort());
+ for(const row of rows){assert.equal(row.length,11);assert(row.every(x=>x.trim()))}
+});
+test('Reading position stays bounded and does not report background tabs',()=>{
+ const c=new Child(),w={scrollY:37,scrollMaxY:100};
+ c.document={location:{protocol:'https:'},readyState:'complete',defaultView:w};
+ const pos=()=>c.receiveMessage({name:'RosavioPlus:Position'});
+ assert.equal(pos(),37);w.scrollY=101;assert.equal(pos(),100);
+ w.scrollY=-1;assert.equal(pos(),0);c.document.hidden=true;assert.equal(pos(),null);
+});
