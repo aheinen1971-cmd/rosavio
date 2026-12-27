@@ -34,14 +34,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          marker=rosavio-care27-linux-52112329325
+          marker=rosavio-glow27-linux-52167982551
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$marker-reserved" --jq .object.sha)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/beta/linux-x64" --jq .object.sha)" = "$GITHUB_SHA"
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$marker-started" -f sha="$GITHUB_SHA"
       - name: Test Linux Beta boundaries
         run: |
           python3 -m unittest discover -s beta -p "test_*.py"
-          node --test tests/beta-linux-port.test.cjs tests/media-*.test.cjs tests/video-finder-*.test.cjs tests/pdf-release-redirect.test.cjs tests/beta-plus.test.cjs tests/beta-library.test.cjs tests/beta-shield.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
+          node --test beta/test-glow.cjs tests/beta-linux-port.test.cjs tests/media-*.test.cjs tests/video-finder-*.test.cjs tests/pdf-release-redirect.test.cjs tests/beta-plus.test.cjs tests/beta-library.test.cjs tests/beta-shield.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
       - name: Verify public Linux Stable and test Beta boundaries
         id: stable
         env:
