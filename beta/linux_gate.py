@@ -73,9 +73,9 @@ def checked_asset(release, name, download=True, *, fetch=read):
     return data
 
 
-PREVIOUS = "b14c86cbfaa7eb9398b8012e481f004f160bdfab"
-WINDOWS = "1caa073afb7431fac874a419f408b2424b82d8e5"
-NEXT_WINDOWS = "85a0df4dfec58c51d726818f360dfebe562bbd7f"
+PREVIOUS = "38465fafa06d9923fc2741ae394b4cea3b1d4a48"
+WINDOWS = "85a0df4dfec58c51d726818f360dfebe562bbd7f"
+NEXT_WINDOWS = "0884fbbf6debdc4b300992a4af9814112573f5c0"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
@@ -128,7 +128,7 @@ def previous(fetch=read):
             checked_asset(rel, "Rosavio-Beta-Setup.exe", False)
             return
         tags = api("git/matching-refs/tags/rosavio-beta-linux-x64-")
-        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261224224254", "refs/tags/rosavio-beta-linux-x64-20261225041323", "refs/tags/rosavio-beta-linux-x64-20261225121804","refs/tags/rosavio-beta-linux-x64-20261225174257","refs/tags/rosavio-beta-linux-x64-20261226110826","refs/tags/rosavio-beta-linux-x64-20261226183953", "refs/tags/rosavio-beta-linux-x64-20261224194640", "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
+        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261224224254", "refs/tags/rosavio-beta-linux-x64-20261225041323", "refs/tags/rosavio-beta-linux-x64-20261225121804","refs/tags/rosavio-beta-linux-x64-20261225174257","refs/tags/rosavio-beta-linux-x64-20261226110826","refs/tags/rosavio-beta-linux-x64-20261226183953","refs/tags/rosavio-beta-linux-x64-20261226213905", "refs/tags/rosavio-beta-linux-x64-20261224194640", "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
         archive = checked_asset(rel, ARCHIVE, False)
         checks = json.loads(checked_asset(rel, "checks.json", fetch=fetch))
         require(checks["run"] == run_id and checks["commit"] == sha and checks["buildID"] == build
@@ -139,8 +139,8 @@ def previous(fetch=read):
         return dict(head=head, buildID=build, version=version, url=archive["browser_download_url"],
                     size=archive["size"], sha256=checks["archive"])
 
-    verify("win64", "beta/windows", WINDOWS, "52012227564", "rosavio-beta-feed")
-    return verify("linux-x64", BRANCH, PREVIOUS, "52012240674", BETA_FEED)
+    verify("win64", "beta/windows", WINDOWS, "52032059772", "rosavio-beta-feed")
+    return verify("linux-x64", BRANCH, PREVIOUS, "52032252152", BETA_FEED)
 
 
 def check(fetch=read):
