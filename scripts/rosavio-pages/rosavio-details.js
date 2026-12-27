@@ -69,14 +69,20 @@ function render(s) {
     content.append(headline);
     const workspaceText = RosavioWorkspaceL10n.forLocale(l10n.locale).text;
     if (notes) {
+      if (edition.changeId) document.documentElement.dataset.changeId = edition.changeId;
       content.append(element('h2',pick('Neu in dieser Ausgabe','New in this edition')));
       const grid = element('div',null,'cards');
-      for (const [i,name] of [workspaceText('Tabs aufräumen'),workspaceText('Installierte Updates')].entries()) {
+      for (const [i,name] of (edition.headings?.[l10n.locale] || [workspaceText('Tabs aufräumen'),workspaceText('Installierte Updates')]).entries()) {
         const card = element('section',null,'note highlight');
         card.append(element('small','0'+(i+1)),element('h3',name),element('p',notes[i]));
         grid.append(card);
       }
       content.append(grid);
+    }
+    if (matches && edition.firefox?.[l10n.locale]) {
+      const section = element('details',null,'archive');
+      section.append(element('summary','Firefox '+s.version+' · Mozilla'),element('p',edition.firefox[l10n.locale]));
+      content.append(section);
     }
     if (previous) {
       const details=element('details',null,'archive');

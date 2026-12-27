@@ -29,6 +29,7 @@ module.exports=async function checkPageLocales(session,locale,root,options={}){
     const edition=require('./rosavio-pages/edition.json');
     const info=await session.script(`return {
      build:document.getElementById('build')?.textContent,
+     changeId:document.documentElement.dataset.changeId,
      notes:[...document.querySelectorAll('.highlight p')].map(p=>p.textContent),
      rose:document.querySelector('.bloom')?.getBoundingClientRect().width>0,
      links:[...document.querySelectorAll('.sources a')].map(a=>a.getAttribute('href'))
@@ -36,7 +37,8 @@ module.exports=async function checkPageLocales(session,locale,root,options={}){
     await session.command('Marionette:SetContext',{value:'chrome'});
     const app=await session.script('return {version:Services.appinfo.version,id:Services.appinfo.appBuildID};');
     const slug=({'en-US':'en','es-ES':'es',de:'index'})[locale]||locale;
-    const expected=app.version===edition.version?edition.notes[locale]:[];
+    const expected=info.changeId ? require('./stable-changes.json')[locale].map(row=>row[1]) :
+      app.version===edition.version?edition.notes[locale]:[];
     if(!info.rose||!info.build?.includes('Rosavio '+app.version)||!info.build.includes('Build '+app.id)||
        !info.links.includes('https://aheinen1971-cmd.github.io/rosavio/'+slug+'.html#rosavio-news')||
        !info.links.includes('https://www.mozilla.org/'+locale+'/firefox/'+app.version+'/releasenotes/')||

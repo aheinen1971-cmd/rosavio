@@ -21,6 +21,15 @@ async function verifyLocale(locale, label, profile) {
       (label ? result.about !== label : (!result.about || !result.about.includes('Rosavio') || result.about === 'About Rosavio'))) {
    throw Error('Language verification failed for ' + locale + ': ' + JSON.stringify(result));
   }
+  const panelTexts = await session.script(`
+    const ids = ['header','body','link-text'].map(key => ({id:'rosavio-protections-panel-' + key}));
+    return await document.l10n.formatValues(ids);
+  `);
+  if (!Array.isArray(panelTexts) || panelTexts.length !== 3 ||
+      panelTexts.some(text => !text?.trim() || text.startsWith('rosavio-protections-panel-'))) {
+    throw Error('Missing local protection panel text in ' + locale);
+  }
+  result.protectionPanelTexts = panelTexts;
   result.startup = await require('./check-startup.cjs')(session, locale);
   result.settingsTexts = await require('./check-settings-copy.cjs')(session, locale);
   result.classicMenus = await require('./check-classic-menus.cjs')(session, locale);
@@ -74,6 +83,16 @@ function transientWindowsProcessFailure(error, profile) {
     result = await verifyLocale(locale, label, profile + '-retry');
    }
    if (firstFailure) result.firstAttempt = firstFailure;
+   const logfile = path.join(firstFailure ? profile + '-retry' : profile, 'browser.log');
+   if (fs.existsSync(logfile)) {
+    const log = fs.readFileSync(logfile, 'utf8');
+    if (/protectionsPanel\.ftl: Attempt to override an existing message: "(?:cfr|rosavio)-protections-panel-/.test(log)) {
+     throw Error('Duplicate protection panel translation in ' + locale);
+    }
+    if (process.platform === 'win32' && /shell_windows::(?:taskbar::shortcut\] Error matching shortcut|limited_access_features\] Error generating feature token)/.test(log)) {
+     throw Error('Unexpected shell registration probe in isolated Windows test for ' + locale);
+    }
+   }
    reports.push(result);
   } catch (error) {
    fs.mkdirSync(root, {recursive:true});

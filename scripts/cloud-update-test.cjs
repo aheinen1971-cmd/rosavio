@@ -61,7 +61,7 @@ const binary=path.join(install,'rosavio.exe');
     fs.writeFileSync(path.join(process.env.ROSAVIO_RELEASE_DIR,production?'public-protection-toolbar.png':'local-protection-toolbar.png'),Buffer.from(protectionShot,'base64'));
     const workspaceAfter=await require('./check-workspace-state.cjs')(session,install,'verify');
     await require('./check-workspace.cjs')(session,path.join(process.env.ROSAVIO_RELEASE_DIR,production?'public-workspace-check':'local-workspace-check'));
-    await require('./check-browser-pages.cjs')(session,path.join(process.env.ROSAVIO_RELEASE_DIR,production?'public-browser-pages-check':'local-browser-pages-check'));
+    const pageProof=await require('./check-browser-pages.cjs')(session,path.join(process.env.ROSAVIO_RELEASE_DIR,production?'public-browser-pages-check':'local-browser-pages-check'));
     await session.close();session=null;
     if(!production){
       const tampered=path.join(root,'tampered.mar');
@@ -72,7 +72,7 @@ const binary=path.join(install,'rosavio.exe');
       if(verifier.error||verifier.status===0)throw Error('Tampered MAR negative test failed');
       fs.unlinkSync(tampered);
     }
-    fs.writeFileSync(path.join(process.env.ROSAVIO_RELEASE_DIR,production?'public-update-test.json':'local-update-test.json'),JSON.stringify({passed:true,testedAt:new Date().toISOString(),before,check,after,status,signatureVerificationDisabled:false,browserPagesAfterUpdatePassed:true,workspaceAfterUpdatePassed:true,workspaceBefore,workspaceAfter,preservationBefore,preservationAfter,bookmarksPreserved:true},null,2));
+    fs.writeFileSync(path.join(process.env.ROSAVIO_RELEASE_DIR,production?'public-update-test.json':'local-update-test.json'),JSON.stringify({passed:true,testedAt:new Date().toISOString(),before,check,after,status,signatureVerificationDisabled:false,changeId:pageProof.updates.changeId,browserPagesAfterUpdatePassed:true,workspaceAfterUpdatePassed:true,workspaceBefore,workspaceAfter,preservationBefore,preservationAfter,bookmarksPreserved:true},null,2));
     console.log('Native '+(production?'public':'local')+' update, restart and preference preservation passed.');
   }finally{if(session)await session.close();if(server)await new Promise(resolve=>server.close(resolve));if(containerServer)await new Promise(resolve=>containerServer.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1});

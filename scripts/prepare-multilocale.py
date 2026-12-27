@@ -21,6 +21,7 @@ for locale in ('fr', 'es-ES', 'nl', 'it', 'pt-PT', 'pl', 'cs', 'da', 'sv-SE', 'n
   if file.name == 'moreFromMozilla.ftl':
       text = mobile['mobile_label'](text, locale)
   file.write_text(text,encoding='utf-8',newline='\n')
+runpy.run_path(str(pathlib.Path(__file__).with_name('stable_panel.py')))['install'](source, l10n)
 # Default remains German; users can select any packaged language in Settings.
 prefs=source/'browser/app/profile/firefox.js'
 with prefs.open('a',encoding='utf-8') as f:f.write('\npref("intl.locale.requested", "de");\n')

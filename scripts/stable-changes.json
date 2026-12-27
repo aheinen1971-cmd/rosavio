@@ -1,0 +1,202 @@
+{
+  "de": [
+    [
+      "Schutz vor Tracking",
+      "Die drei Hinweistexte zum Schutz vor Tracking haben eigene Kennungen. So lassen sie sich auch mit zusätzlichen Sprachpaketen ohne Konflikte laden."
+    ],
+    [
+      "Windows-Prüfung",
+      "Bei automatischen Tests ohne sichtbares Fenster fragt Rosavio nicht mehr nach der Taskleistenverknüpfung der Testkopie. Im normalen Browser bleibt das Anheften unverändert."
+    ]
+  ],
+  "en-US": [
+    [
+      "Tracking protection",
+      "The three tracking protection messages now have unique identifiers to avoid conflicts with extra language packs."
+    ],
+    [
+      "Windows testing",
+      "Automated tests without a visible window no longer look for a taskbar shortcut for the test copy. Pinning works as before in normal use."
+    ]
+  ],
+  "fr": [
+    [
+      "Protection contre le pistage",
+      "Les trois messages de protection ont des identifiants distincts pour éviter les conflits avec les modules linguistiques."
+    ],
+    [
+      "Tests Windows",
+      "Les tests sans fenêtre visible ne recherchent plus le raccourci de la copie de test dans la barre des tâches. L’épinglage reste inchangé en utilisation normale."
+    ]
+  ],
+  "es-ES": [
+    [
+      "Protección contra el rastreo",
+      "Los tres avisos tienen identificadores propios para evitar conflictos con los paquetes de idiomas."
+    ],
+    [
+      "Pruebas en Windows",
+      "Las pruebas sin ventana visible ya no buscan el acceso directo de la copia de prueba en la barra de tareas. El anclaje habitual no cambia."
+    ]
+  ],
+  "nl": [
+    [
+      "Bescherming tegen volgen",
+      "De drie meldingen hebben eigen identificatiecodes om conflicten met extra taalpakketten te voorkomen."
+    ],
+    [
+      "Windows-tests",
+      "Tests zonder zichtbaar venster zoeken niet meer naar de taakbalksnelkoppeling van de testkopie. Normaal vastmaken blijft ongewijzigd."
+    ]
+  ],
+  "it": [
+    [
+      "Protezione antitracciamento",
+      "I tre avvisi hanno identificatori distinti per evitare conflitti con i pacchetti di lingua."
+    ],
+    [
+      "Test su Windows",
+      "I test senza finestra visibile non cercano più il collegamento della copia di prova nella barra delle applicazioni. Il normale fissaggio alla barra non cambia."
+    ]
+  ],
+  "pt-PT": [
+    [
+      "Proteção contra rastreio",
+      "Os três avisos têm identificadores próprios para evitar conflitos com pacotes de idiomas."
+    ],
+    [
+      "Testes no Windows",
+      "Os testes sem janela visível já não procuram o atalho da cópia de teste na barra de tarefas. A fixação habitual não muda."
+    ]
+  ],
+  "pl": [
+    [
+      "Ochrona przed śledzeniem",
+      "Trzy komunikaty mają własne identyfikatory, dzięki czemu nie kolidują z dodatkowymi pakietami językowymi."
+    ],
+    [
+      "Testy w systemie Windows",
+      "Testy bez widocznego okna nie szukają już skrótu kopii testowej na pasku zadań. Przypinanie działa jak dotychczas."
+    ]
+  ],
+  "cs": [
+    [
+      "Ochrana před sledováním",
+      "Tři zprávy mají vlastní identifikátory, aby nedocházelo ke konfliktům s jazykovými balíčky."
+    ],
+    [
+      "Testy ve Windows",
+      "Testy bez viditelného okna už nehledají zástupce testovací kopie na hlavním panelu. Běžné připínání se nemění."
+    ]
+  ],
+  "da": [
+    [
+      "Beskyttelse mod sporing",
+      "De tre beskeder har egne identifikatorer for at undgå konflikter med ekstra sprogpakker."
+    ],
+    [
+      "Windows-test",
+      "Test uden synligt vindue søger ikke længere efter testkopiens genvej på proceslinjen. Du kan fastgøre browseren som før."
+    ]
+  ],
+  "sv-SE": [
+    [
+      "Spårningsskydd",
+      "De tre meddelandena har egna identifierare för att undvika konflikter med extra språkpaket."
+    ],
+    [
+      "Windows-tester",
+      "Tester utan synligt fönster söker inte längre efter testkopians genväg i aktivitetsfältet. Du kan fästa webbläsaren som tidigare."
+    ]
+  ],
+  "nb-NO": [
+    [
+      "Sporingsbeskyttelse",
+      "De tre meldingene har egne identifikatorer for å unngå konflikter med ekstra språkpakker."
+    ],
+    [
+      "Windows-tester",
+      "Tester uten synlig vindu ser ikke lenger etter testkopiens snarvei på oppgavelinjen. Du kan feste nettleseren som før."
+    ]
+  ],
+  "fi": [
+    [
+      "Seurannan suojaus",
+      "Kolmella ilmoituksella on omat tunnisteet, jotta ne eivät ole ristiriidassa lisäkielipakettien kanssa."
+    ],
+    [
+      "Windows-testit",
+      "Ilman näkyvää ikkunaa tehtävät testit eivät enää etsi testikopion pikakuvaketta tehtäväpalkista. Kiinnitys toimii kuten ennenkin."
+    ]
+  ],
+  "tr": [
+    [
+      "İzlenme koruması",
+      "Ek dil paketleriyle çakışmayı önlemek için üç iletiye ayrı kimlikler verildi."
+    ],
+    [
+      "Windows testleri",
+      "Görünür pencere olmadan çalışan testler artık test kopyasının görev çubuğu kısayolunu aramıyor. Normal kullanımda sabitleme değişmedi."
+    ]
+  ],
+  "uk": [
+    [
+      "Захист від стеження",
+      "Три повідомлення мають власні ідентифікатори, щоб уникнути конфліктів із додатковими мовними пакетами."
+    ],
+    [
+      "Тести Windows",
+      "Тести без видимого вікна більше не шукають ярлик тестової копії на панелі завдань. Закріплення працює як раніше."
+    ]
+  ],
+  "el": [
+    [
+      "Προστασία από καταγραφή",
+      "Τα τρία μηνύματα έχουν ξεχωριστά αναγνωριστικά για την αποφυγή διενέξεων με πρόσθετα πακέτα γλωσσών."
+    ],
+    [
+      "Δοκιμές στα Windows",
+      "Οι δοκιμές χωρίς ορατό παράθυρο δεν αναζητούν πλέον τη συντόμευση του δοκιμαστικού αντιγράφου στη γραμμή εργασιών. Το κανονικό καρφίτσωμα δεν αλλάζει."
+    ]
+  ],
+  "ja": [
+    [
+      "トラッキング防止",
+      "追加の言語パックと競合しないように、3 件の案内に固有の識別子を割り当てました。"
+    ],
+    [
+      "Windows のテスト",
+      "画面を表示しないテストでは、テスト用コピーのショートカットをタスクバーで検索しなくなりました。通常のピン留め操作は変わりません。"
+    ]
+  ],
+  "ko": [
+    [
+      "추적 방지",
+      "추가 언어 팩과 충돌하지 않도록 안내 문구 세 개에 고유한 식별자를 지정했습니다."
+    ],
+    [
+      "Windows 테스트",
+      "창을 표시하지 않는 테스트에서는 작업 표시줄에서 테스트용 복사본의 바로 가기를 찾지 않습니다. 평소처럼 고정할 수 있습니다."
+    ]
+  ],
+  "ar": [
+    [
+      "الحماية من التعقب",
+      "أصبحت للرسائل الثلاث معرّفات خاصة لتفادي التعارض مع حزم اللغات الإضافية."
+    ],
+    [
+      "اختبارات Windows",
+      "لم تعد الاختبارات التي تعمل بلا نافذة ظاهرة تبحث عن اختصار النسخة التجريبية في شريط المهام. يظل التثبيت على الشريط كما كان."
+    ]
+  ],
+  "he": [
+    [
+      "הגנה מפני מעקב",
+      "לשלוש ההודעות הוקצו מזהים ייחודיים כדי למנוע התנגשויות עם חבילות שפה נוספות."
+    ],
+    [
+      "בדיקות Windows",
+      "בדיקות ללא חלון גלוי אינן מחפשות עוד קיצור דרך של עותק הבדיקה בשורת המשימות. ההצמדה בשימוש רגיל לא השתנתה."
+    ]
+  ]
+}

@@ -8,7 +8,7 @@ assets = Path(__file__).with_name('rosavio-pages')
 for name in ('rosavio-details.html', 'rosavio-details.css', 'rosavio-l10n.js', 'rosavio-details.js'):
     text = (assets / name).read_text(encoding='utf-8')
     if name == 'rosavio-details.js':
-        text = bundle(text, assets, (source / 'browser/config/version.txt').read_text().strip())
+        text = bundle(text, assets, (source / 'browser/config/version.txt').read_text().strip(), stable=True)
     (source / 'browser/base/content' / name).write_text(text, encoding='utf-8')
 for name in ('RosavioDetailsParent.sys.mjs', 'RosavioDetailsChild.sys.mjs'):
     (source / 'browser/actors' / name).write_text((assets / name).read_text(encoding='utf-8'), encoding='utf-8')

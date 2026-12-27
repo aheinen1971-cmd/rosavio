@@ -6,7 +6,7 @@ from html import unescape
 MARKER = 'null /* packaged edition */'
 
 
-def bundle(script, assets, version):
+def bundle(script, assets, version, *, stable=False):
     if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}', version) or script.count(MARKER) != 1:
         raise ValueError('Invalid release version or template')
     locales = set(json.loads((assets/'rosavio-workspace-locales.json').read_bytes()))
@@ -40,4 +40,8 @@ def bundle(script, assets, version):
     if len(archive) != 20 or len({row[0] for row in archive.values()}) != 1:
         archive = {}
     data = dict(version=version, notes=current, archive=archive, links=links)
+    if stable:
+        from stable_changes import packaged, upstream
+        data["firefox"] = upstream(assets.parent,version)
+        data.update(packaged(assets.parent,version))
     return script.replace(MARKER, json.dumps(data,ensure_ascii=True).replace('<',r'\u003c'))

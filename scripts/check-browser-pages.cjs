@@ -15,7 +15,7 @@ async function check(session,root,options={}){
   await session.command('WebDriver:Navigate',{url});
   let data;
   for(let i=0;i<40;i++){
-   data=await session.script(`return {ready:document.documentElement.dataset.ready==='true',title:document.title,text:document.body.textContent,states:Object.fromEntries([...document.querySelectorAll('article')].map(n=>[n.id,n.querySelector('.state').className])),links:[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))};`);
+   data=await session.script(`return {changeId:document.documentElement.dataset.changeId,ready:document.documentElement.dataset.ready==='true',title:document.title,text:document.body.textContent,states:Object.fromEntries([...document.querySelectorAll('article')].map(n=>[n.id,n.querySelector('.state').className])),links:[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))};`);
    if(data.ready)break;await pause(200);
   }
   if(!data.ready)throw Error('Browser information page did not receive native settings: '+JSON.stringify(data));

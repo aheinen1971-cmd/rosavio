@@ -137,20 +137,23 @@ def localized_news(source,edition):
     import html
     if not edition:
         return source
-    date,notes=edition
+    date,notes=edition[:2]
     lang=re.search(r'<html\b[^>]*\blang="([^"]+)"',source)[1]
     locale={'en':'en-US','es':'es-ES'}.get(lang,lang)
-    video,trail=notes[locale]
+    entries=notes[locale]
     block=NEWS_BLOCK.search(source)
     article=re.search(r'<article>.*?</article>',block[0],re.S)
     if 'Rosavio ' not in article[0]:
         raise ValueError('Missing Rosavio article')
     start=block.start()+article.start()
-    text=html.escape(video+' '+trail)
+    text=html.escape(' '.join(entries))
     updated,n=re.subn(r'<p><time datetime="[\d-]+">[\d-]+</time></p><p class="video-finder-news">.*?</p>',
         lambda _:f'<p><time datetime="{date}">{date}</time></p><p class="video-finder-news">{text}</p>',article[0],flags=re.S)
     if n!=1:
         raise ValueError('Missing news text '+lang)
+    if len(edition)==3:
+        updated=re.sub(r'<!-- stable-notes [a-f0-9]+ [0-9.]+ -->','',updated)
+        updated=updated.replace('</article>',edition[2]+'</article>')
     return source[:start]+updated+source[start+len(article[0]):]
 
 
@@ -163,7 +166,8 @@ def main():
         return read_public_report(BASE+tag+'/public-update-test.json')
     releases=api('releases?per_page=100');targets={};builds={}
     win=api('releases/latest')
-    versions={'Windows':windows_version(win,report(win['tag_name']))}
+    winproof=report(win['tag_name'])
+    versions={'Windows':windows_version(win,winproof)}
     flatpak=read_public_report(BASE+'rosavio-flatpak-repository/public-update-report.json')
     if not all(flatpak.get(k) is True for k in ('passed','publicUpdateTestPassed','gpgVerificationRequired','browserPagesAfterUpdatePassed')):raise ValueError('Verified Flatpak release required')
     versions['Flatpak']=version_of(flatpak['newNativeRelease'])
@@ -178,7 +182,7 @@ def main():
             url=BASE+tag+'/'+filename
             if not any(a['name']==filename and a['browser_download_url']==url for a in release['assets']):raise ValueError('Package asset missing')
             builds[tag]=build
-            if platform not in targets or build>targets[platform]['build']:targets[platform]={'build':build,'url':url}
+            if platform not in targets or build>targets[platform]['build']:targets[platform]={'build':build,'url':url,'proof':proof}
         if platform not in targets:raise ValueError('No fully tested release: '+platform)
         versions[{'linux-x64':'Linux','macos-arm64':'macOS Apple Silicon','macos-x64':'macOS Intel'}[platform]]=version_of(targets[platform]['url'][len(BASE):].split('/')[0])
     pages=list(pathlib.Path('docs').glob('*.html'))
@@ -187,6 +191,11 @@ def main():
     from deb_website import verified_link,rewrite_deb
     deb_url=verified_link(api('releases/tags/rosavio-deb-apt'),read_url)
     edition=published_edition(api,win,targets['linux-x64'],flatpak,deb_url)
+    if len(set(versions.values()))==1:
+        from stable_changes import confirmed
+        linux=targets['linux-x64']
+        edition=confirmed(win,linux,flatpak,deb_url,versions['Windows'],winproof,linux['proof']) or edition
+    from stable_changes import firefox_section
     for page in pages:
         source=page.read_text(encoding='utf-8-sig')
         if 'Rosavio.dmg' in source:raise ValueError('Retired Mac download must not be promoted')
@@ -194,8 +203,13 @@ def main():
             if m[1] not in builds:
                 release=api('releases/tags/'+m[1]);platform=next(p for p in targets if f'-rosavio-{p}.' in m[1])
                 builds[m[1]]=verified(release,report(m[1]),platform)
-        updated=rewrite_pdf_news(show_news_version(show_versions(rewrite(source,targets,builds),versions),versions),pdf_version)
+        updated=show_versions(rewrite(source,targets,builds),versions)
+        # Keep the last confirmed article under its own version during partial releases.
+        if edition:
+            updated=show_news_version(updated,versions)
+        updated=rewrite_pdf_news(updated,pdf_version)
         updated=localized_news(rewrite_deb(updated,deb_url),edition)
+        updated=firefox_section(updated,versions,pathlib.Path('scripts'))
         if source!=updated:pending.append((page,updated))
     # Validate every page before writing any; all other content remains intact.
     for page,updated in pending:page.write_text(updated,encoding='utf-8')

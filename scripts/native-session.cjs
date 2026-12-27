@@ -7,6 +7,7 @@ module.exports = async function start(binary, profile, port=2844, options={}) {
   fs.writeFileSync(path.join(profile,'user.js'), `user_pref("marionette.port", ${port});\nuser_pref("marionette.prefs.recommended", false);\nuser_pref("remote.prefs.recommended", false);\nuser_pref("app.update.disabledForTesting", false);\nuser_pref("browser.shell.checkDefaultBrowser", false);\nuser_pref("app.update.background.enabled", false);\nuser_pref("app.update.log", true);\nuser_pref("app.update.staging.enabled", ${process.env.ROSAVIO_PRODUCTION_TEST === "1"});\n`);
   if(options.testLanguage)fs.appendFileSync(path.join(profile,'user.js'), 'user_pref("intl.locale.requested", "' + options.testLanguage + '");\n');
   const browserEnv={...process.env};
+  if(process.platform==='win32' && !options.desktopEntry){browserEnv.MOZ_HEADLESS='1';browserEnv.ROSAVIO_ISOLATED_HEADLESS='1';}
   for(const key of ['ROSAVIO_SIGNING_PASSWORD','ROSAVIO_UPDATE_KEY','ROSAVIO_FLATPAK_SIGNING_KEY','ROSAVIO_FLATPAK_SIGNING_PASSWORD','GH_TOKEN','GITHUB_TOKEN'])delete browserEnv[key];
   // Firefox 159 requires explicit opt-in in the isolated automation child only.
   browserEnv.MOZ_REMOTE_ALLOW_SYSTEM_ACCESS='1';
