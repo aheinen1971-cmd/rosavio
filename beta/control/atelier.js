@@ -183,15 +183,23 @@ function atelier(){
    add('p',box,w[19]+' · UTC');
    const db=Cc['@mozilla.org/tracking-db-service;1'].getService(Ci.nsITrackingDBService);
    const today=new Date().toISOString().slice(0,10),start=Date.parse(today)-6*86400000;
-   const data=await db.getEventsByDateRange(start,Date.now());
+   const previous=start-7*86400000;
+   const data=await db.getEventsByDateRange(previous,Date.now());
    const counts=new Map();
    for(const result of data){
      const key=String(result.getResultByName('timestamp')).slice(0,10);
-     counts.set(key,(counts.get(key)||0)+Number(result.getResultByName('count')));
+     const count=Number(result.getResultByName('count'));
+     if(Number.isSafeInteger(count)&&count>=0)counts.set(key,(counts.get(key)||0)+count);
    }
    const format=n=>new Intl.NumberFormat(locale).format(n);
    add('h3',box,w[17]+' · '+format(counts.get(today)||0));
-   add('h3',box,w[18]+' · '+format([...counts.values()].reduce((a,b)=>a+b,0)));
+   const total=from=>Array.from({length:7},(_,i)=>
+     counts.get(new Date(from+i*86400000).toISOString().slice(0,10))||0).reduce((a,b)=>a+b,0);
+   const current=total(start),before=total(previous);
+   add('h3',box,w[18]+' · '+format(current));
+   const range=add('p',box,care[1]+' · '+format(before)+' · Δ '+
+     new Intl.NumberFormat(locale,{signDisplay:'exceptZero'}).format(current-before));
+   range.className='rv-week-delta';
    for(let i=0;i<7;i++){
      const date=new Date(start+i*86400000),val=counts.get(date.toISOString().slice(0,10))||0;
      const row=add('div',box);add('span',row,date.toLocaleDateString(locale,{timeZone:'UTC'})+' · '+format(val));
