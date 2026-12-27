@@ -4,14 +4,14 @@ from release import api, previous, version
 
 STATE = "rosavio-beta-watch-state"
 
-HANDOFF = "rosavio-menu27-win-52012240674"
-PRIOR = "1caa073afb7431fac874a419f408b2424b82d8e5"
+HANDOFF = "rosavio-eight27-win-52032059772"
+PRIOR = "85a0df4dfec58c51d726818f360dfebe562bbd7f"
 
 
 def consume_video_finder(sha):
     # This is a separate, one-use same-version authorization. No regular
     # Firefox reservation can authorize it, or be consumed by it.
-    for ref in ("prepared/menu27-windows", HANDOFF+"-reserved", "beta/windows"):
+    for ref in ("prepared/eight27-windows", HANDOFF+"-reserved", "beta/windows"):
         if api("git/ref/heads/"+ref)["object"]["sha"] != sha:
             raise ValueError("Unexpected handoff revision")
     old = previous()
@@ -21,9 +21,9 @@ def consume_video_finder(sha):
     if rel["target_commitish"] != PRIOR or rel["draft"] or not rel["prerelease"]:
         raise ValueError("Unexpected previous Beta release")
     for branch, revision in (("beta/windows", PRIOR),
-                             ("beta/linux-x64", "b14c86cbfaa7eb9398b8012e481f004f160bdfab")):
+                             ("beta/linux-x64", "38465fafa06d9923fc2741ae394b4cea3b1d4a48")):
         runs = api("actions/runs?head_sha="+revision+"&branch="+branch.replace("/", "%2F"))["workflow_runs"]
-        result, = [r for r in runs if r["head_branch"]==branch and r["id"]==(52012227564 if branch=="beta/windows" else 52012240674) and
+        result, = [r for r in runs if r["head_branch"]==branch and r["id"]==(52032059772 if branch=="beta/windows" else 52032252152) and
                    r["path"]==".github/workflows/rosavio-"+("windows" if branch=="beta/windows" else "linux")+"-beta.yml"]
         if (result["head_sha"], result["run_attempt"], result["status"], result["conclusion"]) != (revision, 1, "completed", "success"):
             raise ValueError("Prior Beta checks not complete")
