@@ -175,6 +175,8 @@ const [binary,root]=process.argv.slice(2);
        rect.width>0 && rect.height>0 && !document.querySelector('header .bloom').getClientRects().length;
    `);
    assert.equal(roseOK,true,"Blue updates rose "+locale);
+   const change=await s.script(`return [...document.querySelectorAll('#beta-news h2,#beta-news p')].map(e=>e.textContent);`);
+   assert.deepEqual(change,require("./changes.json")[locale],"Beta release explanation "+locale);
    const proof=await s.script(`
      for(let i=0;i<100;i++){
        const panel=document.querySelector("#beta-comparison");
