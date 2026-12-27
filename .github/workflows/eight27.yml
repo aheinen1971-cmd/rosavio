@@ -1,0 +1,24 @@
+name: Beta eight27 combined package handoff
+on:
+  push:
+    branches: [prepared/eight27-relay]
+permissions: {}
+concurrency:
+  group: rosavio-eight27-relay
+  cancel-in-progress: false
+jobs:
+  handoff:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.run_attempt == 1 && github.ref == 'refs/heads/prepared/eight27-relay'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_beta_watch*.py'
+      - run: python3 scripts/eight27.py
+        env:
+          GH_TOKEN: ${{ github.token }}

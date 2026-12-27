@@ -19,6 +19,9 @@ def runs(c, item, sha=None):
 NEXT_W=("windows","beta/windows","80ada2479b2f919444dd99e3c54d2cf2f95815e6","96a6d0dde002db6875302720660d38b8e2ae14c5")
 NEXT_L=("linux","beta/linux-x64","27da71a7e5acfc4e2ae5da891daa495f4c6d0fb0","50dad74ad759a2e232392edbef2a5b24b5a0f84d")
 
+EIGHT_W=("windows","beta/windows","85a0df4dfec58c51d726818f360dfebe562bbd7f","0884fbbf6debdc4b300992a4af9814112573f5c0")
+EIGHT_L=("linux","beta/linux-x64","38465fafa06d9923fc2741ae394b4cea3b1d4a48","a96649c16d8fefaee3c4967de698b41c781bca73")
+
 def transfer(c, current, item, previous, apply):
     platform, branch, base, candidate = item
     marker = "rosavio-vf-"+("win" if item == W else "linux")+"-51655208764"
@@ -35,6 +38,9 @@ def transfer(c, current, item, previous, apply):
     if item in (NEXT_W,NEXT_L):
         marker = "rosavio-next26-"+("win" if item == NEXT_W else "linux")+"-51938733291"
         prep = "prepared/next26-"+platform
+    if item in (EIGHT_W,EIGHT_L):
+        marker = "rosavio-eight27-"+("win" if item == EIGHT_W else "linux")+"-52032059772"
+        prep = "prepared/eight27-"+platform
     if head(c,marker+"-started"):
         return "consumed"
     if head(c,marker+"-reserved"):
