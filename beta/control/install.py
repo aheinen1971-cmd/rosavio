@@ -48,6 +48,10 @@ def install(browser, change):
     if set(extras)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"]) or any(len(v)!=10 or not all(v) for v in extras.values()):
         raise ValueError("Invalid Beta tools translations")
     change(content/"beta-library.js","null /*EXTRA27*/",json.dumps(extras))
+    care_rows = [line.split("|") for line in (HERE/"care.txt").read_text("utf8").splitlines()]
+    if len(care_rows)!=20 or {r[0] for r in care_rows}!=set(extras) or any(len(r)!=4 or not all(r) for r in care_rows):
+        raise ValueError("Missing recovery tool translations")
+    change(content/"beta-library.js","null /*CARE27*/",json.dumps({k:v for k,*v in care_rows}))
     features = [line.split("|") for line in (HERE/"atelier.txt").read_text("utf8").splitlines()]
     if len(features)!=20 or {r[0] for r in features}!=set(extras) or any(len(r)!=25 or not all(r) for r in features):
         raise ValueError("Invalid Beta tool labels")

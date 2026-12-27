@@ -1,0 +1,20 @@
+de|Verbindung unterbrochen · Fortsetzen versuchen|Vorherige 7 Tage|Ausgewählte Tabs öffnen
+en-US|Connection lost · Try resuming|Previous 7 days|Open selected tabs
+fr|Connexion perdue · Essayer de reprendre|7 jours précédents|Ouvrir les onglets sélectionnés
+es-ES|Conexión perdida · Intentar reanudar|7 días anteriores|Abrir pestañas seleccionadas
+nl|Verbinding verbroken · Hervatten proberen|Vorige 7 dagen|Geselecteerde tabbladen openen
+it|Connessione interrotta · Prova a riprendere|7 giorni precedenti|Apri le schede selezionate
+pt-PT|Ligação interrompida · Tentar retomar|7 dias anteriores|Abrir separadores selecionados
+pl|Utracono połączenie · Spróbuj wznowić|Poprzednie 7 dni|Otwórz wybrane karty
+cs|Spojení přerušeno · Zkusit pokračovat|Předchozích 7 dní|Otevřít vybrané panely
+da|Forbindelsen afbrudt · Prøv at genoptage|Foregående 7 dage|Åbn valgte faner
+sv-SE|Anslutningen bröts · Försök återuppta|Föregående 7 dagar|Öppna valda flikar
+nb-NO|Tilkoblingen ble brutt · Prøv å fortsette|Forrige 7 dager|Åpne valgte faner
+fi|Yhteys katkesi · Yritä jatkaa|Edelliset 7 päivää|Avaa valitut välilehdet
+tr|Bağlantı kesildi · Sürdürmeyi dene|Önceki 7 gün|Seçili sekmeleri aç
+uk|З’єднання перервано · Спробувати продовжити|Попередні 7 днів|Відкрити вибрані вкладки
+el|Διακοπή σύνδεσης · Δοκιμή συνέχισης|Προηγούμενες 7 ημέρες|Άνοιγμα επιλεγμένων καρτελών
+ja|接続が切れました · 再開を試す|その前の7日間|選択したタブを開く
+ko|연결 끊김 · 이어받기 시도|이전 7일|선택한 탭 열기
+ar|انقطع الاتصال · محاولة الاستئناف|الأيام السبعة السابقة|فتح الألسنة المحددة
+he|החיבור נותק · ניסיון להמשיך|7 הימים הקודמים|פתיחת הלשוניות שנבחרו

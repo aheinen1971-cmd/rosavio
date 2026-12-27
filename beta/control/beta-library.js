@@ -155,6 +155,24 @@
 });
     const extraWords=null /*EXTRA27*/;
     const extra=window.rvBetaLabels=extraWords?.[locale]||extraWords?.["en-US"];
+    const careWords = null /*CARE27*/;
+    const care = careWords[locale] || careWords["en-US"];
+    // Failed transfers require a deliberate click. Leave validators and ranges to Downloads.
+    const interrupted = d => Boolean(d.stopped && !d.succeeded && !d.canceled &&
+      d.hasPartialData && d.tryToKeepPartialData && d.error?.becauseSourceFailed &&
+      !d.error.becauseBlocked && !d.error.becauseTargetFailed && !d.hasBlockedData &&
+      !d.source?.isPrivate && /^https?:\/\//i.test(d.source?.url || ""));
+    const restart = new WeakSet();
+    async function resumeInterrupted(d, row) {
+      if (!interrupted(d) || restart.has(d)) return;
+      restart.add(d);
+      try {
+        const {Downloads} = ChromeUtils.importESModule("resource://gre/modules/Downloads.sys.mjs");
+        const list = await Downloads.getList(Downloads.PUBLIC);
+        if ((await list.getAll()).includes(d) && interrupted(d) && row.isConnected)
+          await d.start();
+      } finally { restart.delete(d); }
+    }
     // Only resume downloads deliberately queued in this window. Never restart errors.
     const pendingDownloads=[];
     let queueBusy=false;
@@ -519,12 +537,30 @@
           for(const url of newer)add("div",difference,"− "+url).dir="auto";
           };
           choices.onchange();
-          button(info,t[9],()=>{
+          const selectedUrls = new Set();
+          const cards = add("section",info);
+          cards.className="rv-restore-cards";
+          for (const url of new Set(row.urls)) {
+            const label=add("label",add("div",cards));
+            const input=add("input",label);
+            input.type="checkbox";
+            input.disabled=urls.includes(url);
+            add("strong",label,new URL(url).hostname);
+            add("bdi",label," · "+url);
+            input.onchange=()=>{
+              if(input.checked)selectedUrls.add(url);else selectedUrls.delete(url);
+              restore.disabled=!selectedUrls.size;
+            };
+          }
+          function restoreUrls(entries){
             const current = new Set(gBrowser.visibleTabs.filter(tab=>!Number(tab.getAttribute("usercontextid"))).map(tab=>tab.linkedBrowser.currentURI.spec));
-            for (const url of new Set(row.urls)) if (!current.has(url))
+            for (const url of new Set(entries)) if (row.urls.includes(url) && !current.has(url) && cleanURL(url)?.href===url)
               openWebLinkIn(url,"tab",{inBackground:true,userContextId:0});
             close();
-          });
+          }
+          const restore=button(info,care[2],()=>{if(selectedUrls.size)restoreUrls(selectedUrls)});
+          restore.disabled=true;
+          button(info,t[9],()=>restoreUrls(row.urls));
           button(info,t[6],()=>{ save(rows.filter((_,index)=>index!==i)); timeline(); });
         });
       }
@@ -711,7 +747,8 @@
             const all=await (await Downloads.getList(Downloads.PUBLIC)).getAll();
             if(!list.isConnected)return;
             const active=all.filter(d=>!d.stopped);
-            const recent=[...all.filter(resumable),...all.filter(d=>d.stopped&&!resumable(d)).slice(-10).reverse()];
+            const ready = d=>resumable(d)||interrupted(d);
+            const recent=[...all.filter(ready),...all.filter(d=>d.stopped&&!ready(d)).slice(-10).reverse()];
             const focus=list.contains(document.activeElement)?document.activeElement:null;
             const prev=focus?.closest("section")?.rvDownload;
             list.replaceChildren();
@@ -721,6 +758,10 @@
               add("strong",row,PathUtils.filename(d.target.path)).dir="auto";
               if(!d.stopped&&d.hasPartialData&&d.tryToKeepPartialData){
                 button(row,extra[2],()=>d.cancel().catch(()=>status.textContent=t[12]));
+              }else if(interrupted(d)){
+                const retry=button(row,care[0],()=>resumeInterrupted(d,row).catch(()=>status.textContent=t[12]));
+                retry.className="rv-resume-source";
+                retry.disabled=restart.has(d);
               }else if(resumable(d)){
                 const index=pendingDownloads.indexOf(d);
                 button(row,extra[3],()=>{
