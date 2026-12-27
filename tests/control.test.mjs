@@ -147,7 +147,7 @@ function host({privateWindow=false, assigned=true}={}) {
       replaceChildren(){this.children=[];},get childElementCount(){return this.children.length;},
       hasAttribute(){return false;}};
   }
-  const window = node(), document = {documentElement:node(),createXULElement:node,hasFocus:()=>true,
+  const window = node(), document = {...node(),documentElement:node(),createXULElement:node,hasFocus:()=>true,
     getElementById:id=>nodes[id]??=node()};
   const browser = {currentURI:{scheme:"https",spec:"https://example.org/"},
     browsingContext:{currentWindowGlobal:{},originAttributes:{userContextId:7}}};
