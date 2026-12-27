@@ -276,3 +276,89 @@
 #rv-break {inset:0;max-width:none;max-height:none;width:100%;height:100%;box-sizing:border-box;border:none;background:radial-gradient(ellipse at center,#164581,#051630);color:white}
 #rv-break[open] {display:grid;place-items:center}
 #rv-break button {background:#143667;color:white;border:1px solid #82caff;border-radius:20px;padding:12px 30px;font:menu}
+
+@media (forced-colors:none) {
+ :root[rv-glow]:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) .tabbrowser-tab[visuallyselected] .tab-background:not([attention]) {
+  background-image:linear-gradient(180deg,#52bcff24,transparent 80%) !important;
+ }
+ :root[rv-glow]:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) .tabbrowser-tab[visuallyselected]:not([multiselected]) .tab-background::after {
+  content:"";display:block;height:3px;margin-inline:16%;border-radius:8px;
+  background:linear-gradient(90deg,transparent,#279aff 25%,#72ddff 70%,transparent);
+ }
+ :root[rv-address]:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) #urlbar[focused] > .urlbar-background {
+   outline:2px solid light-dark(#1266be,#7ddcff) !important;
+   box-shadow:0 0 0 4px #398bff26,0 6px 18px #104b8824 !important;
+ }
+ :root[rv-menus] :is(#bookmarksMenuPopup,#PlacesToolbarItems,#BMB_bookmarksPopup) :is(menu,toolbarbutton)[container] {
+  --toolbarbutton-icon-fill:light-dark(#165fa8,#77cfff);
+  fill:var(--toolbarbutton-icon-fill) !important;
+ }
+ :root[rv-menus] menuitem[rv-bookmark-host]::after {
+  content:attr(rv-bookmark-host);direction:ltr;unicode-bidi:isolate;max-width:16em;
+  margin-inline-start:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88em;
+ }
+ #rv-transfers section {
+   padding:12px;margin-block:8px;border:1px solid #589be34d;border-radius:14px;background:#419eff0c;
+   border-inline-start:4px solid var(--transfer-color,#6294bf);min-width:0;
+ }
+ #rv-transfers section[data-transfer="active"] {--transfer-color:#2498ea}
+ #rv-transfers section[data-transfer="complete"] {--transfer-color:#23af86}
+ #rv-transfers section[data-transfer="error"] {--transfer-color:#f08b47}
+ #rv-transfers progress {height:8px;border:none;border-radius:8px;overflow:hidden;background:#7abfff33}
+ #rv-transfers progress[value]::-moz-progress-bar {background:linear-gradient(90deg,#2173ca,var(--transfer-color,#2db7ee))}
+ #rv-transfers small {font-variant-numeric:tabular-nums;line-height:1.55}
+ #rv-tool-8 .rv-week-ring {
+   display:inline-grid;place-items:center;vertical-align:middle;inline-size:3.6em;aspect-ratio:1;
+   margin-inline-end:.8em;border-radius:50%;font-size:.86em;font-variant-numeric:tabular-nums;
+   background:radial-gradient(closest-side,light-dark(#eff7ff,#123052) 78%,transparent 80%),
+       conic-gradient(#219aed var(--today-share),#599ac63b 0);
+   color:light-dark(#084483,#dcf6ff)
+ }
+}
+@media (forced-colors:none) and (prefers-reduced-motion:no-preference) {
+ @property --today-share {syntax:"<percentage>";inherits:false;initial-value:0%}
+ @keyframes rv-week-in {from{--today-share:0%}}
+ #rv-tool-8 .rv-week-ring {animation:rv-week-in .55s ease-out}
+ :root[rv-address] #urlbar > .urlbar-background {transition:box-shadow .16s ease}
+}
+@media (forced-colors:active){.rv-week-ring {display:none}}
+
+@media (forced-colors:none) {
+ #rv-tool-8 > h3:has(.rv-week-ring) {
+   display:flex;align-items:center;padding:12px 16px;line-height:1.35;
+   border-radius:18px;background:linear-gradient(115deg,#2589ed26,#45c2f80c);
+   box-shadow:inset 0 0 0 1px #56adf53b;
+ }
+ #rv-tool-8 .rv-week-ring {flex:none}
+ #rv-tool-8 > div {gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+ #rv-tool-8 progress {border:0;height:7px;overflow:hidden;border-radius:9px;background:#60aeff29}
+ #rv-tool-8 progress::-moz-progress-bar {background:linear-gradient(90deg,#2364cc,#38c2ed)}
+ #rv-transfers section[data-transfer="active"] {
+   background:linear-gradient(115deg,#208af321,#49bffe08);
+   box-shadow:0 4px 14px #012c5c12;
+ }
+ :root[rv-menus] :is(#bookmarksMenuPopup,#PlacesToolbarItems,#BMB_bookmarksPopup) :is(menu,toolbarbutton)[container] :is(.menu-iconic-icon,.toolbarbutton-icon) {
+   -moz-context-properties: fill;fill:light-dark(#196ac5,#7ccfff);
+ }
+}
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ :root[rv-glow]:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme])
+ .tabbrowser-tab[visuallyselected]:not([multiselected]) .tab-background::after {
+   animation:rv-tab-light .34s cubic-bezier(.2,.8,.2,1);
+ }
+ @keyframes rv-tab-light {from{opacity:.3;transform:scaleX(.18)}}
+ :root[rv-address]:not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme])
+ #urlbar[focused] > .urlbar-background {animation:rv-focus-light .32s ease-out !important}
+ @keyframes rv-focus-light {from{outline-offset:3px}to{outline-offset:0}}
+ :root[rv-menus] menuitem[rv-bookmark-host]::after {animation:rv-domain-in .16s ease-out}
+ @keyframes rv-domain-in {from{opacity:.5}}
+ /* The list survives speed updates. Animating rows would restart on every refresh. */
+ #rv-transfers {animation:rv-cards-in .23s ease-out}
+ #rv-transfers section {transition:box-shadow .18s ease,background-color .18s ease}
+ #rv-transfers section:is(:hover,:focus-within) {box-shadow:0 4px 16px #1574c522;background-color:#459fff12}
+ @keyframes rv-cards-in {from{opacity:.65;transform:translateY(5px)}}
+ #rv-tool-8 > div progress[value] {animation:rv-week-bars .35s ease-out;transform-origin:left}
+ #rv-tool-8 > div progress[value]:dir(rtl) {transform-origin:right}
+ @keyframes rv-week-bars {from{opacity:.6;transform:scaleX(.8)}}
+}

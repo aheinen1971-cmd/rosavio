@@ -10,3 +10,27 @@
   .edition.workspace header .bloom { transform-origin:50% 95%; animation:rv-arrive 1.6s ease-out 1; }
   @keyframes rv-arrive { from {opacity:.55;transform:translateY(4px) rotate(-5deg)} 65% {transform:rotate(1.6deg)} to {opacity:1;transform:none} }
 }
+
+@media (forced-colors:none) {
+ .edition.workspace header .bloom {
+   width:5.25rem;height:6.25rem;
+   background: url("chrome://browser/content/beta-bloom.webp") center / contain no-repeat,
+               radial-gradient(ellipse,#68cfff42,transparent 71%);
+   filter:drop-shadow(0 6px 12px #156ac65e);
+ }
+ .edition.workspace header .bloom > * {visibility:hidden}
+ .edition.workspace header {background-image:radial-gradient(ellipse at 50% 20%,#4097fc1a,transparent 70%)}
+}
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ .edition.workspace header .bloom {
+   animation:rv-arrive 1s ease-out both,rv-bloom-light 1.65s ease-in-out 1;
+   transition:filter .25s ease;
+ }
+ @keyframes rv-bloom-light {
+   48% {filter:brightness(1.12) drop-shadow(0 3px 18px #3fa6ff99)}
+ }
+ @media (hover:hover) {
+  .edition.workspace header .bloom:hover {filter:brightness(1.08) drop-shadow(0 5px 16px #2b99fc94)}
+ }
+}

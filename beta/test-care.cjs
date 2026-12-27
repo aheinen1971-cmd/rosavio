@@ -37,11 +37,12 @@ async function test(){
     const report=vm.runInNewContext(atelier.slice(atelier.indexOf("async function report(box)"),
       atelier.indexOf("const tools=[beside"))+";report",{locale,w,care:words,Date:Clock,
       Cc:{"@mozilla.org/tracking-db-service;1":{getService:()=>db}},Ci:{},
-      add(tag,parent,text){const node={tag,text};nodes.push(node);return node}});
+      add(tag,parent,text){const node={tag,text,style:{setProperty(k,v){this[k]=v}},setAttribute(){},prepend(n){this.first=n}};nodes.push(node);return node}});
     await report({});
     const number=n=>new Intl.NumberFormat(locale).format(n);
     assert.equal(nodes[2].text,w[18]+" · "+number(8));
-    assert.equal(nodes[3].text,words[1]+" · "+number(22)+" · Δ "+number(-14));
+    assert.equal(nodes[2].first.style["--today-share"],"12.5%");
+    assert.equal(nodes[4].text,words[1]+" · "+number(22)+" · Δ "+number(-14));
     assert.deepEqual(nodes.filter(n=>n.tag==="progress").map(n=>n.value),[7,0,0,0,0,0,1]);
   }
   console.log("PASS download guards and 20 localized protection reports");

@@ -247,6 +247,43 @@ window.RosavioControlHost = (() => {
   return Object.freeze({title, prepare});
 })();
 
+// Preview only the local hostname of a visible web bookmark. Never fetch pages.
+(() => {
+  const selector="#bookmarksMenuPopup,#BMB_bookmarksPopup,#PlacesToolbarItems";
+  const hosts=new WeakMap();
+  for(const type of ["popupshown","popuphidden"]) document.addEventListener(type,event=>{
+    const popup=event.target;
+    if(popup.localName!=="menupopup")return;
+    if(type==="popupshown"){
+      if(!popup.closest(selector)||!document.documentElement.hasAttribute("rv-menus")||
+         document.documentElement.hasAttribute("privatebrowsingmode"))return;
+      if(hosts.has(popup))return;
+      const observer=new MutationObserver(refresh);
+      observer.observe(popup,{childList:true});
+      hosts.set(popup,observer);
+    }else{
+      const observer=hosts.get(popup);
+      if(!observer)return;
+      observer.disconnect();
+      hosts.delete(popup);
+    }
+    refresh();
+    function refresh(){
+      for(const item of popup.children){
+        if(item.localName!=="menuitem")continue;
+        item.removeAttribute("rv-bookmark-host");
+        if(type==="popuphidden")continue;
+        try{
+          const uri=item._placesNode?.uri;
+          if(!/^https?:[/][/]/i.test(uri||""))continue;
+          const host=new URL(uri).hostname;
+          if(host)item.setAttribute("rv-bookmark-host",host);
+        }catch{}
+      }
+    }
+  },true);
+})();
+
 ;(() => {
   const dates = new Intl.DateTimeFormat(Services.locale.appLocaleAsBCP47,{dateStyle:"medium"});
   window.addEventListener("popupshown", event => {

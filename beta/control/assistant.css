@@ -33,3 +33,29 @@
  #rosavio-ai,#rosavio-ai :is(.ai-modes label,.ai-count,.ai-result,p,h2) {background:Canvas;color:CanvasText}
  #rosavio-ai .ai-modes label:has(:checked){outline:2px solid Highlight}
 }
+
+#rosavio-ai .ai-result {line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+ #rosavio-ai .rv-answer-heading {font-weight:700;font-size:1.08em}
+ #rosavio-ai .rv-answer-item {font-weight:500}
+ @media (forced-colors:none) {
+  #rosavio-ai .rv-answer-heading {color:#b4ecff}
+  #rosavio-ai .rv-answer-item {background:#479cdd21}
+  #rosavio-ai .ai-result:not(:empty) {background:linear-gradient(118deg,#113761,#102a49);color:#eff9ff;border-radius:4px 16px 16px 16px}
+  #rosavio-ai textarea {border-radius:16px 16px 4px 16px}
+  #rosavio-ai:dir(rtl) .ai-result:not(:empty) {border-radius:16px 4px 16px 16px}
+ }
+
+@media (forced-colors:none) {
+ #rosavio-ai .ai-result:not(:empty) {box-shadow:0 8px 26px #01162736,inset 0 1px #7ce0ff30}
+ #rosavio-ai textarea:focus {box-shadow:0 0 0 4px #5ecfff21}
+}
+@media (forced-colors:none) and (prefers-reduced-motion:no-preference) {
+ #rosavio-ai .ai-result:not(:empty) {animation:rv-answer-show .18s ease-out}
+ @keyframes rv-answer-show {from{opacity:.7;transform:translateY(3px)}}
+}
+
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ #rosavio-ai[open] {animation:rv-assistant-open .2s ease-out}
+ #rosavio-ai .ai-actions button {transition:filter .16s ease}
+ @keyframes rv-assistant-open {from{opacity:.65;translate:0 5px}}
+}
