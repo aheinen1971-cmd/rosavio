@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['scripts/update-website-downloads.py', 'scripts/pdf_website_release.py', 'scripts/pdf-release-public.pem', 'scripts/maintenance_http.py', '.github/workflows/rosavio-website-links.yml']
   workflow_run:
-    workflows: ['Rosavio signed DEB', 'Rosavio automatic Windows release', 'Rosavio automatic Linux release', 'Rosavio automatic Flatpak release', 'Rosavio public Flatpak installation and update trial', 'Rosavio public status table']
+    workflows: ['Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64', 'Rosavio signed DEB', 'Rosavio automatic Windows release', 'Rosavio automatic Linux release', 'Rosavio automatic Flatpak release', 'Rosavio public Flatpak installation and update trial', 'Rosavio public status table']
     types: [completed]
 permissions:
   contents: write
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.name != 'Rosavio public status table' || github.event.workflow_run.event == 'schedule')))
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.head_branch == 'main' || (github.event.workflow_run.name == 'Rosavio Beta · Windows x64' && github.event.workflow_run.head_branch == 'beta/windows') || (github.event.workflow_run.name == 'Rosavio Beta Linux x86_64' && github.event.workflow_run.head_branch == 'beta/linux-x64')) && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.name != 'Rosavio public status table' || github.event.workflow_run.event == 'schedule')))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -32,6 +32,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/update-website-downloads.py
+      - name: Refresh verified Stable and Beta comparisons in twenty languages
+        id: comparison
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m unittest discover -s tests -p test_public_comparison.py
+          python3 scripts/public_comparison.py
       - name: Save changed links and publish website with existing Flatpak repository
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,7 +50,11 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/*.html
-          git commit -m 'Update website links to verified Rosavio releases'
+          git add docs/*.html docs/beta/hub-data.js docs/beta/index.html
+          git commit -m 'Update website links and comparison from published Rosavio releases'
           git push origin HEAD:main
           gh workflow run rosavio-pages.yml --ref main
+
+      - name: Flag incomplete comparison after preserving the download updates
+        if: steps.comparison.outcome == 'failure'
+        run: exit 1

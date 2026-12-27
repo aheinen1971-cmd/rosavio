@@ -1,0 +1,322 @@
+{
+  "de": {
+    "actions": "{a} Aktionen mit je bis zu {s} Schritten",
+    "backup": "Die letzten {h} Sicherungen öffnen",
+    "collections": "Zitate und Notizen vorab ansehen. Bis zu {n} Tab-Sammlungen mit je {t} Adressen pro Fenster sichern und fehlende Tabs wieder öffnen.",
+    "tabs": "Doppelte und lange ungenutzte Tabs finden · Gruppen nach Website oder gemeinsamen Wörtern im Seitentitel prüfen und selbst bestätigen.",
+    "performance": "Prozesse über about:processes prüfen",
+    "menu": "Menüeinträge ausblenden, verschieben oder zurücksetzen.",
+    "video": "Downloads und Warnungen vor doppeltem Speichern · Direkt- und HLS-Aufträge sowie die letzten {v} YouTube-Dateinamen dieses Fensters durchsuchen.",
+    "shared": "Gemeinsam mit Stable",
+    "only": "Nur Beta",
+    "extras": [
+      "Favoriten",
+      "Zwei Tabs vergleichen",
+      "Blockierte Quellen auf dieser Seite · Browserschutz"
+    ]
+  },
+  "en": {
+    "actions": "{a} actions with up to {s} steps each",
+    "backup": "Open the last {h} backups",
+    "collections": "Preview quotes and notes. Save up to {n} sets of {t} addresses per window and reopen missing tabs.",
+    "tabs": "Find duplicate and long-unused tabs · Review and confirm groups based on sites or shared title words.",
+    "performance": "Inspect processes at about:processes",
+    "menu": "Hide, move or reset menu items.",
+    "video": "Downloads and duplicate warnings · Search direct and HLS jobs and the last {v} YouTube filenames in this window.",
+    "shared": "Shared with Stable",
+    "only": "Beta only",
+    "extras": [
+      "Favorites",
+      "Compare two tabs",
+      "Sources blocked on this page · Browser protection"
+    ]
+  },
+  "fr": {
+    "actions": "{a} actions de {s} étapes maximum chacune",
+    "backup": "Ouvrir les {h} dernières sauvegardes",
+    "collections": "Prévisualisez citations et notes. Gardez {n} groupes de {t} adresses par fenêtre et rouvrez les onglets manquants.",
+    "tabs": "Repérer les doublons et les onglets inactifs depuis longtemps · Vérifiez et confirmez les groupes par site ou mots communs aux titres.",
+    "performance": "Voir les processus via about:processes",
+    "menu": "Masquez, déplacez ou réinitialisez les entrées du menu.",
+    "video": "Téléchargements et alertes de doublon · Recherchez dans les tâches directes et HLS et les {v} derniers noms de fichiers YouTube de cette fenêtre.",
+    "shared": "En commun avec Stable",
+    "only": "Bêta uniquement",
+    "extras": [
+      "Favoris",
+      "Comparer deux onglets",
+      "Sources bloquées sur cette page · Navigateur"
+    ]
+  },
+  "es": {
+    "actions": "{a} acciones de hasta {s} pasos cada una",
+    "backup": "Abrir las últimas {h} copias",
+    "collections": "Consulta citas y notas antes de restaurar. Guarda {n} grupos de {t} direcciones por ventana y vuelve a abrir las pestañas que faltan.",
+    "tabs": "Buscar duplicados y pestañas inactivas desde hace tiempo · Revisa y confirma grupos por sitio o palabras comunes del título.",
+    "performance": "Ver procesos en about:processes",
+    "menu": "Oculta, mueve o restablece entradas del menú.",
+    "video": "Descargas y avisos de duplicados · Busca en las descargas directas y HLS y en los últimos {v} nombres de archivos de YouTube de esta ventana.",
+    "shared": "En común con Stable",
+    "only": "Solo Beta",
+    "extras": [
+      "Favoritos",
+      "Comparar dos pestañas",
+      "Fuentes bloqueadas en esta página · Navegador"
+    ]
+  },
+  "nl": {
+    "actions": "{a} acties van elk maximaal {s} stappen",
+    "backup": "De laatste {h} reservekopieën openen",
+    "collections": "Bekijk citaten en notities vooraf. Bewaar per venster {n} sets van {t} adressen en heropen ontbrekende tabbladen.",
+    "tabs": "Dubbele en lang ongebruikte tabbladen vinden · Bekijk en bevestig groepen op basis van websites of gedeelde titelwoorden.",
+    "performance": "Processen bekijken via about:processes",
+    "menu": "Verberg, verplaats of herstel menuonderdelen.",
+    "video": "Downloads en waarschuwingen voor dubbelen · Doorzoek directe en HLS-downloads en de laatste {v} YouTube-bestandsnamen in dit venster.",
+    "shared": "Ook in Stable",
+    "only": "Alleen Beta",
+    "extras": [
+      "Favorieten",
+      "Twee tabbladen vergelijken",
+      "Geblokkeerde bronnen op deze pagina · Browser"
+    ]
+  },
+  "it": {
+    "actions": "{a} azioni con un massimo di {s} passaggi ciascuna",
+    "backup": "Aprire gli ultimi {h} backup",
+    "collections": "Visualizza citazioni e note in anteprima. Salva {n} gruppi di {t} indirizzi per finestra e riapri le schede mancanti.",
+    "tabs": "Trovare doppioni e schede inutilizzate da tempo · Verifica e conferma i gruppi per sito o parole comuni nei titoli.",
+    "performance": "Controllare i processi in about:processes",
+    "menu": "Nascondi, sposta o ripristina le voci del menu.",
+    "video": "Download e avvisi sui duplicati · Cerca tra i download diretti e HLS e gli ultimi {v} nomi dei file YouTube di questa finestra.",
+    "shared": "In comune con Stable",
+    "only": "Solo Beta",
+    "extras": [
+      "Preferiti",
+      "Confronta due schede",
+      "Origini bloccate su questa pagina · Browser"
+    ]
+  },
+  "pt-PT": {
+    "actions": "{a} ações com até {s} passos cada",
+    "backup": "Abrir as últimas {h} cópias de segurança",
+    "collections": "Pré-visualize citações e notas. Guarde {n} grupos de {t} endereços por janela e reabra os separadores em falta.",
+    "tabs": "Localizar duplicados e separadores há muito inativos · Verifique e confirme grupos por site ou palavras comuns nos títulos.",
+    "performance": "Ver processos em about:processes",
+    "menu": "Oculte, mova ou reponha opções do menu.",
+    "video": "Transferências e avisos de duplicados · Pesquise nas transferências diretas e HLS e nos últimos {v} nomes de ficheiros do YouTube desta janela.",
+    "shared": "Em comum com Stable",
+    "only": "Só Beta",
+    "extras": [
+      "Favoritos",
+      "Comparar dois separadores",
+      "Origens bloqueadas nesta página · Navegador"
+    ]
+  },
+  "pl": {
+    "actions": "Liczba działań: {a}. Maksymalnie {s} kroków w każdym",
+    "backup": "Otwieranie ostatnich {h} kopii zapasowych",
+    "collections": "Podejrzyj cytaty i notatki. Zapisz {n} zestawów po {t} adresów na okno i otwórz brakujące karty.",
+    "tabs": "Wykrywanie duplikatów i długo nieużywanych kart · Sprawdź i zatwierdź grupy według witryny lub wspólnych słów w tytułach.",
+    "performance": "Podgląd procesów w about:processes",
+    "menu": "Ukrywaj, przenoś lub przywracaj pozycje menu.",
+    "video": "Pobieranie i ostrzeżenia o duplikatach · Przeszukuj zadania bezpośrednie i HLS oraz ostatnie {v} nazw plików z YouTube w tym oknie.",
+    "shared": "Wspólne ze Stable",
+    "only": "Tylko Beta",
+    "extras": [
+      "Ulubione",
+      "Porównaj dwie karty",
+      "Źródła zablokowane na tej stronie · Przeglądarka"
+    ]
+  },
+  "cs": {
+    "actions": "Počet akcí: {a}. Každá má až {s} kroků",
+    "backup": "Otevření posledních {h} záloh",
+    "collections": "Prohlédněte si citace a poznámky. Uložte {n} sad po {t} adresách v každém okně a otevřete chybějící panely.",
+    "tabs": "Hledání duplicitních a dlouho nepoužívaných panelů · Zkontrolujte a potvrďte skupiny podle webu nebo společných slov v názvech.",
+    "performance": "Kontrola procesů na about:processes",
+    "menu": "Skryjte, přesuňte nebo obnovte položky nabídky.",
+    "video": "Stahování a upozornění na duplicity · Hledejte mezi přímými přenosy a HLS i v posledních {v} názvech souborů z YouTube v tomto okně.",
+    "shared": "Společné se Stable",
+    "only": "Pouze Beta",
+    "extras": [
+      "Oblíbené",
+      "Porovnat dvě karty",
+      "Zdroje blokované na této stránce · Prohlížeč"
+    ]
+  },
+  "da": {
+    "actions": "{a} handlinger med op til {s} trin hver",
+    "backup": "Åbn de seneste {h} sikkerhedskopier",
+    "collections": "Se citater og noter først. Gem {n} sæt med {t} adresser pr. vindue, og genåbn manglende faneblade.",
+    "tabs": "Find dubletter og længe ubrugte faneblade · Gennemse og bekræft grupper efter websted eller fælles ord i titlerne.",
+    "performance": "Se processer på about:processes",
+    "menu": "Skjul, flyt eller nulstil menupunkter.",
+    "video": "Downloads og advarsler om dubletter · Søg i direkte downloads, HLS og de seneste {v} YouTube-filnavne i dette vindue.",
+    "shared": "Fælles med Stable",
+    "only": "Kun Beta",
+    "extras": [
+      "Favoritter",
+      "Sammenlign to faner",
+      "Blokerede kilder på denne side · Browser"
+    ]
+  },
+  "sv-SE": {
+    "actions": "{a} åtgärder med högst {s} steg vardera",
+    "backup": "Öppna de senaste {h} säkerhetskopiorna",
+    "collections": "Förhandsgranska citat och anteckningar. Spara {n} uppsättningar med {t} adresser per fönster och öppna saknade flikar igen.",
+    "tabs": "Hitta dubbletter och flikar som inte använts på länge · Granska och bekräfta grupper efter webbplats eller gemensamma ord i rubriker.",
+    "performance": "Se processer på about:processes",
+    "menu": "Dölj, flytta eller återställ menyalternativ.",
+    "video": "Hämtningar och dubblettvarningar · Sök bland direkta hämtningar, HLS och de senaste {v} YouTube-filnamnen i det här fönstret.",
+    "shared": "Gemensamt med Stable",
+    "only": "Endast Beta",
+    "extras": [
+      "Favoriter",
+      "Jämför två flikar",
+      "Blockerade källor på sidan · Webbläsare"
+    ]
+  },
+  "nb-NO": {
+    "actions": "{a} handlinger med opptil {s} trinn hver",
+    "backup": "Åpne de siste {h} sikkerhetskopiene",
+    "collections": "Forhåndsvis sitater og notater. Lagre {n} sett med {t} adresser per vindu og åpne manglende faner igjen.",
+    "tabs": "Finn duplikater og faner som ikke er brukt på lenge · Se gjennom og bekreft grupper etter nettsted eller felles ord i titlene.",
+    "performance": "Se prosesser på about:processes",
+    "menu": "Skjul, flytt eller tilbakestill menyvalg.",
+    "video": "Nedlastinger og duplikatvarsler · Søk i direkte nedlastinger, HLS og de siste {v} YouTube-filnavnene i dette vinduet.",
+    "shared": "Felles med Stable",
+    "only": "Kun Beta",
+    "extras": [
+      "Favoritter",
+      "Sammenlign to faner",
+      "Blokkerte kilder på siden · Nettleser"
+    ]
+  },
+  "fi": {
+    "actions": "{a} toimintoa, kussakin enintään {s} vaihetta",
+    "backup": "Avaa {h} uusinta varmuuskopiota",
+    "collections": "Esikatsele lainauksia ja muistiinpanoja. Tallenna ikkunaa kohti {n} ryhmää, joissa on {t} osoitetta, ja avaa puuttuvat välilehdet uudelleen.",
+    "tabs": "Etsi päällekkäiset ja pitkään käyttämättömät välilehdet · Tarkista ja hyväksy ryhmät sivuston tai otsikoiden yhteisten sanojen perusteella.",
+    "performance": "Tarkastele prosesseja sivulla about:processes",
+    "menu": "Piilota, siirrä tai palauta valikon kohteita.",
+    "video": "Lataukset ja varoitukset kaksoiskappaleista · Hae suorista ja HLS-latauksista sekä tämän ikkunan {v} viimeisimmästä YouTube-tiedostonimestä.",
+    "shared": "Yhteistä Stable-version kanssa",
+    "only": "Vain Beta",
+    "extras": [
+      "Suosikit",
+      "Vertaa kahta välilehteä",
+      "Estetyt lähteet tällä sivulla · Selain"
+    ]
+  },
+  "tr": {
+    "actions": "Her biri en fazla {s} adımdan oluşan {a} eylem",
+    "backup": "Son {h} yedeği açın",
+    "collections": "Alıntıları ve notları önizleyin. Pencere başına {t} adreslik {n} grup kaydedin ve eksik sekmeleri yeniden açın.",
+    "tabs": "Yinelenen ve uzun süredir kullanılmayan sekmeleri bulun · Siteye veya başlıklardaki ortak sözcüklere göre grupları inceleyip onaylayın.",
+    "performance": "İşlemleri about:processes sayfasında inceleyin",
+    "menu": "Menü öğelerini gizleyin, taşıyın veya sıfırlayın.",
+    "video": "İndirmeler ve yineleme uyarıları · Doğrudan ve HLS indirmelerinde ve bu penceredeki son {v} YouTube dosya adında arayın.",
+    "shared": "Stable ile ortak",
+    "only": "Yalnızca Beta",
+    "extras": [
+      "Favoriler",
+      "İki sekmeyi karşılaştır",
+      "Bu sayfada engellenen kaynaklar · Tarayıcı"
+    ]
+  },
+  "uk": {
+    "actions": "Кількість дій — {a}, до {s} кроків у кожній",
+    "backup": "Відкрити останні {h} резервних копій",
+    "collections": "Переглядайте цитати й нотатки. Зберігайте {n} наборів по {t} адрес у вікні та відкривайте відсутні вкладки.",
+    "tabs": "Пошук дублікатів і давно невикористаних вкладок · Перевіряйте й підтверджуйте групи за сайтом або спільними словами в заголовках.",
+    "performance": "Перегляд процесів на about:processes",
+    "menu": "Приховуйте, переміщуйте або відновлюйте пункти меню.",
+    "video": "Завантаження й попередження про дублікати · Шукайте серед прямих і HLS-завантажень та останніх {v} назв файлів YouTube у цьому вікні.",
+    "shared": "Спільне зі Stable",
+    "only": "Лише Beta",
+    "extras": [
+      "Обране",
+      "Порівняти дві вкладки",
+      "Заблоковані джерела на сторінці · Браузер"
+    ]
+  },
+  "el": {
+    "actions": "{a} ενέργειες με έως {s} βήματα η καθεμία",
+    "backup": "Άνοιγμα των τελευταίων {h} αντιγράφων ασφαλείας",
+    "collections": "Δείτε αποσπάσματα και σημειώσεις. Αποθηκεύστε {n} ομάδες των {t} διευθύνσεων ανά παράθυρο και ανοίξτε ξανά τις καρτέλες που λείπουν.",
+    "tabs": "Εύρεση διπλών και ανενεργών καρτελών · Ελέγξτε και επιβεβαιώστε ομάδες ανά ιστότοπο ή κοινές λέξεις τίτλων.",
+    "performance": "Έλεγχος διεργασιών στο about:processes",
+    "menu": "Αποκρύψτε, μετακινήστε ή επαναφέρετε στοιχεία του μενού.",
+    "video": "Λήψεις και ειδοποιήσεις διπλοτύπων · Αναζητήστε στις άμεσες λήψεις και στις λήψεις HLS και στα τελευταία {v} ονόματα αρχείων YouTube αυτού του παραθύρου.",
+    "shared": "Κοινά με Stable",
+    "only": "Μόνο Beta",
+    "extras": [
+      "Αγαπημένα",
+      "Σύγκριση δύο καρτελών",
+      "Αποκλεισμένες πηγές στη σελίδα · Περιηγητής"
+    ]
+  },
+  "ja": {
+    "actions": "最大{a}件、各操作は最大{s}ステップ",
+    "backup": "直近{h}件のバックアップを開く",
+    "collections": "引用とメモを事前に確認。ウィンドウごとに{t}件のアドレスを最大{n}組保存し、開いていないタブだけを復元できます。",
+    "tabs": "重複したタブや長期間未使用のタブを検索 · サイトやタイトルの共通語によるグループ候補を確認してから適用できます。",
+    "performance": "about:processes でプロセスを確認",
+    "menu": "メニュー項目を非表示、移動、リセットできます。",
+    "video": "ダウンロードと重複の警告 · 直接ダウンロードと HLS の処理、このウィンドウの直近{v}件の YouTube ファイル名を検索できます。",
+    "shared": "Stable と共通",
+    "only": "Beta のみ",
+    "extras": [
+      "お気に入り",
+      "2つのタブを比較",
+      "このページでブロックした配信元 · ブラウザー"
+    ]
+  },
+  "ko": {
+    "actions": "작업 {a}개, 작업당 최대 {s}단계",
+    "backup": "최근 백업 {h}개 열기",
+    "collections": "인용문과 메모를 미리 봅니다. 창마다 주소 {t}개씩 {n}개 모음을 저장하고 빠진 탭만 다시 열 수 있습니다.",
+    "tabs": "중복되거나 오래 사용하지 않은 탭 찾기 · 사이트나 제목의 공통 단어에 따라 제안된 그룹을 검토하고 승인합니다.",
+    "performance": "about:processes에서 프로세스 확인",
+    "menu": "메뉴 항목을 숨기거나 이동하거나 초기화합니다.",
+    "video": "다운로드 및 중복 경고 · 직접 및 HLS 다운로드 작업과 이 창의 최근 YouTube 파일 이름 {v}개를 검색합니다.",
+    "shared": "Stable과 공통",
+    "only": "Beta 전용",
+    "extras": [
+      "즐겨찾기",
+      "두 탭 비교",
+      "이 페이지에서 차단된 출처 · 브라우저"
+    ]
+  },
+  "ar": {
+    "actions": "{a} إجراءً بحد أقصى {s} خطوة لكل إجراء",
+    "backup": "فتح آخر {h} نسخ احتياطية",
+    "collections": "عاين الاقتباسات والملاحظات. احفظ {n} مجموعات من {t} عنوانًا لكل نافذة وأعد فتح الألسنة الناقصة.",
+    "tabs": "العثور على الألسنة المكررة والمهملة منذ مدة · راجع المجموعات حسب الموقع أو الكلمات المشتركة في العناوين ثم أكّدها.",
+    "performance": "فحص العمليات عبر about:processes",
+    "menu": "أخفِ عناصر القائمة أو انقلها أو أعد ضبطها.",
+    "video": "التنزيلات وتنبيهات التكرار · ابحث في التنزيلات المباشرة وتنزيلات HLS وآخر {v} اسم ملف من YouTube في هذه النافذة.",
+    "shared": "مشترك مع Stable",
+    "only": "خاص بنسخة Beta",
+    "extras": [
+      "المفضلة",
+      "مقارنة علامتي تبويب",
+      "المصادر المحظورة في الصفحة · المتصفح"
+    ]
+  },
+  "he": {
+    "actions": "{a} פעולות עם עד {s} שלבים בכל אחת",
+    "backup": "פתיחת {h} הגיבויים האחרונים",
+    "collections": "אפשר לצפות מראש בציטוטים ובהערות, לשמור {n} קבוצות של {t} כתובות בכל חלון ולפתוח מחדש לשוניות חסרות.",
+    "tabs": "איתור לשוניות כפולות וכאלה שלא היו בשימוש זמן רב · אפשר לבדוק ולאשר קבוצות לפי אתר או מילים משותפות בכותרות.",
+    "performance": "בדיקת תהליכים דרך about:processes",
+    "menu": "אפשר להסתיר, להזיז או לאפס פריטים בתפריט.",
+    "video": "הורדות ואזהרות על כפילויות · אפשר לחפש בהורדות ישירות ובהורדות HLS וב־{v} שמות הקבצים האחרונים של YouTube בחלון הזה.",
+    "shared": "משותף עם Stable",
+    "only": "רק בגרסת Beta",
+    "extras": [
+      "מועדפים",
+      "השוואת שתי לשוניות",
+      "מקורות שנחסמו בדף · דפדפן"
+    ]
+  }
+}
