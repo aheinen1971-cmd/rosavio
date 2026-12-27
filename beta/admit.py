@@ -4,14 +4,14 @@ from release import api, previous, version
 
 STATE = "rosavio-beta-watch-state"
 
-HANDOFF = "rosavio-eight27-win-52032059772"
+HANDOFF = "rosavio-fix27-win-52050815291"
 PRIOR = "85a0df4dfec58c51d726818f360dfebe562bbd7f"
 
 
 def consume_video_finder(sha):
     # This is a separate, one-use same-version authorization. No regular
     # Firefox reservation can authorize it, or be consumed by it.
-    for ref in ("prepared/eight27-windows", HANDOFF+"-reserved", "beta/windows"):
+    for ref in ("prepared/fix27-windows", HANDOFF+"-reserved", "beta/windows"):
         if api("git/ref/heads/"+ref)["object"]["sha"] != sha:
             raise ValueError("Unexpected handoff revision")
     old = previous()
