@@ -14,6 +14,15 @@ module.exports=async function qualify(s,locale){
        if(policy?.active && entry && shortcut && typeof window.RosavioPlus?.mount==="function"){
          const title=entry.getAttribute("label");
          if(!title || title!==shortcut.getAttribute("label")) throw Error("Inconsistent shortcuts");
+         const center=shortcut.nextSibling;
+         if(center?.id!=="appMenu-rosavio-status" || !center.getAttribute("label") ||
+            PanelUI.mainView.querySelectorAll("#appMenu-rosavio-status").length!==1)
+           throw Error("Missing, duplicated or misplaced status center");
+         const walker=document.createTreeWalker(PanelUI.mainView,NodeFilter.SHOW_TEXT);
+         while(walker.nextNode()){
+           if(["null","undefined"].includes(walker.currentNode.data.trim()))
+             throw Error("Unexpected placeholder in application menu");
+         }
          return {title,locale:Services.locale.appLocaleAsBCP47,name:Services.appinfo.name,
            url:"moz-extension://"+policy.mozExtensionHostname+"/sidebar.html"};
        }

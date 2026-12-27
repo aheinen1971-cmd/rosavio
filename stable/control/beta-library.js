@@ -586,7 +586,7 @@
       dialog.showModal();
     };
     const centerLabel="Rosavio · "+({"de": "Statuscenter", "en": "Status center", "fr": "Centre de suivi", "es": "Centro de estado", "nl": "Statuscentrum", "it": "Centro di stato", "pt": "Centro de estado", "pl": "Centrum stanu", "cs": "Centrum stavu", "da": "Statuscenter", "sv": "Statuscenter", "nb": "Statussenter", "fi": "Tilakeskus", "tr": "Durum merkezi", "uk": "Центр стану", "el": "Κέντρο κατάστασης", "ja": "ステータスセンター", "ko": "상태 센터", "ar": "مركز الحالة", "he": "מרכז מצב"}[locale.split("-")[0]]||"Status center");
-    const addCenter=(id,tag,host)=>{
+    const addCenter=(id,tag,host,before=null)=>{
       if(!host||document.getElementById(id))return;
       const button=document.createXULElement(tag);
       button.id=id;button.setAttribute("label",centerLabel);
@@ -595,7 +595,7 @@
         if(!e.isTrusted)return;
         PanelUI.hide();open("about:rosavio-status");
       });
-      host.append(button);
+      host.insertBefore(button,before);
     };
     addCenter("menu_rosavioStatus","menuitem",document.getElementById("menu_HelpPopup"));
     const item = document.createXULElement("menuitem");
@@ -616,8 +616,7 @@
         show();
       });
       anchor.after(shortcut);
-      addCenter("appMenu-rosavio-status","toolbarbutton",anchor.parentNode);
-      shortcut.after(document.getElementById("appMenu-rosavio-status"));
+      addCenter("appMenu-rosavio-status","toolbarbutton",anchor.parentNode,shortcut.nextSibling);
     }).catch(error=>Cu.reportError(error));
   },{once:true});
 })();
