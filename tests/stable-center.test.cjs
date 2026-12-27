@@ -28,6 +28,44 @@ for(const language of locales)test("Stable status, uBlock, notes and unavailable
  assert.equal(ids.get("filters").hidden,false);
  for(const {label} of rows)assert.equal(ids.get(label.toLowerCase()).children[3].value,100);
  assert.ok(notes[language][0].includes("uBlock Origin")&&notes[language][1].includes("32"));
+ // Keep package progress separate from the published release.
+ const sha='a'.repeat(40);
+ const steps=names=>names.map((name,i)=>({name,status:i<2?'completed':i===2?'in_progress':'pending',conclusion:i<2?'success':null}));
+ const jobs=['windows','linux-flatpak'].map(name=>({name,run_id:42,run_attempt:1,head_sha:sha,status:'in_progress',
+  steps:steps(name==='windows'?['Verify the internal pages','Look for a compatible','Build or verify the pinned Windows','Verify Windows qualification','Retain candidate and reports']:
+    ['Verify queue consent','Validate reusable packages','Build and test Linux candidate','Verify signed Linux update','Verify isolated signed Flatpak','Check isolated DEB'])}));
+ const original=context.fetch;
+ context.fetch=async(url,options)=>{
+   assert.equal(options.credentials,'omit');
+   assert.equal(options.referrerPolicy,'no-referrer');
+   if(url.endsWith('status.json'))return original(url,options);
+   return {ok:true,json:async()=>url.endsWith('rosavio-approved.json')?{run:42,sha,publish:true}:{total_count:2,jobs}};
+ };
+ const frames=new Map();let seq=0;
+ Object.assign(context,{performance:{now:()=>0},requestAnimationFrame:fn=>{frames.set(++seq,fn);return seq},
+  cancelAnimationFrame:id=>frames.delete(id),matchMedia:()=>({matches:false})});
+ const update=ids.get('refresh').onclick;
+ await update();
+ const win=ids.get('windows');
+ assert.equal(win.dataset.phase,'running');
+ assert.equal(win.children[3].value,0);
+ for(const fn of [...frames.values()])fn(200);
+ assert.ok(win.children[3].value>0&&win.children[3].value<40);
+ for(const fn of [...frames.values()])fn(700);
+ assert.deepEqual(['windows','linux','flatpak','deb'].map(id=>ids.get(id).children[3].value),[40,50,0,0]);
+ for(const id of ['windows','linux','flatpak','deb']){
+   const list=ids.get(id).children[4].children[1].children;
+   assert.ok(list.every(n=>!n.textContent.includes('undefined')));
+   if(id==='linux'||id==='windows')assert.doesNotMatch(list[0].textContent,/Flatpak/i);
+ }
+ context.matchMedia=()=>({matches:true});
+ Object.assign(jobs[0].steps[2],{status:'completed',conclusion:'success'});
+ await update();assert.equal(win.children[3].value,60);
+ Object.assign(jobs[0].steps[3],{status:'completed',conclusion:'failure'});
+ await update();assert.equal(win.dataset.phase,'failed');
+ jobs[0].head_sha='b'.repeat(40);
+ await update();assert.equal(win.dataset.phase,undefined);
+ context.fetch=original;
  ok=false;await ids.get("refresh").onclick();
  assert.equal(ids.get("windows").children[1].textContent,"—");
 });
