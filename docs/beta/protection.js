@@ -104,84 +104,104 @@
   const integrated = {"de": "Vollversion integriert", "en": "Full version included", "fr": "Version complète intégrée", "es": "Versión completa integrada", "nl": "Volledige versie inbegrepen", "it": "Versione completa integrata", "pt-PT": "Versão completa incluída", "pl": "Pełna wersja w zestawie", "cs": "Plná verze je součástí", "da": "Fuld version inkluderet", "sv-SE": "Fullversion ingår", "nb-NO": "Fullversjon inkludert", "fi": "Täysversio mukana", "tr": "Tam sürüm dahil", "uk": "Повну версію вбудовано", "el": "Περιλαμβάνεται η πλήρης έκδοση", "ja": "フル版を搭載", "ko": "전체 버전 포함", "ar": "النسخة الكاملة مدمجة", "he": "הגרסה המלאה כלולה"};
   const questions = {
     "de": [
-        "Was blockiert uBlock Origin?",
-        "Ausnahmen für einzelne Websites"
+        "uBlock Origin ist fest in Rosavio Beta eingebaut",
+        "Ausnahmen für einzelne Websites",
+        "Du musst den Werbeblocker nicht extra installieren."
     ],
     "en": [
-        "What does uBlock Origin block?",
-        "Exceptions for individual sites"
+        "uBlock Origin is built into Rosavio Beta",
+        "Exceptions for individual sites",
+        "You don’t need to install it separately."
     ],
     "fr": [
-        "Que bloque uBlock Origin ?",
-        "Exceptions par site"
+        "uBlock Origin est intégré à Rosavio Beta",
+        "Exceptions par site",
+        "Vous n’avez pas besoin de l’installer séparément."
     ],
     "es": [
-        "¿Qué bloquea uBlock Origin?",
-        "Excepciones por sitio"
+        "uBlock Origin viene integrado en Rosavio Beta",
+        "Excepciones por sitio",
+        "No necesitas instalarlo por separado."
     ],
     "nl": [
-        "Wat blokkeert uBlock Origin?",
-        "Uitzonderingen per website"
+        "uBlock Origin is ingebouwd in Rosavio Beta",
+        "Uitzonderingen per website",
+        "Je hoeft het niet apart te installeren."
     ],
     "it": [
-        "Che cosa blocca uBlock Origin?",
-        "Eccezioni per singoli siti"
+        "uBlock Origin è integrato in Rosavio Beta",
+        "Eccezioni per singoli siti",
+        "Non devi installarlo separatamente."
     ],
     "pt-PT": [
-        "O que bloqueia o uBlock Origin?",
-        "Exceções por site"
+        "O uBlock Origin está integrado no Rosavio Beta",
+        "Exceções por site",
+        "Não precisa de o instalar à parte."
     ],
     "pl": [
-        "Co blokuje uBlock Origin?",
-        "Wyjątki dla poszczególnych witryn"
+        "uBlock Origin jest wbudowany w przeglądarkę Rosavio Beta",
+        "Wyjątki dla poszczególnych witryn",
+        "Nie musisz go osobno instalować."
     ],
     "cs": [
-        "Co blokuje uBlock Origin?",
-        "Výjimky pro jednotlivé weby"
+        "uBlock Origin je součástí prohlížeče Rosavio Beta",
+        "Výjimky pro jednotlivé weby",
+        "Nemusíte ho instalovat zvlášť."
     ],
     "da": [
-        "Hvad blokerer uBlock Origin?",
-        "Undtagelser for enkelte websteder"
+        "uBlock Origin er indbygget i Rosavio Beta",
+        "Undtagelser for enkelte websteder",
+        "Du behøver ikke at installere det separat."
     ],
     "sv-SE": [
-        "Vad blockerar uBlock Origin?",
-        "Undantag för enskilda webbplatser"
+        "uBlock Origin är inbyggt i Rosavio Beta",
+        "Undantag för enskilda webbplatser",
+        "Du behöver inte installera det separat."
     ],
     "nb-NO": [
-        "Hva blokkerer uBlock Origin?",
-        "Unntak for enkeltnettsteder"
+        "uBlock Origin er innebygd i Rosavio Beta",
+        "Unntak for enkeltnettsteder",
+        "Du trenger ikke å installere det separat."
     ],
     "fi": [
-        "Mitä uBlock Origin estää?",
-        "Sivustokohtaiset poikkeukset"
+        "uBlock Origin on sisäänrakennettu Rosavio Beta -selaimeen",
+        "Sivustokohtaiset poikkeukset",
+        "Sitä ei tarvitse asentaa erikseen."
     ],
     "tr": [
-        "uBlock Origin neleri engeller?",
-        "Siteye özel istisnalar"
+        "uBlock Origin, Rosavio Beta tarayıcısında yerleşik olarak bulunur",
+        "Siteye özel istisnalar",
+        "Ayrıca kurmanız gerekmez."
     ],
     "uk": [
-        "Що блокує uBlock Origin?",
-        "Винятки для окремих сайтів"
+        "uBlock Origin вбудовано в браузер Rosavio Beta",
+        "Винятки для окремих сайтів",
+        "Встановлювати його окремо не потрібно."
     ],
     "el": [
-        "Τι αποκλείει το uBlock Origin;",
-        "Εξαιρέσεις για μεμονωμένους ιστοτόπους"
+        "Το uBlock Origin είναι ενσωματωμένο στο Rosavio Beta",
+        "Εξαιρέσεις για μεμονωμένους ιστοτόπους",
+        "Δεν χρειάζεται ξεχωριστή εγκατάσταση."
     ],
     "ja": [
-        "uBlock Origin は何をブロックしますか？",
-        "サイトごとに例外を設定する"
+        "Rosavio Beta には uBlock Origin が標準搭載されています",
+        "サイトごとに例外を設定する",
+        "別途インストールする必要はありません。"
     ],
     "ko": [
-        "uBlock Origin은 무엇을 차단하나요?",
-        "사이트별 예외 설정"
+        "Rosavio Beta에는 uBlock Origin이 기본으로 포함되어 있습니다",
+        "사이트별 예외 설정",
+        "따로 설치할 필요가 없습니다."
     ],
     "ar": [
-        "ما الذي يحظره uBlock Origin؟",
-        "استثناءات لمواقع محددة"
+        "مانع الإعلانات uBlock Origin مدمج في Rosavio Beta",
+        "استثناءات لمواقع محددة",
+        "لا تحتاج إلى تثبيته بشكل منفصل."
     ],
     "he": [
-        "מה חוסם uBlock Origin?",
-        "חריגים לאתרים מסוימים"
+        "חוסם הפרסומות uBlock Origin מובנה ב־Rosavio Beta",
+        "חריגים לאתרים מסוימים",
+        "אין צורך להתקין אותו בנפרד."
     ]
 };
   const reasons = {
@@ -290,7 +310,7 @@
     faq.lang = key;
     faq.dir = copy.dir;
     faq.querySelector("summary span").textContent = questions[key][0];
-    faq.querySelector("p").textContent = (verified.length === 2 ? text[0] + " · " : "") + text[1];
+    faq.querySelector("p").textContent = questions[key][2] + " " + integrated[key] + " · Windows & Linux. " + messages[key][1].replace(/^[^.。]*[.。]\s*/u, "");
     faq.querySelector("a").textContent = questions[key][1];
     copy.querySelectorAll("h3,p").forEach((el,i) => el.textContent = text[i]);
   }
