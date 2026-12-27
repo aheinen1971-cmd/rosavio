@@ -22,6 +22,8 @@ for section, key, expected in [
         raise ValueError(f"Incorrect {section}/{key}")
 if (app / "rosavio.exe").exists() or not (app / "rosaviobeta.exe").is_file():
     raise ValueError("Invalid Beta executable layout")
+subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "scripts/check-windows-rose.py"),
+                str(app / "rosaviobeta.exe"), str(source / "browser/branding/rosavio/firefox.ico")], check=True)
 from ublock import bundle
 bundle(app)
 out = root / "beta-out"

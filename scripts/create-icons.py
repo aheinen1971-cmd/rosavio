@@ -31,12 +31,19 @@ def icon(size):
     return im.resize((size, size), Image.Resampling.LANCZOS)
 
 root = pathlib.Path(sys.argv[1])
+# Windows shortcuts use icon zero from the installed executable.
+channel = "beta" if len(sys.argv) == 3 else "stable"
+with Image.open(pathlib.Path(__file__).with_name(f"windows-rose-{channel}.png")) as artwork:
+    win_rose = artwork.convert("RGBA")
+win_sizes = [(n, n) for n in (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)]
 count = 0
 for file in root.rglob('*'):
     if file.suffix.lower() == '.png':
         with Image.open(file) as old:
             width, height = old.size
-        if width == height:
+        if file.name in ("VisualElements_70.png", "VisualElements_150.png"):
+            win_rose.resize((width, height), Image.Resampling.LANCZOS).save(file)
+        elif width == height:
             icon(width).save(file)
         else:
             # Installer/header art: center the Rosavio mark on an original background.
@@ -49,7 +56,10 @@ for file in root.rglob('*'):
         icon(1024).save(file, format='ICNS')
         count += 1
     elif file.suffix.lower() == '.ico':
-        icon(256).save(file, format='ICO', sizes=[(n,n) for n in (16,24,32,48,64,128,256)])
+        if file.name.lower() in ("firefox.ico", "firefox64.ico"):
+            win_rose.save(file, format="ICO", sizes=win_sizes)
+        else:
+            icon(256).save(file, format="ICO", sizes=[(n,n) for n in (16,24,32,48,64,128,256)])
         count += 1
     elif file.suffix.lower() == '.svg':
         if 'wordmark' in file.name:
@@ -65,6 +75,6 @@ for file in root.rglob('*'):
         count += 1
 if rose is not None:
     # NSIS also needs a classic DIB representation of the installer icon.
-    icon(256).save(root / 'rosavio-beta.ico', format='ICO', bitmap_format='bmp',
-                   sizes=[(n, n) for n in (16, 24, 32, 48, 64, 128, 256)])
+    win_rose.save(root / 'rosavio-beta.ico', format='ICO', bitmap_format='bmp',
+                   sizes=win_sizes)
 print(f'Generated {count} Rosavio Windows branding images')
