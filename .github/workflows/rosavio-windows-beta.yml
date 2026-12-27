@@ -37,7 +37,7 @@ jobs:
         run: python3 beta/stable_first.py --wait
 
       - name: Check Beta source, reservation and feed before automatic build
-        if: github.event_name == 'workflow_dispatch' || github.event.before == '0884fbbf6debdc4b300992a4af9814112573f5c0'
+        if: github.event_name == 'workflow_dispatch' || github.event.before == '07c90aa5920413ae44c059615261eff8f6f367e7'
         env:
           GH_TOKEN: ${{ github.token }}
           BETA_VERSION: ${{ inputs.firefox || '162.0.2' }}
