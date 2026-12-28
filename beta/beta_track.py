@@ -99,8 +99,15 @@ def admit(p):
             and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["BETA_SOURCE"]==sha,"Wrong run")
     if p=="windows":require(os.environ["BETA_VERSION"]==v,"Wrong version")
     data=candidate(p,v)
-    require(data and data["source"]==sha and data==read(p,v,"reserved"),"Stale reservation")
-    put(p,v,"started",dict(**data,run=os.environ["GITHUB_RUN_ID"]))
+    retry_kind = ""
+    if v=="163.0b7" and data and data!=read(p,v,"reserved"):
+        prior=read(p,v,"started")
+        run=api("actions/runs/"+prior["run"])
+        require(run["head_sha"]==prior["source"] and run["head_branch"]==CHANNELS[p][0]
+                and run["status"]=="completed" and run["conclusion"]=="failure","No failed predecessor")
+        retry_kind="-settings163"
+    require(data and data["source"]==sha and data==read(p,v,"reserved"+retry_kind),"Stale reservation")
+    put(p,v,"started"+retry_kind,dict(**data,run=os.environ["GITHUB_RUN_ID"]))
     with open(os.environ["GITHUB_OUTPUT"],"a") as out:print("version="+v,file=out)
 
 if __name__=="__main__":

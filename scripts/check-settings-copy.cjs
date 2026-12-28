@@ -32,7 +32,7 @@ async function inspect(c) {
     ["data-collection-usage-ping","description",c.usageInfo],
     ["data-collection-backlogged-crash-reports","description",c.crash],
     ["hnt-card-mobile-primary-button2",null,c.mobile],
-    ["firefoxview-syncedtabs-adddevice-description-2",null,c.devices+' · <a data-l10n-name="url">'+c.connect+'</a>'],
+    ["firefoxview-syncedtabs-adddevice-description-3",null,c.devices+' · <a data-l10n-name="url">'+c.connect+'</a>'],
     ["fxa-qrcode-pair-step1"],["mobile-app-links"],["about-debugging-setup-usb-step-enable-debug-firefox2"]
   ];
   if (["en-US","pl"].includes(Services.locale.appLocaleAsBCP47)) {

@@ -40,8 +40,12 @@ def localize(name, text, lang):
         return text
     c = COPY[lang]
     if name == 'firefoxView.ftl':
-        return rewrite(text, 'firefoxview-syncedtabs-adddevice-description-2',
-                       c['devices']+' · <a data-l10n-name="url">'+c['connect']+'</a>')
+        key = 'firefoxview-syncedtabs-adddevice-description-3'
+        if not re.search('(?m)^'+key+' *=', text):
+            if lang not in ('ar','da') or len(re.findall('(?m)^'+key[:-1]+'2 *=',text)) != 1:
+                raise ValueError('Missing Firefox View description: '+lang)
+            text += '\n'+key+' = '+c['devices']+'\n'
+        return rewrite(text, key, c['devices']+' · <a data-l10n-name="url">'+c['connect']+'</a>')
     if name == 'onboarding.ftl':
         k = 'hnt-card-mobile-primary-button2'
         if 'onboarding-' not in text and k not in text:
@@ -68,6 +72,8 @@ def localize(name, text, lang):
     for k,v in {'choose-browser-language-description':language,
                 'preferences-ai-controls-description':c['ai'],
                 'collection-backlogged-crash-reports-description':c['crash']}.items():
+        if k == 'collection-backlogged-crash-reports-description' and not re.search('(?m)^'+k+' *=',text):
+            continue  # Firefox 163 uses the mandatory .description below.
         text = rewrite(text,k,v)
     changes = {
         'nimbus-rollouts':dict(label=c['remote']),
