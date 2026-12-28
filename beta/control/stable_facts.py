@@ -1,15 +1,36 @@
 """Read the published Stable tag, never run downloaded code."""
-import os,json,re,urllib.request,urllib.error,time
+import os,json,re,urllib.request,urllib.error,time,base64,hashlib
+
+def transient(error):
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code in (500,502,503,504)
+    return isinstance(getattr(error,"reason",error),(TimeoutError,ConnectionError))
 
 def read_url(request,timeout):
     for delay in (3,10,25,None):
         try:
             return urllib.request.urlopen(request,timeout=timeout)
-        except urllib.error.HTTPError as error:
-            error.close()
-            if delay is None or error.code not in (500,502,503,504):
+        except (urllib.error.URLError,TimeoutError,ConnectionError) as error:
+            if isinstance(error,urllib.error.HTTPError):error.close()
+            if delay is None or not transient(error):
                 raise
             time.sleep(delay)
+
+def stable_file(repo,sha,path,api):
+    try:
+        with read_url(f"https://raw.githubusercontent.com/{repo}/{sha}/{path}",timeout=30) as f:
+            data=f.read(2000001)
+    except (urllib.error.URLError,TimeoutError,ConnectionError) as error:
+        if not transient(error):raise
+        print("Raw host unavailable, checking pinned GitHub contents",path)
+        item=api(f"contents/{path}?ref={sha}")
+        if item["type"]!="file" or item["path"]!=path or item["encoding"]!="base64":
+            raise ValueError("Unexpected Stable file")
+        data=base64.b64decode(item["content"].replace("\n",""),validate=True)
+        blob=hashlib.sha1(b"blob %d\0"%len(data)+data).hexdigest()
+        if len(data)!=item["size"] or blob!=item["sha"]:raise ValueError("Incorrect Stable blob")
+    if not data or len(data)>2000000:raise ValueError("Invalid Stable file size")
+    return data.decode("utf8")
 
 from pathlib import Path
 
@@ -40,7 +61,7 @@ if __name__=="__main__":
     sha=ref["sha"]
     if ref["type"]!="commit" or not re.fullmatch("[0-9a-f]{40}",sha):raise ValueError("Unexpected Stable revision")
     def read(path):
-        with read_url(f"https://raw.githubusercontent.com/{repo}/{sha}/{path}",timeout=30) as f:return f.read(2000000).decode("utf8")
+        return stable_file(repo,sha,path,api)
     result=evidence(read)
     result["tag"]=tag
     print(tag,sha,result)
