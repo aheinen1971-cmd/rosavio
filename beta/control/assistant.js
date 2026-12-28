@@ -334,6 +334,7 @@
       finally{refresh()}
     };
     function refresh(){
+      status.toggleAttribute("data-rv-thinking",!!active);
       if(active)hush();
       refreshVoice();
       compare.disabled=!!active||!!text.value||!!question.value;

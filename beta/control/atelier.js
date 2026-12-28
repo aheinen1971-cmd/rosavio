@@ -206,7 +206,10 @@ function atelier(){
    ring.style.setProperty('--today-share',share*100+'%');
    ring.title=w[17]+' / '+w[18]+' · '+ring.textContent;
    ring.setAttribute('aria-label',ring.title);
-   weekly.prepend(ring);
+   const badge=add('span',weekly);
+   badge.className='rv-protection-emblem';
+   badge.setAttribute('aria-hidden','true');
+   weekly.prepend(badge,ring);
    const range=add('p',box,care[1]+' · '+format(before)+' · Δ '+
      new Intl.NumberFormat(locale,{signDisplay:'exceptZero'}).format(current-before));
    range.className='rv-week-delta';

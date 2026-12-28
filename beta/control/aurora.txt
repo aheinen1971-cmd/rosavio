@@ -1,0 +1,20 @@
+de|Design|Bisherige Ansicht|Sanfte Animationen|Blaue Polarlichter|Tiefes Nachtblau|Helles Glas
+en-US|Design|Original view|Gentle animations|Blue northern lights|Deep midnight blue|Light glass
+fr|Thème|Vue d’origine|Animations douces|Aurores boréales bleues|Bleu nuit profond|Verre clair
+es-ES|Tema|Vista original|Animaciones suaves|Auroras boreales azules|Azul noche intenso|Cristal claro
+nl|Thema|Oorspronkelijke weergave|Subtiele animaties|Blauw noorderlicht|Diep nachtblauw|Helder glas
+it|Tema|Vista originale|Animazioni delicate|Aurora boreale blu|Blu notte intenso|Vetro chiaro
+pt-PT|Tema|Vista original|Animações suaves|Auroras boreais azuis|Azul noturno profundo|Vidro claro
+pl|Motyw|Pierwotny wygląd|Łagodne animacje|Błękitna zorza polarna|Głęboki granat|Jasne szkło
+cs|Motiv|Původní vzhled|Jemné animace|Modrá polární záře|Půlnoční modř|Světlé sklo
+da|Tema|Oprindelig visning|Bløde animationer|Blåt nordlys|Dyb midnatsblå|Lyst glas
+sv-SE|Tema|Ursprunglig vy|Mjuka animationer|Blått norrsken|Djup midnattsblå|Ljust glas
+nb-NO|Tema|Opprinnelig visning|Myke animasjoner|Blått nordlys|Dyp midnattsblå|Lyst glass
+fi|Teema|Alkuperäinen näkymä|Pehmeät animaatiot|Siniset revontulet|Syvä yönsininen|Vaalea lasi
+tr|Tema|Özgün görünüm|Yumuşak animasyonlar|Mavi kuzey ışıkları|Koyu gece mavisi|Açık renkli cam
+uk|Тема|Початковий вигляд|Плавна анімація|Блакитне полярне сяйво|Глибокий нічний синій|Світле скло
+el|Θέμα|Αρχική προβολή|Απαλές κινήσεις|Γαλάζιο βόρειο σέλας|Βαθύ μπλε της νύχτας|Φωτεινό γυαλί
+ja|テーマ|従来の表示|滑らかなアニメーション|青いオーロラ|深い夜空の青|明るいガラス
+ko|테마|기존 보기|부드러운 애니메이션|푸른 오로라|짙은 밤하늘색|밝은 유리
+ar|المظهر|العرض الأصلي|حركات هادئة|الشفق القطبي الأزرق|أزرق ليلي عميق|زجاج فاتح
+he|ערכת נושא|תצוגה מקורית|הנפשות עדינות|זוהר צפוני כחול|כחול לילה עמוק|זכוכית בהירה

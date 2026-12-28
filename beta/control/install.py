@@ -74,6 +74,10 @@ def install(browser, change):
         change(content/js, "null /*CENTER*/", json.dumps(center,ensure_ascii=True))
     studio = [row.split("|") for row in (HERE/"appearance.txt").read_text(encoding="utf8").splitlines()]
     labels = {row[0]:row[1:] for row in studio}
+    scenes = [r.split("|") for r in (HERE/"aurora.txt").read_text("utf8").splitlines()]
+    if len(scenes)!=20 or {r[0] for r in scenes}!=set(labels) or any(len(r)!=7 or not all(r) for r in scenes):
+        raise ValueError("Invalid Aurora labels")
+    change(content/"beta-plus.js","null /*AURORA*/",json.dumps({r[0]:r[1:] for r in scenes}))
     blue = [r.split("|") for r in (HERE/"studio28.txt").read_text("utf8").splitlines()]
     if len(blue)!=20 or {r[0] for r in blue}!=set(labels) or any(len(r)!=10 or not all(r) for r in blue):
         raise ValueError("Missing Beta studio language")
