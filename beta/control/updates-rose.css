@@ -1,14 +1,14 @@
-/* Only the Beta updates page uses the About window's rose. */
+/* Privacy and updates use the About window's rose. */
 .updates-bloom { display:none }
-.edition main:has(#updates-link[aria-current="page"]) header {
+.edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) header {
   background:radial-gradient(ellipse at 86% 40%,#368bff30,transparent 55%),var(--card);
   padding-inline-end:clamp(154px,24cqi,222px);
 }
-.edition:dir(rtl) main:has(#updates-link[aria-current="page"]) header {
+.edition:dir(rtl) main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) header {
   background:radial-gradient(ellipse at 14% 40%,#368bff30,transparent 55%),var(--card);
 }
-.edition main:has(#updates-link[aria-current="page"]) header .bloom { display:none }
-.edition main:has(#updates-link[aria-current="page"]) .updates-bloom {
+.edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) header .bloom { display:none }
+.edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) .updates-bloom {
   display:block;position:absolute;inset-inline-end:1%;top:5%;width:23%;height:90%;
   object-fit:contain;filter:drop-shadow(0 6px 12px #1468ec55);pointer-events:none;
 }
@@ -16,10 +16,12 @@
   .edition .updates-bloom { animation:unfold .75s ease-out;transform-origin:50% 95% }
 }
 @container(max-width:580px) {
-  .edition main:has(#updates-link[aria-current="page"]) header {padding:20px}
-  .edition main:has(#updates-link[aria-current="page"]) .updates-bloom {
+  .edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) header {padding:20px}
+  .edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) .updates-bloom {
     width:74px;height:74px;top:7px;inset-inline-end:6px;
   }
-  .edition main:has(#updates-link[aria-current="page"]) :is(h1,.eyebrow) {padding-inline-end:65px}
-  .edition main:has(#updates-link[aria-current="page"]) h1 {min-height:44px}
+  .edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) :is(h1,.eyebrow) {padding-inline-end:65px}
+  .edition main:has(:is(#updates-link[aria-current="page"],#privacy-link[aria-current="page"])) h1 {min-height:44px}
 }
+
+.trail-bloom {vertical-align:middle;object-fit:contain}

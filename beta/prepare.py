@@ -26,6 +26,45 @@ def updates_rose(content):
         css.write("\n" + (ROOT / "beta/control/updates-rose.css").read_text(encoding="utf-8"))
 
 
+def beta_pages(content):
+    url = "chrome://browser/content/beta-bloom.webp"
+    script = content / "rosavio-details.js"
+    js = script.read_text(encoding="utf-8")
+    start = js.index("const edition = ")
+    js = js[:start] + js[js.index("\n", start):]
+    start = js.index("    const matches = edition?.version")
+    js = js[:start] + js[js.index("    const headline =", start):]
+    start = js.index("    if (notes) {")
+    js = js[:start] + js[js.index("    const history=", start):]
+    start = js.index("    if (matches && edition.links[l10n.locale])")
+    link = "    sources.append(link(title+' ↗','" + SITE + "?lang='+encodeURIComponent(l10n.locale)+'#beta-news'));\n"
+    js = js[:start] + link + js[js.index("    content.append(sources);", start):]
+    if "edition.links" in js or "edition.archive" in js or "#rosavio-news" in js:
+        raise ValueError("Unexpected Stable link")
+    script.write_text(js, encoding="utf-8", newline="\n")
+    marker = '<span class="rose" aria-hidden="true">🌹</span>'
+    for page in ("details", "addons", "workspace"):
+        path = content / ("rosavio-" + page + ".html")
+        html = path.read_text(encoding="utf-8")
+        if html.count(marker) != 1:
+            raise ValueError("Unexpected rose in " + page)
+        if page != "details":
+            if "img-src" in html or html.count("default-src 'none';") != 1:
+                raise ValueError("Unexpected image policy in " + page)
+            html = html.replace("default-src 'none';", f"default-src 'none'; img-src {url};")
+        html = html.replace(marker, f'<img class="catalog-bloom" alt="" width="76" height="76" src="{url}">' if page == "addons" else "")
+        if page == "workspace":
+            html, count = re.subn(r'<svg class="bloom".*?</svg>', f'<img class="bloom" alt="" src="{url}">', html, flags=re.S)
+            if count != 1:
+                raise ValueError("Unexpected home header")
+            html = html.replace('<h2>🌹 ', f'<h2><img class="trail-bloom" alt="" width="32" height="32" src="{url}"> ')
+            if 'class="trail-bloom"' not in html:
+                raise ValueError("Missing trail rose")
+        if "🌹" in html or url not in html:
+            raise ValueError("Legacy rose in " + page)
+        path.write_text(html, encoding="utf-8", newline="\n")
+
+
 def modern_about(ext, overlay):
     if ext == "css":
         css = (ROOT / "beta/about-beta.css").read_text(encoding="utf-8")
@@ -140,7 +179,7 @@ def prepare(source):
         original, overlay = file.read_text(encoding="utf-8").split("/* Rosavio About */")
         if ext == "js":
             overlay = overlay.replace('heading.textContent = "Rosavio";', 'heading.textContent = "Rosavio Beta";')
-            overlay = re.sub(r'news\.setAttribute\("href", .*?\);', f'news.setAttribute("href", "{SITE}");', overlay)
+            overlay = re.sub(r'news\.setAttribute\("href", .*?\);', f'news.setAttribute("href", "{SITE}?lang=" + encodeURIComponent(Services.locale.appLocaleAsBCP47) + "#beta-news");', overlay)
         else:
             overlay = re.sub(r"#([0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\b", blue, overlay)
         overlay = modern_about(ext, overlay)
@@ -159,6 +198,7 @@ def prepare(source):
         file.write_text(text, encoding="utf-8", newline="\n")
 
     updates_rose(content)
+    beta_pages(content)
 
     for target, overlay in (
         ("rosavio-workspace.js", "home-search.js"),
