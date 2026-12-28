@@ -57,8 +57,8 @@ def read(p,v,kind):
     item=api(state(p,v,kind)+"?ref=rosavio-beta-watch-state",missing=True)
     return json.loads(base64.b64decode(item["content"])) if item else None
 
-STUDIO_BASE = {"windows":"e7ee5cac777b91b1ae1e51d17ddcc681ff8e052b",
-               "linux":"96ec285145364da5063e6363afea442266192370"}
+STUDIO_BASE = {"windows":"a634a24f58079dbbba68e4ae55a1bf83acd06b4f",
+               "linux":"641bcdc345b146296df7620b0bbe7b7ac5a47e70"}
 
 def studio_version(v,app,display):
     return v==display=="163.0b7" and app=="163.0"
@@ -76,11 +76,11 @@ def candidate(p,v,studio=False):
     require(re.fullmatch("[0-9]{14}",b) and patch.get("URL")==f"https://github.com/{REPO}/releases/download/{tag}/{stem}.mar"
             and patch.get("hashFunction")=="sha512" and re.fullmatch("[a-f0-9]{128}",patch.get("hashValue","")),"Beta MAR")
     if studio:
-        require(studio_version(v,update.attrib["appVersion"],update.attrib["displayVersion"]),"Wrong Studio baseline")
+        require(studio_version(v,update.attrib["appVersion"],update.attrib["displayVersion"]),"Wrong Aurora baseline")
     elif not newer(v,update.attrib["appVersion"],update.attrib["displayVersion"]):return None
     rel=api("releases/tags/"+tag)
     require(rel["prerelease"] and not rel["draft"] and rel["tag_name"]==tag,"Unexpected baseline")
-    if studio:require(rel["target_commitish"]==STUDIO_BASE[p],"Wrong source for Studio")
+    if studio:require(rel["target_commitish"]==STUDIO_BASE[p],"Wrong source for Aurora")
     asset,=[a for a in rel["assets"] if a["name"]==stem+".mar"]
     require(asset["state"]=="uploaded" and asset["browser_download_url"]==patch.get("URL")
             and str(asset["size"])==patch.get("size"),"Missing baseline")
@@ -112,26 +112,27 @@ def admit(p):
     put(p,v,"started",dict(**data,run=os.environ["GITHUB_RUN_ID"]))
     with open(os.environ["GITHUB_OUTPUT"],"a") as out:print("version="+v,file=out)
 
-STUDIO_HEAD = {'windows': 'a634a24f58079dbbba68e4ae55a1bf83acd06b4f', 'linux': '641bcdc345b146296df7620b0bbe7b7ac5a47e70'}
+STUDIO_HEAD = {'windows': 'd8794cf91e57c25f823a2eb48db1c28549b80c95', 'linux': 'c4593cf027d0ee909673468908e1fc694718ca8e'}
+BRANCH_BASE = dict(STUDIO_BASE,linux='07616a6e298dae837ab96dfe7a37ad44c3b37444')
 def handover(p,v):
-    if v!="163.0b7" or read(p,v,"reserved-studio28") or read(p,v,"started-studio28"):
+    if v!="163.0b7" or read(p,v,"reserved-aurora28") or read(p,v,"started-aurora28"):
         return "inactive"
     branch=CHANNELS[p][0]
-    prior=api("actions/runs/"+{"windows":"52261892108","linux":"52261898694"}[p])
+    prior=api("actions/runs/"+{"windows":"52296943627","linux":"52279825534"}[p])
     require(prior["head_branch"]==branch and prior["head_sha"]==STUDIO_BASE[p],"Unexpected predecessor")
     if prior["status"]!="completed" or prior["conclusion"]!="success":return "waiting for verified predecessor"
     route="actions/workflows/rosavio-"+p+"-beta.yml"
     for status in ("queued","in_progress","waiting","pending","requested"):
         if api(route+"/runs?branch="+branch.replace("/","%2F")+"&status="+status)["total_count"]:return "busy"
     head=STUDIO_HEAD[p]
-    if api("git/ref/heads/"+branch)["object"]["sha"] not in (STUDIO_BASE[p],head):return "superseded"
+    if api("git/ref/heads/"+branch)["object"]["sha"] not in (BRANCH_BASE[p],head):return "superseded"
     data=candidate(p,v,studio=True)
-    if data["source"]==STUDIO_BASE[p]:
-        require(api("git/ref/heads/prepared/studio28-"+p)["object"]["sha"]==head,"Unexpected preparation")
+    if data["source"]==BRANCH_BASE[p]:
+        require(api("git/ref/heads/prepared/aurora28-"+p)["object"]["sha"]==head,"Unexpected preparation")
         api("git/refs/heads/"+branch,dict(sha=head,force=False),method="PATCH")
     fresh=candidate(p,v,studio=True)
     require(fresh==dict(data,source=head) and target()==v,"Changed baseline")
-    put(p,v,"reserved-studio28",fresh)
+    put(p,v,"reserved-aurora28",fresh)
     inputs=dict(source=head)
     if p=="windows":inputs["firefox"]=v
     api(route+"/dispatches",dict(ref=branch,inputs=inputs))
@@ -145,6 +146,6 @@ if __name__=="__main__":
         if "--apply" in sys.argv and not api("git/ref/heads/rosavio-beta-watch-state",missing=True):
             api("git/refs",dict(ref="refs/heads/rosavio-beta-watch-state",sha=os.environ["GITHUB_SHA"]))
         if "--apply" in sys.argv and v=="163.0b7":
-            for p in CHANNELS:print(p,"Studio",handover(p,v),flush=True)
+            for p in CHANNELS:print(p,"Aurora",handover(p,v),flush=True)
         for p in CHANNELS:print(p,v,watch(p,v,"--apply" in sys.argv),flush=True)
     else:admit(sys.argv[1])

@@ -38,11 +38,11 @@ class BetaChannel(unittest.TestCase):
 
 import beta_track as t
 
-class Studio(unittest.TestCase):
+class Aurora(unittest.TestCase):
     def test_once(self):
         for p in t.CHANNELS:
             v="163.0b7"
-            head=t.STUDIO_BASE[p]
+            head=t.BRANCH_BASE[p]
             reserved={}
             launches=[]
             status="in_progress"
