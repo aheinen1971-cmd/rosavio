@@ -36,4 +36,37 @@ class BetaChannel(unittest.TestCase):
         with patch.object(t,'target',return_value='163.0b7'),patch.dict(os.environ,GITHUB_REF='refs/heads/main',GITHUB_SHA='a'*40):
             with self.assertRaises(ValueError):t.admit('windows')
 
+import beta_track as t
+
+class Studio(unittest.TestCase):
+    def test_once(self):
+        for p in t.CHANNELS:
+            v="163.0b7"
+            head=t.STUDIO_BASE[p]
+            reserved={}
+            launches=[]
+            status="in_progress"
+            busy=0
+            def api(path,body=None,method=None):
+                nonlocal head
+                if path.startswith("actions/runs/"):
+                    return dict(head_branch=t.CHANNELS[p][0],head_sha=t.STUDIO_BASE[p],status=status,conclusion="success")
+                if "runs?" in path:return dict(total_count=busy)
+                if method=="PATCH":
+                    self.assertFalse(body["force"])
+                    head=body["sha"]
+                elif path.endswith("dispatches"):launches.append(body)
+                else:return dict(object=dict(sha=t.STUDIO_HEAD[p] if "prepared/" in path else head))
+            with patch.object(t,'target',return_value=v),patch.multiple(t,api=api,read=lambda p,v,k:reserved.get(k),
+                                put=lambda p,v,k,d:reserved.update({k:d}),
+                                candidate=lambda *a,**kw:dict(source=head,previous="old",firefox=v)):
+                self.assertEqual(t.handover(p,v),"waiting for verified predecessor")
+                status="completed"
+                busy=1
+                self.assertEqual(t.handover(p,v),"busy")
+                busy=0
+                self.assertEqual(t.handover(p,v),"dispatched")
+                self.assertEqual(t.handover(p,v),"inactive")
+                self.assertEqual(len(launches),1)
+                self.assertEqual(launches[0]["inputs"]["source"],t.STUDIO_HEAD[p])
 if __name__=='__main__':unittest.main()
