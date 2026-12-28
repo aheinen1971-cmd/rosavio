@@ -146,16 +146,36 @@
     add("summary",studio?.[8]||words[46],reading);
     const article=add("article","",reading);article.dir="auto";
     reading.ontoggle=()=>{article.textContent=reading.open?text.value:""};
-    let speech;
+    let speech,linuxVoice=false;
+    const espeak="/usr/bin/espeak-ng";
+    const voiceLang=lang.split("-")[0];
+    if(studio&&/^[a-z]{2}$/.test(voiceLang)&&typeof IOUtils!=="undefined"){
+      IOUtils.exists(espeak).then(ok=>{if(dialog.isConnected&&ok){linuxVoice=true;refreshVoice()}}).catch(()=>{});
+    }
+    async function readLinux(value){
+      const token=speech={linux:true};
+      refreshVoice();
+      try{
+        const {Subprocess}=ChromeUtils.importESModule("resource://gre/modules/Subprocess.sys.mjs");
+        const proc=await Subprocess.call({command:espeak,arguments:["-v",voiceLang,"-b","1","--stdin"]});
+        if(speech!==token||!dialog.isConnected){proc.kill(0);return}
+        token.proc=proc;
+        await proc.stdin.write(value.replace(/[\x00-\x08\x0b-\x1f]/g," ").replace(/\[\[/g,"[ ["));
+        await proc.stdin.close();
+        if((await proc.wait()).exitCode!==0)throw Error();
+      }catch{if(speech===token)status.textContent=w[12]}
+      finally{if(speech===token){speech=null;refreshVoice()}}
+    }
     function hush(){
+      if(speech?.linux){const p=speech.proc;speech=null;if(p)p.kill(0);return}
       if(speech){speech.onend=speech.onerror=null;speech=null;window.speechSynthesis.cancel()}
     }
     const reader=add("button",studio?.[3]||"");reader.hidden=true;
-    const voices=()=>window.speechSynthesis?.getVoices().filter(v=>v.localService&&v.lang.split("-")[0]===lang.split("-")[0])||[];
+    const voices=()=>linuxVoice?[]:window.speechSynthesis?.getVoices().filter(v=>v.localService&&v.lang.split("-")[0]===lang.split("-")[0])||[];
     function refreshVoice(){
       reading.hidden=!text.value.trim();
       if(reading.open)article.textContent=text.value;
-      reader.hidden=!studio||(!speech&&(!voices().length||(!result.textContent&&!text.value.trim())||!!active));
+      reader.hidden=!studio||(!speech&&((!linuxVoice&&!voices().length)||(!result.textContent&&!text.value.trim())||!!active));
       reader.textContent=studio?.[speech?4:3]||"";
     }
     window.speechSynthesis?.addEventListener("voiceschanged",refreshVoice);
@@ -163,6 +183,7 @@
       if(!e.isTrusted)return;
       if(speech){hush();refreshVoice();return}
       const voice=voices()[0],value=result.textContent||text.value.trim();
+      if(linuxVoice&&value&&!active){readLinux(value);return}
       if(!voice||!value||active||window.speechSynthesis.speaking||window.speechSynthesis.pending)return;
       speech=new SpeechSynthesisUtterance(value);speech.voice=voice;speech.lang=voice.lang;
       speech.onend=speech.onerror=()=>{speech=null;refreshVoice()};
@@ -261,7 +282,9 @@
       refresh();
     }
     close.onclick = () => active ? cancel() : dialog.close();
+    window.addEventListener("unload",hush,{once:true});
     dialog.onclose = () => {
+      window.removeEventListener("unload",hush);
       hush();window.speechSynthesis?.removeEventListener("voiceschanged",refreshVoice);
       cancel();
       window.removeEventListener("unload",cancel);

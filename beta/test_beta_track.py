@@ -36,4 +36,16 @@ class BetaChannel(unittest.TestCase):
         with patch.object(t,'target',return_value='163.0b7'),patch.dict(os.environ,GITHUB_REF='refs/heads/main',GITHUB_SHA='a'*40):
             with self.assertRaises(ValueError):t.admit('windows')
 
+    def test_studio_release_boundary(self):
+        for p in t.CHANNELS:
+            v="163.0b7"; build="20261228090426"
+            record=dict(source="a"*40,firefox=v,previous=build,run="42")
+            with patch.dict(os.environ,GITHUB_SHA="a"*40,GITHUB_RUN_ID="42"),patch.object(t,"read",return_value=record):
+                self.assertTrue(t.studio_run(p,v,"163.0",v,build))
+                self.assertFalse(t.studio_run(p,v,"163.0",v,"20261227090426"))
+                self.assertFalse(t.studio_run(p,v,"163.0","163.0b8",build))
+                self.assertFalse(t.studio_run(p,"163.0b8","163.0","163.0b8",build))
+                with patch.dict(os.environ,GITHUB_RUN_ID="43"):
+                    self.assertFalse(t.studio_run(p,v,"163.0",v,build))
+
 if __name__=='__main__':unittest.main()

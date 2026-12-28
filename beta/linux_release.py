@@ -113,7 +113,7 @@ def publish(folder):
     display=info.get("displayVersion",info["version"])
     if display!=info["version"]:
         require(display==track.target() and track.identity(display)[0]==info["version"] and
-                track.newer(display,info["previous"]["version"],info["previous"]["display"]),"Wrong Firefox Beta")
+                track.studio_run("linux",display,info["previous"]["version"],info["previous"]["display"],info["previous"]["buildID"]),"Wrong Firefox Beta")
     stable_version=check()
     require(info["commit"] == sha and info["run"] == os.environ["GITHUB_RUN_ID"]
             and (display!=info["version"] or info["version"]==stable_version), "Stale build or Stable changed")
@@ -127,11 +127,11 @@ def publish(folder):
     sums[SUMS] = digest(folder/SUMS)
     require(api("git/ref/heads/" + BRANCH)["object"]["sha"] == sha and
             api("git/ref/heads/" + BETA_FEED)["object"]["sha"] == prior["head"], "Branch changed")
-    notes = (f"Basis: Firefox Beta {display}. Neue Browserfunktionen früher testen, mit getrenntem Profil und signierten Beta-Updates.  Rosavio-Werbeschutz mit uBlock Origin, Website-Hilfe und Filterlisten. Das Statuscenter animiert bestätigte Bauphasen und beachtet reduzierte Bewegung. "
+    notes = (f"Basis: Firefox Beta {display}. Tausche A und B im lokalen Vergleich, benenne KI-Gruppen und öffne gesicherte Gruppen erneut. Vergleiche Schutzwerte mit der Vorwoche und lege inaktive Tabs schlafen. Video Finder zeigt verfügbare lokale Vorschaubilder und erkennt gespeicherte Videos erneut. Wähle Schimmer und Lesefokus mit lokaler Vorlesestimme. Unter Linux wird eSpeak NG benötigt. "
              "Linux x86_64 · Archiv in einen eigenen beschreibbaren Ordner entpacken und "
              "./rosaviobeta/rosaviobeta starten. Separates Beta-Profil, blaue Rose, Schaltzentrum mit 32 Aktionen "
              "und bis zu 12 Schritten je Aktion. Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Beta-Menü und Video-Finder-Suche. Neu sind die Tab-Suche, das Designstudio, der automatische Tab-Schlaf, die Lesezeichenprüfung und Video-Unterordner nach Website oder Datum. Signiertes MAR mit Update-Test von der vorigen Beta. "
-             "Neu in 20 Sprachen: Suche in eigenen Webseiten, datierte Chronik, hervorgehobene Lesezeichenordner, überarbeitete Schutzübersicht und Einstellungen, Antwortkopie und Ladeanzeige im KI-Assistenten, Downloadring und abgerundete Adressleiste. Startprüfung und neue Tabs korrigiert. Qwen3.8-27B und Laufzeit separat einrichten. Optional für die RX 7900 XTX unter WSL2: ROCm mit ROCDXG. "
+             "In 20 Sprachen: Suche in eigenen Webseiten, datierte Chronik, hervorgehobene Lesezeichenordner, überarbeitete Schutzübersicht und Einstellungen, Antwortkopie und Ladeanzeige im KI-Assistenten, Downloadring und abgerundete Adressleiste. Startprüfung und neue Tabs korrigiert. Qwen3.8-27B und Laufzeit separat einrichten. Optional für die RX 7900 XTX unter WSL2: ROCm mit ROCDXG. "
              f"Anleitung: https://github.com/{REPO}/blob/{sha}/beta/LINUX-AI.md\nAI-Model: Qwen3.8-27B\n"
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen) https://github.com/{REPO}/tree/{sha} "
              f"und https://archive.mozilla.org/pub/firefox/releases/{display}/source/")

@@ -59,7 +59,8 @@ def build():
     check()
     display = track.target()
     version = track.identity(display)[0]
-    require(track.newer(display,prior["version"],prior["display"]),"Beta downgrade")
+    require(track.newer(display,prior["version"],prior["display"]) or
+            (track.studio_version(display,prior["version"],prior["display"]) and prior["buildID"]=="20261228090426"),"Beta downgrade")
     require(tuple(map(int, version.split("."))) >= tuple(map(int, prior["version"].split("."))), "Downgrade")
     require(display == os.environ["FIREFOX_BETA"], "Firefox Beta changed since admission")
     root = Path(os.environ["RUNNER_TEMP"]) / "rosavio-beta-linux"

@@ -229,6 +229,7 @@
   name.oninput = () => controller.setFilenameTitle(name.value);
   function saveVideo() {
     if (controller.alreadySaved(select.value) && !confirm(mediaText('repeatVideo'))) return;
+    if(!pictureURL&&currentURL&&currentURL===state.url)void localFrame(currentURL);
     return controller.download(select.value);
   }
   save.onclick = saveVideo;
