@@ -171,6 +171,11 @@ const [binary,root]=process.argv.slice(2);
    await openPage(s,"about:rosavio-status");
    const status=await s.script(`
      for(let i=0;i<100&&!document.body.dataset.ready;i++)await new Promise(r=>setTimeout(r,100));
+     const bloom=document.querySelector('.hero img');
+     await bloom.decode();
+     if (bloom.src!=='chrome://browser/content/beta-bloom.webp'||!bloom.naturalWidth||
+         !bloom.getBoundingClientRect().width||Array.from(document.querySelectorAll('.phase-rose')).some(i=>i.src!==bloom.src))
+       throw Error("Status center Beta rose missing or outdated");
      return [document.documentElement.lang,document.getElementById("heading").textContent,
        document.body.dataset.ready,document.querySelectorAll("#compareRows article").length,
        !document.getElementById("filters").hidden,
