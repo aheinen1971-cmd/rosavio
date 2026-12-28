@@ -57,8 +57,8 @@ def read(p,v,kind):
     item=api(state(p,v,kind)+"?ref=rosavio-beta-watch-state",missing=True)
     return json.loads(base64.b64decode(item["content"])) if item else None
 
-STUDIO_BASE = {"windows":"a634a24f58079dbbba68e4ae55a1bf83acd06b4f",
-               "linux":"641bcdc345b146296df7620b0bbe7b7ac5a47e70"}
+STUDIO_BASE = {"windows":"1b3f75d642c7e4eaf9990d6a55b891f6c128c03a",
+               "linux":"c4593cf027d0ee909673468908e1fc694718ca8e"}
 
 def studio_version(v,app,display):
     return v==display=="163.0b7" and app=="163.0"
@@ -66,7 +66,7 @@ def studio_version(v,app,display):
 def studio_run(p,v,app,display,build):
     if newer(v,app,display):return True
     if not studio_version(v,app,display):return False
-    data=read(p,v,"started-aurora28-facts")
+    data=read(p,v,"started-newyear27")
     return data==dict(source=os.environ["GITHUB_SHA"],firefox=v,previous=build,run=os.environ["GITHUB_RUN_ID"])
 
 def candidate(p,v,studio=False):
@@ -82,11 +82,11 @@ def candidate(p,v,studio=False):
     require(re.fullmatch("[0-9]{14}",b) and patch.get("URL")==f"https://github.com/{REPO}/releases/download/{tag}/{stem}.mar"
             and patch.get("hashFunction")=="sha512" and re.fullmatch("[a-f0-9]{128}",patch.get("hashValue","")),"Beta MAR")
     if studio:
-        require(studio_version(v,update.attrib["appVersion"],update.attrib["displayVersion"]),"Wrong Aurora baseline")
+        require(studio_version(v,update.attrib["appVersion"],update.attrib["displayVersion"]),"Wrong New Year baseline")
     elif not newer(v,update.attrib["appVersion"],update.attrib["displayVersion"]):return None
     rel=api("releases/tags/"+tag)
     require(rel["prerelease"] and not rel["draft"] and rel["tag_name"]==tag,"Unexpected baseline")
-    if studio:require(rel["target_commitish"]==STUDIO_BASE[p],"Wrong source for Aurora")
+    if studio:require(rel["target_commitish"]==STUDIO_BASE[p],"Wrong source for New Year")
     asset,=[a for a in rel["assets"] if a["name"]==stem+".mar"]
     require(asset["state"]=="uploaded" and asset["browser_download_url"]==patch.get("URL")
             and str(asset["size"])==patch.get("size"),"Missing baseline")
@@ -113,7 +113,7 @@ def admit(p):
     require(os.environ["GITHUB_REF"]=="refs/heads/"+CHANNELS[p][0] and os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch"
             and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["BETA_SOURCE"]==sha,"Wrong run")
     if p=="windows":require(os.environ["BETA_VERSION"]==v,"Wrong version")
-    retry_kind="-aurora28-facts" if v=="163.0b7" else ""
+    retry_kind="-newyear27" if v=="163.0b7" else ""
     data=candidate(p,v,studio=bool(retry_kind))
     require(data and data["source"]==sha and data==read(p,v,"reserved"+retry_kind),"Stale reservation")
     put(p,v,"started"+retry_kind,dict(**data,run=os.environ["GITHUB_RUN_ID"]))
