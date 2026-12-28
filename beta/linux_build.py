@@ -1,5 +1,6 @@
 """MPL-2.0. Linux x86_64 only. Use the previous verified Beta for upgrade testing."""
 import datetime
+import beta_track as track
 import hashlib
 import json
 import os
@@ -55,9 +56,12 @@ def unpack_previous(root, prior):
 def build():
     require(platform.system() == "Linux" and platform.machine() == "x86_64", "Wrong host")
     prior = previous()
-    version = check()
+    check()
+    display = track.target()
+    version = track.identity(display)[0]
+    require(track.newer(display,prior["version"],prior["display"]),"Beta downgrade")
     require(tuple(map(int, version.split("."))) >= tuple(map(int, prior["version"].split("."))), "Downgrade")
-    require(version == os.environ["STABLE_VERSION"], "Stable changed since admission")
+    require(display == os.environ["FIREFOX_BETA"], "Firefox Beta changed since admission")
     root = Path(os.environ["RUNNER_TEMP"]) / "rosavio-beta-linux"
     root.mkdir()
     out.mkdir()
@@ -65,8 +69,8 @@ def build():
     os.environ.update(MOZBUILD_STATE_PATH=str(root / "state"), CARGO_BUILD_JOBS="2", MOZ_BUILD_DATE=now())
     require(os.environ["MOZ_BUILD_DATE"] > prior["buildID"], "Stale build ID")
     baseline = unpack_previous(root, prior)
-    base = f"https://archive.mozilla.org/pub/firefox/releases/{version}"
-    filename = f"source/firefox-{version}.source.tar.xz"
+    base = f"https://archive.mozilla.org/pub/firefox/releases/{display}"
+    filename = f"source/firefox-{display}.source.tar.xz"
     sums = read(base + "/SHA512SUMS").decode().splitlines()
     expected, = [line.split()[0] for line in sums if line.split() and line.split()[-1].lstrip("*") == filename]
     archive = root / "source.tar.xz"
@@ -78,6 +82,7 @@ def build():
         tf.extractall(root, filter="data")
     archive.unlink()
     src = root / ("firefox-" + version)
+    require((src/"browser/config/version_display.txt").read_text().strip()==display,"Wrong Beta archive")
     config = PROJECT / "rosavio.config.json"
     config.write_text(json.dumps({**json.loads(config.read_text()), "upstreamVersion": version}))
     script("build-video-finder.py")
@@ -130,7 +135,7 @@ def build():
     (package/"rosavio-linux-ai.py").write_bytes((PROJECT/"beta/linux_ai.py").read_bytes())
     require(not (package / "distribution/policies.json").exists(), "Unexpected policy")
     (out/"paths.json").write_text(json.dumps(dict(source=str(src), package=str(package), baseline=str(baseline))))
-    (dist/"upstream.json").write_text(json.dumps(dict(version=version, sourceSHA512=expected, previous=prior,
+    (dist/"upstream.json").write_text(json.dumps(dict(version=version, displayVersion=display, sourceSHA512=expected, previous=prior,
         buildID=os.environ["MOZ_BUILD_DATE"], commit=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"])))
 
 

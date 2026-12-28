@@ -1,5 +1,6 @@
 """MPL-2.0. Build, verify and release one Linux Beta. No Stable or Windows writes."""
 import json
+import beta_track as track
 import os
 from pathlib import Path
 import subprocess
@@ -76,7 +77,7 @@ def tag(info):
 def xml(folder, info):
     v = info["version"]
     root = ET.Element("updates")
-    update = ET.SubElement(root, "update", type="minor", displayVersion=v, appVersion=v,
+    update = ET.SubElement(root, "update", type="minor", displayVersion=info.get("displayVersion",v), appVersion=v,
                            platformVersion=v, buildID=info["buildID"])
     ET.SubElement(update, "patch", type="complete", URL=BASE + tag(info) + "/" + MAR,
                   hashFunction="sha512", hashValue=digest(folder/MAR, "sha512"),
@@ -109,8 +110,13 @@ def publish(folder):
     info = json.loads((folder/DATA).read_text())
     name = tag(info)
     sha = os.environ["GITHUB_SHA"]
+    display=info.get("displayVersion",info["version"])
+    if display!=info["version"]:
+        require(display==track.target() and track.identity(display)[0]==info["version"] and
+                track.newer(display,info["previous"]["version"],info["previous"]["display"]),"Wrong Firefox Beta")
+    stable_version=check()
     require(info["commit"] == sha and info["run"] == os.environ["GITHUB_RUN_ID"]
-            and info["version"] == check(), "Stale build or Stable changed")
+            and (display!=info["version"] or info["version"]==stable_version), "Stale build or Stable changed")
     require((folder/BETA_XML).read_text() == xml(folder, info) and
             json.loads((folder/TEST).read_text()) == evidence(folder, info), "Invalid proof")
     prior = previous()
@@ -121,16 +127,16 @@ def publish(folder):
     sums[SUMS] = digest(folder/SUMS)
     require(api("git/ref/heads/" + BRANCH)["object"]["sha"] == sha and
             api("git/ref/heads/" + BETA_FEED)["object"]["sha"] == prior["head"], "Branch changed")
-    notes = ("Neu in 20 Sprachen: Rosavio-Werbeschutz mit uBlock Origin, Website-Hilfe und Filterlisten. Das Statuscenter animiert bestätigte Bauphasen und beachtet reduzierte Bewegung. "
+    notes = (f"Basis: Firefox Beta {display}. Neue Browserfunktionen früher testen, mit getrenntem Profil und signierten Beta-Updates.  Rosavio-Werbeschutz mit uBlock Origin, Website-Hilfe und Filterlisten. Das Statuscenter animiert bestätigte Bauphasen und beachtet reduzierte Bewegung. "
              "Linux x86_64 · Archiv in einen eigenen beschreibbaren Ordner entpacken und "
              "./rosaviobeta/rosaviobeta starten. Separates Beta-Profil, blaue Rose, Schaltzentrum mit 32 Aktionen "
              "und bis zu 12 Schritten je Aktion. Rosenpfad-Zeitreise, Tab-Gruppen, Leistungsübersicht, anpassbares Beta-Menü und Video-Finder-Suche. Neu sind die Tab-Suche, das Designstudio, der automatische Tab-Schlaf, die Lesezeichenprüfung und Video-Unterordner nach Website oder Datum. Signiertes MAR mit Update-Test von der vorigen Beta. "
              "Neu in 20 Sprachen: Suche in eigenen Webseiten, datierte Chronik, hervorgehobene Lesezeichenordner, überarbeitete Schutzübersicht und Einstellungen, Antwortkopie und Ladeanzeige im KI-Assistenten, Downloadring und abgerundete Adressleiste. Startprüfung und neue Tabs korrigiert. Qwen3.8-27B und Laufzeit separat einrichten. Optional für die RX 7900 XTX unter WSL2: ROCm mit ROCDXG. "
              f"Anleitung: https://github.com/{REPO}/blob/{sha}/beta/LINUX-AI.md\nAI-Model: Qwen3.8-27B\n"
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen) https://github.com/{REPO}/tree/{sha} "
-             f"und https://archive.mozilla.org/pub/firefox/releases/{info['version']}/source/")
+             f"und https://archive.mozilla.org/pub/firefox/releases/{display}/source/")
     gh("release", "create", name, "--repo", REPO, "--prerelease", "--latest=false", "--target", sha,
-       "--title", f"Rosavio Beta {info['version']} · Linux x86_64 · {info['buildID']}",
+       "--title", f"Rosavio Beta {display} · Linux x86_64 · {info['buildID']}",
        "--notes", notes, *(str(folder/f) for f in sums))
     rel = api("releases/tags/" + name)
     require(rel["prerelease"] is True and rel["draft"] is False and rel["published_at"]

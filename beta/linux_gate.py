@@ -73,9 +73,8 @@ def checked_asset(release, name, download=True, *, fetch=read):
     return data
 
 
-PREVIOUS = "e7b3b6b866511d0d92318b9fb47154a12b2235ee"
-WINDOWS = "d516f1fb6b99d8c0e0a74351e2b0076ae3f4028c"
-NEXT_WINDOWS = "3eee83351de9377c12c3ca0ddea21348ed77ecca"
+PREVIOUS = "3e7e9be65a71a2f0e8623844106245ae84c4f1a4"
+WINDOWS = "3eee83351de9377c12c3ca0ddea21348ed77ecca"
 OLDER = "refs/tags/rosavio-beta-linux-x64-20261223050146"
 FALLBACK = "refs/tags/rosavio-beta-linux-x64-20261223012422"
 ARCHIVE = "Rosavio-Beta-Linux-x64.tar.xz"
@@ -100,11 +99,15 @@ def previous(fetch=read):
                 "Beta metadata")
         tag = "rosavio-beta-" + platform + "-" + build
         rel = api("releases/tags/" + tag)
-        # The concurrently requested Windows release may finish first.
-        if platform == "win64" and rel.get("target_commitish") == NEXT_WINDOWS:
-            runs = api("actions/workflows/rosavio-windows-beta.yml/runs?head_sha=" + NEXT_WINDOWS)["workflow_runs"]
-            candidate, = [r for r in runs if r["head_branch"] == branch and r["conclusion"] == "success"]
-            sha, run_id = NEXT_WINDOWS, str(candidate["id"])
+        display=update.get("displayVersion",version)
+        if display!=version:
+            from beta_track import identity
+            require(identity(display)[0]==version, "Wrong Beta version")
+            meta=json.loads(checked_asset(rel,"upstream.json",fetch=fetch))
+            sha=rel["target_commitish"]
+            run_id=str(meta["run"])
+            require(re.fullmatch("[0-9]+",run_id) and re.fullmatch("[0-9a-f]{40}",sha)
+                    and meta.get("displayVersion",meta["version"])==display,"Source evidence")
         run = api("actions/runs/" + run_id)
         require(run["head_repository"]["full_name"] == REPO and run["head_sha"] == sha
                 and run["head_branch"] == branch and run["status"] == "completed"
@@ -128,7 +131,11 @@ def previous(fetch=read):
             checked_asset(rel, "Rosavio-Beta-Setup.exe", False)
             return
         tags = api("git/matching-refs/tags/rosavio-beta-linux-x64-")
-        require(sorted(t["ref"] for t in tags) == sorted([OLDER, FALLBACK, "refs/tags/rosavio-beta-linux-x64-20261227003652", "refs/tags/rosavio-beta-linux-x64-20261227102804", "refs/tags/rosavio-beta-linux-x64-20261227130343", "refs/tags/rosavio-beta-linux-x64-20261224224254", "refs/tags/rosavio-beta-linux-x64-20261225041323", "refs/tags/rosavio-beta-linux-x64-20261225121804","refs/tags/rosavio-beta-linux-x64-20261225174257","refs/tags/rosavio-beta-linux-x64-20261226110826","refs/tags/rosavio-beta-linux-x64-20261226183953","refs/tags/rosavio-beta-linux-x64-20261226213905", "refs/tags/rosavio-beta-linux-x64-20261224194640", "refs/tags/rosavio-beta-linux-x64-20261224105545", "refs/tags/rosavio-beta-linux-x64-20261223163613", "refs/tags/rosavio-beta-linux-x64-20261224022947", "refs/tags/rosavio-beta-linux-x64-20261223105542", "refs/tags/" + tag]), "Another Linux Beta already exists")
+        refs=[t["ref"] for t in tags]
+        current="refs/tags/"+tag
+        require(current in refs and len(refs)==len(set(refs)) and all(
+            re.fullmatch("refs/tags/rosavio-beta-linux-x64-[0-9]{14}",r) and r<=current for r in refs),
+            "Another Linux Beta already exists")
         archive = checked_asset(rel, ARCHIVE, False)
         checks = json.loads(checked_asset(rel, "checks.json", fetch=fetch))
         require(checks["run"] == run_id and checks["commit"] == sha and checks["buildID"] == build
@@ -136,11 +143,11 @@ def previous(fetch=read):
                 and "sha256:" + checks["mar"] == mar["digest"]
                 and all(checks[k] is True for k in ("signatureVerified", "tamperRejected",
                         "updateAndRestart", "profilePreserved", "quickActions")), "Previous Linux proof")
-        return dict(head=head, buildID=build, version=version, url=archive["browser_download_url"],
+        return dict(head=head, buildID=build, version=version, display=display, url=archive["browser_download_url"],
                     size=archive["size"], sha256=checks["archive"])
 
-    verify("win64", "beta/windows", WINDOWS, "52167982551", "rosavio-beta-feed")
-    return verify("linux-x64", BRANCH, PREVIOUS, "52150103958", BETA_FEED)
+    verify("win64", "beta/windows", WINDOWS, "52183592603", "rosavio-beta-feed")
+    return verify("linux-x64", BRANCH, PREVIOUS, "52183601944", BETA_FEED)
 
 
 def check(fetch=read):

@@ -14,7 +14,7 @@ import linux_release as release
 class LinuxBeta(unittest.TestCase):
     def setUp(self):
         self.version = "162.0.2"
-        self.build = "20261222190619"
+        self.build = "20261229190619"
         self.tag = "v162.0.2-rosavio-linux-x64.123"
         self.mar = f"rosavio-linux-x64-{self.build}.complete.mar"
         self.feed = gate.BASE + gate.FEED + "/" + gate.XML
@@ -23,7 +23,7 @@ class LinuxBeta(unittest.TestCase):
                      gate.API + "actions/runs/123": dict(status="completed", conclusion="success",
                                                         head_repository=dict(full_name=gate.REPO)),
                      gate.API + "git/matching-refs/tags/rosavio-beta-linux-x64-": [
-                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261227003652"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261227102804"}, {"ref":"refs/tags/rosavio-beta-linux-x64-20261227130343"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224194640"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224224254"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225041323"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225121804"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225174257"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226110826"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226183953"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226213905"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261222000000"}]}
+                         {"ref":"refs/tags/rosavio-beta-linux-x64-20261227003652"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261227102804"}, {"ref":"refs/tags/rosavio-beta-linux-x64-20261227130343"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223105542"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261223163613"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224022947"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224105545"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224194640"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261224224254"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225041323"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225121804"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261225174257"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226110826"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226183953"},{"ref":"refs/tags/rosavio-beta-linux-x64-20261226213905"},{"ref":gate.OLDER},{"ref":gate.FALLBACK},{"ref":"refs/tags/rosavio-beta-linux-x64-20261229000000"}]}
         h = "a"*128
         self.xml = (f'<updates><update appVersion="{self.version}" buildID="{self.build}">'
                     f'<patch type="complete" URL="{self.base+self.mar}" hashFunction="SHA512" '
@@ -77,11 +77,11 @@ class LinuxBeta(unittest.TestCase):
 
     def prior_data(self):
         for target, branch, feed, sha, run in [
-            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"52167982551"),
-            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"52150103958")
+            ("win64","beta/windows","rosavio-beta-feed",gate.WINDOWS,"52183592603"),
+            ("linux-x64",gate.BRANCH,gate.BETA_FEED,gate.PREVIOUS,"52183601944")
         ]:
             head = ("b" if target=="linux-x64" else "c")*40
-            build = "20261222000000"
+            build = "20261229000000"
             tag = f"rosavio-beta-{target}-{build}"
             base = gate.BASE + tag + "/"
             mar = "rosavio-beta-" + target + ".mar"
@@ -120,7 +120,7 @@ class LinuxBeta(unittest.TestCase):
         name = "rosavio-beta-win64.xml"
         tag = "rosavio-beta-win64-20261223003654"
         base = gate.BASE + tag + "/"
-        rel = self.data[gate.API+"releases/tags/rosavio-beta-win64-20261222000000"]
+        rel = self.data[gate.API+"releases/tags/rosavio-beta-win64-20261229000000"]
         self.data[gate.API+"releases/tags/"+tag] = rel
         rel["tag_name"] = tag
         self.data[f"https://raw.githubusercontent.com/{gate.REPO}/{'c'*40}/{name}"] = data
@@ -155,7 +155,7 @@ class LinuxBeta(unittest.TestCase):
         for target, letter in (("linux-x64", "b"), ("win64", "c")):
             self.prior_data()
             name = "rosavio-beta-" + target + ".xml"
-            tag = "rosavio-beta-" + target + "-20261222000000"
+            tag = "rosavio-beta-" + target + "-20261229000000"
             key = f"https://raw.githubusercontent.com/{gate.REPO}/{letter*40}/{name}"
             self.data[key] += b"\n"
             published = self.data[key][:-1] + b"\r\n"
@@ -168,10 +168,18 @@ class LinuxBeta(unittest.TestCase):
 
     def test_parallel_windows_only_after_success(self):
         self.prior_data()
-        self.data[gate.API+"releases/tags/rosavio-beta-win64-20261222000000"]["target_commitish"] = gate.NEXT_WINDOWS
-        run = dict(self.data[gate.API+"actions/runs/52167982551"], head_sha=gate.NEXT_WINDOWS)
-        self.data[gate.API+"actions/workflows/rosavio-windows-beta.yml/runs?head_sha="+gate.NEXT_WINDOWS] = {
-            "workflow_runs":[dict(run, id=51361747926)]}
+        key="rosavio-beta-win64-20261229000000"
+        rel=self.data[gate.API+"releases/tags/"+key]
+        sha="d"*40
+        rel["target_commitish"]=sha
+        run=dict(self.data[gate.API+"actions/runs/52183592603"],head_sha=sha)
+        for name,value in [("upstream.json",b'{"run":"51361747926","version":"163.0b7"}'),
+                           ("rosavio-beta-win64.xml",self.data[gate.BASE+key+"/rosavio-beta-win64.xml"].replace(b'appVersion="162.0.2"',b'appVersion="163.0" displayVersion="163.0b7"'))]:
+            url=gate.BASE+key+"/"+name
+            self.data[url]=value
+            rel["assets"]=[a for a in rel["assets"] if a["name"]!=name]
+            rel["assets"].append(dict(name=name,state="uploaded",size=len(value),browser_download_url=url,digest="sha256:"+hashlib.sha256(value).hexdigest()))
+            if name.endswith(".xml"):self.data[f"https://raw.githubusercontent.com/{gate.REPO}/{'c'*40}/{name}"]=value
         self.data[gate.API+"actions/runs/51361747926"] = run
         self.assertEqual(self.prior()["head"],"b"*40)
         run["status"] = "in_progress"
@@ -186,7 +194,7 @@ class LinuxBeta(unittest.TestCase):
             self.prior()
 
     def test_both_successful_runs_required(self):
-        for run in ("52167982551", "52150103958"):
+        for run in ("52183592603", "52183601944"):
             self.prior_data()
             self.data[gate.API+"actions/runs/"+run]["conclusion"] = "failure"
             with self.assertRaises(ValueError):
@@ -195,12 +203,12 @@ class LinuxBeta(unittest.TestCase):
     def test_wrong_predecessor_and_bad_assets(self):
         for key,value in (("target_commitish","a"*40),("prerelease",False)):
             self.prior_data()
-            self.data[gate.API+"releases/tags/rosavio-beta-linux-x64-20261222000000"][key] = value
+            self.data[gate.API+"releases/tags/rosavio-beta-linux-x64-20261229000000"][key] = value
             with self.assertRaises(ValueError):
                 self.prior()
         for file in ("checks.json",gate.BETA_XML):
             self.prior_data()
-            self.data[gate.BASE+"rosavio-beta-linux-x64-20261222000000/"+file] += b" "
+            self.data[gate.BASE+"rosavio-beta-linux-x64-20261229000000/"+file] += b" "
             with self.assertRaises(ValueError):
                 self.prior()
 
@@ -254,7 +262,7 @@ class LinuxBeta(unittest.TestCase):
     def test_publication(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, GITHUB_SHA="a"*40, GITHUB_RUN_ID="1"):
             folder = Path(tmp)
-            info = dict(buildID=self.build, version=self.version, commit="a"*40, run="1", previous=dict(buildID="20261222000000"))
+            info = dict(buildID=self.build, version=self.version, commit="a"*40, run="1", previous=dict(buildID="20261229000000"))
             (folder/release.DATA).write_text(json.dumps(info))
             (folder/release.ARCHIVE).write_bytes(b"archive")
             (folder/release.MAR).write_bytes(b"test")
