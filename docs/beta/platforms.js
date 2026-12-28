@@ -363,7 +363,7 @@ const betaPlatforms = (() => {
       const build = u?.getAttribute("buildID"), version = u?.getAttribute("appVersion");
       check(xml.documentElement.nodeName === "updates" && xml.documentElement.children.length === 1 &&
         u?.children.length === 1 && /^\d{14}$/.test(build) && /^\d+\.\d+(\.\d+)?$/.test(version) &&
-        u.getAttribute("displayVersion") === version && u.getAttribute("platformVersion") === version);
+        (u.getAttribute("displayVersion") === version || (/^\d+\.\d+b[1-9]\d*$/.test(u.getAttribute("displayVersion")) && u.getAttribute("displayVersion").split("b")[0] === version)) && u.getAttribute("platformVersion") === version);
       const tag = stem + "-" + build, base = root + "download/" + tag + "/";
       check(patch?.getAttribute("type") === "complete" && patch.getAttribute("URL") === base + stem + ".mar" &&
         patch.getAttribute("hashFunction") === "sha512" && /^[a-f0-9]{128}$/.test(patch.getAttribute("hashValue")));
@@ -411,7 +411,7 @@ const betaPlatforms = (() => {
         "rosavio-beta-win64-20261223003654":"Mit Schaltzentrum",
         "rosavio-beta-linux-x64-20261223050146":"Mit Schaltzentrum"
       }[tag] || "Änderungen siehe Versionshinweise";
-      return {version,build,timestamp,sha:run.head_sha,release:root+"tag/"+tag,archive:assets.get(p.archive),model:rel.model,features};
+      return {version:u.getAttribute("displayVersion"),build,timestamp,sha:run.head_sha,release:root+"tag/"+tag,archive:assets.get(p.archive),model:rel.model,features};
     }
     return {...p,job,runs,jobsFor,verified,lastStatus,rememberStatus};
   }

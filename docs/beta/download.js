@@ -82,7 +82,9 @@
         a.size>0 && /^sha256:[a-f0-9]{64}$/.test(a.digest) && a.browser_download_url===base+name)));
       const exe=rel.assets.find(a=>a.name===names[0]);
       check(Number.isSafeInteger(exe.download_count) && exe.download_count>=0);
-      state.textContent="✓ Beta "+version+" · "+id+(card?.dataset.view==="status"?" · "+count+" · "+exe.download_count:"");
+      const display=u.getAttribute("displayVersion")||version;
+      check(display===version||(/^\d+\.\d+b[1-9]\d*$/.test(display)&&display.split("b")[0]===version));
+      state.textContent="✓ Beta "+display+" · "+id+(card?.dataset.view==="status"?" · "+count+" · "+exe.download_count:"");
       by("beta-warning").textContent=warning;
       by("beta-warning").hidden=false;
       download.href=base+names[0];download.textContent=label+" ↓";download.hidden=false;

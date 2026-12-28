@@ -28,11 +28,11 @@ def channel(c, ref):
     require(TAG.fullmatch(tag) and patch.get("URL")==BASE+tag+"/"+MAR and
             patch.get("type")=="complete" and patch.get("hashFunction")=="sha512" and
             re.fullmatch("[a-f0-9]{128}",patch.get("hashValue","")))
-    return tag, update.attrib["appVersion"], int(patch.attrib["size"])
+    return tag, update.get("displayVersion",update.attrib["appVersion"]), int(patch.attrib["size"])
 
 def verify(c, rel, runs):
     tag=rel["tag_name"]
-    title=re.fullmatch(r"Rosavio Beta ([0-9]+\.[0-9]+(?:\.[0-9]+)?) · Windows x64 · ([0-9]{14})",rel["name"])
+    title=re.fullmatch(r"Rosavio Beta ([0-9]+\.[0-9]+(?:\.[0-9]+|b[1-9][0-9]*)?) · Windows x64 · ([0-9]{14})",rel["name"])
     require(title and PREFIX+title[2]==tag and rel["prerelease"] is True and rel["draft"] is False
             and rel["published_at"] and re.fullmatch("[0-9a-f]{40}",rel["target_commitish"]))
     assets=rel["assets"]

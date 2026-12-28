@@ -1,43 +1,26 @@
 name: Rosavio Beta version watch
 on:
-  push:
-    branches: [main]
-    paths: ['scripts/beta_plus_handoff.py', 'scripts/beta_amo_carry.py', 'scripts/beta_ai_handoff.py', 'scripts/beta_video_handoff.py']
+  schedule:
+    - cron: '22 * * * *'
   workflow_run:
-    workflows: ['Rosavio public status table', 'Rosavio Beta · Windows x64', 'Rosavio Beta Linux x86_64']
+    workflows: ['Rosavio public status table']
     types: [completed]
-    branches: [main, 'beta/windows', 'beta/linux-x64']
+    branches: [main]
   workflow_dispatch:
     inputs:
       firefox:
         type: string
-        required: true
+        required: false
       source:
         type: string
-        required: true
+        required: false
 permissions: {}
 concurrency:
   group: rosavio-beta-version-watch
   cancel-in-progress: false
 jobs:
-  preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - run: python3 -m unittest discover -s tests -p 'test_beta_watch*.py'
-      - name: Confirm handoff state without dispatching
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/beta_watch.py
   check:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && ((github.event.workflow_run.head_branch == 'main' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')) || github.event.workflow_run.id == 51361747926 || github.event.workflow_run.id == 51383073223 || github.event.workflow_run.id == 51614557296 || github.event.workflow_run.id == 51655208764 || github.event.workflow_run.head_sha == '5a4a4f30206ab4ec9c55b142c3c840d9c2736464' || github.event.workflow_run.head_sha == '72de0a4ade35face2b836cd4671c5375ba10d09b') && github.run_attempt == 1
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -47,8 +30,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -p 'test_beta_watch*.py'
-      - name: Reserve at most one Windows Beta per new stable Firefox
+      - run: python3 scripts/test_beta_track.py
+      - name: Check released Firefox Beta for Windows and Linux
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/beta_watch.py --apply
+        run: python3 scripts/beta_track.py watch --apply
