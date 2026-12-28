@@ -38,7 +38,7 @@ class BetaChannel(unittest.TestCase):
 
 import beta_track as t
 
-class Aurora(unittest.TestCase):
+class NewYear(unittest.TestCase):
     def test_once(self):
         for p in t.CHANNELS:
             v="163.0b7"
