@@ -2,6 +2,41 @@
 window.RosavioPlus=(()=>{
   const words=null /*PLUS_WORDS*/;
   const prefix="browser.rosavio.beta.plus.";
+  const sceneLabels=null /*AURORA*/;
+  const scenes=["classic","aurora","ocean","crystal"];
+  function scene(){
+    const custom=["colour","opacity","pattern"].some(k=>Services.prefs.prefHasUserValue(prefix+k));
+    const choice=Services.prefs.getStringPref(prefix+"scene",custom?"classic":"aurora");
+    return scenes.includes(choice)?choice:"classic";
+  }
+  function scenePicker(body,add,locale){
+    const labels=sceneLabels?.[locale]||sceneLabels?.["en-US"];
+    if(!labels)return;
+    const field=add("fieldset",body);
+    field.id="rv-scenes";
+    add("legend",field,labels[0]);
+    const prefs=Services.prefs;
+    for(const i of [1,2,3,0]){
+      const label=add("label",field);
+      label.dataset.scene=scenes[i];
+      const input=add("input",label);
+      input.name="rv-scene";input.type="radio";input.value=scenes[i];
+      input.checked=scene()===input.value;
+      input.disabled=prefs.prefIsLocked(prefix+"scene");
+      const copy=add("span",label);
+      add("bdi",copy,[labels[1],"Aurora","Deep Ocean","Crystal Blue"][i]);
+      if(i)add("small",copy,labels[i+2]);
+      input.onchange=e=>{
+        if(e.isTrusted&&input.checked&&!prefs.prefIsLocked(prefix+"scene"))prefs.setStringPref(prefix+"scene",scenes[i]);
+      };
+    }
+    const label=add("label",field);
+    const motion=add("input",label);
+    motion.type="checkbox";motion.checked=prefs.getBoolPref(prefix+"motion",true);
+    motion.disabled=prefs.prefIsLocked(prefix+"motion");
+    add("span",label,labels[2]);
+    motion.onchange=e=>{if(e.isTrusted&&!prefs.prefIsLocked(prefix+"motion"))prefs.setBoolPref(prefix+"motion",motion.checked)};
+  }
   const blue=null /*BLUE28*/;
   const studioText=blue?.[Services.locale.appLocaleAsBCP47]||blue?.["en-US"];
   async function restTab(tab){
@@ -120,6 +155,8 @@ window.RosavioPlus=(()=>{
 
   function apply(){
     applyStudio();
+    document.documentElement.setAttribute("rv-scene",scene());
+    document.documentElement.toggleAttribute("rv-motion",Services.prefs.getBoolPref(prefix+"motion",true));
     document.documentElement.toggleAttribute("rv-bloom",Services.prefs.getBoolPref(prefix+"bloom",true));
     const root=document.documentElement;
     const {colour,size,opacity,pattern,spacing}=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
@@ -254,6 +291,7 @@ window.RosavioPlus=(()=>{
     }
     function studio(){
       page(4);
+      scenePicker(body,add,locale);
       appearance(body,add,locale);
       if(studioText){
         const line=add("label",body,studioText[2]+" "),toggle=add("input",line);
@@ -288,6 +326,11 @@ window.RosavioPlus=(()=>{
       const image=add("input",label);
 
       button(body,words[47],()=>{
+        if(["colour","opacity","pattern"].some(key=>draft[key]!==original[key])&&!Services.prefs.prefIsLocked(prefix+"scene")){
+          Services.prefs.setStringPref(prefix+"scene","classic");
+          const custom=body.querySelector('#rv-scenes input[value="classic"]');
+          if(custom)custom.checked=true;
+        }
         for(const [key,value] of Object.entries(draft)){
           if(value!==original[key] && theme[key].includes(value)&&!Services.prefs.prefIsLocked(prefix+key)){
             Services.prefs.setIntPref(prefix+key,value);
@@ -311,7 +354,7 @@ window.RosavioPlus=(()=>{
         reader.onload=()=>{if(preview.isConnected&&fileDraft===file)preview.style.backgroundImage="url("+reader.result+")"};
         reader.readAsDataURL(file);
       };
-      button(body,t[25],()=>{resetEffects();if(!Services.prefs.prefIsLocked(prefix+"bloom"))Services.prefs.clearUserPref(prefix+"bloom");setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
+      button(body,t[25],()=>{for(const k of ["scene","motion"])if(!Services.prefs.prefIsLocked(prefix+k))Services.prefs.clearUserPref(prefix+k);resetEffects();if(!Services.prefs.prefIsLocked(prefix+"bloom"))Services.prefs.clearUserPref(prefix+"bloom");setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
     }
     async function bookmarks(){
       page(12,23);

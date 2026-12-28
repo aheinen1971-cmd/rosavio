@@ -783,6 +783,7 @@
         button(body,center[44]+" ↗",()=>{close();open("about:downloads")});
         const list=add("div",body);
         list.id="rv-transfers";
+        const lastPercent=new WeakMap();
         const {Downloads}=ChromeUtils.importESModule("resource://gre/modules/Downloads.sys.mjs");
         const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:1});
         const time=new Intl.NumberFormat(locale,{style:"unit",unit:"second",unitDisplay:"short"});
@@ -825,9 +826,22 @@
               bar.max=100;
               if(d.succeeded||d.hasProgress)bar.value=d.succeeded?100:d.progress;
               if(d.stopped&&!d.succeeded)bar.hidden=true;
+              if(!bar.hidden && (d.succeeded||d.hasProgress)){
+                const ring=add("span",row);
+                ring.className="rv-progress-orbit";
+                ring.setAttribute("aria-hidden","true");
+                ring.style.setProperty("--rv-done",Math.round(bar.value*3.6)+"deg");
+                ring.textContent=new Intl.NumberFormat(locale,{style:"percent"}).format(bar.value/100);
+                const previous=lastPercent.get(d);
+                lastPercent.set(d,bar.value);
+                if(previous!==bar.value && document.documentElement.hasAttribute("rv-motion") &&
+                   window.matchMedia("(prefers-reduced-motion:no-preference)").matches){
+                  ring.animate([{transform:"scale(.94)",opacity:.75},{transform:"scale(1)",opacity:1}],{duration:240,easing:"ease-out"});
+                }
+              }
               const speed=d.speed,remaining=d.totalBytes-d.currentBytes;
               add("small",row,d.stopped?(d.succeeded?"✓ 100 %":d.error?"⚠":"■"):
-                (d.hasProgress?d.progress+" % · ":"")+(speed>0?fmt.format(speed/1024)+" KiB/s":"—")+
+                (d.hasProgress?d.progress+" % · ":"")+(speed>0?(speed>=1048576?fmt.format(speed/1048576)+" MiB/s":fmt.format(speed/1024)+" KiB/s"):"—")+
                 (speed>0&&d.hasProgress&&remaining>0?" · ≈ "+time.format(Math.ceil(remaining/speed)):""));
             }
             if(prev){

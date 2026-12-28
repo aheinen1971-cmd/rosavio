@@ -383,3 +383,50 @@
 
 #rosavio-ai .rv-reading article {font-size:1.16em;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;max-height:36vh;overflow:auto}
 #rosavio-ai .rv-reading summary {padding-block:9px;font-weight:600}
+/* Beta scenes. Use the user's toolbar image, private-window colors and external themes unchanged. */
+#rv-scenes {border:0;padding:0;min-inline-size:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:9px;margin:12px 0}
+#rv-scenes legend {font-weight:650;padding:0;margin-block-end:8px}
+#rv-scenes label {display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #609bdd66;border-radius:14px;cursor:pointer;min-width:0}
+#rv-scenes label:last-child {grid-column:1/-1;border:0;padding-block:4px}
+#rv-scenes label:has(:checked):not(:last-child) {outline:2px solid currentColor;outline-offset:-4px}
+#rv-scenes label:focus-within {outline:3px solid Highlight;outline-offset:2px}
+#rv-scenes input {flex:none;margin:0}
+#rv-scenes bdi {font-size:1.04em;font-weight:650}
+#rv-scenes small {display:block;font-size:.88em;color:inherit;line-height:1.4}
+#rv-scenes span {overflow-wrap:anywhere;min-width:0}
+.rv-progress-orbit,.rv-protection-emblem {display:none}
+@media (forced-colors:none) {
+ #rv-scenes [data-scene="aurora"] {background:linear-gradient(125deg,#142459,#175687 60%,#06695e);color:white}
+ #rv-scenes [data-scene="ocean"] {background:linear-gradient(135deg,#031527,#08406d);color:#c6f4ff}
+ #rv-scenes [data-scene="crystal"] {background:linear-gradient(130deg,#fafcff,#b5e3ff);color:#09345c}
+ :root:is([rv-scene="aurora"],[rv-scene="ocean"],[rv-scene="crystal"]):not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) {
+  --rv-sky:radial-gradient(ellipse 42% 210% at 73% -88%,#00a596 0%,transparent 77%),radial-gradient(ellipse 43% 160% at 20% 140%,#573fba,transparent 82%),linear-gradient(110deg,#081636,#10346a 58%,#071632);
+  --rv-ink:#f4fbff;--rv-ray:#74efff;--rv-pane:#0b2551;--rv-chosen:#204878;
+  &[rv-scene="ocean"] {--rv-sky:radial-gradient(ellipse at 75% -80%,#01547a,transparent 70%),linear-gradient(120deg,#020b1a,#072944,#031429);--rv-pane:#051c32;--rv-ray:#47dcd5;--rv-chosen:#0b4562}
+  &[rv-scene="crystal"] {--rv-sky:linear-gradient(115deg,#c7e4ff,#fff 46%,#d1ebfa 75%,#c0d8ff);--rv-pane:#eef7ff;--rv-ink:#0a2b53;--rv-ray:#095eaa;--rv-chosen:#fff}
+  &:not([rosavio-wallpaper]) #navigator-toolbox {background:var(--rv-sky);background-size:140% 140%;color:var(--rv-ink)}
+  &:not([rosavio-wallpaper]) :is(#TabsToolbar,#toolbar-menubar) {color:var(--rv-ink);--toolbarbutton-icon-fill:currentColor;--toolbarbutton-hover-background:color-mix(in srgb,currentColor 13%,transparent)}
+  & .tabbrowser-tab:is([selected],[visuallyselected]) {--tab-selected-bgcolor:var(--rv-chosen);--tab-selected-textcolor:var(--rv-ink)}
+  & #TabsToolbar .tabbrowser-tab:is([selected],[visuallyselected]) .tab-content {color:var(--rv-ink)!important}
+  & #TabsToolbar .tabbrowser-tab:is([selected],[visuallyselected]) .tab-background:not([attention]) {background:var(--rv-chosen)!important}
+  &[rv-glow] #TabsToolbar .tabbrowser-tab:is([selected],[visuallyselected]) .tab-background:not([attention]) {box-shadow:inset 0 -3px var(--rv-ray),0 0 12px color-mix(in srgb,var(--rv-ray) 32%,transparent)!important}
+  &[rv-glass][rv-menus] :is(#appMenu-popup,#unified-extensions-panel,#downloadsPanel) {--panel-background:color-mix(in srgb,var(--rv-pane) 96%,transparent);--panel-color:var(--rv-ink);--panel-border-color:color-mix(in srgb,var(--rv-ray) 45%,transparent);color-scheme:dark}
+  &[rv-scene="crystal"][rv-glass][rv-menus] :is(#appMenu-popup,#unified-extensions-panel,#downloadsPanel) {color-scheme:light}
+  &[rv-glass] :is(#rosavio-beta-library,#rosavio-ai) {border:1px solid #5eaafa80;box-shadow:0 12px 48px #02193e50,inset 0 1px #ffffff57;backdrop-filter:blur(14px);background-color:light-dark(#eff7fffa,#071933fa)}
+  &[rv-bloom] #rosavio-beta-library > header strong::before {content:"";display:inline-block;width:42px;height:48px;vertical-align:middle;background:url("chrome://browser/content/beta-bloom.webp") center/contain no-repeat;filter:drop-shadow(0 2px 6px #238aff77);margin-inline-end:9px}
+  & #rosavio-ai [data-rv-thinking]::before {content:"";display:inline-block;width:1em;height:1em;vertical-align:middle;margin-inline-end:.65em;border:3px solid #4693e455;border-block-start-color:light-dark(#005fb0,#6ee7ff);border-radius:50%}
+  & #rv-transfers .rv-progress-orbit {display:inline-grid;place-items:center;justify-self:start;inline-size:4.4em;block-size:4.4em;border-radius:50%;font-size:.87em;font-variant-numeric:tabular-nums;background:radial-gradient(closest-side,light-dark(#f7fbff,#092440) 83%,transparent 86%),conic-gradient(from 0deg,var(--transfer-color,#258ad7) var(--rv-done),#6288bd29 0);color:light-dark(#06315a,#eef9ff)}
+  & #rv-transfers small {display:block;padding:5px 9px;border-radius:8px;background:#4185e317;overflow-wrap:anywhere}
+  & #rv-tool-8 h3:has(.rv-protection-emblem) {padding:10px;border-radius:14px;background:radial-gradient(ellipse at 12% 50%,#149aff38,transparent 65%)}
+  & #rv-tool-8 .rv-protection-emblem {display:inline-block;width:1.55em;height:1.8em;vertical-align:middle;margin-inline-end:.5em;background:linear-gradient(120deg,#68dbff,#2165cd 49%,#123d98 50%,#149495);clip-path:polygon(50% 0,95% 16%,90% 60%,75% 82%,50% 100%,25% 82%,10% 60%,5% 16%)}
+ }
+ @media (prefers-reduced-motion:no-preference) {
+  :root[rv-motion][rv-scene="aurora"]:not([privatebrowsingmode],[rosavio-wallpaper]):is(:not([lwtheme]),[builtintheme]) #navigator-toolbox {animation:rv-sky-shift 21s ease-in-out infinite alternate}
+  :root[rv-motion]:not([rv-scene="classic"]) #rosavio-ai [data-rv-thinking]::before {animation:rv-orbit 1s linear infinite}
+  :root[rv-motion][rv-bloom]:not([rv-scene="classic"]) #rosavio-beta-library > header strong::before {animation:rv-petal 5s ease-in-out infinite alternate;transform-origin:50% 95%}
+  :root[rv-motion][rv-glow]:is([rv-scene="aurora"],[rv-scene="ocean"],[rv-scene="crystal"]):not([privatebrowsingmode]):is(:not([lwtheme]),[builtintheme]) #TabsToolbar .tab-background {transition:background-color .2s ease,box-shadow .24s ease}
+  @keyframes rv-sky-shift {to{background-position:95% 65%}}
+  @keyframes rv-petal {to{transform:rotate(4deg) scale(1.05);filter:drop-shadow(0 2px 9px #258affaa)}}
+  @keyframes rv-orbit {to{transform:rotate(1turn)}}
+ }
+}
