@@ -8,9 +8,6 @@ on:
       source:
         type: string
         required: true
-  push:
-    branches: [beta/windows]
-    paths-ignore: ['**/*.md']
 permissions:
   contents: read
   actions: read
@@ -20,7 +17,7 @@ concurrency:
 
 jobs:
   admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && !github.event.deleted && github.run_attempt == 1
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && github.event_name == 'workflow_dispatch' && inputs.source == github.sha && github.run_attempt == 1
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -30,22 +27,23 @@ jobs:
         with:
           persist-credentials: false
       - name: Test Stable release gate
-        run: python3 beta/test_stable_first.py
+        run: |
+          python3 beta/test_stable_first.py
+          python3 beta/test_beta_track.py
       - name: Wait for verified Windows Stable
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 beta/stable_first.py --wait
 
       - name: Check Beta source, reservation and feed before automatic build
-        if: github.event_name == 'workflow_dispatch' || github.event.before == '07c90aa5920413ae44c059615261eff8f6f367e7'
         env:
           GH_TOKEN: ${{ github.token }}
-          BETA_VERSION: ${{ inputs.firefox || '162.0.2' }}
+          BETA_VERSION: ${{ inputs.firefox }}
           BETA_SOURCE: ${{ inputs.source || github.sha }}
-        run: python3 beta/admit.py
+        run: python3 beta/beta_track.py windows
   windows:
     needs: admission
-    if: github.run_attempt == 1 && github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && !github.event.deleted
+    if: github.run_attempt == 1 && github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && github.event_name == 'workflow_dispatch' && inputs.source == github.sha
     runs-on: windows-2022
     timeout-minutes: 355
     steps:

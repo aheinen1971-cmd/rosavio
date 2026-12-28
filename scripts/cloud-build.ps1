@@ -26,8 +26,11 @@ if ($rosavioVersion -notmatch '^\d+\.\d+(\.\d+)?$') { throw 'Invalid stable vers
 if ($Beta) {
     # Revalidate the exact source version after runner assignment and before any download.
     Invoke-Checked { python "$rosavioProject/beta/stable_first.py" --require $rosavioVersion }
+    $rosavioVersion = $rosavioVersions.LATEST_FIREFOX_RELEASED_DEVEL_VERSION
+    if ($rosavioVersion -cnotmatch '^([0-9]+\.[0-9]+)b[1-9][0-9]*$') { throw 'Invalid Firefox Beta' }
+    $betaAppVersion = $Matches[1]
     if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:ROSAVIO_BETA_EXPECTED -ne $rosavioVersion) {
-        throw 'Stable Firefox changed after the Beta reservation'
+        throw 'Firefox Beta changed after the reservation'
     }
     $rosavioPublished = $null
     Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue
@@ -70,6 +73,8 @@ Write-Output 'Phase: decompress XZ using 7-Zip (15 minute limit)'
 Expand-SourceArchive $rosavioArchive $rosavioRoot
 Write-Output 'Phase: extract TAR using 7-Zip (15 minute limit)'
 Expand-SourceArchive "$rosavioRoot/source.tar" $rosavioRoot
+$displayVersion = $rosavioVersion
+if ($Beta) { $rosavioVersion = $betaAppVersion }
 $rosavioSource = "$rosavioRoot/firefox-$rosavioVersion"
 if (-not (Test-Path "$rosavioSource/mach")) { throw 'Unexpected Mozilla archive layout' }
 $rosavioInstaller = "$rosavioRoot/mozillabuild.exe"
@@ -93,10 +98,11 @@ $env:ROSAVIO_PROJECT = $rosavioProject
 $rosavioPython = 'C:/mozilla-build/python3/python3.exe'
 Invoke-Checked { & $rosavioPython -m pip install -r "$rosavioProject/requirements.txt" }
 $rosavioConfig = Get-Content "$rosavioProject/rosavio.config.json" -Raw | ConvertFrom-Json
+if ($Beta -and (Get-Content "$rosavioSource/browser/config/version_display.txt" -Raw).Trim() -cne $displayVersion) { throw 'Beta display version mismatch' }
 $rosavioConfig.upstreamVersion = $rosavioVersion
 $rosavioConfig.hosting.repository = 'aheinen1971-cmd/rosavio'
 $rosavioConfig | ConvertTo-Json -Depth 8 | Set-Content "$rosavioProject/rosavio.config.json" -Encoding utf8NoBOM
-@{version=$rosavioVersion;url="$rosavioBase/$rosavioSourceName";sha512=$rosavioMatch.Groups[1].Value;verified=$true} | ConvertTo-Json | Set-Content "$rosavioProject/upstream.json" -Encoding utf8NoBOM
+@{version=$displayVersion;run=$env:GITHUB_RUN_ID;url="$rosavioBase/$rosavioSourceName";sha512=$rosavioMatch.Groups[1].Value;verified=$true} | ConvertTo-Json | Set-Content "$rosavioProject/upstream.json" -Encoding utf8NoBOM
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/build-video-finder.py" }
 Invoke-Checked { & $rosavioPython "$rosavioProject/scripts/prepare-source.py" $rosavioSource --github-repo aheinen1971-cmd/rosavio }
 if ($Beta) { Invoke-Checked { & $rosavioPython "$rosavioProject/beta/prepare.py" $rosavioSource } }
@@ -135,7 +141,7 @@ if ($restored -match '^[0-9]{14}$') {
     Invoke-Checked { & $rosavioBash -lc 'cd "$ROSAVIO_SOURCE" && ./mach --no-interactive package && ./mach --no-interactive package-multi-locale --locales de fr es-ES nl it pt-PT pl cs da sv-SE nb-NO fi tr uk el ja ko ar he' }
     Invoke-Checked { & $rosavioPython $checkpoint save @checkpointArgs }
 }
-@{version=$rosavioVersion;source=$rosavioSource;previous=$rosavioPublished;buildID=$env:MOZ_BUILD_DATE} | ConvertTo-Json -Depth 20 | Set-Content "$rosavioRoot/build-state.json" -Encoding utf8NoBOM
+@{version=$rosavioVersion;displayVersion=$displayVersion;source=$rosavioSource;previous=$rosavioPublished;buildID=$env:MOZ_BUILD_DATE} | ConvertTo-Json -Depth 20 | Set-Content "$rosavioRoot/build-state.json" -Encoding utf8NoBOM
 'built=true' | Out-File $env:GITHUB_OUTPUT -Append
 exit 0
 }

@@ -1,5 +1,6 @@
 """MPL-2.0. Publish versioned Beta assets, then advance only the Beta feed."""
 import argparse
+import beta_track as track
 import hashlib
 import json
 import os
@@ -38,11 +39,12 @@ def version(value):
     return tuple(map(int, value.split(".")))
 
 
-def generate(out, build, app):
+def generate(out, build, app, display=None):
+    if display and display!=app and track.identity(display)[0]!=app:raise ValueError("Wrong Beta display")
     version(app)
     url = BASE + tag(build) + "/" + MAR
     root = ET.Element("updates")
-    update = ET.SubElement(root, "update", type="minor", displayVersion=app,
+    update = ET.SubElement(root, "update", type="minor", displayVersion=display or app,
                            appVersion=app, platformVersion=app, buildID=build)
     ET.SubElement(update, "patch", type="complete", URL=url, hashFunction="sha512",
                   hashValue=digest(out / MAR, "sha512"), size=str((out / MAR).stat().st_size))
@@ -83,7 +85,7 @@ def previous():
     version(app)
     if update.find("patch").get("URL") != BASE + tag(build) + "/" + MAR:
         raise ValueError("Previous Beta is outside its channel")
-    return {"head": head, "id": build, "version": app}
+    return {"head": head, "id": build, "version": app, "display": update.get("displayVersion",app)}
 
 
 def assets(build):
@@ -108,7 +110,8 @@ def publish(out):
     update = ET.parse(out / XML).getroot().find("update")
     build, app = update.attrib["buildID"], update.attrib["appVersion"]
     name = tag(build)
-    if generate(out, build, app) != (out / XML).read_text(encoding="utf-8"):
+    display = update.attrib["displayVersion"]
+    if generate(out, build, app, display) != (out / XML).read_text(encoding="utf-8"):
         raise ValueError("Unexpected update metadata")
     old = previous()
     tested = json.loads((out / "tested.json").read_text(encoding="utf-8"))
@@ -117,19 +120,23 @@ def publish(out):
         raise ValueError("Stale test result or branch")
     if old and (build <= old["id"] or version(app) < version(old["version"])):
         raise ValueError("Beta downgrade refused")
+    if display!=app:
+        upstream=json.loads((out/"upstream.json").read_text(encoding="utf-8-sig"))
+        if display!=track.target() or upstream["version"]!=display or upstream["run"]!=os.environ["GITHUB_RUN_ID"] or not upstream["verified"] or not track.newer(display,old["version"],old["display"]):
+            raise ValueError("Stale Firefox Beta or unverified source")
     files = [SETUP, MAR, XML, "upstream.json"]
     sums = {file: digest(out / file) for file in files}
     (out / SUMS).write_text("".join(f"{h}  {f}\n" for f, h in sums.items()), encoding="utf-8")
     sums[SUMS] = digest(out / SUMS)
-    notes = ("Neu in 20 Sprachen: Rosavio-Werbeschutz mit uBlock Origin, Website-Hilfe und Filterlisten. Das Statuscenter animiert bestätigte Bauphasen und beachtet reduzierte Bewegung. "
+    notes = (f"Basis: Firefox Beta {display}. Neue Browserfunktionen früher testen, mit getrenntem Profil und signierten Beta-Updates.  Rosavio-Werbeschutz mit uBlock Origin, Website-Hilfe und Filterlisten. Das Statuscenter animiert bestätigte Bauphasen und beachtet reduzierte Bewegung. "
              f"Testversion für Windows x64 mit eigenem Profil. Das Setup hat keine Authenticode-Signatur. "
              f"Der lokale KI-Assistent wartet beim ersten Start in allen 20 Sprachen, bis das Modell bereit ist. KI-Assistent in 20 Sprachen zum Zusammenfassen, Erklären und Beantworten von Fragen zu selbst eingefügtem oder bewusst übernommenem Seitentext. "
              f"Mit installiertem PDF Digital ab 1.110.0 und lokalem Qwen3.8-27B startet die KI bei Bedarf auch bei geschlossenem PDF Digital. Nach drei Minuten Leerlauf endet der Hintergrunddienst. Keine automatische Seitenübernahme. Antworten prüfen. Browser-Updates sind als MAR signiert. "
              f"Quellcode (MPL 2.0 und enthaltene Lizenzen): https://github.com/{REPO}/tree/{sha} "
-             f"und https://archive.mozilla.org/pub/firefox/releases/{app}/source/ . "
+             f"und https://archive.mozilla.org/pub/firefox/releases/{display}/source/ . "
              f"Installation und Hinweise: https://aheinen1971-cmd.github.io/rosavio/beta/")
     gh("release", "create", name, "--repo", REPO, "--prerelease", "--latest=false",
-       "--target", sha, "--title", f"Rosavio Beta {app} · Windows x64 · {build}",
+       "--target", sha, "--title", f"Rosavio Beta {display} · Windows x64 · {build}",
        "--notes", notes, *(str(out / file) for file in sums))
     if assets(build) != {f: "sha256:" + h for f, h in sums.items()}:
         raise ValueError("Published assets differ, leaving feed unchanged")
@@ -160,7 +167,7 @@ if __name__ == "__main__":
     else:
         state = json.loads((ROOT / "build-state.json").read_text(encoding="utf-8-sig"))
         if args.phase == "feed":
-            (out / XML).write_text(generate(out, state["buildID"], state["version"]), encoding="utf-8", newline="\n")
+            (out / XML).write_text(generate(out, state["buildID"], state["version"], state["displayVersion"]), encoding="utf-8", newline="\n")
         else:
             old = json.loads((ROOT / "previous.json").read_text(encoding="utf-8"))
             proof = {"from": old, "to": state["buildID"], "commit": os.environ["GITHUB_SHA"]}
