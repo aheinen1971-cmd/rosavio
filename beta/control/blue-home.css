@@ -14,11 +14,11 @@
 @media (forced-colors:none) {
  .edition.workspace header .bloom {
    width:5.25rem;height:6.25rem;
-   background: url("chrome://browser/content/beta-bloom.webp") center / contain no-repeat,
+   object-fit:contain; background:
                radial-gradient(ellipse,#68cfff42,transparent 71%);
    filter:drop-shadow(0 6px 12px #156ac65e);
  }
- .edition.workspace header .bloom > * {visibility:hidden}
+
  .edition.workspace header {background-image:radial-gradient(ellipse at 50% 20%,#4097fc1a,transparent 70%)}
 }
 

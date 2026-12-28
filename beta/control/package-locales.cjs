@@ -171,6 +171,22 @@ const [binary,root]=process.argv.slice(2);
    assert.equal(status[0].split("-")[0],locale.split("-")[0]);
    assert.deepEqual(menu,Array(2).fill("Rosavio Beta · "+status[1]));
    assert.deepEqual(status.slice(2),["true",6,true,true]);
+   for(const page of ["privacy","addons","home","notes"]){
+     await openPage(s,"about:rosavio-"+page);
+     const verified=await s.script(`
+       const url="chrome://browser/content/beta-bloom.webp";
+       if(document.querySelector("header .rose"))return false;
+       const header=document.querySelector("header .updates-bloom,header .catalog-bloom,header img.bloom");
+       if(!header)return false;
+       const trail=document.querySelector("#rose-path .trail-bloom");
+       if(location.href==="about:rosavio-home"&&!trail)return false;
+       for(const img of [header,trail].filter(Boolean)){
+         await img.decode();
+         if(img.src!==url || !img.naturalWidth || (img===header&&!img.getBoundingClientRect().width))return false;
+       }
+       return true;`);
+     assert.equal(verified,true,"Beta rose "+page+" "+locale);
+   }
    const updatesTab=await openPage(s,"about:rosavio-updates");
    const roseOK=await s.script(`
      const img=document.querySelector('header .updates-bloom');
@@ -180,6 +196,10 @@ const [binary,root]=process.argv.slice(2);
        rect.width>0 && rect.height>0 && !document.querySelector('header .bloom').getClientRects().length;
    `);
    assert.equal(roseOK,true,"Blue updates rose "+locale);
+   const betaLinks=await s.script(`
+     for(let i=0;i<100 && document.documentElement.dataset.ready!=="true";i++)await new Promise(r=>setTimeout(r,100));
+     return [...document.links].map(a=>a.href).filter(h=>h.includes("#beta-news")||h.includes("#rosavio-news"));`);
+   assert.deepEqual(betaLinks,["https://aheinen1971-cmd.github.io/rosavio/beta/?lang="+locale+"#beta-news"]);
    const change=await s.script(`return [...document.querySelectorAll('#beta-news h2,#beta-news p')].map(e=>e.textContent);`);
    assert.deepEqual(change,require("./changes.json")[locale],"Beta release explanation "+locale);
    const proof=await s.script(`
