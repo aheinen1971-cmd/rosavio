@@ -1,0 +1,20 @@
+de|Als Gruppe öffnen|Tab schlafen legen|Schimmer|Vorlesen|Stopp|Gruppenname|Vorwoche|Seiten tauschen|Lesefokus
+en-US|Open as group|Put tab to sleep|Glow|Read aloud|Stop|Group name|Previous week|Swap pages|Line focus
+fr|Ouvrir en groupe|Mettre l’onglet en veille|Lueur|Lire à voix haute|Arrêter|Nom du groupe|Semaine précédente|Inverser les pages|Focus de lecture
+es-ES|Abrir como grupo|Suspender pestaña|Brillo|Leer en voz alta|Detener|Nombre del grupo|Semana anterior|Intercambiar páginas|Enfoque de lectura
+nl|Als groep openen|Tabblad laten slapen|Gloed|Voorlezen|Stoppen|Groepsnaam|Vorige week|Pagina’s omwisselen|Regelfocus
+it|Apri come gruppo|Sospendi scheda|Bagliore|Leggi ad alta voce|Ferma|Nome del gruppo|Settimana precedente|Scambia pagine|Focus di lettura
+pt-PT|Abrir como grupo|Suspender separador|Brilho|Ler em voz alta|Parar|Nome do grupo|Semana anterior|Trocar páginas|Foco de leitura
+pl|Otwórz jako grupę|Uśpij kartę|Poświata|Czytaj na głos|Zatrzymaj|Nazwa grupy|Poprzedni tydzień|Zamień strony|Fokus wiersza
+cs|Otevřít jako skupinu|Uspat panel|Záře|Číst nahlas|Zastavit|Název skupiny|Minulý týden|Prohodit stránky|Zvýraznění řádku
+da|Åbn som gruppe|Sæt faneblad på pause|Glød|Læs højt|Stop|Gruppenavn|Sidste uge|Byt sider|Linjefokus
+sv-SE|Öppna som grupp|Försätt fliken i vila|Sken|Läs upp|Stoppa|Gruppnamn|Förra veckan|Byt plats på sidor|Radfokus
+nb-NO|Åpne som gruppe|Sett fanen i dvale|Glød|Les høyt|Stopp|Gruppenavn|Forrige uke|Bytt om på sidene|Linjefokus
+fi|Avaa ryhmänä|Siirrä välilehti lepotilaan|Hehku|Lue ääneen|Pysäytä|Ryhmän nimi|Edellinen viikko|Vaihda sivujen paikkaa|Rivikohdistus
+tr|Grup olarak aç|Sekmeyi uyut|Parıltı|Sesli oku|Durdur|Grup adı|Geçen hafta|Sayfaları değiştir|Satır odağı
+uk|Відкрити як групу|Приспати вкладку|Сяйво|Читати вголос|Зупинити|Назва групи|Минулий тиждень|Поміняти сторінки місцями|Фокус на рядку
+el|Άνοιγμα ως ομάδα|Αδρανοποίηση καρτέλας|Λάμψη|Εκφώνηση|Διακοπή|Όνομα ομάδας|Προηγούμενη εβδομάδα|Εναλλαγή σελίδων|Εστίαση γραμμής
+ja|グループとして開く|タブを休止|光彩|読み上げ|停止|グループ名|先週|ページを入れ替える|行に集中
+ko|그룹으로 열기|탭 절전 모드|빛 효과|소리 내어 읽기|중지|그룹 이름|지난주|페이지 맞바꾸기|줄 집중
+ar|فتح كمجموعة|إسبات اللسان|توهج|قراءة بصوت عالٍ|إيقاف|اسم المجموعة|الأسبوع السابق|تبديل الصفحتين|التركيز على السطر
+he|פתיחה כקבוצה|העברת לשונית למצב שינה|זוהר|הקראה בקול|עצירה|שם הקבוצה|השבוע הקודם|החלפת סדר הדפים|מיקוד בשורה

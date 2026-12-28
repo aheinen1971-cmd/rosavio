@@ -74,6 +74,10 @@ def install(browser, change):
         change(content/js, "null /*CENTER*/", json.dumps(center,ensure_ascii=True))
     studio = [row.split("|") for row in (HERE/"appearance.txt").read_text(encoding="utf8").splitlines()]
     labels = {row[0]:row[1:] for row in studio}
+    blue = [r.split("|") for r in (HERE/"studio28.txt").read_text("utf8").splitlines()]
+    if len(blue)!=20 or {r[0] for r in blue}!=set(labels) or any(len(r)!=10 or not all(r) for r in blue):
+        raise ValueError("Missing Beta studio language")
+    change(content/"beta-plus.js","null /*BLUE28*/",json.dumps({r[0]:r[1:] for r in blue}))
     if (len(studio)!=20 or set(labels)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])
             or any(len(row)!=8 or not all(item.strip() for item in row) for row in studio)):
         raise ValueError("Incomplete design studio labels")

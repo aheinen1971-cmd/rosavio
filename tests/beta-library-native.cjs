@@ -108,7 +108,7 @@ const media=read('media/beta-history.js');
        await ${media.slice(media.indexOf('(async'))}
      };
      await historyTest(doc,{windows:{getCurrent:async()=>({incognito:false,id:1})},i18n:{getUILanguage:()=>testLocale},
-       runtime:{getBackgroundPage:async()=>({getQueue:async()=>queueAPI,getYouTubeController:()=>({setSortMode:m=>chosen=m,recentNames:()=>['Rose.mp4'],subscribe:()=>()=>{}})})}});
+       runtime:{getBackgroundPage:async()=>({getQueue:async()=>queueAPI,getYouTubeController:()=>({setSortMode:m=>chosen=m,recentNames:()=>['Rose.mp4'],recentCard:()=>null,subscribe:()=>()=>{}})})}});
      const sorting=doc.querySelector('#beta-sort-mode');
      check(sorting.value==='off' && sorting.options[1].textContent===expected[18],'sort');
      sorting.value='site';sorting.dispatchEvent(new Event('change'));

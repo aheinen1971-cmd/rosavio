@@ -140,6 +140,45 @@
     const extra=window.rvBetaLabels;
     const compare=add("button",extra[6]);
     compare.id="rv-compare-tabs";
+    const studio=window.RosavioPlus?.studioText;
+    const sources=add("div","");sources.hidden=true;sources.className="rv-compare-sources";
+    const reading=add("details","");reading.hidden=true;reading.className="rv-reading";
+    add("summary",studio?.[8]||words[46],reading);
+    const article=add("article","",reading);article.dir="auto";
+    reading.ontoggle=()=>{article.textContent=reading.open?text.value:""};
+    let speech;
+    function hush(){
+      if(speech){speech.onend=speech.onerror=null;speech=null;window.speechSynthesis.cancel()}
+    }
+    const reader=add("button",studio?.[3]||"");reader.hidden=true;
+    const voices=()=>window.speechSynthesis?.getVoices().filter(v=>v.localService&&v.lang.split("-")[0]===lang.split("-")[0])||[];
+    function refreshVoice(){
+      reading.hidden=!text.value.trim();
+      if(reading.open)article.textContent=text.value;
+      reader.hidden=!studio||(!speech&&(!voices().length||(!result.textContent&&!text.value.trim())||!!active));
+      reader.textContent=studio?.[speech?4:3]||"";
+    }
+    window.speechSynthesis?.addEventListener("voiceschanged",refreshVoice);
+    reader.onclick=e=>{
+      if(!e.isTrusted)return;
+      if(speech){hush();refreshVoice();return}
+      const voice=voices()[0],value=result.textContent||text.value.trim();
+      if(!voice||!value||active||window.speechSynthesis.speaking||window.speechSynthesis.pending)return;
+      speech=new SpeechSynthesisUtterance(value);speech.voice=voice;speech.lang=voice.lang;
+      speech.onend=speech.onerror=()=>{speech=null;refreshVoice()};
+      window.speechSynthesis.speak(speech);refreshVoice();
+    };
+    text.addEventListener("input",()=>{hush();sources.hidden=true;result.replaceChildren();refreshVoice()});
+    function showPair(parts,hosts){
+      const combined="A:\n"+parts[0]+"\n\nB:\n"+parts[1];
+      text.value=combined;sources.replaceChildren();sources.hidden=false;
+      for(let i=0;i<2;i++)add("bdi",(i?"B":"A")+" · "+hosts[i],sources);
+      const swap=add("button",studio[7],sources);
+      swap.onclick=e=>{
+        if(!e.isTrusted||active||text.value!==combined)return;
+        hush();result.replaceChildren();showPair([...parts].reverse(),[...hosts].reverse());refresh();
+      };
+    }
     const other=add("select","");other.hidden=true;
     other.setAttribute("aria-label",extra[6]);
     let candidates=[];
@@ -170,6 +209,7 @@
         if(!valid()||parts.some(v=>typeof v!=="string"||!v.trim()))throw Error();
         const clip=v=>v.slice(0,1990).replace(/[\uD800-\uDBFF]$/u,"");
         text.value="A:\n"+clip(parts[0])+"\n\nB:\n"+clip(parts[1]);
+        if(studio)showPair(parts.map(clip),[source.currentURI.displayHost,tab.linkedBrowser.currentURI.displayHost]);
         question.value=extra[7];choices[2].checked=true;
         result.textContent="";status.textContent=parts.some(v=>v.length>1990)?"⚠ "+numbers.format(1990)+" × 2":"";
         other.hidden=true;text.focus();
@@ -189,7 +229,7 @@
         if(browser!==gBrowser.selectedBrowser||current!==browser.browsingContext.currentWindowGlobal||
            typeof value!=="string"||!value.trim()||value.length>4000)throw Error();
         choices[0].checked=true;
-        text.value=value;
+        text.value=value;reading.open=true;
         text.focus();
         status.textContent="";
         result.textContent="";
@@ -197,6 +237,8 @@
       finally{refresh()}
     };
     function refresh(){
+      if(active)hush();
+      refreshVoice();
       compare.disabled=!!active||!!text.value||!!question.value;
       if(compare.disabled)other.hidden=true;
       page.disabled=!!active||!!text.value;
@@ -220,6 +262,7 @@
     }
     close.onclick = () => active ? cancel() : dialog.close();
     dialog.onclose = () => {
+      hush();window.speechSynthesis?.removeEventListener("voiceschanged",refreshVoice);
       cancel();
       window.removeEventListener("unload",cancel);
       dialog.remove();
@@ -246,7 +289,7 @@
           else if(/^\s*(?:[-*•]|\d+[.)])\s/u.test(line))part.className="rv-answer-item";
           else part.className="rv-answer-line";
         }
-        result.replaceChildren(parts);
+        result.replaceChildren(parts);refreshVoice();
         status.textContent = (answer.clipped ? w[14]+" · " : "") + w[13];
       } catch {
         if (active === request) status.textContent = request.signal.aborted?w[12]:failure;

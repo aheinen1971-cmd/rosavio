@@ -51,12 +51,19 @@ test("video history contains only completed basenames, private sessions excluded
   const a=get(1,priv);
   a.inspect("https://youtu.be/11111111111");
   emit({type:"info",title:"Test",choices:[{selector:"best",height:2160,merged:true}]});emit({type:"idle"});
+  const url="https://www.youtube.com/watch?v=11111111111";
+  a.rememberFrame(url,"data:image/jpeg;base64,AAAA");
+  a.rememberFrame(url,"https://invalid.example/a.jpg");
   a.download("best");assert.equal(a.recentNames().length,0);
   emit({type:"saved",path:"C:\\sample\\Rose.mp4"});
   assert.equal(a.recentNames().join(),priv?"":"Rose.mp4");
+  assert.equal(a.recentCard("Rose.mp4")?.src,priv?undefined:"data:image/jpeg;base64,AAAA");
+  assert.equal(a.revisit("Rose.mp4","https://invalid.example"),false);
   if(!priv){
    for(let i=0;i<55;i++)emit({type:"saved",path:"/tmp/clip"+i+".mp4"});
    assert.equal(a.recentNames().length,50);assert.equal(a.recentNames()[0],"clip54.mp4");
+   assert.equal(a.recentCard("Rose.mp4"),null);
+   emit({type:"idle"});assert.notEqual(a.revisit("clip54.mp4",url),false);
   }
  }
 });
@@ -133,5 +140,33 @@ test("offline grouping retains separate numeric IDs in every language and reject
   reply='[{"name":"X","ids":[1,99]}]';
   await assert.rejects(globals.window.rvLocalTopics(titles,{}));
   reply='invalid';await assert.rejects(globals.window.rvLocalTopics(titles,{}));
+ }
+});
+test("Beta studio: preserve named groups and reject unrelated or duplicated addresses",()=>{
+ const urls=["https://site.test/a","https://site.test/b"];
+ const saved=groups=>api.validate(JSON.stringify([{at:123,urls,groups}]));
+ assert.equal(saved([{name:"Orion",urls}])[0].groups[0].name,"Orion");
+ assert.throws(()=>saved([{name:"X",urls:["https://else.test/"]}]));
+ assert.throws(()=>saved([{name:"X",urls},{name:"Y",urls}]));
+ assert.equal(api.eligible([tab("a",{group:{}})],true).length,1);
+ assert.equal(api.eligible([tab("a",{group:{},pinned:true})],true).length,0);
+});
+test("Beta studio: edit a local topic and revalidate tabs before grouping in each language",async()=>{
+ const source=read("beta/control/atelier.js");
+ const code=source.slice(source.indexOf("function themes(box)"),source.indexOf("async function report(box)"));
+ const lines=read("beta/control/studio28.txt").trim().split(/\r?\n/);assert.equal(lines.length,20);
+ for(const line of lines){
+  const [locale,...blueText]=line.split("|");assert.equal(blueText.length,9);assert.ok(blueText.every(x=>x.trim()));
+  const nodes=[],tabs=[tab("a",{label:"one"}),tab("b",{label:"two"})],groups=[];
+  const add=(tag,parent,value)=>{const el={tag,value,setAttribute(k,v){this[k]=v},remove(){},replaceChildren(){}};nodes.push(el);return el};
+  const action=(parent,text,fn)=>{const el=add("button",parent,text);el.run=fn;return el};
+  const themes=vm.runInNewContext(code+";themes",{blueText,action,add,rows:()=>api.eligible(tabs),valid:r=>!r.tab.closing,
+   w:[],body:{},t:[],AbortController,MutationObserver:class{observe(){}disconnect(){}},setTimeout,clearTimeout,
+   window:{rvLocalTopics:async()=>"[group]"},readTopics:()=>[{name:"topic",ids:[0,1]}],gBrowser:{addTabGroup:(tabs,opt)=>groups.push(opt.label)}});
+  themes({isConnected:true});nodes.filter(x=>x.type==="checkbox").forEach(x=>x.checked=true);
+  await nodes.find(x=>x.run).run();const field=nodes.find(x=>x.maxLength===60);
+  assert.equal(field["aria-label"],blueText[5]);field.value="  "+locale+"  ";
+  const create=nodes.filter(x=>x.run).at(-1);tabs[1].closing=true;assert.throws(()=>create.run());
+  tabs[1].closing=false;create.run();assert.deepEqual(groups,[locale]);
  }
 });

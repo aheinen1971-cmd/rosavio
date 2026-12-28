@@ -2,7 +2,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),vm=requir
 const read=f=>fs.readFileSync(require.resolve('../'+f),'utf8');
 const words=Object.fromEntries(read('beta/control/plus.txt').trim().split(/\r?\n/).map(line=>{const [key,...v]=line.split('|');return [key,v];}));
 const library=read('beta/control/beta-plus.js').replace("null /*PLUS_WORDS*/",JSON.stringify(words))
- .replace("return {mount};","return {mount,checkable,duplicateGroups,idle,live,sleep,apply};");
+ .replace("return {mount,studioText,", "return {mount,checkable,duplicateGroups,idle,live,sleep,apply,studioText,");
 const window={addEventListener(){}},gBrowser={tabs:[],selectedTab:null};
 let sleepMode=30;
 const Services={prefs:{getIntPref:(k,d)=>k.endsWith('.sleep')?sleepMode:d}};
@@ -65,6 +65,10 @@ test('sleep rechecks after async navigation, only one discard, off is inert',asy
  gBrowser.tabs=[tab];
  tab.linkedBrowser.browsingContext.currentWindowGlobal.getActor=()=>({sendQuery:async()=>{tab.selected=true;return true;}});
  await api.sleep();assert.equal(calls,1);
+ assert.equal(await api.restTab(tab),false);
+ const candidate=makeTab();gBrowser.tabs=[candidate];
+ assert.equal(await api.restTab(candidate),true);assert.equal(calls,2);
+ candidate.pinned=true;assert.equal(await api.restTab(candidate),false);
 });
 test('bookmark duplicate matching preserves query/fragment; restricted check targets',()=>{
  const all=['https://example.org','https://example.org/','https://example.org/?id=4','https://example.org/#a','javascript:x'];

@@ -36,7 +36,7 @@
       const data=capture?.result;
       if (data?.src?.startsWith('data:image/jpeg;base64,') &&
           background.videoFinderYouTubeURL(data.url)===url && state.url===url && currentURL===url) {
-        frame.src=data.src; pictureURL=url; frame.hidden=false;
+        frame.src=data.src; controller.rememberFrame(url,data.src); pictureURL=url; frame.hidden=false;
       }
     } catch {} // A protected frame is optional.
   }
