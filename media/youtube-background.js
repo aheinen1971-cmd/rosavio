@@ -67,6 +67,8 @@ function getYouTubeController(windowId, privateWindow=true) {
   let closed = false;
   const completed = new Set();
   const recentNames = [];
+  const cards=new Map();
+  let cover=null;
   let sortMode="off";
   let downloadKey;
   let state = {phase:'idle', busy:false, choices:[], title:'', url:'', percent:null, path:''};
@@ -139,6 +141,11 @@ function getYouTubeController(windowId, privateWindow=true) {
         case 'saved':
           if (!privateWindow && downloadKey && typeof message.path === 'string') {
             const name = message.path.split(/[\\/]/).pop();
+            if(name){
+              cards.delete(name);
+              cards.set(name,{url:state.url,src:cover?.url===state.url?cover.src:null});
+              if(cards.size>50)cards.delete(cards.keys().next().value);
+            }
             if (name) recentNames.splice(0,recentNames.length,name,...recentNames.filter(n=>n!==name).slice(0,49));
           }
           if(downloadKey){
@@ -178,6 +185,15 @@ function getYouTubeController(windowId, privateWindow=true) {
   }
   const controller = {
     recentNames: () => recentNames.slice(),
+    rememberFrame(url,src){
+      if(!privateWindow&&url===state.url&&typeof src==="string"&&src.length<100000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(src))
+        cover={url,src};
+    },
+    recentCard(name){return cards.has(name)?{...cards.get(name)}:null},
+    revisit(name,url){
+      if(privateWindow||state.busy||!url||cards.get(name)?.url!==url||videoFinderYouTubeURL(url)!==url)return false;
+      return controller.inspect(url);
+    },
     setSortMode(mode) { if (!privateWindow && ["off","site","date"].includes(mode)) sortMode=mode; },
     refresh() { notify(); },
     remember(enable, restore=false) {

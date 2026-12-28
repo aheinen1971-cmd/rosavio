@@ -2,6 +2,16 @@
 window.RosavioPlus=(()=>{
   const words=null /*PLUS_WORDS*/;
   const prefix="browser.rosavio.beta.plus.";
+  const blue=null /*BLUE28*/;
+  const studioText=blue?.[Services.locale.appLocaleAsBCP47]||blue?.["en-US"];
+  async function restTab(tab){
+    if(!idle(tab,Date.now(),1)||tab.splitview)return false;
+    const source=tab.linkedBrowser.browsingContext.currentWindowGlobal;
+    if(await ask(source,"Idle",null)!==true||window.closed||!idle(tab,Date.now(),1)||tab.splitview||
+       tab.linkedBrowser.browsingContext.currentWindowGlobal!==source)return false;
+    gBrowser.discardBrowser(tab,{renderDiscarded:true});
+    return true;
+  }
   const modes=[0,15,30,60,120];
   const colours=["#123864","#154544","#483463","#49283f"];
   function read(name,choices){
@@ -110,6 +120,7 @@ window.RosavioPlus=(()=>{
 
   function apply(){
     applyStudio();
+    document.documentElement.toggleAttribute("rv-bloom",Services.prefs.getBoolPref(prefix+"bloom",true));
     const root=document.documentElement;
     const {colour,size,opacity,pattern,spacing}=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
     root.toggleAttribute("rosavio-studio",!!(spacing||wallpaper||colour||size||pattern||opacity!==100));
@@ -244,6 +255,12 @@ window.RosavioPlus=(()=>{
     function studio(){
       page(4);
       appearance(body,add,locale);
+      if(studioText){
+        const line=add("label",body,studioText[2]+" "),toggle=add("input",line);
+        toggle.type="checkbox";toggle.checked=Services.prefs.getBoolPref(prefix+"bloom",true);
+        toggle.disabled=Services.prefs.prefIsLocked(prefix+"bloom");
+        toggle.onchange=e=>{if(e.isTrusted)Services.prefs.setBoolPref(prefix+"bloom",toggle.checked)};
+      }
       const words=window.rosavioCenterWords;
       const draft=Object.fromEntries(Object.entries(theme).map(([k,v])=>[k,read(k,v)]));
       let fileDraft;
@@ -294,7 +311,7 @@ window.RosavioPlus=(()=>{
         reader.onload=()=>{if(preview.isConnected&&fileDraft===file)preview.style.backgroundImage="url("+reader.result+")"};
         reader.readAsDataURL(file);
       };
-      button(body,t[25],()=>{resetEffects();setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
+      button(body,t[25],()=>{resetEffects();if(!Services.prefs.prefIsLocked(prefix+"bloom"))Services.prefs.clearUserPref(prefix+"bloom");setImage(null);for(const k of Object.keys(theme))Services.prefs.clearUserPref(prefix+k);studio();});
     }
     async function bookmarks(){
       page(12,23);
@@ -348,5 +365,5 @@ window.RosavioPlus=(()=>{
     window.addEventListener("unload",()=>{clearInterval(timer);if(wallpaper)URL.revokeObjectURL(wallpaper);Services.prefs.removeObserver(prefix,update);},{once:true});
     update();
   },{once:true});
-  return {mount};
+  return {mount,studioText,restTab,canRest:tab=>idle(tab,Date.now(),1)&&!tab.splitview};
 })();

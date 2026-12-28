@@ -185,6 +185,19 @@
       const li = document.createElement("li");
       li.dir = "auto";
       li.textContent = "YouTube · "+name;
+      const item=controller.recentCard(name);
+      if(item){
+        li.style.cssText="display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;padding-block:6px";
+        if(item.src){
+          const image=document.createElement("img");image.src=item.src;image.alt="";
+          image.width=80;image.height=45;image.style.borderRadius="8px";li.prepend(image);
+        }
+        const again=document.createElement("button");again.textContent="↻";
+        again.title=document.querySelector("#youtube-detect")?.textContent||"YouTube";
+        again.setAttribute("aria-label",again.title+" · "+name);
+        again.onclick=e=>{if(e.isTrusted)controller.revisit(name,item.url)};
+        li.append(again);
+      }
       results.append(li);
       found++;
     }

@@ -39,9 +39,9 @@
     } catch {}
     return null;
   };
-  function eligible(tabs) {
+  function eligible(tabs,includeGroups=false) {
     return tabs.flatMap(tab => {
-      if (tab.closing || tab.hidden || tab.pinned || tab.splitView || tab.group ||
+      if (tab.closing || tab.hidden || tab.pinned || tab.splitView || (!includeGroups && tab.group) ||
           tab.hasAttribute("sharing") || tab.hasAttribute("soundplaying")) return [];
       const url = cleanURL(tab.linkedBrowser?.currentURI?.spec);
       return url ? [{tab,url,container:tab.getAttribute("usercontextid") || "0"}] : [];
@@ -111,7 +111,11 @@
     if (!Array.isArray(items) || items.length > 10 || !items.every(x =>
         Number.isSafeInteger(x?.at) && x.at > 0 && x.at < 8640000000000000 &&
         Array.isArray(x.urls) && x.urls.length > 0 && x.urls.length <= 20 &&
-        x.urls.every(url => cleanURL(url)?.href === url))) throw Error("Invalid snapshot");
+        x.urls.every(url => cleanURL(url)?.href === url) &&
+        (x.groups===undefined || (Array.isArray(x.groups)&&x.groups.length<=20&&
+          x.groups.every(g=>typeof g?.name==="string"&&g.name.length<=60&&Array.isArray(g.urls)&&
+            g.urls.length>0&&g.urls.length<=20&&g.urls.every(url=>x.urls.includes(url)))&&
+          new Set(x.groups.flatMap(g=>g.urls)).size===x.groups.flatMap(g=>g.urls).length)) )) throw Error("Invalid snapshot");
     return items;
   }
   window.addEventListener("load", () => {
@@ -439,6 +443,7 @@
           window.openTrustedLinkIn(target,"tab");
         })).className="rv-filter-lists";
       }
+      const blueText=window.RosavioPlus?.studioText;
       async function memory(){
         page(3);
         add("p",body,m[4]);
@@ -451,15 +456,28 @@
           const pid=tab.linkedBrowser.browsingContext?.currentWindowGlobal?.osPid;
           if(!pid || tab.hasAttribute("pending"))continue;
           if(!byPid.has(pid))byPid.set(pid,[]);
-          byPid.get(pid).push(tab.label);
+          byPid.get(pid).push(tab);
         }
         for(const proc of [info,...info.children].sort((a,b)=>b.memory-a.memory)){
           if(!byPid.has(proc.pid)||!Number.isFinite(proc.memory))continue;
           const row=add("details",list);
           const names=byPid.get(proc.pid);
           const size=(proc.memory/1048576).toLocaleString(locale,{maximumFractionDigits:1});
-          add("summary",row,size+" MiB · "+names.length+" × "+names[0]).dir="auto";
-          for(const name of names)add("bdi",add("div",row),name);
+          add("summary",row,size+" MiB · "+names.length+" × "+names[0].label).dir="auto";
+          const meter=add("progress",row);
+          meter.max=Math.max(1,...info.children.filter(p=>byPid.has(p.pid)&&Number.isFinite(p.memory)).map(p=>p.memory));
+          meter.value=proc.memory;meter.setAttribute("aria-label",size+" MiB");
+          for(const tab of names){
+            const entry=add("div",row);add("bdi",entry,tab.label);
+            if(blueText&&window.RosavioPlus.canRest(tab)){
+              const pause=button(entry,blueText[1],async()=>{
+                pause.disabled=true;
+                try{if(!await window.RosavioPlus.restTab(tab))throw Error();
+                  if(list.isConnected)await memory();
+                }catch{pause.disabled=false;status.textContent=t[12]}
+              });
+            }
+          }
         }
         if(!list.children.length)add("p",list,t[8]);
       }
@@ -493,7 +511,8 @@
         const rows = history();
         shared(rows);
         add("p",body,t[10]+" · HTTP(S) · 10 × 20");
-        const urls = [...new Set(eligible(gBrowser.visibleTabs).filter(r=>r.container==="0").map(r=>r.url.href))];
+        const candidates=eligible(gBrowser.visibleTabs,true).filter(r=>r.container==="0");
+        const urls=[...new Set(candidates.map(r=>r.url.href))];
         const preview = add("details",body);
         add("summary",preview,t[1]+" · "+urls.length);
         const selected = new Set(urls.slice(0,20));
@@ -510,7 +529,18 @@
         }
         const storeButton = button(preview,t[1],()=>{
           if (!selected.size || selected.size>20 || rows.length>=10) return;
-          save([{at:Date.now(),urls:urls.filter(url=>selected.has(url))},...rows]);
+          const chosen=urls.filter(url=>selected.has(url));
+          const groups=[],seen=new Map();
+          for(const url of chosen){
+            const tab=candidates.find(r=>r.url.href===url).tab;
+            if(!tab.group)continue;
+            if(!seen.has(tab.group)){
+              const group={name:String(tab.group.label||"").slice(0,60),urls:[]};
+              groups.push(group);seen.set(tab.group,group);
+            }
+            seen.get(tab.group).urls.push(url);
+          }
+          save([{at:Date.now(),urls:chosen,groups},...rows]);
           timeline();
         });
         function updateCount(){
@@ -561,6 +591,23 @@
           const restore=button(info,care[2],()=>{if(selectedUrls.size)restoreUrls(selectedUrls)});
           restore.disabled=true;
           button(info,t[9],()=>restoreUrls(row.urls));
+          if(blueText)button(info,blueText[0],()=>{
+            const current=new Set(Array.from(gBrowser.tabs).map(t=>t.linkedBrowser.currentURI.spec));
+            const missing=[...new Set(row.urls)].filter(url=>!current.has(url)&&cleanURL(url)?.href===url);
+            if(!missing.length){status.textContent=t[8];return}
+            const tabs=missing.map(url=>gBrowser.addTab(url,{inBackground:true,userContextId:0,
+              triggeringPrincipal:Services.scriptSecurityManager.createNullPrincipal({})}));
+            const remaining=new Map(missing.map((url,i)=>[url,tabs[i]]));
+            const fallback=new Date(row.at).toLocaleString(locale);
+            for(const group of row.groups||[]){
+              const items=group.urls.filter(url=>remaining.has(url)).map(url=>{
+                const tab=remaining.get(url);remaining.delete(url);return tab;
+              });
+              if(items.length)gBrowser.addTabGroup(items,{label:group.name||fallback});
+            }
+            if(remaining.size)gBrowser.addTabGroup([...remaining.values()],{label:fallback});
+            close();
+          });
           button(info,t[6],()=>{ save(rows.filter((_,index)=>index!==i)); timeline(); });
         });
       }

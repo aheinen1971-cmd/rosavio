@@ -362,3 +362,24 @@
  #rv-tool-8 > div progress[value]:dir(rtl) {transform-origin:right}
  @keyframes rv-week-bars {from{opacity:.6;transform:scaleX(.8)}}
 }
+@media not (forced-colors:active) {
+ :root[rv-bloom] :is(#rosavio-beta-library,#rosavio-ai) {
+   background-image:radial-gradient(ellipse at 93% 0%,#398fff29,transparent 52%),linear-gradient(145deg,#193a8714,transparent);
+   border-radius:20px;box-shadow:0 18px 60px #03173555,0 0 0 1px #529fff52;
+ }
+ :root[rv-bloom] #TabsToolbar .tabbrowser-tab[selected] .tab-background {box-shadow:inset 0 -3px #68ccff,0 0 14px #2684ff44!important}
+ :root[rv-bloom] #rv-atelier[open] {border-inline-start:3px solid #418de8;padding-inline-start:10px}
+ :root[rv-bloom] #rv-tool-8 > div {background:color-mix(in srgb,currentColor 5%,transparent);border-radius:12px;margin-block:6px;padding:10px}
+ #rv-tool-8 .rv-prior::-moz-progress-bar {background:#888fc0}
+ :root[rv-bloom] #rv-transfers section:focus-within {outline:2px solid #529ffc}
+}
+#rv-tool-8 small,#rv-tool-8 progress {display:block;width:100%;margin-block:4px}
+#rosavio-ai .rv-compare-sources:not([hidden]) {display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+#rosavio-ai .rv-compare-sources bdi {padding:5px 10px;border-radius:20px;background:#559bff21;max-width:100%}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+ :root[rv-bloom] :is(#rv-atelier[open] button,#rosavio-ai .rv-compare-sources bdi,#rv-tool-8 > div){animation:rv-studio-in .22s ease-out}
+ @keyframes rv-studio-in {from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+
+#rosavio-ai .rv-reading article {font-size:1.16em;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;max-height:36vh;overflow:auto}
+#rosavio-ai .rv-reading summary {padding-block:9px;font-weight:600}

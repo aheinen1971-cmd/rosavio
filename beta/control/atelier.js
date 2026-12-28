@@ -168,10 +168,13 @@ function atelier(){
        for(const {name,ids} of groups){
          const members=ids.map(i=>list[i]);
          const view=add('details',out);view.open=true;add('summary',view,name);
+         const title=add('input',view);title.value=name;title.maxLength=60;title.dir='auto';
+         title.setAttribute('aria-label',blueText?.[5]||w[21]);
          for(const item of members)add('p',view,item.name);
          action(view,w[21],()=>{
            if(!members.every(x=>valid(x.r)&&x.check.checked&&x.r.tab.label.trim().slice(0,120)===x.name))throw Error();
-           gBrowser.addTabGroup(members.map(x=>x.r.tab),{label:name});view.remove();
+           const label=title.value.trim();if(!label||label.length>60)throw Error();
+           gBrowser.addTabGroup(members.map(x=>x.r.tab),{label});view.remove();
          });
        }
      }catch(e){out.textContent=t[12]}finally{run.disabled=false;clearTimeout(timer);observer.disconnect()}
@@ -210,7 +213,12 @@ function atelier(){
    for(let i=0;i<7;i++){
      const date=new Date(start+i*86400000),val=counts.get(date.toISOString().slice(0,10))||0;
      const row=add('div',box);add('span',row,date.toLocaleDateString(locale,{timeZone:'UTC'})+' · '+format(val));
-     const bar=add('progress',row);bar.max=Math.max(...counts.values(),1);bar.value=val;
+     const bar=add('progress',row);bar.max=Math.max(...counts.values(),1);bar.value=val;bar.setAttribute('aria-label',w[18]+' '+val);
+     const past=counts.get(new Date(previous+i*86400000).toISOString().slice(0,10))||0;
+     const caption=(blueText?.[6]||care[1])+' · '+format(past);
+     add('small',row,caption);
+     const prior=add('progress',row);prior.className='rv-prior';prior.max=bar.max;prior.value=past;
+     prior.setAttribute('aria-label',caption);
    }
  }
  const tools=[beside,picture,focusLine,rest,tidy,themes,()=>timeline(),report];
