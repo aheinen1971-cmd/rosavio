@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-28T16:25:57.232001+00:00",
+  "checkedAt": "2026-12-28T16:30:36.144217+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -152,9 +152,9 @@
     {
       "label": "PDF Digital · Windows",
       "state": "green",
-      "version": "1.114.0",
+      "version": "1.115.0",
       "detail": "Windows-Veröffentlichung und Projektsignatur vorhanden; kein neuer Funktionstest.",
-      "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases/tag/v1.114.0"
+      "url": "https://github.com/aheinen1971-cmd/pdf-digital/releases/tag/v1.115.0"
     },
     {
       "label": "PDF Digital · Downloads",
