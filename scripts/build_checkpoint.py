@@ -144,6 +144,26 @@ def digest(path):
     return h.hexdigest()
 
 
+CA_PATH = "video-finder/_internal/certifi/cacert.pem"
+
+
+def external_ca(app, exe):
+    if app == "rosaviobeta" and not exe and E.get("RUNNER_OS") == "Linux":
+        return app + "/" + CA_PATH
+    return None
+
+
+def qualified_ca():
+    # Built and inventoried before restore. Never archive PEM bytes.
+    root = Path(__file__).resolve().parents[1] / "build"
+    ca = root / CA_PATH
+    require(ca.is_file() and not ca.is_symlink() and ca.resolve() == ca)
+    inventory = json.loads((root/"video-finder/bundle.json").read_bytes())
+    require(inventory["qualified"] is True and inventory["schema"] == 1)
+    require(inventory["files"][CA_PATH.split("/", 1)[1]] == digest(ca))
+    return ca
+
+
 def files(dist, app, exe):
     package = dist/app
     require((package/(app+exe)).is_file() and (package/"precomplete").is_file())
@@ -160,6 +180,9 @@ def files(dist, app, exe):
         require(not p.is_symlink() or package not in p.parents)
         require(not any(part.lower() in ("profiles",".ssh",".git")
                         for part in p.relative_to(dist).parts))
+        if p.relative_to(dist).as_posix() == external_ca(app, exe):
+            require(digest(p) == digest(qualified_ca()))
+            continue
         require(p.suffix.lower() not in {".pem",".key",".pfx",".p12",".kdbx",".sqlite"})
         require(p.name.lower() not in ("logins.json","key4.db","cookies.txt"))
     return {p.relative_to(dist).as_posix():p for p in paths}
@@ -193,7 +216,8 @@ def transfer(mode, src, version, sha, app, stage="1", previous="-"):
             hashes = {}
             for rel,p in files(dist,app,exe).items():
                 hashes[rel] = digest(p)
-                z.write(p,rel)
+                if rel != external_ca(app, exe):
+                    z.write(p,rel)
             z.writestr("snapshot.json",json.dumps([identity, build, hashes]))
         require(tmp.stat().st_size <= LIMIT)
         tmp.rename(out/name)
@@ -209,13 +233,21 @@ def transfer(mode, src, version, sha, app, stage="1", previous="-"):
         require(sum(i.file_size for i in z.infolist()) <= LIMIT)
         saved, build, hashes = json.loads(z.read("snapshot.json"))
         require(re.fullmatch(r"[0-9]{14}",build))
-        require(saved == identity and len(z.namelist()) == len(hashes)+1)
+        expected = set(hashes) - {external_ca(app, exe)}
+        require(saved == identity and len(z.namelist()) == len(expected)+1
+                and set(z.namelist()) == expected | {"snapshot.json"})
         for rel,h in hashes.items():
             require(all(part not in ("",".","..") and not part.endswith((" ", "."))
                         for part in rel.split("/")) and not re.search(r"[:\\\x00-\x1f]",rel))
             p = base/rel
             require(base.resolve() in p.resolve().parents)
             p.parent.mkdir(parents=True,exist_ok=True)
+            if rel == external_ca(app, exe):
+                with qualified_ca().open("rb") as f, p.open("xb") as out:
+                    shutil.copyfileobj(f,out)
+                require(digest(p) == h)
+                p.chmod(0o644)
+                continue
             with z.open(rel) as f, p.open("xb") as out:
                 shutil.copyfileobj(f,out,1024**2)
             require(digest(p) == h)
