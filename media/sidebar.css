@@ -57,3 +57,11 @@ a,summary{color:var(--accent)}
 #vf-format{margin-block:4px;color:var(--sub);font-size:13px}
 #youtube[data-busy=true] #vf-format{display:none}
 #youtube:not([hidden]):not([data-phase=idle]) ~ #status.vf-empty{display:none}
+
+@media(forced-colors:none){
+li:has(progress){border-inline-start:3px solid var(--accent);background:linear-gradient(115deg,var(--tint),var(--paper) 75%)}
+progress:not(:indeterminate)::-moz-progress-bar{background:linear-gradient(105deg,var(--accent),#168aba);border-radius:1em}
+}
+@media(prefers-reduced-motion:no-preference){
+progress:not(:indeterminate)::-moz-progress-bar{transition:width .24s ease-out}
+}

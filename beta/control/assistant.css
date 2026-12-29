@@ -59,3 +59,11 @@
  #rosavio-ai .ai-actions button {transition:filter .16s ease}
  @keyframes rv-assistant-open {from{opacity:.65;translate:0 5px}}
 }
+
+@media(forced-colors:none){
+#rosavio-ai[data-polar-busy] h2::before{content:"";display:inline-block;width:1.55em;height:1.55em;vertical-align:middle;background:url("chrome://browser/content/beta-bloom.webp") center/contain no-repeat;filter:drop-shadow(0 0 5px #69eaff)}
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+:root[rv-motion] #rosavio-ai[data-polar-busy] h2::before{animation:polar-think 1.6s ease-in-out infinite alternate}
+@keyframes polar-think{to{scale:1.09;filter:drop-shadow(0 0 9px #57caff)}}
+}

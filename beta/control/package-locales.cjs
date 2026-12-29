@@ -194,6 +194,17 @@ const [binary,root]=process.argv.slice(2);
        if(!header)return false;
        const trail=document.querySelector("#rose-path .trail-bloom");
        if(location.href==="about:rosavio-home"&&!trail)return false;
+       if (location.href==="about:rosavio-home") {
+         const host=document.getElementById("home-panel");
+         for(let i=0;i<80 && !host?.dataset.polarReady;i++)await new Promise(r=>setTimeout(r,50));
+         if(host?.dataset.polarReady!=="ready")return false;
+         if(Date.now()>=new Date(2027,0,1).getTime()){
+           const panel=document.getElementById("rv-studio");
+           if(panel?.querySelectorAll("nav a").length!==3 ||
+              panel.querySelectorAll("select").length!==2 ||
+              panel.querySelectorAll("details p").length!==2)return false;
+         }
+       }
        for(const img of [header,trail].filter(Boolean)){
          await img.decode();
          if(img.src!==url || !img.naturalWidth || (img===header&&!img.getBoundingClientRect().width))return false;

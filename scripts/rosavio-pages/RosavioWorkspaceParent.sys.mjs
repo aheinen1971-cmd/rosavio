@@ -78,6 +78,29 @@ export class RosavioWorkspaceParent extends JSWindowActorParent {
     });
   }
   receiveMessage(message) {
+    if (message.name === "RosavioWorkspace:Polar") {
+      const bc = this.browsingContext;
+      const win = bc.top.embedderElement?.documentGlobal;
+      if (!win || bc.parent || bc.currentWindowGlobal !== this.manager ||
+          this.manager.documentURI?.spec !== "about:rosavio-home" ||
+          PrivateBrowsingUtils.isWindowPrivate(win)) return {};
+      const key = "rosavio.beta.polar.home";
+      const fields = {theme:2, first:2, glow:100, motion:null, welcomed:null};
+      const state = {};
+      function merge(input) {
+        for (const [k,max] of Object.entries(fields)) {
+          const value = input?.[k];
+          if (max === null ? typeof value === "boolean" :
+              Number.isInteger(value) && value >= 0 && value <= max) state[k] = value;
+        }
+      }
+      try { merge(JSON.parse(Services.prefs.getStringPref(key,"{}"))); } catch {}
+      if (message.data != null) {
+        merge(message.data);
+        Services.prefs.setStringPref(key,JSON.stringify(state));
+      }
+      return state;
+    }
     if (!['about:rosavio-notes','about:rosavio-home'].includes(this.manager.documentURI?.spec) ||
         this.browsingContext.parent || !['RosavioWorkspace:Read','RosavioWorkspace:Save'].includes(message.name)) {
       throw Error('Workspace request denied');

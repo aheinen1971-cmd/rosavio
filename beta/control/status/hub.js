@@ -53,6 +53,7 @@ function meter(c,box,value,mode){
  const draw=n=>{
   c.meter={identity,value:n};
   label.textContent=text(n);
+  if(n!=null) label.style.setProperty('--rv-filled',Math.min(100,Math.max(0,n))+'%');
   fill.style.width=(n||0)+'%';
  };
  function frame(now){
