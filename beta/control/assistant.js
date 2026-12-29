@@ -334,6 +334,7 @@
       finally{refresh()}
     };
     function refresh(){
+      dialog.toggleAttribute("data-polar-busy",!!active);
       status.toggleAttribute("data-rv-thinking",!!active);
       if(active)hush();
       refreshVoice();

@@ -43,3 +43,8 @@ details{padding:12px 0;border-top:1px solid var(--border);margin-top:10px}summar
  @keyframes blue-glint{from{transform:translateX(-100%)}70%,to{transform:translateX(100%)}}
  @keyframes rose-breathe{50%{transform:scale(1.12);filter:drop-shadow(0 1px 7px #188aff)}}
 }
+
+@media(forced-colors:none){
+.pct[style]{border-color:transparent;isolation:isolate}
+.pct[style]::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(currentColor var(--rv-filled),#7897bf40 0);mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 3px));pointer-events:none}
+}

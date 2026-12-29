@@ -430,3 +430,7 @@
   @keyframes rv-orbit {to{transform:rotate(1turn)}}
  }
 }
+
+#rv-tool-8 .rv-seven-days{display:flex;gap:6px;align-items:end;height:52px;border-bottom:1px solid currentColor}
+#rv-tool-8 .rv-seven-days span{flex:1;background:linear-gradient(#69e3ff,#2770df);border-radius:5px 5px 0 0}
+@media(forced-colors:active){#rv-tool-8 .rv-seven-days{display:none}}

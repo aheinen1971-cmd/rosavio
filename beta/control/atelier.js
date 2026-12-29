@@ -210,11 +210,17 @@ function atelier(){
    badge.className='rv-protection-emblem';
    badge.setAttribute('aria-hidden','true');
    weekly.prepend(badge,ring);
+   const trend=add('div',box);
+   trend.className='rv-seven-days';
+   trend.setAttribute('aria-hidden','true');
    const range=add('p',box,care[1]+' · '+format(before)+' · Δ '+
      new Intl.NumberFormat(locale,{signDisplay:'exceptZero'}).format(current-before));
    range.className='rv-week-delta';
    for(let i=0;i<7;i++){
      const date=new Date(start+i*86400000),val=counts.get(date.toISOString().slice(0,10))||0;
+     const point=add('span',trend);
+     point.style.height=(val?Math.max(4,100*val/Math.max(1,...counts.values())):0)+'%';
+     point.title=date.toLocaleDateString(locale,{timeZone:'UTC'})+' · '+format(val);
      const row=add('div',box);add('span',row,date.toLocaleDateString(locale,{timeZone:'UTC'})+' · '+format(val));
      const bar=add('progress',row);bar.max=Math.max(...counts.values(),1);bar.value=val;bar.setAttribute('aria-label',w[18]+' '+val);
      const past=counts.get(new Date(previous+i*86400000).toISOString().slice(0,10))||0;

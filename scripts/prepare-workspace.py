@@ -25,6 +25,7 @@ if 'RosavioWorkspace:' not in s:
   RosavioWorkspace: {
     parent: {esModuleURI: "resource:///actors/RosavioWorkspaceParent.sys.mjs"},
     child: {esModuleURI: "resource:///actors/RosavioWorkspaceChild.sys.mjs", events: {
+      RosavioPolar: {wantUntrusted: true, capture: true},
       RosavioWorkspaceRead: {wantUntrusted: true, capture: true},
       RosavioWorkspaceSave: {wantUntrusted: true, capture: true},
     }},
