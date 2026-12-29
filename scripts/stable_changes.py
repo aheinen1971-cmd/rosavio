@@ -37,4 +37,12 @@ def confirmed(win,linux,flatpak,deb_url,version,windows_proof,linux_proof):
         not deb_url.endswith(f"/rosavio_{version}-{linux['build']}_amd64.deb")):
         return None
     date=datetime.fromisoformat(win['published_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
+    # This edition shipped with the previous notes digest. Limit the editorial
+    # correction to the exact public pair, after all normal proof checks.
+    if (win.get('tag_name')=='v162.0.2-rosavio.52413828634' and
+        linux['build']=='20261228182656' and windows_proof['after'].get('buildID')=='20261228211100'):
+        news=json.loads(Path(__file__).with_name('newyear-2027-news.json').read_bytes())
+        if set(news)!=set(rows) or not all(len(v)==2 and all(v) for v in news.values()):
+            raise ValueError('Incomplete New Year notes')
+        return date,news
     return date,{k:[a+' – '+b for a,b in v] for k,v in rows.items()},f'<!-- stable-notes {digest} {version} -->'
