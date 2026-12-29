@@ -34,7 +34,16 @@
     const label=el('b',w[k],'pulse-state s'+k);
     const title=r.name.replace(/\s+[0-9a-f]{32}$/,'');
     row.append(label,link(title+' #'+r.id,r.repo,'actions/runs/'+r.id));
-    for(const job of Object.values(r.jobs).filter(j=>j.state==='in_progress'&&j.total>0)){
+    if(ch==='beta'){
+     const info=betaProgress.get(r);
+     if(info){
+      const step=el('small',w[9]+' '+info.done+'/7 · '+info.percent+'%');
+      const bar=el('progress');bar.max=100;bar.value=info.percent;
+      bar.setAttribute('aria-label',step.textContent);
+      row.append(step,bar);
+      if(info.phase)row.append(el('strong',info.phase,'beta-phase'));
+     }
+    }else for(const job of Object.values(r.jobs).filter(j=>j.state==='in_progress'&&j.total>0)){
      const step=el('small');step.dir='auto';
      step.textContent=job.name+' · '+w[9]+' '+job.done+'/'+job.total+' · '+pct.format(job.done/job.total);
      const bar=el('progress');bar.max=job.total;bar.value=job.done;bar.setAttribute('aria-label',step.textContent);
@@ -86,6 +95,7 @@
   if(document.hidden){ws?.close();ws=null;return}
   connect();refresh()
  }
+ document.addEventListener('beta-progress',paint);
  if(!single)new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-project']});
  document.addEventListener('visibilitychange',toggle);
  document.getElementById('refresh')?.addEventListener('click',refresh);

@@ -79,7 +79,7 @@
  beta.append(el('h2',names.beta),betaGrid);
  for(const key of ['windows','linux']){
   const box=el('article');box.append(el('strong',key==='windows'?'Windows':'Linux'),el('p','…'));
-  channels[key]={box,p:betaPlatforms.platform(key)};betaGrid.append(box);
+  channels[key]={key,box,p:betaPlatforms.platform(key)};betaGrid.append(box);
  }
  function monitor(){
   const panel=by('systems'),group=el('div','','checks');
@@ -152,6 +152,7 @@
  async function load(c){
   if(c.busy||document.hidden||Date.now()-c.when<30000)return;
   c.busy=true;
+  let snapshot;
   const {p,box}=c,parts=[el('strong',p.label)],opened=box.querySelector('details')?.open;
   const icon=by('platform-icons').content.querySelector('[data-os="'+p.label+'"]');
   if(icon)parts[0].prepend(icon.cloneNode(true));
@@ -160,13 +161,16 @@
   try{
    const runs=await p.runs(),run=runs[0],jobs=await p.jobsFor(run);
    const steps=p.phases.map((name,i)=>jobs.jobs.find(j=>j.name===p.job(i))?.steps?.find(s=>s.name===name));
-   const done=steps.filter(s=>s?.conclusion==='success').length;
+   const admission=jobs.jobs.find(j=>j.name==='admission');
+   if(c.key==='windows'&&admission&&admission.conclusion!=='success')steps[0]=admission;
+   const info=betaProgress.describe(lang,c.key,steps.map(s=>s?.conclusion||s?.status));
+   const {done,names:words7,percent,phase}=info;
    const running=run.status==='in_progress',failed=['failure','timed_out'].includes(run.conclusion);
-   const words7=[w[9],words[4],words[0],w[7],p.label==='Windows'?words[6]:w[7],words[5],w[6]];
-   const current=steps.findIndex(s=>s?.status==='in_progress'||s?.conclusion==='failure');
+   if(phase){const line=el('div','','beta-phase');line.append(el('strong',phase));parts.push(line)}
+
    const details=el('details'),ol=el('ol');
    details.open=!!opened;
-   details.append(el('summary',words[0]+' · '+done+'/7'+(current>=0?' · '+words7[current]:'')),ol);
+   details.append(el('summary',words[0]+' · '+done+'/7'),ol);
    steps.forEach((s,i)=>ol.append(el('li',(phaseIcons[s?.conclusion||s?.status]||'—')+' '+words7[i])));
    if(running)parts.push(el('small',elapsed(run.run_started_at,run.checkedAt)));
    if(run.status!=='completed'&&betaPlatforms.notes(run.head_sha).includes(' · ')&&betaPlatforms.notes(run.head_sha).split(' · ').length===6)c.pending=betaPlatforms.notes(run.head_sha);
@@ -188,9 +192,11 @@
     }catch{}
    }
    const complete=c.pub?.sha===run.head_sha&&run.conclusion==='success'&&done===7;
-   c.runLabel=running?Math.floor(done*100/7)+'%':failed?'⚠':'';
+   if(done<7||complete)snapshot={run,info};
+   c.running=running;
+   c.runLabel=running&&snapshot?percent+'%':failed?'⚠':'';
    const state=complete?'green':failed?'red':run.status==='completed'?'gray':'yellow';
-   if(done<7||complete)parts.unshift(ring(Math.floor(done*100/7),running));
+   if(snapshot)parts.unshift(ring(percent,running));
    parts.splice(done<7||complete?2:1,0,el('span',statusText(running?'Bau / Prüfungen laufen':labels[state]),'badge '+state));
    if(c.pub){
     parts.push(el('small',w[6]+' · '+time(c.pub.timestamp)));
@@ -201,13 +207,14 @@
    c.when=Date.now();c.busy=false;
    parts.push(link(statusText('Details ansehen ↗'),'../beta/status/?platform='+(p.label==='Windows'?'windows':'linux')+'&lang='+lang));
    box.replaceChildren(...parts);
+   betaProgress.set(c.key,snapshot?.run,snapshot?.info);
    cards.beta.querySelector('small').textContent=Object.values(channels).map(x=>x.p.label+' '+(x.pub?.version||'—')+(x.runLabel?' ('+x.runLabel+')':'')).join(' · ');
    monitor();timeline();
   }
  }
  function update(){
   if(document.hidden)return;
-  for(const c of Object.values(channels))if(!c.when||Date.now()-c.when>=600000)load(c);
+  for(const c of Object.values(channels))if(!c.when||Date.now()-c.when>=(c.running?300000:600000))load(c);
   monitor();
   for(const x of document.querySelectorAll('#rows .dial'))if(liveFailed||fetchFailed||Date.now()-Date.parse(last?.liveCheckedAt)>120000)x.classList.remove('active');
  }

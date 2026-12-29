@@ -1,4 +1,5 @@
 'use strict';
+require('./test_beta_progress.cjs');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'../docs/status');
 const data=fs.readFileSync(path.join(root,'locales.js'),'utf8');

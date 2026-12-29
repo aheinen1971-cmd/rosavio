@@ -103,6 +103,11 @@
   const otherKey = linux ? "windows" : "linux";
   const other = betaPlatforms.platform(otherKey);
   function overview(which, run, steps = [], saved = false) {
+    if(run&&!saved&&steps.length===7){
+      const lang=new URLSearchParams(location.search).get('lang')||'de';
+      const info=betaProgress.describe(lang,which,steps.map(s=>s.state));
+      betaProgress.set(which,run,info.done===7&&run.conclusion!=='success'?null:info);
+    }else betaProgress.set(which,null);
     const track = id(which).querySelector(".track");
     const states = steps.map(s => s.state);
     const done = states.filter(s => s === "success").length;
