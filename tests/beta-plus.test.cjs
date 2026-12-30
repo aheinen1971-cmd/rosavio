@@ -5,7 +5,9 @@ const library=read('beta/control/beta-plus.js').replace("null /*PLUS_WORDS*/",JS
  .replace("return {mount,studioText,", "return {mount,checkable,duplicateGroups,idle,live,sleep,apply,studioText,");
 const window={addEventListener(){}},gBrowser={tabs:[],selectedTab:null};
 let sleepMode=30;
-const Services={prefs:{getIntPref:(k,d)=>k.endsWith('.sleep')?sleepMode:d}};
+let awake='';
+const Services={prefs:{getIntPref:(k,d)=>k.endsWith('.sleep')?sleepMode:d,
+ getStringPref:(k,d)=>k==='browser.rosavio.beta.plus.awake'?awake:d}};
 const api=vm.runInNewContext(library,{window,gBrowser,Services,URL,setTimeout,clearTimeout});
 const Child=vm.runInNewContext(read('beta/control/RosavioPlusChild.sys.mjs').replace('export class','class')+';RosavioPlusChild',{JSWindowActorChild:class{}});
 const sort=vm.runInNewContext(read('media/beta-sort.js')+';sortedVideoPath',{window:{},URL});
@@ -56,6 +58,18 @@ test('idle guard protects edits, forms, foreground and audio',()=>{
  assert.ok(!api.idle(tab,Date.now(),120));
  assert.ok(api.idle(tab,Date.now(),30));
  tab.linkedBrowser.hasBeforeUnload=true;assert.ok(!api.idle(tab,Date.now(),30));
+});
+test('awake list protects exact hosts, including changes while checking',async()=>{
+ const tab=makeTab();let discarded=0;
+ gBrowser.tabs=[tab];gBrowser.discardBrowser=()=>discarded++;
+ try{
+  awake='other.test,example.test';
+  await api.sleep();assert.equal(discarded,0);
+  awake='sub.example.test';
+  await api.sleep();assert.equal(discarded,1);
+  tab.linkedBrowser.browsingContext.currentWindowGlobal.getActor=()=>({sendQuery:async()=>{awake='example.test';return true;}});
+  await api.sleep();assert.equal(discarded,1);
+ }finally{awake='';gBrowser.tabs=[];}
 });
 test('sleep rechecks after async navigation, only one discard, off is inert',async()=>{
  const tab=makeTab();gBrowser.tabs=[tab,makeTab()];let calls=0;
