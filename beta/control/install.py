@@ -56,7 +56,11 @@ def install(browser, change):
     if len(features)!=20 or {r[0] for r in features}!=set(extras) or any(len(r)!=25 or not all(r) for r in features):
         raise ValueError("Invalid Beta tool labels")
     tools = (HERE/"atelier.js").read_text("utf8").replace("null /*ATELIER*/",json.dumps({r[0]:r[1:] for r in features}))
-    change(content/"beta-library.js","/*ATELIER_CODE*/",tools)
+    labels = [line.split("|") for line in (HERE/"five.txt").read_text("utf8").splitlines()]
+    if len(labels)!=20 or {r[0] for r in labels}!=set(extras) or any(len(r)!=11 or not all(r) for r in labels):
+        raise ValueError("Invalid Beta five translations")
+    five = (HERE/"five.js").read_text("utf8").replace("null /*FIVE_LABELS*/",json.dumps({r[0]:r[1:] for r in labels}))
+    change(content/"beta-library.js","/*ATELIER_CODE*/",five+"\n"+tools)
     ai_rows = [line.split("|") for line in (HERE/"assistant.txt").read_text(encoding="utf8").splitlines()]
     ai_words = {row[0]:row[1:] for row in ai_rows}
     if (len(ai_rows) != 20 or set(ai_words) != set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])

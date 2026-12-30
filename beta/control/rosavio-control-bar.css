@@ -434,3 +434,7 @@
 #rv-tool-8 .rv-seven-days{display:flex;gap:6px;align-items:end;height:52px;border-bottom:1px solid currentColor}
 #rv-tool-8 .rv-seven-days span{flex:1;background:linear-gradient(#69e3ff,#2770df);border-radius:5px 5px 0 0}
 @media(forced-colors:active){#rv-tool-8 .rv-seven-days{display:none}}
+#rv-calendar button {margin:3px;padding:6px 10px;border-radius:12px}
+#rv-calendar button[aria-pressed=true] {outline:2px solid currentColor;font-weight:bold}
+#rosavio-beta-library details[hidden] {display:none!important}
+#rv-atelier label {display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}

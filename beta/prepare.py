@@ -167,6 +167,7 @@ def prepare(source):
                     str(ROOT / "docs/beta/rose.png")], check=True)
 
     runpy.run_path(str(ROOT / "beta/control/install.py"))["install"](browser, change)
+    runpy.run_path(str(ROOT / "beta/control/downloads.py"))["install"](source, change)
     content = browser / "base/content"
     runpy.run_path(str(ROOT / "beta/control/comparison.py"))["install"](content)
     (content / "beta-bloom.webp").write_bytes((ROOT / "docs/beta/blue-bloom.webp").read_bytes())

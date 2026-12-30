@@ -118,6 +118,7 @@ function atelier(){
    resume.onclick=()=>pause.close();close();pause.showModal();
  }
  async function tidy(box){
+   undoControl(box);
    const candidates=[],seen=new Set(),now=Date.now();
    const tabs=rows().sort((a,b)=>Number(b.tab.selected)-Number(a.tab.selected)||b.tab.lastAccessed-a.tab.lastAccessed);
    async function safe(r){
@@ -134,11 +135,21 @@ function atelier(){
      candidates.push({r,check,dup});
    }
    if(!candidates.length){add('p',box,t[8]);return}
-   action(box,w[16],async()=>{
+   const apply=action(box,w[16],async()=>{
+     apply.disabled=true;
+     const token=Services.uuid.generateUUID().toString();
+     let remaining=Services.prefs.getIntPref("browser.sessionstore.max_tabs_undo",25);
      for(const {r,check,dup} of candidates){
+       if(remaining<=0){status.textContent=t[12];break}
        if(!box.isConnected||!check.checked||!await safe(r)||!valid(r)||r.tab.selected)continue;
        if(dup?!rows().some(x=>x.tab!==r.tab&&x.url.href===r.url.href):Date.now()-r.tab.lastAccessed<86400000)continue;
+       if(!box.isConnected||!dialog.open)break;
+       store().setCustomTabValue(r.tab,batchKey,token);
        gBrowser.removeTab(r.tab);
+       if(r.tab.closing||!r.tab.isConnected){
+         window.RosavioCleanupToken=token;
+         remaining--;
+       }else store().deleteCustomTabValue(r.tab,batchKey);
      }
      if(box.isConnected)await tidy(show(5));
    });
@@ -232,4 +243,5 @@ function atelier(){
  }
  const tools=[beside,picture,focusLine,rest,tidy,themes,()=>timeline(),report];
  tools.forEach((fn,i)=>action(menu,w[i+1],()=>fn(i===3||i===6?null:show(i+1))));
+ fiveTools(menu,action);
 }

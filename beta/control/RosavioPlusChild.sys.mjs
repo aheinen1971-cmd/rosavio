@@ -1,11 +1,60 @@
 // SPDX-License-Identifier: MPL-2.0
 export class RosavioPlusChild extends JSWindowActorChild {
+  didDestroy(){this.stopCinema?.()}
+  cinema(doc,level){
+    if(this.stopCinema){this.stopCinema();return true}
+    if(this.browsingContext.parent||doc.hidden||doc.fullscreenElement)return false;
+    const win=doc.defaultView;
+    const area=v=>{
+      const r=v.getBoundingClientRect();
+      return Math.max(0,Math.min(win.innerWidth,r.right)-Math.max(0,r.left))*
+        Math.max(0,Math.min(win.innerHeight,r.bottom)-Math.max(0,r.top));
+    };
+    const [video]=[...doc.querySelectorAll("video")].filter(v=>
+      v.checkVisibility({opacityProperty:true,visibilityProperty:true})&&area(v)>0
+    ).sort((a,b)=>Number(a.paused)-Number(b.paused)||area(b)-area(a));
+    if(!video)return false;
+    const mask=doc.createElement("div");
+    mask.setAttribute("aria-hidden","true");
+    const opacity=Math.min(90,Math.max(25,Number(level)||72))/100;
+    mask.style.cssText="all:initial!important;position:fixed!important;pointer-events:none!important;z-index:2147483647!important;box-shadow:0 0 24px #348aff88,0 0 0 200vmax rgba(2,7,22,"+opacity+")!important";
+    doc.documentElement.append(mask);
+    const stop=()=>{
+      this.stopCinema=null;
+      observer.disconnect();
+      win.removeEventListener("keydown",key,true);
+      win.removeEventListener("scroll",draw,true);
+      win.removeEventListener("resize",draw);
+      win.removeEventListener("pagehide",stop);
+      doc.removeEventListener("fullscreenchange",stop);
+      doc.removeEventListener("visibilitychange",stop);
+      mask.remove();
+    };
+    const key=e=>{if(e.key==="Escape")stop()};
+    const draw=()=>{
+      if(!video.isConnected||!mask.isConnected||!area(video))return stop();
+      const rect=video.getBoundingClientRect();
+      for(const k of ["left","top","width","height"])mask.style.setProperty(k,rect[k]+"px","important");
+    };
+    const observer=new win.ResizeObserver(draw);
+    this.stopCinema=stop;
+    observer.observe(video);
+    win.addEventListener("keydown",key,true);
+    win.addEventListener("scroll",draw,true);
+    win.addEventListener("resize",draw);
+    win.addEventListener("pagehide",stop);
+    doc.addEventListener("fullscreenchange",stop);
+    doc.addEventListener("visibilitychange",stop);
+    draw();
+    return true;
+  }
   handleEvent(event) {
     if (event.isTrusted && (event.type==="input" || event.type==="change")) this.edited=true;
   }
   receiveMessage({name,data}) {
     const doc=this.document;
     if(!doc || !/^https?:$/.test(doc.location.protocol) || doc.readyState!=="complete") return null;
+    if(name==="RosavioPlus:Cinema")return this.cinema(doc,data?.level);
     if(name==="RosavioPlus:Break"){
       if(!this.pausedForBreak)this.pausedForBreak=[...doc.querySelectorAll("audio,video")].filter(el=>!el.paused&&!el.ended);
       for(const el of this.pausedForBreak)el.pause();
