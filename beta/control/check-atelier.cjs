@@ -3,6 +3,9 @@ const assert=require("node:assert/strict");
 module.exports=async function check(s,locale){
  const expected=require('fs').readFileSync(require('path').join(__dirname,'atelier.txt'),'utf8').trim().split(/\r?\n/).find(x=>x.startsWith(locale+'|')).split('|').slice(1,10);
  assert.equal(expected.length,9);
+ const five=require('fs').readFileSync(require('path').join(__dirname,'five.txt'),'utf8').trim().split(/\r?\n/).find(x=>x.startsWith(locale+'|')).split('|').slice(1);
+ assert.equal(five.length,10);
+ expected.push(five[1],"",five[3]+" · Esc",five[5]+" · PDF / "+five[6]+" / "+five[7]);
  await s.command('Marionette:SetContext',{value:'chrome'});
  const result=await s.script(`
    await gBrowserInit.delayedStartupPromise;
@@ -16,6 +19,8 @@ module.exports=async function check(s,locale){
      const menu=dlg.querySelector('#rv-atelier');
      menu.open=true;
      const titles=Array.from(menu.children,x=>x.textContent);
+     if(!menu.querySelector('#rv-sort-type[type=checkbox]')||!menu.querySelector('#rv-cinema')||
+        menu.querySelector('input[type=range]')?.getAttribute("aria-label")!==${JSON.stringify(five[3])})throw Error("Missing Beta controls");
      dlg.querySelectorAll(".rv-plus button")[1].click();
      const picker=dlg.querySelector("#rv-scenes");
      const options=Array.from(picker.querySelectorAll("input[type=radio]"));

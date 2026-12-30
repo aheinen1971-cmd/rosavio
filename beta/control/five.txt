@@ -1,0 +1,20 @@
+de|Aufräumen rückgängig machen|Websites wach halten|Diese Website hinzufügen|Kino-Modus|Kein sichtbares Video|Downloads nach Dateityp sortieren|Bilder|Videos|Rosenpfad-Kalender|Alle Tage
+en-US|Undo tab cleanup|Keep sites awake|Add this site|Cinema mode|No visible video|Sort downloads by file type|Pictures|Videos|Rosenpfad calendar|All days
+fr|Annuler le nettoyage des onglets|Garder les sites actifs|Ajouter ce site|Mode cinéma|Aucune vidéo visible|Trier les téléchargements par type|Images|Vidéos|Calendrier Rosenpfad|Tous les jours
+es-ES|Deshacer limpieza de pestañas|Mantener sitios activos|Añadir este sitio|Modo cine|No hay vídeos visibles|Ordenar descargas por tipo|Imágenes|Vídeos|Calendario de Rosenpfad|Todos los días
+nl|Tabbladen opruimen ongedaan maken|Websites actief houden|Deze website toevoegen|Bioscoopmodus|Geen zichtbare video|Downloads sorteren op bestandstype|Afbeeldingen|Video’s|Rosenpfad-kalender|Alle dagen
+it|Annulla pulizia schede|Mantieni attivi i siti|Aggiungi questo sito|Modalità cinema|Nessun video visibile|Ordina download per tipo|Immagini|Video|Calendario Rosenpfad|Tutti i giorni
+pt-PT|Anular limpeza de separadores|Manter sites ativos|Adicionar este site|Modo cinema|Nenhum vídeo visível|Ordenar transferências por tipo|Imagens|Vídeos|Calendário Rosenpfad|Todos os dias
+pl|Cofnij porządkowanie kart|Nie usypiaj witryn|Dodaj tę witrynę|Tryb kinowy|Brak widocznego filmu|Sortuj pobrane pliki według typu|Obrazy|Filmy|Kalendarz Rosenpfad|Wszystkie dni
+cs|Vrátit úklid panelů|Neuspávat weby|Přidat tento web|Režim kina|Žádné viditelné video|Řadit stažené soubory podle typu|Obrázky|Videa|Kalendář Rosenpfad|Všechny dny
+da|Fortryd faneoprydning|Hold websteder aktive|Tilføj dette websted|Biograftilstand|Ingen synlig video|Sortér downloads efter filtype|Billeder|Videoer|Rosenpfad-kalender|Alle dage
+sv-SE|Ångra flikrensning|Håll webbplatser aktiva|Lägg till webbplatsen|Bioläge|Ingen synlig video|Sortera hämtningar efter filtyp|Bilder|Videor|Rosenpfad-kalender|Alla dagar
+nb-NO|Angre fanerydding|Hold nettsteder aktive|Legg til dette nettstedet|Kinomodus|Ingen synlig video|Sorter nedlastinger etter filtype|Bilder|Videoer|Rosenpfad-kalender|Alle dager
+fi|Kumoa välilehtien siivous|Pidä sivustot aktiivisina|Lisää tämä sivusto|Elokuvatila|Ei näkyvää videota|Lajittele lataukset tiedostotyypin mukaan|Kuvat|Videot|Rosenpfad-kalenteri|Kaikki päivät
+tr|Sekme temizliğini geri al|Siteleri etkin tut|Bu siteyi ekle|Sinema modu|Görünür video yok|İndirilenleri dosya türüne göre sırala|Resimler|Videolar|Rosenpfad takvimi|Tüm günler
+uk|Скасувати очищення вкладок|Не присипляти сайти|Додати цей сайт|Режим кіно|Немає видимого відео|Сортувати завантаження за типом|Зображення|Відео|Календар Rosenpfad|Усі дні
+el|Αναίρεση εκκαθάρισης καρτελών|Διατήρηση ενεργών ιστοτόπων|Προσθήκη αυτού του ιστοτόπου|Λειτουργία κινηματογράφου|Δεν υπάρχει ορατό βίντεο|Ταξινόμηση λήψεων ανά τύπο|Εικόνες|Βίντεο|Ημερολόγιο Rosenpfad|Όλες οι ημέρες
+ja|タブ整理を元に戻す|サイトを休止しない|このサイトを追加|シネマモード|表示中の動画がありません|種類別にダウンロードを整理|画像|動画|Rosenpfad カレンダー|すべての日
+ko|탭 정리 실행 취소|사이트 활성 상태 유지|이 사이트 추가|영화 모드|표시되는 동영상 없음|파일 형식별로 다운로드 정리|이미지|동영상|Rosenpfad 달력|모든 날짜
+ar|التراجع عن ترتيب الألسنة|إبقاء المواقع نشطة|إضافة هذا الموقع|وضع السينما|لا يوجد فيديو ظاهر|ترتيب التنزيلات حسب النوع|الصور|الفيديوهات|تقويم Rosenpfad|كل الأيام
+he|ביטול סידור הלשוניות|השארת אתרים פעילים|הוספת האתר הזה|מצב קולנוע|אין סרטון גלוי|מיון הורדות לפי סוג הקובץ|תמונות|סרטונים|לוח השנה של Rosenpfad|כל הימים

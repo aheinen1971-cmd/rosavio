@@ -177,17 +177,21 @@ window.RosavioPlus=(()=>{
     root.toggleAttribute("rosavio-wallpaper",!!wallpaper);
     apply();
   }
+  function keptAwake(tab){
+    const host=urlOf(tab.linkedBrowser.currentURI.spec)?.hostname;
+    return !!host && Services.prefs.getStringPref(prefix+"awake","").split(",").includes(host);
+  }
   async function sleep(){
     const delay=read("sleep",modes);
     if(!delay||checking||window.closed)return;
     checking=true;
     try {
       for(const tab of [...gBrowser.tabs]){
-        if(!idle(tab,Date.now(),delay))continue;
+        if(!idle(tab,Date.now(),delay)||keptAwake(tab))continue;
         const global=tab.linkedBrowser.browsingContext.currentWindowGlobal;
         if(await ask(global,"Idle",null)!==true)continue;
         if(window.closed||delay!==read("sleep",modes))return;
-        if(idle(tab,Date.now(),delay)&&tab.linkedBrowser.browsingContext.currentWindowGlobal===global){
+        if(idle(tab,Date.now(),delay)&&!keptAwake(tab)&&tab.linkedBrowser.browsingContext.currentWindowGlobal===global){
           gBrowser.discardBrowser(tab,{renderDiscarded:true});
           break;
         }

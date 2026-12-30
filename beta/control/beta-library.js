@@ -548,8 +548,10 @@
           storeButton.disabled = !selected.size || selected.size>20 || rows.length>=10;
         }
         updateCount();
+        const registerDay=calendar(rows);
         rows.forEach((row,i)=>{
           const info = add("details",body);
+          registerDay(row,info);
           add("summary",info,new Date(row.at).toLocaleString(locale)+" · "+row.urls.length);
           const choices=add('select',info);
           choices.setAttribute('aria-label',t[7]);
