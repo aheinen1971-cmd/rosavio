@@ -1,4 +1,4 @@
-name: Rosavio Beta · Windows x64
+name: Rosavio Beta Windows – Übergabe Neujahrsgruß
 on:
   workflow_dispatch:
     inputs:
@@ -8,119 +8,24 @@ on:
       source:
         type: string
         required: true
-permissions:
-  contents: read
-  actions: read
+permissions: {}
 concurrency:
   group: rosavio-windows-beta
   cancel-in-progress: false
-
 jobs:
-  admission:
-    if: github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && github.event_name == 'workflow_dispatch' && inputs.source == github.sha && github.run_attempt == 1
+  handoff:
+    if: github.repository == 'aheinen1971-cmd/rosavio' && github.event.repository.private == false && github.ref == 'refs/heads/automation/gruss27' && github.run_attempt == 1 && inputs.firefox == '163.0b7' && inputs.source == 'c8f30a91f8f651487c9c56a2830cab46a9b85b1d'
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
     permissions:
       contents: write
-    timeout-minutes: 345
+      actions: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test Stable release gate
-        run: |
-          python3 beta/test_stable_first.py
-          python3 beta/test_beta_track.py
-      - name: Wait for verified Windows Stable
+      - run: python3 beta/test_gruss_handoff.py
+      - name: Verify published predecessor and reserve Windows once
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 beta/stable_first.py --wait
-
-      - name: Check Beta source, reservation and feed before automatic build
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BETA_VERSION: ${{ inputs.firefox }}
-          BETA_SOURCE: ${{ inputs.source || github.sha }}
-        run: python3 beta/beta_track.py windows
-  windows:
-    needs: admission
-    if: github.run_attempt == 1 && github.repository == 'aheinen1971-cmd/rosavio' && github.ref == 'refs/heads/beta/windows' && github.event.repository.private == false && github.event_name == 'workflow_dispatch' && inputs.source == github.sha
-    runs-on: windows-2022
-    timeout-minutes: 355
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - name: Check release boundaries and quick actions
-        run: |
-          python -m unittest discover -s beta -p test_plus_handoff.py
-          if ($LASTEXITCODE) { exit 1 }
-          node --test beta/test-glow.cjs tests/video-finder-bridge.test.cjs tests/video-finder-eta.test.cjs
-          if ($LASTEXITCODE) { exit 1 }
-          python beta/test_beta.py
-          if ($LASTEXITCODE) { exit 1 }
-          python -m unittest discover -s beta -p test_control_overlay.py
-          if ($LASTEXITCODE) { exit 1 }
-          node --test tests/isolated-beta-tab.test.mjs tests/beta-amo.test.cjs tests/beta-library.test.cjs tests/beta-shield.test.cjs tests/queue-restore.test.cjs tests/trail-backup.test.cjs tests/quick-actions.test.mjs tests/browser-pages.test.mjs tests/control.test.mjs tests/control-editor.test.mjs tests/control-measure.test.mjs
-      - name: Look for a compatible failed package run
-        id: snapshot
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/build_checkpoint.py fetch beta
-      - name: Read comparison facts from the published Stable release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python beta/control/stable_facts.py
-      - name: Build Windows Beta from verified Firefox source
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ROSAVIO_BETA_EXPECTED: ${{ inputs.firefox }}
-        run: ./scripts/cloud-build.ps1 -Force -Beta
-      - name: Retain unsigned build checkpoint for two days
-        if: ${{ !cancelled() && steps.snapshot.outputs.name != '' }}
-        continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: ${{ steps.snapshot.outputs.name }}
-          path: ${{ runner.temp }}/rv-checkpoints/out/*.zip
-          compression-level: 0
-          if-no-files-found: ignore
-          retention-days: 2
-      - name: Test setup, browser, profile location, shortcuts and uninstall
-        run: ./beta/windows.ps1 -Phase Package
-      - name: Sign only a validated Rosavio Beta MAR
-        env:
-          ROSAVIO_UPDATE_KEY: ${{ secrets.ROSAVIO_UPDATE_KEY }}
-          ROSAVIO_SIGNING_PASSWORD: ${{ secrets.ROSAVIO_SIGNING_PASSWORD }}
-        run: ./beta/windows.ps1 -Phase Sign
-      - name: Get the previous verified Beta for upgrade testing
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python beta/release.py previous
-      - name: Verify the native signature and test upgrade from the previous Beta
-        run: ./beta/windows.ps1 -Phase Verify
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: rosavio-beta-${{ github.sha }}-${{ github.run_attempt }}
-          path: D:/rv/beta-out/
-          if-no-files-found: error
-          retention-days: 1
-          compression-level: 0
-
-  prerelease:
-    needs: windows
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: rosavio-beta-${{ github.sha }}-${{ github.run_attempt }}
-          path: verified
-      - name: Publish only a Beta prerelease and advance the separate Beta feed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 beta/release.py publish
+        run: python3 beta/gruss_handoff.py
