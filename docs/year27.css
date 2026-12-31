@@ -11,3 +11,26 @@
 @media(prefers-reduced-motion:no-preference){#rv-2027::before,#rv-2027::after{animation:rv-petal-27 3s ease-out both}}
 @keyframes rv-petal-27{from{translate:-1rem -3rem;rotate:-80deg}to{translate:0;rotate:0deg}}
 @media(forced-colors:active){#rv-2027{border:1px solid CanvasText}#rv-2027::before,#rv-2027::after{display:none}}
+/* New Year 2027 */
+#rv-2027 {
+  --ink:#68132e;--gold:#ab6417;--bloom:url("rose-stable.png");
+  color:var(--ink);border:1px solid #e8adac;border-radius:20px;
+  background:radial-gradient(ellipse at 95% 0%,#ffedcb,transparent 48%),linear-gradient(125deg,#fffafa,#ffe0e8);
+  box-shadow:0 7px 22px #73133412;gap:.45rem 1rem;padding:1.15rem 1.25rem;
+  box-sizing:border-box;min-width:0;max-width:100%;text-align:start;
+}
+#rv-2027.ny-blue {
+  --ink:#f2f8ff;--gold:#ffdf92;--bloom:url("rose.png");
+  border-color:#4787c6;background:radial-gradient(ellipse at 94% 0%,#155c9d,transparent 56%),linear-gradient(120deg,#091631,#123775);
+  box-shadow:0 6px 24px #007bff24;
+}
+#rv-2027 .ny-note {display:grid;grid-template-columns:clamp(44px,11%,78px) minmax(0,1fr);align-items:center;gap:.3rem .85rem;flex:1 0 100%;min-width:0}
+#rv-2027 .ny-note::before {content:"";grid-row:1/3;align-self:stretch;background:var(--bloom) center/contain no-repeat;min-height:64px;filter:drop-shadow(0 3px 6px #7f587638)}
+#rv-2027 .ny-note strong {font:700 clamp(1.05rem,2.1vw,1.35rem)/1.22 system-ui;color:var(--ink);letter-spacing:normal}
+#rv-2027 .ny-note strong::after {content:" ✦";color:var(--gold)}
+#rv-2027 .ny-note span {color:var(--ink);font:450 1rem/1.48 system-ui;max-width:63ch;text-wrap:pretty}
+#rv-2027::before,#rv-2027::after {background:var(--gold);width:5px;height:5px;border-radius:100%;opacity:.58;inset-inline-start:94%;top:12%;box-shadow:-15px 7px 0 -1px var(--gold),-25px -5px 0 -1px var(--gold)}
+#rv-2027::after {inset-inline-start:6%;top:88%;background:var(--bud);border-radius:90% 5%;width:13px;height:8px;opacity:.35}
+#rv-2027 summary {font-weight:600}
+@media(max-width:480px){#rv-2027{padding:.85rem}#rv-2027 .ny-note{grid-template-columns:42px minmax(0,1fr)}#rv-2027 .ny-note::before{grid-row:1;min-height:42px}#rv-2027 .ny-note span{grid-column:1/-1}}
+@media(forced-colors:active){#rv-2027,#rv-2027.ny-blue{--ink:CanvasText;--gold:CanvasText;background:Canvas;box-shadow:none;border-color:CanvasText}}
