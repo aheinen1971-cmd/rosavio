@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+#rv-site-body, #rv-site-rail {
+  background: linear-gradient(145deg,#102954,#101732);
+  color: #f0f7ff;
+  padding: 10px;
+  gap: 5px;
+  font-size: 13px;
+}
+#rv-site-body {width:min(360px,85vw);overflow-wrap:anywhere}
+#rv-site-body description {white-space:normal;unicode-bidi:plaintext}
+#rv-site-rail {width:min(250px,32vw); min-width:0; overflow:auto}
+#rv-site-tabs {overflow:auto;min-height:0}
+:is(#rv-site-rail,#rv-site-body) toolbarbutton {
+  background:#203e6c; color:inherit; border-radius:8px;
+  padding:7px; justify-content:start; min-width:0;
+}
+:is(#rv-site-rail,#rv-site-body) toolbarbutton:is(:hover,:focus-visible,[aria-pressed=true]){
+  background:#325cac; outline:1px solid #8adbff;outline-offset:-1px;
+}
+#rv-site-open {background:#153f8f;color:white;border-radius:12px;padding-inline:7px}
+#rv-site-open .toolbarbutton-text {display:flex}
+:root[rv-private-aurora] #rv-site-open {background:#632498}
+:root[rv-private-aurora] #TabsToolbar {border-block-end:3px solid #ac78ff}
+:root[rv-private-aurora] :is(#rv-site-body,#rv-site-rail){background:linear-gradient(135deg,#402375,#121738)}
+:root:is([inDOMFullscreen],[customizing]) :is(#rv-site-rail,#rv-site-open){display:none}
+@media (forced-colors:active) {
+  :is(#rv-site-rail,#rv-site-body,#rv-site-open) {color:CanvasText;background:Canvas}
+}
+#rv-site-open .toolbarbutton-icon {width:20px;height:20px}
+#rv-site-body {max-height:70vh;overflow:auto}
+#rv-site-rail hbox {flex-wrap:wrap}

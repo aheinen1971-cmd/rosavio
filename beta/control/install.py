@@ -70,6 +70,18 @@ def install(browser, change):
         host.write(b"\n"+(HERE/"assistant.js").read_bytes().replace(b"null /*ASSISTANT_WORDS*/",json.dumps(ai_words).encode("ascii")))
     with (content/"rosavio-control-bar.css").open("ab") as style:
         style.write(b"\n"+(HERE/"assistant.css").read_bytes())
+    def site_rows(name):
+        return [r.split("|") for r in (HERE/name).read_text("utf8").splitlines()]
+    words = site_rows("site.txt")
+    if len(words)!=20 or {r[0] for r in words} != set(ai_words) or any(len(r)!=11 or not all(r) for r in words):
+        raise ValueError("Invalid site tools translations")
+    downloads = {r[0]:r[45] for r in site_rows("center.txt")}
+    blocked = {r[0]:r[6] for r in site_rows("extra.txt")}
+    data = {r[0]:r[1:]+[downloads[r[0]],blocked[r[0]]] for r in words}
+    with (content/"rosavio-control-host.js").open("ab") as host:
+        host.write(b"\n"+(HERE/"site.js").read_bytes().replace(b"null /*SITE_WORDS*/",json.dumps(data).encode("ascii")))
+    with (content/"rosavio-control-bar.css").open("ab") as style:
+        style.write(b"\n"+(HERE/"site.css").read_bytes())
     rows=[line.split("|") for line in (HERE/"center.txt").read_text("utf8").splitlines()]
     center={r[0]:r[1:] for r in rows}
     if set(center)!=set(ai_words) or len(rows)!=20 or any(len(r)!=53 or not all(r) or r[42].count("%")!=1 for r in rows):
