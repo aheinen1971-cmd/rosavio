@@ -38,7 +38,7 @@ class BetaChannel(unittest.TestCase):
 
     def test_studio_release_boundary(self):
         for p in t.CHANNELS:
-            v="163.0b7"; build={"linux":"20261229154348","windows":"20261229154550"}[p]
+            v="163.0b7"; build={"linux":"20261230103429","windows":"20261229154550"}[p]
             record=dict(source="a"*40,firefox=v,previous=build,run="42")
             with patch.dict(os.environ,GITHUB_SHA="a"*40,GITHUB_RUN_ID="42"),patch.object(t,"read",return_value=record):
                 self.assertTrue(t.studio_run(p,v,"163.0",v,build))

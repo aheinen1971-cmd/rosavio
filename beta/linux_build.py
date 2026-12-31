@@ -59,8 +59,10 @@ def build():
     check()
     display = track.target()
     version = track.identity(display)[0]
-    require(track.newer(display,prior["version"],prior["display"]) or
-            (track.studio_version(display,prior["version"],prior["display"]) and prior["buildID"]=="20261229154348"),"Beta downgrade")
+    from linux_gate import _API_TOKEN
+    from unittest.mock import patch
+    with patch.dict(os.environ, GH_TOKEN=_API_TOKEN):
+        require(track.studio_run("linux",display,prior["version"],prior["display"],prior["buildID"]), "Beta downgrade or stale reservation")
     require(tuple(map(int, version.split("."))) >= tuple(map(int, prior["version"].split("."))), "Downgrade")
     require(display == os.environ["FIREFOX_BETA"], "Firefox Beta changed since admission")
     root = Path(os.environ["RUNNER_TEMP"]) / "rosavio-beta-linux"

@@ -66,7 +66,7 @@ def studio_version(v,app,display):
 def studio_run(p,v,app,display,build):
     if newer(v,app,display):return True
     if not studio_version(v,app,display):return False
-    data=read(p,v,"started-site31")
+    data=read(p,v,"started-site31fix")
     return data==dict(source=os.environ["GITHUB_SHA"],firefox=v,previous=build,run=os.environ["GITHUB_RUN_ID"])
 
 def candidate(p,v,studio=False):
@@ -113,7 +113,7 @@ def admit(p):
     require(os.environ["GITHUB_REF"]=="refs/heads/"+CHANNELS[p][0] and os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch"
             and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["BETA_SOURCE"]==sha,"Wrong run")
     if p=="windows":require(os.environ["BETA_VERSION"]==v,"Wrong version")
-    retry_kind="-site31" if v=="163.0b7" else ""
+    retry_kind="-site31fix" if v=="163.0b7" else ""
     data=candidate(p,v,studio=bool(retry_kind))
     require(data and data["source"]==sha and data==read(p,v,"reserved"+retry_kind),"Stale reservation")
     put(p,v,"started"+retry_kind,dict(**data,run=os.environ["GITHUB_RUN_ID"]))
