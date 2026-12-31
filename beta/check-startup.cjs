@@ -14,6 +14,8 @@ module.exports=async function checkStartup(s,locale){
     await SessionStore.promiseAllWindowsRestored;
     await new Promise(resolve=>Services.tm.dispatchToMainThread(()=>resolve()));
     const days=Services.prefs.getDefaultBranch("").getIntPref("app.update.checkInstallTime.days");
+    // Let pending first-window work finish before issuing a real new-tab command.
+    await new Promise(resolve=>Services.tm.idleDispatchToMainThread(resolve,1000));
     const previous=gBrowser.selectedTab;
     BrowserCommands.openTab();
     const tab=gBrowser.selectedTab;
@@ -35,6 +37,11 @@ module.exports=async function checkStartup(s,locale){
     `);
   } finally {
     await s.command("WebDriver:SetTimeouts",{script:timeouts.script});
+  }
+  if(result?.error==="Error: New tab failed: about:blank selected=true loading=true"){
+    const error=new Error(locale+" "+result.error);
+    error.code="NEW_TAB_LOADING_BLANK";
+    throw error;
   }
   assert.ok(result?.days===7 && result.uri==="about:newtab" && result.title.trim(),locale+" "+JSON.stringify(result));
   return result;

@@ -9,11 +9,11 @@ const [binary,root]=process.argv.slice(2);
  assert.equal(new Set(locales).size,20);
  const headings=new Set(), hints=new Set();
  for(const [index,locale] of locales.entries()){
-  const profile=path.resolve(root,locale);
-  assert.ok(!fs.existsSync(profile));
-  const s=await start(path.resolve(binary),profile,37820+index,{testLanguage:locale,orderlyQuit:true});
+  const {s,profile}=await require("../checked-session.cjs")(locale,path.resolve(root,locale),async(dir,attempt)=>{
+    assert.ok(!fs.existsSync(dir));
+    return start(path.resolve(binary),dir,37820+index+attempt*100,{testLanguage:locale,orderlyQuit:true});
+  });
   try {
-   await require("../check-startup.cjs")(s,locale);
    await require("./check-atelier.cjs")(s,locale);
    const expectedSite=fs.readFileSync(path.join(__dirname,"site.txt"),"utf8").split(/\r?\n/).find(row=>row.startsWith(locale+"|")).split("|");
    await s.command("Marionette:SetContext",{value:"chrome"});
