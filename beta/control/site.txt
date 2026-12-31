@@ -1,0 +1,20 @@
+de|Webseitenmenü|Berechtigungen und Autoplay|Schutz|Webseiten-Diagnose|Blockierte Berechtigungen|Leistung|Geladene Tabs|Privates Fenster|Aurora-Leiste|Seite wechseln
+en-US|Site menu|Permissions and autoplay|Protection|Site diagnostics|Blocked permissions|Performance|Loaded tabs|Private window|Aurora sidebar|Switch sides
+fr|Menu du site|Autorisations et lecture automatique|Protection|Diagnostic du site|Autorisations bloquées|Performances|Onglets chargés|Fenêtre privée|Barre latérale Aurora|Changer de côté
+es-ES|Menú del sitio|Permisos y reproducción automática|Protección|Diagnóstico del sitio|Permisos bloqueados|Rendimiento|Pestañas cargadas|Ventana privada|Barra lateral Aurora|Cambiar de lado
+nl|Websitemenu|Rechten en automatisch afspelen|Bescherming|Websitediagnose|Geblokkeerde rechten|Prestaties|Geladen tabbladen|Privévenster|Aurora-zijbalk|Van kant wisselen
+it|Menu del sito|Permessi e riproduzione automatica|Protezione|Diagnostica del sito|Permessi bloccati|Prestazioni|Schede caricate|Finestra anonima|Barra laterale Aurora|Cambia lato
+pt-PT|Menu do site|Permissões e reprodução automática|Proteção|Diagnóstico do site|Permissões bloqueadas|Desempenho|Separadores carregados|Janela privada|Barra lateral Aurora|Mudar de lado
+pl|Menu witryny|Uprawnienia i autoodtwarzanie|Ochrona|Diagnostyka witryny|Zablokowane uprawnienia|Wydajność|Wczytane karty|Okno prywatne|Panel Aurora|Zmień stronę
+cs|Nabídka webu|Oprávnění a automatické přehrávání|Ochrana|Diagnostika webu|Blokovaná oprávnění|Výkon|Načtené panely|Anonymní okno|Postranní panel Aurora|Změnit stranu
+da|Webstedsmenu|Tilladelser og automatisk afspilning|Beskyttelse|Webstedsdiagnose|Blokerede tilladelser|Ydeevne|Indlæste faneblade|Privat vindue|Aurora-sidepanel|Skift side
+sv-SE|Webbplatsmeny|Behörigheter och automatisk uppspelning|Skydd|Webbplatsdiagnostik|Blockerade behörigheter|Prestanda|Inlästa flikar|Privat fönster|Aurora-sidofält|Byt sida
+nb-NO|Nettstedsmeny|Tillatelser og automatisk avspilling|Beskyttelse|Nettstedsdiagnose|Blokkerte tillatelser|Ytelse|Innlastede faner|Privat vindu|Aurora-sidepanel|Bytt side
+fi|Sivustovalikko|Oikeudet ja automaattinen toisto|Suojaus|Sivuston diagnostiikka|Estetyt oikeudet|Suorituskyky|Ladatut välilehdet|Yksityinen ikkuna|Aurora-sivupalkki|Vaihda puolta
+tr|Site menüsü|İzinler ve otomatik oynatma|Koruma|Site tanılaması|Engellenen izinler|Performans|Yüklenen sekmeler|Gizli pencere|Aurora kenar çubuğu|Taraf değiştir
+uk|Меню сайту|Дозволи й автовідтворення|Захист|Діагностика сайту|Заблоковані дозволи|Продуктивність|Завантажені вкладки|Приватне вікно|Бічна панель Aurora|Змінити бік
+el|Μενού ιστοτόπου|Δικαιώματα και αυτόματη αναπαραγωγή|Προστασία|Διαγνωστικά ιστοτόπου|Αποκλεισμένα δικαιώματα|Επιδόσεις|Φορτωμένες καρτέλες|Ιδιωτικό παράθυρο|Πλευρική γραμμή Aurora|Αλλαγή πλευράς
+ja|サイトメニュー|権限と自動再生|保護|サイト診断|ブロックした権限|パフォーマンス|読み込み済みタブ|プライベートウィンドウ|Aurora サイドバー|左右を切り替え
+ko|사이트 메뉴|권한 및 자동 재생|보호|사이트 진단|차단된 권한|성능|로드된 탭|사생활 보호 창|Aurora 사이드바|위치 전환
+ar|قائمة الموقع|الأذونات والتشغيل التلقائي|الحماية|تشخيص الموقع|الأذونات المحظورة|الأداء|الألسنة المحمّلة|نافذة خاصة|شريط أورورا الجانبي|تبديل الجانب
+he|תפריט האתר|הרשאות והפעלה אוטומטית|הגנה|אבחון האתר|הרשאות חסומות|ביצועים|לשוניות שנטענו|חלון פרטי|סרגל הצד Aurora|החלפת צד
