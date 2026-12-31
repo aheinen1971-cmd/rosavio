@@ -26,6 +26,16 @@ const [binary,root]=process.argv.slice(2);
   try {
    await require("../check-startup.cjs")(s,locale);
    await require("./check-atelier.cjs")(s,locale);
+   const expectedSite=fs.readFileSync(path.join(__dirname,"site.txt"),"utf8").split(/\r?\n/).find(row=>row.startsWith(locale+"|")).split("|");
+   await s.command("Marionette:SetContext",{value:"chrome"});
+   const installedSite=await s.script(`
+     const el=id=>document.getElementById("rv-site-"+id);
+     const src=await (await window.fetch("chrome://browser/content/rosavio-control-host.js")).text();
+     return [el("open")?.getAttribute("aria-label"),el("rail")?.hidden,!!el("panel"),
+       ["rv-private-aurora","getContentBlockingLog","about:processes","getAllForBrowser","rv-site-tabs"].every(key=>src.includes(key))];
+   `);
+   assert.deepEqual(installedSite,[expectedSite[1],true,true,true]);
+   console.log("Site tools package verified",locale);
    await require("../check-ublock.cjs")(s,locale);
    const about=await s.script(`
      const read=async ext=>(await window.fetch("chrome://browser/content/aboutDialog."+ext)).text();
