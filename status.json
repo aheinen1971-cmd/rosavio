@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-31T18:09:21.364648+00:00",
+  "checkedAt": "2026-12-31T18:39:18.739831+00:00",
   "rows": [
     {
       "label": "Windows",
@@ -38,19 +38,19 @@
       "state": "green",
       "version": "162.0.2",
       "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio-linux-x64.52413828634",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/v162.0.2-rosavio-linux-x64.53012177571",
       "progress": {
         "percent": 100,
         "note": "Geprüft und veröffentlicht"
       },
       "available": {
         "version": "162.0.2",
-        "build": "52413828634"
+        "build": "53012177571"
       },
       "features": {
         "reading": true,
         "rose": true,
-        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio-linux-x64.52413828634/Rosavio-Linux-x64.tar.xz"
+        "download": "https://github.com/aheinen1971-cmd/rosavio/releases/download/v162.0.2-rosavio-linux-x64.53012177571/Rosavio-Linux-x64.tar.xz"
       },
       "roseChange": {
         "key": [
@@ -59,20 +59,25 @@
           "Öffentliches Update geprüft und veröffentlicht",
           null,
           null,
-          "52413828634"
+          "53012177571"
         ],
-        "at": "2026-12-29T00:39:21.106872+00:00"
+        "at": "2026-12-31T18:39:18.739831+00:00"
       }
     },
     {
       "label": "Flatpak",
-      "state": "green",
+      "state": "yellow",
       "version": "162.0.2",
-      "detail": "Öffentliches Update geprüft und veröffentlicht",
-      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/52950359027",
+      "detail": "Bau / Prüfungen laufen",
+      "url": "https://github.com/aheinen1971-cmd/rosavio/actions/runs/53015107511",
       "progress": {
-        "percent": 100,
-        "note": "Geprüft und veröffentlicht"
+        "percent": 50,
+        "note": "1 von 2 Phasen abgeschlossen",
+        "steps": [
+          "success",
+          "in_progress"
+        ],
+        "startedAt": "2026-12-31T18:14:46Z"
       },
       "available": {
         "version": "162.0.2",
@@ -86,20 +91,23 @@
       "roseChange": {
         "key": [
           true,
-          "green",
-          "Öffentliches Update geprüft und veröffentlicht",
+          "yellow",
+          "Bau / Prüfungen laufen",
           null,
-          null,
+          [
+            "success",
+            "in_progress"
+          ],
           "52413828634"
         ],
-        "at": "2026-12-30T22:03:16.974247+00:00"
+        "at": "2026-12-31T18:14:46Z"
       }
     },
     {
       "label": "DEB",
       "available": {
         "version": "162.0.2",
-        "build": "20261228182656"
+        "build": "20261231170352"
       },
       "version": "162.0.2",
       "url": "https://github.com/aheinen1971-cmd/rosavio/releases/tag/rosavio-deb-apt",
@@ -115,17 +123,17 @@
           "success"
         ]
       },
-      "filename": "rosavio_162.0.2-20261228182656_amd64.deb",
+      "filename": "rosavio_162.0.2-20261231170352_amd64.deb",
       "downloads": {
-        "current": 1,
+        "current": 0,
         "total": 16
       }
     },
     {
       "label": "Webseite · 20 Sprachen",
-      "state": "green",
-      "version": "20 Seiten",
-      "detail": "Erreichbar; Links entsprechen den geprüften Unix-Releases",
+      "state": "gray",
+      "version": "—",
+      "detail": "Seiten oder aktuelle Downloadlinks nicht vollständig bestätigt",
       "url": "https://aheinen1971-cmd.github.io/rosavio/"
     },
     {
@@ -145,7 +153,7 @@
     {
       "label": "Paketdownloads",
       "state": "neutral",
-      "version": "134",
+      "version": "139",
       "detail": "GitHub-Abrufe inklusive Tests; keine Personen- oder Installationszahl. Ohne Flatpak und MAR-Updates.",
       "url": ""
     },
@@ -319,7 +327,7 @@
     },
     {
       "date": "2026-12-31",
-      "rosavio": 134,
+      "rosavio": 139,
       "deb": 16,
       "pdf": 325
     }
