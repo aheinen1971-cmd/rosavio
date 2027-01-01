@@ -29,3 +29,5 @@
 #rv-site-open .toolbarbutton-icon {width:20px;height:20px}
 #rv-site-body {max-height:70vh;overflow:auto}
 #rv-site-rail hbox {flex-wrap:wrap}
+
+.tabbrowser-tab[rv-watch-changed] .tab-background {outline:2px solid #50bdff;outline-offset:-3px}

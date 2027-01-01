@@ -1,0 +1,20 @@
+de|Tab beobachten|Beobachtung beenden|Text geändert|Text nicht lesbar
+en-US|Watch tab|Stop watching|Text changed|Cannot read text
+fr|Surveiller cet onglet|Arrêter la surveillance|Texte modifié|Texte illisible
+es-ES|Vigilar pestaña|Dejar de vigilar|Texto modificado|No se puede leer el texto
+nl|Tabblad volgen|Volgen stoppen|Tekst gewijzigd|Tekst niet leesbaar
+it|Monitora scheda|Interrompi monitoraggio|Testo cambiato|Testo non leggibile
+pt-PT|Monitorizar separador|Parar monitorização|Texto alterado|Texto ilegível
+pl|Obserwuj kartę|Przestań obserwować|Tekst zmieniony|Nie można odczytać tekstu
+cs|Sledovat panel|Ukončit sledování|Text změněn|Text nelze přečíst
+da|Overvåg fane|Stop overvågning|Tekst ændret|Teksten kan ikke læses
+sv-SE|Bevaka flik|Sluta bevaka|Texten har ändrats|Texten kan inte läsas
+nb-NO|Overvåk fane|Stopp overvåking|Tekst endret|Kan ikke lese tekst
+fi|Seuraa välilehteä|Lopeta seuranta|Teksti muuttui|Tekstiä ei voi lukea
+tr|Sekmeyi izle|İzlemeyi durdur|Metin değişti|Metin okunamıyor
+uk|Стежити за вкладкою|Припинити стеження|Текст змінено|Не вдалося прочитати текст
+el|Παρακολούθηση καρτέλας|Διακοπή παρακολούθησης|Το κείμενο άλλαξε|Αδυναμία ανάγνωσης κειμένου
+ja|タブを監視|監視を停止|テキストが変更されました|テキストを読み取れません
+ko|탭 모니터링|모니터링 중지|텍스트 변경됨|텍스트를 읽을 수 없음
+ar|مراقبة اللسان|إيقاف المراقبة|تغيّر النص|تعذرت قراءة النص
+he|מעקב אחר הלשונית|הפסקת מעקב|הטקסט השתנה|לא ניתן לקרוא את הטקסט
