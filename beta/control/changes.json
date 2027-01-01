@@ -1,82 +1,82 @@
 {
   "de": [
     "Was ist neu in der Beta?",
-    "Wähle im Designstudio Aurora, Deep Ocean oder Crystal Blue. Animationen lassen sich abschalten. Die blaue Rose, gläserne Menüs und der leuchtende aktive Tab helfen bei der Orientierung. Ein Lichtkreis zeigt die KI-Verarbeitung, Downloadringe zeigen den Fortschritt und ein Schild markiert die Schutzstatistik."
+    "Der Webseiten-Wächter erkennt Textänderungen wieder und markiert den Tab. Der Vergleich bleibt lokal und lädt die Seite nicht neu."
   ],
   "en-US": [
     "What’s new in the Beta?",
-    "Choose Aurora, Deep Ocean or Crystal Blue in the design studio. You can turn animations off. The blue rose, glass menus and glowing active tab help you navigate. A light ring shows AI activity, download rings show progress and a shield marks protection statistics."
+    "The tab watcher detects text changes again and marks the tab. It compares text locally without reloading the page."
   ],
   "fr": [
     "Nouveautés de la bêta",
-    "Choisissez Aurora, Deep Ocean ou Crystal Blue dans le studio. Les animations sont facultatives. La rose bleue, les menus translucides et l’onglet actif lumineux facilitent la navigation. Des anneaux signalent le travail de l’IA et la progression des téléchargements. Un bouclier indique les statistiques de protection."
+    "La surveillance détecte à nouveau les changements de texte et signale l’onglet. La comparaison reste locale, sans rechargement."
   ],
   "es-ES": [
     "Novedades de la beta",
-    "Elige Aurora, Deep Ocean o Crystal Blue en el estudio de diseño. Puedes desactivar las animaciones. La rosa azul, los menús translúcidos y la pestaña activa iluminada facilitan la navegación. Los anillos muestran la actividad de la IA y el progreso de las descargas. El escudo identifica las estadísticas de protección."
+    "El monitor vuelve a detectar cambios de texto y marca la pestaña. Compara el texto localmente sin recargar la página."
   ],
   "nl": [
     "Nieuw in de bèta",
-    "Kies Aurora, Deep Ocean of Crystal Blue in de ontwerpstudio. Animaties kunnen uit. De blauwe roos, glazen menu’s en het oplichtende actieve tabblad helpen bij het navigeren. Ringen tonen de activiteit van de AI en de voortgang van downloads. Het schild markeert de beveiligingsstatistieken."
+    "De bewaking herkent tekstwijzigingen weer en markeert het tabblad. De vergelijking gebeurt lokaal zonder de pagina te herladen."
   ],
   "it": [
     "Novità della beta",
-    "Scegli Aurora, Deep Ocean o Crystal Blue nello studio di design. Puoi disattivare le animazioni. La rosa blu, i menu traslucidi e la scheda attiva illuminata facilitano la navigazione. Gli anelli mostrano l’attività dell’IA e l’avanzamento dei download. Lo scudo indica le statistiche di protezione."
+    "Il monitor rileva di nuovo le modifiche al testo e contrassegna la scheda. Il confronto avviene in locale senza ricaricare la pagina."
   ],
   "pt-PT": [
     "Novidades da beta",
-    "Escolhe Aurora, Deep Ocean ou Crystal Blue no estúdio de design. Podes desativar as animações. A rosa azul, os menus translúcidos e o separador ativo iluminado facilitam a navegação. Os anéis mostram a atividade da IA e o progresso das transferências. O escudo identifica as estatísticas de proteção."
+    "A monitorização volta a detetar alterações no texto e assinala o separador. A comparação é local e não recarrega a página."
   ],
   "pl": [
     "Nowości w wersji beta",
-    "Wybierz Aurora, Deep Ocean lub Crystal Blue w studiu wyglądu. Możesz wyłączyć animacje. Niebieska róża, półprzezroczyste menu i podświetlona aktywna karta ułatwiają nawigację. Pierścienie pokazują aktywność AI i postęp pobierania. Tarcza oznacza statystyki ochrony."
+    "Obserwacja znów wykrywa zmiany tekstu i oznacza kartę. Porównanie odbywa się lokalnie bez odświeżania strony."
   ],
   "cs": [
     "Novinky v betaverzi",
-    "Ve studiu vzhledu vyberte Aurora, Deep Ocean nebo Crystal Blue. Animace lze vypnout. Modrá růže, průsvitné nabídky a zvýrazněný aktivní panel usnadňují orientaci. Kroužky ukazují činnost AI a průběh stahování. Štít označuje statistiky ochrany."
+    "Sledování opět rozpozná změny textu a označí panel. Porovnání probíhá místně bez obnovení stránky."
   ],
   "da": [
     "Nyt i betaen",
-    "Vælg Aurora, Deep Ocean eller Crystal Blue i designstudiet. Animationer kan slås fra. Den blå rose, glasmenuerne og den lysende aktive fane gør det lettere at finde rundt. Ringe viser AI-aktivitet og status for downloads. Skjoldet markerer beskyttelsesstatistikken."
+    "Overvågningen registrerer igen tekstændringer og markerer fanen. Teksten sammenlignes lokalt uden at genindlæse siden."
   ],
   "sv-SE": [
     "Nytt i betan",
-    "Välj Aurora, Deep Ocean eller Crystal Blue i designstudion. Du kan stänga av animationer. Den blå rosen, glasmenyerna och den upplysta aktiva fliken gör det lättare att hitta. Ringar visar AI-aktivitet och hämtningsförlopp. Skölden markerar skyddsstatistiken."
+    "Bevakningen upptäcker åter textändringar och markerar fliken. Texten jämförs lokalt utan att sidan laddas om."
   ],
   "nb-NO": [
     "Nytt i betaen",
-    "Velg Aurora, Deep Ocean eller Crystal Blue i designstudioet. Animasjonene kan slås av. Den blå rosen, glassmenyene og den opplyste aktive fanen gjør det enklere å finne frem. Ringer viser KI-aktivitet og fremdrift for nedlastinger. Skjoldet markerer beskyttelsesstatistikken."
+    "Overvåkingen oppdager igjen tekstendringer og markerer fanen. Teksten sammenlignes lokalt uten at siden lastes på nytt."
   ],
   "fi": [
     "Uutta beetaversiossa",
-    "Valitse ulkoasustudiossa Aurora, Deep Ocean tai Crystal Blue. Animaatiot voi poistaa käytöstä. Sininen ruusu, läpikuultavat valikot ja korostettu aktiivinen välilehti helpottavat navigointia. Renkaat näyttävät tekoälyn toiminnan ja latausten edistymisen. Kilpi merkitsee suojaustilastoja."
+    "Seuranta havaitsee taas tekstimuutokset ja merkitsee välilehden. Tekstiä verrataan paikallisesti lataamatta sivua uudelleen."
   ],
   "tr": [
     "Beta sürümündeki yenilikler",
-    "Tasarım stüdyosunda Aurora, Deep Ocean veya Crystal Blue seçin. Animasyonları kapatabilirsiniz. Mavi gül, yarı saydam menüler ve parlayan etkin sekme gezinmeyi kolaylaştırır. Halkalar yapay zekâ etkinliğini ve indirme ilerlemesini gösterir. Kalkan, koruma istatistiklerini belirtir."
+    "İzleme yeniden metin değişikliklerini algılar ve sekmeyi işaretler. Karşılaştırma sayfa yenilenmeden yerel olarak yapılır."
   ],
   "uk": [
     "Що нового в бета-версії?",
-    "Виберіть Aurora, Deep Ocean або Crystal Blue у студії дизайну. Анімацію можна вимкнути. Синя троянда, напівпрозорі меню й підсвічена активна вкладка полегшують навігацію. Кільця показують роботу ШІ та перебіг завантажень. Щит позначає статистику захисту."
+    "Відстеження знову виявляє зміни тексту й позначає вкладку. Порівняння відбувається локально без перезавантаження сторінки."
   ],
   "el": [
     "Τι νέο υπάρχει στην έκδοση beta;",
-    "Επιλέξτε Aurora, Deep Ocean ή Crystal Blue στο στούντιο σχεδίασης. Μπορείτε να απενεργοποιήσετε τις κινήσεις. Το μπλε τριαντάφυλλο, τα ημιδιαφανή μενού και η φωτεινή ενεργή καρτέλα διευκολύνουν την πλοήγηση. Οι δακτύλιοι δείχνουν τη δραστηριότητα της ΤΝ και την πρόοδο των λήψεων. Η ασπίδα επισημαίνει τα στατιστικά προστασίας."
+    "Η παρακολούθηση εντοπίζει ξανά αλλαγές κειμένου και επισημαίνει την καρτέλα. Η σύγκριση γίνεται τοπικά χωρίς ανανέωση της σελίδας."
   ],
   "ja": [
     "ベータ版の新機能と修正",
-    "デザインスタジオで Aurora、Deep Ocean、Crystal Blue を選べます。アニメーションはオフにできます。青いバラ、半透明のメニュー、光るアクティブタブで操作しやすくなりました。リングは AI の処理中やダウンロードの進み具合を示し、盾は保護の統計を示します。"
+    "テキストの変更を再び検出し、タブに印を付けます。ページを再読み込みせずに端末内で比較します。"
   ],
   "ko": [
     "베타의 새로운 기능과 수정 사항",
-    "디자인 스튜디오에서 Aurora, Deep Ocean, Crystal Blue 중 하나를 선택하세요. 애니메이션을 끌 수 있습니다. 파란 장미와 반투명 메뉴, 빛나는 활성 탭으로 위치를 쉽게 파악할 수 있습니다. 고리는 AI 처리 상태와 다운로드 진행률을 표시하고 방패는 보호 통계를 나타냅니다."
+    "텍스트 변경을 다시 감지하고 탭에 표시합니다. 페이지를 새로고침하지 않고 기기에서 비교합니다."
   ],
   "ar": [
     "ما الجديد في النسخة التجريبية؟",
-    "اختر Aurora أو Deep Ocean أو Crystal Blue في استوديو التصميم. يمكنك إيقاف الحركات. تساعد الوردة الزرقاء والقوائم الشفافة وعلامة التبويب النشطة المضيئة على التنقل. تعرض الحلقات نشاط الذكاء الاصطناعي وتقدم التنزيلات، ويدل الدرع على إحصاءات الحماية."
+    "عادت المراقبة إلى اكتشاف تغييرات النص ووضع علامة على اللسان. تجري المقارنة محليًا دون إعادة تحميل الصفحة."
   ],
   "he": [
     "מה חדש בגרסת הבטא?",
-    "אפשר לבחור בין Aurora, Deep Ocean ו־Crystal Blue בסטודיו לעיצוב ולכבות את ההנפשות. הוורד הכחול, התפריטים השקופים למחצה והלשונית הפעילה המוארת מקלים על הניווט. הטבעות מציגות את פעילות הבינה המלאכותית ואת התקדמות ההורדות. המגן מסמן את נתוני ההגנה."
+    "המעקב שוב מזהה שינויים בטקסט ומסמן את הלשונית. ההשוואה מתבצעת במכשיר בלי לטעון מחדש את הדף."
   ]
 }
