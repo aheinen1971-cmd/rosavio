@@ -39,6 +39,13 @@ def confirmed(win,linux,flatpak,deb_url,version,windows_proof,linux_proof):
     date=datetime.fromisoformat(win['published_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
     # This edition shipped with the previous notes digest. Limit the editorial
     # correction to the exact public pair, after all normal proof checks.
+    if (version=='162.0.2' and win.get('tag_name')=='v162.0.2-rosavio.53012177571' and
+        linux['build']=='20261231170352' and linux_proof['after'].get('buildID')==linux['build'] and
+        windows_proof['after'].get('buildID')=='20261231151037'):
+        greetings=json.loads(Path(__file__).with_name('newyear-personal-news.json').read_bytes())
+        if set(greetings)!=set(rows) or not all(isinstance(v,str) and v.strip() for v in greetings.values()):
+            raise ValueError('Incomplete personal greeting notes')
+        return date,{key:[text] for key,text in greetings.items()}
     if (win.get('tag_name')=='v162.0.2-rosavio.52413828634' and
         linux['build']=='20261228182656' and windows_proof['after'].get('buildID')=='20261228211100'):
         news=json.loads(Path(__file__).with_name('newyear-2027-news.json').read_bytes())
