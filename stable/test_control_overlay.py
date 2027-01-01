@@ -56,6 +56,8 @@ class ControlOverlay(unittest.TestCase):
         engine = "actors/RosavioActionEngine.sys.mjs"
         self.assertIn("export const Control = null;", self.read(engine))
         install(self.browser, prepare.change)
+        subprocess.run(["node", str(Path(__file__).parent / "control/check-menu.cjs"),
+                        str(self.browser / "base/content/rosavio-control-host.js")], check=True)
         self.check_slots(32)
         self.assertIn("resource:///actors/RosavioControl.sys.mjs", self.read(engine))
         self.assertEqual(self.read("actors/moz.build").count("RosavioControl.sys.mjs"), 1)

@@ -54,6 +54,16 @@ def install(browser, change):
         host.write(b"\n"+(HERE/(assistant+".js")).read_bytes().replace(b"null /*ASSISTANT_WORDS*/",json.dumps(ai_words).encode("ascii")))
     with (content/"rosavio-control-bar.css").open("ab") as style:
         style.write(b"\n"+(HERE/"assistant.css").read_bytes())
+    def site_rows(name):
+        return [r.split("|") for r in (HERE/name).read_text("utf8").splitlines()]
+    words = site_rows("site.txt")
+    if len(words)!=20 or {r[0] for r in words} != set(ai_words) or any(len(r)!=13 or not all(r) for r in words):
+        raise ValueError("Invalid site tools translations")
+    data = {r[0]:r[1:] for r in words}
+    with (content/"rosavio-control-host.js").open("ab") as host:
+        host.write(b"\n"+(HERE/"site.js").read_bytes().replace(b"null /*SITE_WORDS*/",json.dumps(data).encode("ascii")))
+    with (content/"rosavio-control-bar.css").open("ab") as style:
+        style.write(b"\n"+(HERE/"site.css").read_bytes())
     studio = [row.split("|") for row in (HERE/"appearance.txt").read_text(encoding="utf8").splitlines()]
     labels = {row[0]:row[1:] for row in studio}
     if (len(studio)!=20 or set(labels)!=set(json.loads((HERE.parents[1]/"scripts/requested-languages.json").read_bytes())["locales"])
