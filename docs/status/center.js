@@ -52,8 +52,9 @@
  all.onclick=()=>filter('all');
  for(const [key,name] of Object.entries(names)){
   const b=el('button','','project '+key);cards[key]=b;
-  const logo=key==='pdf'?el('b','PDF'):el('img');
-  if(key!=='pdf'){logo.alt='';logo.src=key==='beta'?'../beta/blue-bloom.webp':'../red-bloom.webp'}
+  const logo=el('img');
+  logo.alt='';
+  logo.src=key==='pdf'?'../pdf-digital-rose.png':key==='beta'?'../beta/blue-bloom.webp':'../red-bloom.webp';
   const copy=el('span');copy.append(el('strong',name),el('small','…'));
   b.append(logo,copy,el('i','↘'));switcher.append(b);
   b.onclick=()=>{filter(selected===key?'all':key);const series=key==='pdf'?'pdf':'rosavio';history.querySelector('button[value="'+series+'"]')?.click()};
