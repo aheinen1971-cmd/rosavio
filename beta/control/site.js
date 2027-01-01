@@ -87,6 +87,58 @@
   function performanceView() {
     window.openTrustedLinkIn("about:processes","tab");
   }
+  // Session only. Never reload a document or send a request on the user's behalf.
+  const watches = new Map();
+  function indicate(){
+    if(priv) return;
+    const watch=watches.get(gBrowser.selectedBrowser);
+    anchor.setAttribute("label", watch?.changed ? "●" : watch?.unavailable ? "⚠" : watch ? (watch.first ? "◷" : "…") : "");
+    const label=watch?.changed ? t[14] : t[0];
+    anchor.setAttribute("tooltiptext",label);
+    anchor.setAttribute("aria-label",label);
+  }
+  function stop(browser){
+    const state=watches.get(browser);
+    if(!state) return;
+    clearInterval(state.timer);
+    watches.delete(browser);
+    state.tab.removeAttribute("rv-watch-changed");
+    indicate();
+  }
+  function monitor(browser){
+    if(watches.has(browser)) return stop(browser);
+    const tab=gBrowser.getTabForBrowser(browser);
+    if(priv || !tab || browser.currentURI.scheme!=="https") return;
+    const state={tab,url:browser.currentURI.spec};
+    watches.set(browser,state);
+    async function sample(){
+      if(!tab.isConnected || tab.linkedBrowser!==browser || browser.currentURI?.spec!==state.url)
+        return stop(browser);
+      if(state.busy || state.changed || tab.hasAttribute("pending")) return;
+      const current=browser.browsingContext?.currentWindowGlobal;
+      if(!current) return;
+      state.busy=true;
+      try{
+        const digest=await current.getActor("RosavioPlus").sendQuery("RosavioPlus:Watch");
+        if(watches.get(browser)!==state || current!==browser.browsingContext?.currentWindowGlobal ||
+           browser.currentURI?.spec!==state.url) return;
+        state.unavailable=!digest;
+        if(!digest) return;
+        if(!state.first) state.first=digest;
+        else if(state.first!==digest){
+          state.changed=true;
+          tab.setAttribute("rv-watch-changed","true");
+        }
+      } catch { state.unavailable=true; }
+      finally {state.busy=false;indicate();}
+    }
+    state.timer=setInterval(sample,30000);
+    sample();
+    indicate();
+  }
+  tabs.addEventListener("TabClose",e=>stop(e.target.linkedBrowser));
+  tabs.addEventListener("TabSelect",indicate);
+  window.addEventListener("unload",()=>{for(const browser of watches.keys()) stop(browser);},{once:true});
   function populate() {
     box.replaceChildren();
     const browser = gBrowser.selectedBrowser;
@@ -119,6 +171,11 @@
       } catch {}
       line(t[11] + " · " + blocked);
       line(t[4] + " · " + denied);
+      if(!priv && uri.scheme==="https"){
+        if(watches.get(browser)?.unavailable) line("⚠ " + t[15]);
+        if(watches.get(browser)?.changed) line("● " + t[14]);
+        action(watches.has(browser)?t[13]:t[12],()=>monitor(browser),"watch");
+      }
       action(t[1], () => BrowserCommands.pageInfo(null,"permTab"), "permissions");
       action(t[2], () => gProtectionsHandler.trustPanelEnabledPref ? gTrustPanelHandler.showPopup() : gProtectionsHandler.showProtectionsPopup(), "protection");
     } else line(t[0]);
@@ -139,7 +196,11 @@
   }
   const dismiss = () => panel.hidePopup();
   tabs.addEventListener("TabSelect",dismiss);
-  const listener = {onLocationChange: dismiss};
+  const listener = {onLocationChange(){
+    dismiss();
+    for(const [browser,state] of watches) if(browser.currentURI?.spec!==state.url) stop(browser);
+    indicate();
+  }};
   gBrowser.addProgressListener(listener);
   window.addEventListener("unload", () => gBrowser.removeProgressListener(listener), {once:true});
 }, {once:true});

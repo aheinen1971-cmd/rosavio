@@ -75,9 +75,13 @@ def install(browser, change):
     words = site_rows("site.txt")
     if len(words)!=20 or {r[0] for r in words} != set(ai_words) or any(len(r)!=11 or not all(r) for r in words):
         raise ValueError("Invalid site tools translations")
+    watch_rows = site_rows("watch.txt")
+    watch = {r[0]:r[1:] for r in watch_rows}
+    if len(watch_rows)!=20 or set(watch)!=set(ai_words) or any(len(r)!=5 or not all(r) for r in watch_rows):
+        raise ValueError("Invalid tab watch translations")
     downloads = {r[0]:r[45] for r in site_rows("center.txt")}
     blocked = {r[0]:r[6] for r in site_rows("extra.txt")}
-    data = {r[0]:r[1:]+[downloads[r[0]],blocked[r[0]]] for r in words}
+    data = {r[0]:r[1:]+[downloads[r[0]],blocked[r[0]]]+watch[r[0]] for r in words}
     with (content/"rosavio-control-host.js").open("ab") as host:
         host.write(b"\n"+(HERE/"site.js").read_bytes().replace(b"null /*SITE_WORDS*/",json.dumps(data).encode("ascii")))
     with (content/"rosavio-control-bar.css").open("ab") as style:
