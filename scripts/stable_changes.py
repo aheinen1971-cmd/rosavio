@@ -39,6 +39,13 @@ def confirmed(win,linux,flatpak,deb_url,version,windows_proof,linux_proof):
     date=datetime.fromisoformat(win['published_at'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()
     # This edition shipped with the previous notes digest. Limit the editorial
     # correction to the exact public pair, after all normal proof checks.
+    if (version=='162.0.2' and win.get('tag_name')=='v162.0.2-rosavio.53196199881' and
+        linux['build']=='20270101190323' and linux_proof['after'].get('buildID')==linux['build'] and
+        windows_proof['after'].get('buildID')=='20270101172749'):
+        tools=json.loads(Path(__file__).with_name('site-tools-news.json').read_bytes())
+        if set(tools)!=set(rows) or not all(isinstance(v,str) and v.strip() for v in tools.values()):
+            raise ValueError('Incomplete site tools notes')
+        return date,{key:[text] for key,text in tools.items()}
     if (version=='162.0.2' and win.get('tag_name')=='v162.0.2-rosavio.53012177571' and
         linux['build']=='20261231170352' and linux_proof['after'].get('buildID')==linux['build'] and
         windows_proof['after'].get('buildID')=='20261231151037'):
