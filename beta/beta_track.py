@@ -57,7 +57,7 @@ def read(p,v,kind):
     item=api(state(p,v,kind)+"?ref=rosavio-beta-watch-state",missing=True)
     return json.loads(base64.b64decode(item["content"])) if item else None
 
-STUDIO_BASE = {"windows":"e1a6c3012e6f366b49ba941e7039514d3751ef43",
+STUDIO_BASE = {"windows":"c8f30a91f8f651487c9c56a2830cab46a9b85b1d",
                "linux":"2db89c1c45e511881e0dc22f12a5ecb1acc8d752"}
 
 def studio_version(v,app,display):
@@ -66,7 +66,7 @@ def studio_version(v,app,display):
 def studio_run(p,v,app,display,build):
     if newer(v,app,display):return True
     if not studio_version(v,app,display):return False
-    data=read(p,v,"started-gruss27")
+    data=read(p,v,"started-watch01")
     return data==dict(source=os.environ["GITHUB_SHA"],firefox=v,previous=build,run=os.environ["GITHUB_RUN_ID"])
 
 def candidate(p,v,studio=False):
@@ -113,7 +113,7 @@ def admit(p):
     require(os.environ["GITHUB_REF"]=="refs/heads/"+CHANNELS[p][0] and os.environ["GITHUB_EVENT_NAME"]=="workflow_dispatch"
             and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and os.environ["BETA_SOURCE"]==sha,"Wrong run")
     if p=="windows":require(os.environ["BETA_VERSION"]==v,"Wrong version")
-    retry_kind="-gruss27" if v=="163.0b7" else ""
+    retry_kind="-watch01" if v=="163.0b7" else ""
     data=candidate(p,v,studio=bool(retry_kind))
     require(data and data["source"]==sha and data==read(p,v,"reserved"+retry_kind),"Stale reservation")
     put(p,v,"started"+retry_kind,dict(**data,run=os.environ["GITHUB_RUN_ID"]))
