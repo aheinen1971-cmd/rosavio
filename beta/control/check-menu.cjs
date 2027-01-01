@@ -14,10 +14,10 @@ async function test(lang,priv){
       hidePopup(){},openPopup(){},isConnected:true};
     return nodes[id]=obj;
   }
-  const doc={readyState:"complete",location:{protocol:"https:"},defaultView:{crypto:require("node:crypto").webcrypto},
+  const doc={readyState:"complete",location:{protocol:"https:"},get defaultView(){throw Error("Page crypto must not handle the fingerprint")},
     querySelector:()=>null,body:{innerText:"Sample",querySelector:()=>null}};
   const actor=beta?vm.runInNewContext(fs.readFileSync(__dirname+"/RosavioPlusChild.sys.mjs","utf8").replace("export class","class")+
-    "\nObject.assign(new RosavioPlusChild(),{document:doc,browsingContext:{}})",{JSWindowActorChild:class{},doc,TextEncoder}):null;
+    "\nObject.assign(new RosavioPlusChild(),{document:doc,browsingContext:{}})",{JSWindowActorChild:class{},doc,TextEncoder,crypto:require("node:crypto").webcrypto}):null;
   const page={getActor:()=>({sendQuery:name=>actor.receiveMessage({name})})};
   const browser={currentURI:{scheme:"https",spec:"https://example.org/",equals:()=>true},browsingContext:{currentWindowGlobal:page}};
   const tab=node("tab");tab.linkedBrowser=browser;
