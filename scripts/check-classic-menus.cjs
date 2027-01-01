@@ -59,7 +59,7 @@ async function inspectMenus() {
   }
   const defaults = new Localization(["browser/profile/default-bookmarks.ftl"]);
   const heading = await defaults.formatValue("default-bookmarks-firefox-heading");
-  if (heading !== "Rosavio") throw Error("Incorrect default bookmark heading");
+  if (heading !== "Rosavio Beta") throw Error("Incorrect default bookmark heading");
   return {locale:Services.locale.appLocaleAsBCP47, rows};
 }
 

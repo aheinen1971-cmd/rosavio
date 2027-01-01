@@ -60,7 +60,8 @@ export class RosavioPlusChild extends JSWindowActorChild {
          root.isContentEditable || root.querySelector("[contenteditable],textarea")) return null;
       const text=root.innerText?.replace(/\s+/gu," ").trim();
       if(!text || text.length>1000000) return null;
-      return doc.defaultView.crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))
+      // Keep both the input and result in the actor realm, away from page Xrays.
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))
         .then(bytes=>Array.from(new Uint8Array(bytes)).join("-"));
     }
     if(name==="RosavioPlus:Cinema")return this.cinema(doc,data?.level);
