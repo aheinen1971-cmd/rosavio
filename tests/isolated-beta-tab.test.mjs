@@ -26,3 +26,34 @@ test("a real discarded test window still fails",async()=>{
  const s=mock();s.command=async n=>{if(n==="WebDriver:SwitchToWindow")throw Error("Browsing context has been discarded")};
  await assert.rejects(openPage(s,target),/discarded/);
 });
+
+function delayed(delay,mode="normal"){
+ const url="about:rosavio-status", attrs=new Map();
+ let time=0,opened=0,waits=0;
+ const tab={setAttribute:(k,v)=>attrs.set(k,v),getAttribute:k=>attrs.get(k),removeAttribute:k=>attrs.delete(k),
+   linkedBrowser:{currentURI:{spec:mode==="wrong"?target:url},webProgress:{get isLoadingDocument(){return time<delay}},
+     browsingContext:{isDiscarded:mode==="discard",currentWindowGlobal:{}}}};
+ const gBrowser={addTab(){opened++;return tab}};
+ const env={gBrowser,gBrowserInit:{delayedStartupPromise:Promise.resolve()},
+   ChromeUtils:{importESModule:()=>({NavigableManager:{getIdForBrowser:()=>"own-tab"}})},
+   Services:{scriptSecurityManager:{getSystemPrincipal:()=>({})}},
+   Date:{now:()=>time},setTimeout(fn,ms){time+=ms;fn()}};
+ return {url,get opened(){return opened},get time(){return time},command:async()=>{},
+   script:async code=>{
+     if(!code.includes("gBrowser.addTab"))return url;
+     if(waits++ && mode==="switch")gBrowser.selectedTab={getAttribute:()=>null};
+     const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
+     try{return await new AsyncFunction(...Object.keys(env),code)(...Object.values(env))}
+     catch(e){return {error:String(e)}}
+   }};
+}
+test("a slow status page completes in its original tab",async()=>{
+ const s=delayed(31000);
+ assert.equal(await openPage(s,s.url),"own-tab");assert.equal(s.opened,1);
+ assert.ok(s.time>=31000 && s.time<48000);
+});
+for(const mode of ["wrong","discard","switch","stalled"])test("status rejects "+mode,async()=>{
+ const s=delayed(Infinity,mode);
+ await assert.rejects(openPage(s,s.url),/Missing package tab|did not finish loading/);
+ assert.equal(s.opened,1);assert.ok(s.time<=48000);
+});
