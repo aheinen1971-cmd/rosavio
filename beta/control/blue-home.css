@@ -103,3 +103,5 @@
 #rv-2027 summary {font-weight:600}
 @media(max-width:480px){#rv-2027{padding:.85rem}#rv-2027 .ny-note{grid-template-columns:42px minmax(0,1fr)}#rv-2027 .ny-note::before{grid-row:1;min-height:42px}#rv-2027 .ny-note span{grid-column:1/-1}}
 @media(forced-colors:active){#rv-2027,#rv-2027.ny-blue{--ink:CanvasText;--gold:CanvasText;background:Canvas;box-shadow:none;border-color:CanvasText}}
+
+#links li {flex-wrap:wrap} .rv-place-order {display:inline-flex;gap:4px} .rv-place-order button {min-width:32px;padding-inline:6px}

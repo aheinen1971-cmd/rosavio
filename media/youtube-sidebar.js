@@ -40,12 +40,25 @@
       }
     } catch {} // A protected frame is optional.
   }
+  const sizes=document.createElement("div");
+  sizes.id="vf-quality-sizes";
+  sizes.style.cssText="display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.9em";
+  presets.after(sizes);
   function markQuality(){
+    sizes.replaceChildren();
     const selected=state.choices.find(c=>c.selector===select.value);
     const format=document.querySelector('#vf-format');
+    sizes.hidden=!selected||state.busy;
     format.textContent=selected ? mediaText(selected.merged?'youtubeMerge':'youtubeCombined') : '';
     for(const b of presets.children) {
       b.disabled=select.disabled;
+      const bytes=state.choices.find(c=>c.selector===b.value)?.estimatedBytes;
+      if(Number.isSafeInteger(bytes)&&bytes>0){
+        const item=document.createElement("bdi");
+        item.textContent=b.textContent+" ≈ "+mediaNumber(bytes/1048576,{maximumFractionDigits:1})+" MiB";
+        if(b.value===select.value)item.style.fontWeight="bold";
+        sizes.append(item);
+      }
       b.setAttribute('aria-pressed',String(b.value===select.value));
     }
   }

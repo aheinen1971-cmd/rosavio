@@ -29,5 +29,17 @@
 #rv-site-open .toolbarbutton-icon {width:20px;height:20px}
 #rv-site-body {max-height:70vh;overflow:auto}
 #rv-site-rail hbox {flex-wrap:wrap}
+#rv-blocked-radar {max-height:10em;overflow:auto;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :root[rv-motion][rv-scene="aurora"]:not([rv-private-aurora]) #rv-site-rail:not([hidden]) {
+    background:radial-gradient(ellipse at top left,#14719d66,transparent 55%),
+               linear-gradient(135deg,#102954,#241c54,#101732);
+    background-size:190% 180%;
+    animation:rv-aurora-drift 18s ease-in-out infinite alternate;
+  }
+  :root[rv-motion][rv-scene="aurora"] #rv-site-open:hover .toolbarbutton-icon {animation:rv-rose-pulse 1.8s ease-in-out alternate 2}
+  @keyframes rv-aurora-drift {to{background-position:100% 80%}}
+  @keyframes rv-rose-pulse {to{filter:drop-shadow(0 0 4px #85ddff)}}
+}
 
 .tabbrowser-tab[rv-watch-changed] .tab-background {outline:2px solid #50bdff;outline-offset:-3px}

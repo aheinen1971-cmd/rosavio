@@ -157,6 +157,17 @@ function atelier(){
  function themes(box){
    add('p',box,w[22]);
    const choices=[];
+   const labels=window.rvOrbitWords;
+   if(labels){
+     const all=action(box,labels[0],()=>{
+       const available=choices.filter(x=>valid(x.r));
+       const select=available.some(x=>!x.check.checked);
+       for(const item of choices)item.check.checked=select&&available.includes(item);
+       all.textContent=labels[select?1:0];
+     });
+     all.id='rv-topic-select';
+     box.addEventListener('change',()=>{all.textContent=labels[choices.every(x=>x.check.checked)?1:0]});
+   }
    for(const r of rows().slice(0,20)){
      const name=r.tab.label?.trim().slice(0,120);
      if(!name||/^https?:/i.test(name))continue;
@@ -210,6 +221,13 @@ function atelier(){
    const total=from=>Array.from({length:7},(_,i)=>
      counts.get(new Date(from+i*86400000).toISOString().slice(0,10))||0).reduce((a,b)=>a+b,0);
    const current=total(start),before=total(previous);
+   const radar=add('details',box);radar.id='rv-radar';
+   add('summary',radar,w[8]+' · '+w[18]);
+   for(const [key,value] of [[w[17],counts.get(today)||0],[w[18],current],[care[1],before]]){
+     const label=add('label',radar,key+' · '+format(value));
+     const bar=add('meter',label);bar.max=Math.max(current,before,1);bar.value=value;
+     bar.style.cssText='display:block;width:100%;height:1.2em';
+   }
    const weekly=add('h3',box,w[18]+' · '+format(current));
    const share=current?(counts.get(today)||0)/current:0;
    const ring=add('span',weekly,current?new Intl.NumberFormat(locale,{style:'percent'}).format(share):'—');

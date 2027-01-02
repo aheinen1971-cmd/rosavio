@@ -34,6 +34,9 @@ def install(browser, change):
       events: {input: {capture:true}, change: {capture:true}}},
     matches: ["https://*/*","http://*/*"], allFrames: false, safeForUntrustedWebProcess: true,
   },""")
+    orbit = [line.split("|") for line in (HERE/"orbit.txt").read_text("utf8").splitlines()]
+    if len(orbit)!=20 or any(len(r)!=8 or not all(r) for r in orbit) or {r[0] for r in orbit}!={r.split("|")[0] for r in (HERE/"site.txt").read_text("utf8").splitlines()}:
+        raise ValueError("Incomplete Orbit translations")
     files = ("beta-plus.js", "beta-library.js", "rosavio-control.js", "rosavio-control.css", "rosavio-control-host.js", "rosavio-control-bar.css")
     status_files = sorted((HERE / "status").iterdir())
     if not any(f.name == "index.html" for f in status_files):
@@ -42,6 +45,8 @@ def install(browser, change):
         (content / ("rvhub-" + f.name)).write_bytes(f.read_bytes())
     for filename in files:
         (content / filename).write_bytes((HERE / filename).read_bytes())
+    with (content/"rosavio-control-host.js").open("ab") as host:
+        host.write(("\n;window.rvOrbitWords=(labels=>labels[Services.locale.appLocaleAsBCP47]||labels['en-US'])("+json.dumps({k:v for k,*v in orbit})+");\n").encode())
     with (content/"rosavio-control-host.js").open("ab") as host:
         host.write(b"\n"+(HERE/"ublock-toolbar.js").read_bytes())
     extras = {k:v for k,*v in (line.split("|") for line in (HERE/"extra.txt").read_text("utf8").splitlines())}

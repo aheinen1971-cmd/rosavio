@@ -40,8 +40,10 @@ async function test(){
       add(tag,parent,text){const node={tag,text,style:{setProperty(k,v){this[k]=v}},setAttribute(){},prepend(...items){this.leading=items}};nodes.push(node);return node}});
     await report({});
     const number=n=>new Intl.NumberFormat(locale).format(n);
-    assert.equal(nodes[2].text,w[18]+" · "+number(8));
-    const [badge,ring]=nodes[2].leading;
+    assert.deepEqual(nodes.filter(n=>n.tag==="meter").map(n=>n.value),[1,8,22]);
+    const weekly=nodes.find(n=>n.tag==="h3"&&n.leading);
+    assert.equal(weekly.text,w[18]+" · "+number(8));
+    const [badge,ring]=weekly.leading;
     assert.equal(badge.className,"rv-protection-emblem");
     assert.equal(ring.className,"rv-week-ring");
     assert.equal(ring.style["--today-share"],"12.5%");

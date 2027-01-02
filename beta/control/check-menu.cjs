@@ -18,17 +18,19 @@ async function test(lang,priv){
     querySelector:()=>null,body:{innerText:"Sample",querySelector:()=>null}};
   const actor=beta?vm.runInNewContext(fs.readFileSync(__dirname+"/RosavioPlusChild.sys.mjs","utf8").replace("export class","class")+
     "\nObject.assign(new RosavioPlusChild(),{document:doc,browsingContext:{}})",{JSWindowActorChild:class{},doc,TextEncoder,crypto:require("node:crypto").webcrypto}):null;
-  const page={getActor:()=>({sendQuery:name=>actor.receiveMessage({name})})};
+  const page={osPid:42,getActor:()=>({sendQuery:name=>actor.receiveMessage({name})})};
   const browser={currentURI:{scheme:"https",spec:"https://example.org/",equals:()=>true},browsingContext:{currentWindowGlobal:page}};
   const tab=node("tab");tab.linkedBrowser=browser;
-  const ctx={Services:{locale:{appLocaleAsBCP47:lang}},PrivateBrowsingUtils:{isWindowPrivate:()=>priv},
-    window:{addEventListener(k,f){if(k==="load")f()}},document:{getElementById:k=>nodes[k]||node(k),createXULElement:()=>node(""),documentElement:node("root")},
+  const ctx={ChromeUtils:{requestProcInfo:async()=>({children:[{pid:42,memory:2097152}]})},Services:{locale:{appLocaleAsBCP47:lang}},PrivateBrowsingUtils:{isWindowPrivate:()=>priv},
+    window:{rvOrbitWords:["","","RAM"],addEventListener(k,f){if(k==="load")f()}},document:{getElementById:k=>nodes[k]||node(k),createXULElement:()=>node(""),documentElement:node("root")},
     gBrowser:{selectedBrowser:browser,tabContainer:node("tabs"),getTabForBrowser:()=>tab,visibleTabs:[tab],addProgressListener(l){ctx.listener=l}},
     setInterval(f){timers.add(f);return f},clearInterval(f){timers.delete(f)},requestAnimationFrame:()=>1};
   vm.runInNewContext(source,ctx);
   const control=id=>nodes["rv-site-"+id];
   control("open").click();
   const labels=fs.readFileSync(__dirname+"/site.txt","utf8").split(/\r?\n/).find(x=>x.startsWith(lang+"|")).split("|");
+  await Promise.resolve();
+  if(beta)assert.equal(control("memory").hidden,priv);
   assert.equal(control("permissions").getAttribute("label"),labels[2]);
   assert.equal(control("toggle").getAttribute("label"),labels[9]);
   control("toggle").click();assert.equal(control("rail").hidden,false);

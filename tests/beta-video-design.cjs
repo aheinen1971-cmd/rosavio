@@ -26,6 +26,7 @@ module.exports=async function checkDesign(page,locale,messages,out) {
    receive({type:'idle'});
  });
  await page.waitForFunction(()=>document.querySelector('#vf-frame').naturalWidth===480);
+ assert.equal(await el('#vf-quality-sizes bdi').count(),3);
  assert.equal(await el('#youtube-title').textContent(),'Nordlicht · Testfilm');
  assert.deepEqual(await el('#vf-presets button').allTextContents(),['720p','1080p','4K']);
  for(const height of ['1080','720','2160']){
