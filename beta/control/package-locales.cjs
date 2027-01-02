@@ -146,7 +146,10 @@ const [binary,root]=process.argv.slice(2);
        for(let i=0;i<50;i++){
          const d=document.getElementById("rosavio-ai");
          if(d?.open){
-           if(d.querySelector("#rv-use-page")?.textContent!==window.rosavioCenterWords[46])
+           if(!window.rvOrbitWords?.[5]||d.querySelector("#rv-compare-three")?.textContent!==window.rvOrbitWords[5]||
+             Array.from(d.querySelectorAll("#rv-read-rate option"),o=>o.value).join(",")!=="0.75,1,1.25,1.5,2"||
+             !d.querySelector("#rv-compare-source")?.hidden)throw Error("Missing Beta comparison or reading controls");
+          if(d.querySelector("#rv-use-page")?.textContent!==window.rosavioCenterWords[46])
              throw Error("Missing page text preview");
            const proof=[d.dir,d.querySelector("h2").textContent,d.querySelector("textarea").placeholder,
              ...Array.from(d.querySelectorAll(".ai-modes label"),o=>o.textContent),d.querySelector("button").disabled];

@@ -1,82 +1,82 @@
 {
   "de": [
     "Was ist neu in der Beta?",
-    "Der Webseiten-Wächter erkennt Textänderungen wieder und markiert den Tab. Der Vergleich bleibt lokal und lädt die Seite nicht neu."
+    "Vergleiche drei Seiten lokal mit KI und wähle Tab-Titel gemeinsam zum Gruppieren aus. Aurora leuchtet sanft. Prüfe blockierte Quellen und Prozessspeicher, vergleiche geschätzte Videogrößen und passe Schrift, Vorlesetempo und die Reihenfolge deiner Startseitenlinks an."
   ],
   "en-US": [
     "What’s new in the Beta?",
-    "The tab watcher detects text changes again and marks the tab. It compares text locally without reloading the page."
+    "Compare three pages with local AI and select tab titles together for grouping. Aurora glows softly. Check blocked sources and process memory, compare estimated video sizes and adjust text size, reading speed and the order of home page links."
   ],
   "fr": [
     "Nouveautés de la bêta",
-    "La surveillance détecte à nouveau les changements de texte et signale l’onglet. La comparaison reste locale, sans rechargement."
+    "Comparez trois pages avec l’IA locale et sélectionnez les titres des onglets à regrouper. Aurora s’anime en douceur. Consultez les sources bloquées et la mémoire du processus, comparez les tailles estimées des vidéos et réglez la taille du texte, la vitesse de lecture et l’ordre des liens d’accueil."
   ],
   "es-ES": [
     "Novedades de la beta",
-    "El monitor vuelve a detectar cambios de texto y marca la pestaña. Compara el texto localmente sin recargar la página."
+    "Compara tres páginas con la IA local y selecciona varios títulos de pestañas para agruparlas. Aurora brilla suavemente. Consulta las fuentes bloqueadas y la memoria del proceso, compara tamaños estimados de vídeo y ajusta la letra, la velocidad de lectura y el orden de los enlaces de inicio."
   ],
   "nl": [
     "Nieuw in de bèta",
-    "De bewaking herkent tekstwijzigingen weer en markeert het tabblad. De vergelijking gebeurt lokaal zonder de pagina te herladen."
+    "Vergelijk drie pagina’s met lokale AI en selecteer tabbladtitels samen om ze te groeperen. Aurora gloeit zacht. Bekijk geblokkeerde bronnen en procesgeheugen, vergelijk geschatte videogroottes en pas de tekstgrootte, voorleessnelheid en volgorde van startpaginalinks aan."
   ],
   "it": [
     "Novità della beta",
-    "Il monitor rileva di nuovo le modifiche al testo e contrassegna la scheda. Il confronto avviene in locale senza ricaricare la pagina."
+    "Confronta tre pagine con l’IA locale e seleziona insieme i titoli delle schede da raggruppare. Aurora si illumina delicatamente. Controlla fonti bloccate e memoria del processo, confronta le dimensioni stimate dei video e regola caratteri, velocità di lettura e ordine dei collegamenti iniziali."
   ],
   "pt-PT": [
     "Novidades da beta",
-    "A monitorização volta a detetar alterações no texto e assinala o separador. A comparação é local e não recarrega a página."
+    "Compara três páginas com a IA local e seleciona em conjunto os títulos dos separadores a agrupar. Aurora ganha um brilho suave. Consulta as fontes bloqueadas e a memória do processo, compara os tamanhos estimados dos vídeos e ajusta o tamanho do texto, a velocidade de leitura e a ordem das ligações da página inicial."
   ],
   "pl": [
     "Nowości w wersji beta",
-    "Obserwacja znów wykrywa zmiany tekstu i oznacza kartę. Porównanie odbywa się lokalnie bez odświeżania strony."
+    "Porównaj trzy strony za pomocą lokalnej AI i zaznacz razem tytuły kart do grupowania. Aurora delikatnie świeci. Sprawdź zablokowane źródła i pamięć procesu, porównaj szacowane rozmiary filmów i ustaw wielkość tekstu, tempo czytania oraz kolejność linków na stronie startowej."
   ],
   "cs": [
     "Novinky v betaverzi",
-    "Sledování opět rozpozná změny textu a označí panel. Porovnání probíhá místně bez obnovení stránky."
+    "Porovnejte tři stránky pomocí místní AI a vyberte společně názvy panelů pro seskupení. Aurora jemně září. Zkontrolujte blokované zdroje a paměť procesu, porovnejte odhadované velikosti videí a upravte velikost písma, rychlost čtení i pořadí odkazů na domovské stránce."
   ],
   "da": [
     "Nyt i betaen",
-    "Overvågningen registrerer igen tekstændringer og markerer fanen. Teksten sammenlignes lokalt uden at genindlæse siden."
+    "Sammenlign tre sider med lokal AI, og vælg flere fanetitler til gruppering. Aurora lyser blidt. Se blokerede kilder og proceshukommelse, sammenlign anslåede videostørrelser, og tilpas tekststørrelse, læsehastighed og rækkefølgen af links på startsiden."
   ],
   "sv-SE": [
     "Nytt i betan",
-    "Bevakningen upptäcker åter textändringar och markerar fliken. Texten jämförs lokalt utan att sidan laddas om."
+    "Jämför tre sidor med lokal AI och välj flera fliktitlar för gruppering. Aurora lyser mjukt. Se blockerade källor och processminne, jämför uppskattade videostorlekar och justera textstorlek, läshastighet och länkarnas ordning på startsidan."
   ],
   "nb-NO": [
     "Nytt i betaen",
-    "Overvåkingen oppdager igjen tekstendringer og markerer fanen. Teksten sammenlignes lokalt uten at siden lastes på nytt."
+    "Sammenlign tre sider med lokal KI og velg flere fanetitler for gruppering. Aurora lyser svakt. Se blokkerte kilder og prosessminne, sammenlign anslåtte videostørrelser og juster tekststørrelse, lesehastighet og rekkefølgen på startsidens lenker."
   ],
   "fi": [
     "Uutta beetaversiossa",
-    "Seuranta havaitsee taas tekstimuutokset ja merkitsee välilehden. Tekstiä verrataan paikallisesti lataamatta sivua uudelleen."
+    "Vertaa kolmea sivua paikallisella tekoälyllä ja valitse useita välilehtien otsikoita ryhmittelyä varten. Aurora hohtaa pehmeästi. Tarkista estetyt lähteet ja prosessin muisti, vertaa videoiden arvioituja kokoja ja säädä tekstikokoa, lukunopeutta ja aloitussivun linkkien järjestystä."
   ],
   "tr": [
     "Beta sürümündeki yenilikler",
-    "İzleme yeniden metin değişikliklerini algılar ve sekmeyi işaretler. Karşılaştırma sayfa yenilenmeden yerel olarak yapılır."
+    "Yerel yapay zekâyla üç sayfayı karşılaştırın ve gruplamak için sekme başlıklarını birlikte seçin. Aurora hafifçe parlıyor. Engellenen kaynakları ve işlem belleğini inceleyin, tahmini video boyutlarını karşılaştırın, yazı boyutunu, okuma hızını ve ana sayfa bağlantılarının sırasını ayarlayın."
   ],
   "uk": [
     "Що нового в бета-версії?",
-    "Відстеження знову виявляє зміни тексту й позначає вкладку. Порівняння відбувається локально без перезавантаження сторінки."
+    "Порівнюйте три сторінки за допомогою локального ШІ та вибирайте разом назви вкладок для групування. Aurora м’яко сяє. Перевіряйте заблоковані джерела й пам’ять процесу, порівнюйте орієнтовні розміри відео та змінюйте розмір тексту, швидкість читання й порядок посилань на домашній сторінці."
   ],
   "el": [
     "Τι νέο υπάρχει στην έκδοση beta;",
-    "Η παρακολούθηση εντοπίζει ξανά αλλαγές κειμένου και επισημαίνει την καρτέλα. Η σύγκριση γίνεται τοπικά χωρίς ανανέωση της σελίδας."
+    "Συγκρίνετε τρεις σελίδες με τοπική ΤΝ και επιλέξτε μαζί τίτλους καρτελών για ομαδοποίηση. Το Aurora φωτίζεται απαλά. Ελέγξτε τις αποκλεισμένες πηγές και τη μνήμη διεργασίας, συγκρίνετε εκτιμώμενα μεγέθη βίντεο και ρυθμίστε το μέγεθος κειμένου, την ταχύτητα ανάγνωσης και τη σειρά συνδέσμων στην αρχική σελίδα."
   ],
   "ja": [
     "ベータ版の新機能と修正",
-    "テキストの変更を再び検出し、タブに印を付けます。ページを再読み込みせずに端末内で比較します。"
+    "ローカルAIで3ページを比較し、グループ化するタブのタイトルをまとめて選択できます。Auroraが柔らかく光ります。ブロックした配信元とプロセスのメモリを確認し、動画の推定サイズを比較できます。文字サイズ、読み上げ速度、ホームのリンク順も変更できます。"
   ],
   "ko": [
     "베타의 새로운 기능과 수정 사항",
-    "텍스트 변경을 다시 감지하고 탭에 표시합니다. 페이지를 새로고침하지 않고 기기에서 비교합니다."
+    "로컬 AI로 세 페이지를 비교하고 그룹화할 탭 제목을 한꺼번에 선택하세요. Aurora가 은은하게 빛납니다. 차단된 출처와 프로세스 메모리를 확인하고 예상 동영상 크기를 비교하세요. 글자 크기, 읽기 속도, 홈 링크 순서도 조정할 수 있습니다."
   ],
   "ar": [
     "ما الجديد في النسخة التجريبية؟",
-    "عادت المراقبة إلى اكتشاف تغييرات النص ووضع علامة على اللسان. تجري المقارنة محليًا دون إعادة تحميل الصفحة."
+    "قارن ثلاث صفحات بالذكاء الاصطناعي المحلي وحدد عناوين الألسنة معًا لتجميعها. تتوهج أورورا برفق. راجع المصادر المحظورة وذاكرة العملية وقارن أحجام الفيديو المقدّرة واضبط حجم الخط وسرعة القراءة وترتيب روابط الصفحة الرئيسية."
   ],
   "he": [
     "מה חדש בגרסת הבטא?",
-    "המעקב שוב מזהה שינויים בטקסט ומסמן את הלשונית. ההשוואה מתבצעת במכשיר בלי לטעון מחדש את הדף."
+    "אפשר להשוות שלושה דפים בעזרת בינה מלאכותית מקומית ולבחור יחד כותרות של לשוניות לקיבוץ. אורורה זוהרת בעדינות. אפשר לבדוק מקורות חסומים וזיכרון תהליך, להשוות גדלים משוערים של סרטונים ולשנות את גודל הטקסט, קצב ההקראה וסדר הקישורים בדף הבית."
   ]
 }
