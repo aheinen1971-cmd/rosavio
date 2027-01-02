@@ -17,6 +17,11 @@ const [binary,root]=process.argv.slice(2);
    await require("./check-atelier.cjs")(s,locale);
    const expectedSite=fs.readFileSync(path.join(__dirname,"site.txt"),"utf8").split(/\r?\n/).find(row=>row.startsWith(locale+"|")).split("|");
    await s.command("Marionette:SetContext",{value:"chrome"});
+   if(index===0) require("../test-arithmetic.cjs");
+   const installedAssistant=await s.script(`return (await (await window.fetch("chrome://browser/content/rosavio-control-host.js")).text()).replace(/\\r\\n/g,"\\n");`);
+   const parts=fs.readFileSync(path.join(__dirname,"assistant.js"),"utf8").replace(/\r\n/g,"\n").split("null /*ASSISTANT_WORDS*/");
+   assert.equal(parts.length,2);
+   for(const part of parts)assert.ok(part.trim() && installedAssistant.includes(part.trim()),"Installed arithmetic and number guard "+locale);
    const installedSite=await s.script(`
      const el=id=>document.getElementById("rv-site-"+id);
      const src=await (await window.fetch("chrome://browser/content/rosavio-control-host.js")).text();
