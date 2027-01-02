@@ -1,82 +1,82 @@
 {
   "de": [
     "Was ist neu in der Beta?",
-    "Vergleiche drei Seiten lokal mit KI und wähle Tab-Titel gemeinsam zum Gruppieren aus. Aurora leuchtet sanft. Prüfe blockierte Quellen und Prozessspeicher, vergleiche geschätzte Videogrößen und passe Schrift, Vorlesetempo und die Reihenfolge deiner Startseitenlinks an."
+    "Der KI-Assistent berechnet einfache ganzzahlige Aufgaben und eindeutige Restmengen lokal. So kann er ein Ergebnis nennen, das im Text fehlt. Der Schutz vor erfundenen Zahlen bleibt aktiv."
   ],
   "en-US": [
     "What’s new in the Beta?",
-    "Compare three pages with local AI and select tab titles together for grouping. Aurora glows softly. Check blocked sources and process memory, compare estimated video sizes and adjust text size, reading speed and the order of home page links."
+    "The AI assistant calculates simple integer expressions and clear remainder problems locally. It can now give a result missing from the text while still checking for invented numbers."
   ],
   "fr": [
     "Nouveautés de la bêta",
-    "Comparez trois pages avec l’IA locale et sélectionnez les titres des onglets à regrouper. Aurora s’anime en douceur. Consultez les sources bloquées et la mémoire du processus, comparez les tailles estimées des vidéos et réglez la taille du texte, la vitesse de lecture et l’ordre des liens d’accueil."
+    "L’assistant IA calcule localement les opérations simples sur les entiers et les quantités restantes sans ambiguïté. Il peut ainsi donner un résultat absent du texte tout en filtrant les nombres inventés."
   ],
   "es-ES": [
     "Novedades de la beta",
-    "Compara tres páginas con la IA local y selecciona varios títulos de pestañas para agruparlas. Aurora brilla suavemente. Consulta las fuentes bloqueadas y la memoria del proceso, compara tamaños estimados de vídeo y ajusta la letra, la velocidad de lectura y el orden de los enlaces de inicio."
+    "El asistente de IA calcula de forma local operaciones sencillas con enteros y cantidades restantes inequívocas. Así puede dar resultados que no aparecen en el texto y sigue filtrando cifras inventadas."
   ],
   "nl": [
     "Nieuw in de bèta",
-    "Vergelijk drie pagina’s met lokale AI en selecteer tabbladtitels samen om ze te groeperen. Aurora gloeit zacht. Bekijk geblokkeerde bronnen en procesgeheugen, vergelijk geschatte videogroottes en pas de tekstgrootte, voorleessnelheid en volgorde van startpaginalinks aan."
+    "De AI-assistent berekent eenvoudige sommen met gehele getallen en duidelijke resthoeveelheden lokaal. Zo kan hij een uitkomst geven die niet in de tekst staat en blijft de controle op verzonnen getallen actief."
   ],
   "it": [
     "Novità della beta",
-    "Confronta tre pagine con l’IA locale e seleziona insieme i titoli delle schede da raggruppare. Aurora si illumina delicatamente. Controlla fonti bloccate e memoria del processo, confronta le dimensioni stimate dei video e regola caratteri, velocità di lettura e ordine dei collegamenti iniziali."
+    "L’assistente IA calcola in locale semplici operazioni con numeri interi e quantità residue non ambigue. Può così fornire un risultato assente dal testo continuando a filtrare i numeri inventati."
   ],
   "pt-PT": [
     "Novidades da beta",
-    "Compara três páginas com a IA local e seleciona em conjunto os títulos dos separadores a agrupar. Aurora ganha um brilho suave. Consulta as fontes bloqueadas e a memória do processo, compara os tamanhos estimados dos vídeos e ajusta o tamanho do texto, a velocidade de leitura e a ordem das ligações da página inicial."
+    "O assistente de IA calcula localmente operações simples com inteiros e quantidades restantes inequívocas. Pode assim dar um resultado ausente do texto sem deixar de filtrar números inventados."
   ],
   "pl": [
     "Nowości w wersji beta",
-    "Porównaj trzy strony za pomocą lokalnej AI i zaznacz razem tytuły kart do grupowania. Aurora delikatnie świeci. Sprawdź zablokowane źródła i pamięć procesu, porównaj szacowane rozmiary filmów i ustaw wielkość tekstu, tempo czytania oraz kolejność linków na stronie startowej."
+    "Asystent AI lokalnie wykonuje proste działania na liczbach całkowitych i oblicza, ile zostało, gdy zadanie jest jednoznaczne. Może podać wynik spoza tekstu, nadal odrzucając zmyślone liczby."
   ],
   "cs": [
     "Novinky v betaverzi",
-    "Porovnejte tři stránky pomocí místní AI a vyberte společně názvy panelů pro seskupení. Aurora jemně září. Zkontrolujte blokované zdroje a paměť procesu, porovnejte odhadované velikosti videí a upravte velikost písma, rychlost čtení i pořadí odkazů na domovské stránce."
+    "Asistent AI místně počítá jednoduché příklady s celými čísly a jednoznačné úlohy na zbývající množství. Může tak uvést výsledek, který v textu chybí, a dál odmítá smyšlená čísla."
   ],
   "da": [
     "Nyt i betaen",
-    "Sammenlign tre sider med lokal AI, og vælg flere fanetitler til gruppering. Aurora lyser blidt. Se blokerede kilder og proceshukommelse, sammenlign anslåede videostørrelser, og tilpas tekststørrelse, læsehastighed og rækkefølgen af links på startsiden."
+    "AI-assistenten klarer enkle heltalsberegninger lokalt og beregner, hvor meget der er tilbage, når opgaven er entydig. Den kan give et resultat, som ikke står i teksten, og filtrerer stadig opdigtede tal fra."
   ],
   "sv-SE": [
     "Nytt i betan",
-    "Jämför tre sidor med lokal AI och välj flera fliktitlar för gruppering. Aurora lyser mjukt. Se blockerade källor och processminne, jämför uppskattade videostorlekar och justera textstorlek, läshastighet och länkarnas ordning på startsidan."
+    "AI-assistenten räknar lokalt med heltal och beräknar hur mycket som återstår i entydiga uppgifter. Den kan ge ett resultat som saknas i texten och filtrerar fortfarande bort påhittade tal."
   ],
   "nb-NO": [
     "Nytt i betaen",
-    "Sammenlign tre sider med lokal KI og velg flere fanetitler for gruppering. Aurora lyser svakt. Se blokkerte kilder og prosessminne, sammenlign anslåtte videostørrelser og juster tekststørrelse, lesehastighet og rekkefølgen på startsidens lenker."
+    "KI-assistenten regner lokalt med heltall og finner ut hvor mye som er igjen i entydige oppgaver. Den kan gi et resultat som mangler i teksten, og filtrerer fortsatt bort oppdiktede tall."
   ],
   "fi": [
     "Uutta beetaversiossa",
-    "Vertaa kolmea sivua paikallisella tekoälyllä ja valitse useita välilehtien otsikoita ryhmittelyä varten. Aurora hohtaa pehmeästi. Tarkista estetyt lähteet ja prosessin muisti, vertaa videoiden arvioituja kokoja ja säädä tekstikokoa, lukunopeutta ja aloitussivun linkkien järjestystä."
+    "Tekoälyavustaja laskee paikallisesti yksinkertaisia kokonaislukulaskuja ja yksiselitteisiä jäljelle jääviä määriä. Se voi antaa tekstistä puuttuvan tuloksen ja suodattaa silti keksityt luvut."
   ],
   "tr": [
     "Beta sürümündeki yenilikler",
-    "Yerel yapay zekâyla üç sayfayı karşılaştırın ve gruplamak için sekme başlıklarını birlikte seçin. Aurora hafifçe parlıyor. Engellenen kaynakları ve işlem belleğini inceleyin, tahmini video boyutlarını karşılaştırın, yazı boyutunu, okuma hızını ve ana sayfa bağlantılarının sırasını ayarlayın."
+    "Yapay zekâ asistanı basit tam sayı işlemlerini ve açıkça belirtilen kalan miktarları yerel olarak hesaplar. Böylece metinde olmayan bir sonucu verebilir ve uydurma sayıları engellemeye devam eder."
   ],
   "uk": [
     "Що нового в бета-версії?",
-    "Порівнюйте три сторінки за допомогою локального ШІ та вибирайте разом назви вкладок для групування. Aurora м’яко сяє. Перевіряйте заблоковані джерела й пам’ять процесу, порівнюйте орієнтовні розміри відео та змінюйте розмір тексту, швидкість читання й порядок посилань на домашній сторінці."
+    "ШІ-помічник локально виконує прості дії з цілими числами й обчислює залишок в однозначних задачах. Він може показати результат, якого немає в тексті, і далі відсіює вигадані числа."
   ],
   "el": [
     "Τι νέο υπάρχει στην έκδοση beta;",
-    "Συγκρίνετε τρεις σελίδες με τοπική ΤΝ και επιλέξτε μαζί τίτλους καρτελών για ομαδοποίηση. Το Aurora φωτίζεται απαλά. Ελέγξτε τις αποκλεισμένες πηγές και τη μνήμη διεργασίας, συγκρίνετε εκτιμώμενα μεγέθη βίντεο και ρυθμίστε το μέγεθος κειμένου, την ταχύτητα ανάγνωσης και τη σειρά συνδέσμων στην αρχική σελίδα."
+    "Ο βοηθός ΤΝ υπολογίζει τοπικά απλές πράξεις με ακεραίους και πόση ποσότητα απομένει σε σαφή προβλήματα. Μπορεί έτσι να δώσει αποτέλεσμα που λείπει από το κείμενο, ενώ συνεχίζει να απορρίπτει επινοημένους αριθμούς."
   ],
   "ja": [
     "ベータ版の新機能と修正",
-    "ローカルAIで3ページを比較し、グループ化するタブのタイトルをまとめて選択できます。Auroraが柔らかく光ります。ブロックした配信元とプロセスのメモリを確認し、動画の推定サイズを比較できます。文字サイズ、読み上げ速度、ホームのリンク順も変更できます。"
+    "AI アシスタントは、簡単な整数の計算や条件が明確な残りの個数の計算を端末上で行います。本文にない計算結果を示せるようになり、架空の数値を防ぐ機能も引き続き有効です。"
   ],
   "ko": [
     "베타의 새로운 기능과 수정 사항",
-    "로컬 AI로 세 페이지를 비교하고 그룹화할 탭 제목을 한꺼번에 선택하세요. Aurora가 은은하게 빛납니다. 차단된 출처와 프로세스 메모리를 확인하고 예상 동영상 크기를 비교하세요. 글자 크기, 읽기 속도, 홈 링크 순서도 조정할 수 있습니다."
+    "AI 도우미가 간단한 정수 연산과 조건이 명확한 나머지 수량을 기기에서 계산합니다. 본문에 없는 계산 결과도 알려 주며 지어낸 숫자는 계속 걸러냅니다."
   ],
   "ar": [
     "ما الجديد في النسخة التجريبية؟",
-    "قارن ثلاث صفحات بالذكاء الاصطناعي المحلي وحدد عناوين الألسنة معًا لتجميعها. تتوهج أورورا برفق. راجع المصادر المحظورة وذاكرة العملية وقارن أحجام الفيديو المقدّرة واضبط حجم الخط وسرعة القراءة وترتيب روابط الصفحة الرئيسية."
+    "يحسب مساعد الذكاء الاصطناعي محليًا العمليات البسيطة على الأعداد الصحيحة والكميات المتبقية في المسائل الواضحة. وبذلك يعرض نتيجة غير واردة في النص مع استمرار الحماية من الأرقام المختلقة."
   ],
   "he": [
     "מה חדש בגרסת הבטא?",
-    "אפשר להשוות שלושה דפים בעזרת בינה מלאכותית מקומית ולבחור יחד כותרות של לשוניות לקיבוץ. אורורה זוהרת בעדינות. אפשר לבדוק מקורות חסומים וזיכרון תהליך, להשוות גדלים משוערים של סרטונים ולשנות את גודל הטקסט, קצב ההקראה וסדר הקישורים בדף הבית."
+    "עוזר הבינה המלאכותית מבצע במכשיר חישובים פשוטים במספרים שלמים ומחשב כמה נשאר כשהשאלה ברורה. כך אפשר לקבל תוצאה שאינה מופיעה בטקסט תוך שמירה על ההגנה מפני מספרים מומצאים."
   ]
 }
