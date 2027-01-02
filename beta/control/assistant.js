@@ -2,6 +2,58 @@
 // Chrome UI only. Never read tabs, documents, clipboard or web messages.
 ;(async () => {
   // No document text, credentials, or user-controlled command ever reaches argv.
+  // Only derive numbers from a complete, unambiguous problem. Model text
+  // never participates in parsing, selecting operands or rendering the result.
+  function localArithmetic(lang, task, source, question) {
+    if (task !== "ask" || source.length > 300 || question.length > 180) return null;
+    const clean = s => s.normalize("NFC").trim().replace(/\s+/gu," ")
+      .replace(/[٠-٩]/gu,c=>String(c.charCodeAt(0)-1632)).toLocaleLowerCase(lang);
+    const text=clean(source), ask=clean(question).replace(/^¿/u,"").replace(/[?؟？;]$/u,"").trim();
+    const integer="(0|[1-9][0-9]{0,11})";
+    const formula = new RegExp("^"+integer+" *([+−×÷*/-]) *"+integer+"$","u").exec(ask);
+    const show = n => new Intl.NumberFormat(lang,{useGrouping:false}).format(n);
+    if (formula && (text===ask || text===formula[1]+" "+formula[3])) {
+      const a=BigInt(formula[1]), b=BigInt(formula[3]);
+      switch (formula[2]) {
+        case "+": return show(a+b);
+        case "-": case "−": return show(a-b);
+        case "*": case "×": return show(a*b);
+        case "/": case "÷": return b && a%b===0n ? show(a/b) : null;
+      }
+    }
+    // Total T, subset S, item N and two distinct categories A and B.
+    // Each question must name the remaining category, or explicitly ask for the remainder.
+    const rules={
+      de:["von T N sind S A und der rest ist B","wie viele Be N sind es","wie viele N sind B","wie viele bleiben übrig"],
+      "en-US":["of T N, S are A and the rest are B","how many N are B","how many B N are there","how many are left"],
+      fr:["sur T N, S sont A et les autres sont B","combien de N sont B","combien en reste-t-il"],
+      "es-ES":["de T N, S son A y el resto son B","cuántas N son B","cuántos N son B","cuántas quedan"],
+      nl:["van T N zijn er S A en de rest is B","hoeveel N zijn B","hoeveel blijven er over"],
+      it:["su T N, S sono A e le altre sono B","quante N sono B","quante ne restano"],
+      "pt-PT":["de T N, S são A e as restantes são B","quantas N são B","quantas restam"],
+      pl:["z T N S jest A, a pozostałe są B","ile N jest B","ile zostało"],
+      cs:["z T N je S A a zbytek je B","kolik N je B","kolik zbývá"],
+      da:["af T N er S A og resten er B","hvor mange N er B","hvor mange er der tilbage"],
+      "sv-SE":["av T N är S A och resten är B","hur många N är B","hur många är kvar"],
+      "nb-NO":["av T N er S A og resten er B","hvor mange N er B","hvor mange er igjen"],
+      fi:["T N, joista S on A ja loput ovat B","kuinka monta on jäljellä"],
+      tr:["T N içinden S tanesi A ve geri kalanı B","kaç tanesi B","kaç tane kaldı"],
+      uk:["з T N S A, а решта B","скільки N B","скільки залишилося"],
+      el:["από T N, S είναι A και τα υπόλοιπα B","πόσα N είναι B","πόσα απομένουν"],
+      ja:["T個のNのうちS個はAで残りはBです","BのNは何個ですか","残りは何個ですか"],
+      ko:["N T개 중 S개는 A이고 나머지는 B입니다","B N는 몇 개인가요","몇 개가 남았나요"],
+      ar:["من بين T N، S A والباقي B","كم عدد N B","كم بقي"],
+      he:["מתוך T N, S A והשאר B","כמה N B","כמה נשארו"]
+    };
+    const rule=rules[lang];
+    if (!Array.isArray(rule)) return null;
+    const pattern=rule[0].replace(/[TSNAB]/g,k=>"(?<"+k+">"+("TS".includes(k)?integer:"[\\p{L}\\p{M}]{1,32}")+")");
+    const g=new RegExp("^"+pattern+"$","u").exec(text.replace(/[.。]$/u,""))?.groups;
+    if (!g || g.A===g.B || +g.S>+g.T) return null;
+    if (!rule.slice(1).some(q=>q.replace(/[NB]/g,k=>g[k])===ask)) return null;
+    return show(BigInt(g.T)-BigInt(g.S));
+  }
+
   function verifyAnswer(source, task, output) {
     // Treat model output as untrusted plain text. Never reconstruct missing facts.
     const ids = text => [...new Set(text.match(/\[ID\s+[\p{L}\p{N}_.:/-]+\]/giu) || [])];
@@ -345,9 +397,15 @@
       const timeout = setTimeout(()=>request.abort(),600000);
       let failure = w[11];
       try {
-        const answer=await offline({lang,task:task(),text:text.value,question:question.hidden?"":question.value},request.signal);
-        failure = w[12];
-        if (!verifyAnswer(text.value, task(), answer.text)) throw Error();
+        const value = localArithmetic(lang, task(), text.value, question.value);
+        let answer;
+        if (value !== null) {
+          answer = {text:value};
+        } else {
+          answer=await offline({lang,task:task(),text:text.value,question:question.hidden?"":question.value},request.signal);
+          failure = w[12];
+          if (!verifyAnswer(text.value, task(), answer.text)) throw Error();
+        }
         if (active !== request) return;
         // Keep original whitespace and copy text. Never interpret model output as HTML.
         const parts=document.createDocumentFragment();
