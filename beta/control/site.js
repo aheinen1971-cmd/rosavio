@@ -170,6 +170,25 @@
         denied = SitePermissions.getAllForBrowser(browser).filter(p => p.state === SitePermissions.BLOCK).length;
       } catch {}
       line(t[11] + " · " + blocked);
+      if(blocked>0){
+        const details=document.createElementNS("http://www.w3.org/1999/xhtml","details");
+        details.id="rv-blocked-radar";
+        const summary=document.createElementNS(details.namespaceURI,"summary");
+        summary.textContent=t[2]+" · "+uri.displayHost;
+        details.append(summary);
+        try{
+          const hosts=new Set();
+          for(const [origin,rows] of Object.entries(JSON.parse(browser.getContentBlockingLog()))){
+            if(!rows.some(row=>row[1]===true))continue;
+            try{const u=new URL(origin);if(/^https?:$/.test(u.protocol))hosts.add(u.hostname)}catch{}
+          }
+          for(const host of [...hosts].sort()){
+            const item=document.createElementNS(details.namespaceURI,"div");
+            item.textContent=host;item.dir="ltr";details.append(item);
+          }
+          if(hosts.size)box.append(details);
+        }catch{}
+      }
       line(t[4] + " · " + denied);
       if(!priv && uri.scheme==="https"){
         if(watches.get(browser)?.unavailable) line("⚠ " + t[15]);
@@ -190,6 +209,18 @@
     }
     for (const [host,count] of [...hosts].sort((a,b)=>b[1]-a[1]).slice(0,3)) {
       line(host + " × " + count);
+    }
+    const memory=x(box,"description","memory");
+    memory.hidden=true;
+    const global=browser.browsingContext?.currentWindowGlobal;
+    if(global && !priv && ["http","https"].includes(uri.scheme)){
+      ChromeUtils.requestProcInfo().then(info=>{
+        if(!memory.isConnected||browser!==gBrowser.selectedBrowser||browser.browsingContext?.currentWindowGlobal!==global)return;
+        const proc=info.children.find(p=>p.pid===global.osPid);
+        if(!Number.isFinite(proc?.memory)||proc.memory<=0)return;
+        memory.textContent=window.rvOrbitWords[2]+" · "+new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(proc.memory/1048576)+" MiB";
+        memory.hidden=false;
+      }).catch(()=>{});
     }
     action(t[5] + " · CPU / RAM", performanceView, "performance");
     action((rail.hidden ? "" : "✓ ") + t[8],toggle,"toggle");

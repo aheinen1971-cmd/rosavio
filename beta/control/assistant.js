@@ -146,6 +146,23 @@
     add("summary",studio?.[8]||words[46],reading);
     const article=add("article","",reading);article.dir="auto";
     reading.ontoggle=()=>{article.textContent=reading.open?text.value:""};
+    const orbit=window.rvOrbitWords;
+    const rateLabel=add("label",orbit?.[4]||studio?.[3],reading);
+    const rate=add("select","",rateLabel);rate.id="rv-read-rate";
+    for(const n of [0.75,1,1.25,1.5,2]){
+      const option=add("option",numbers.format(n)+"×",rate);
+      option.value=String(n);option.selected=n===1;
+    }
+    const scale=add("button","A+",reading);
+    scale.setAttribute("aria-pressed","false");
+    scale.onclick=e=>{
+      if(!e.isTrusted)return;
+      const big=scale.getAttribute("aria-pressed")!=="true";
+      scale.setAttribute("aria-pressed",String(big));
+      scale.textContent=big?"A−":"A+";
+      article.style.fontSize=big?"1.35em":"";
+      article.style.lineHeight=big?"1.8":"";
+    };
     let speech,linuxVoice=false;
     const espeak="/usr/bin/espeak-ng";
     const voiceLang=lang.split("-")[0];
@@ -157,7 +174,7 @@
       refreshVoice();
       try{
         const {Subprocess}=ChromeUtils.importESModule("resource://gre/modules/Subprocess.sys.mjs");
-        const proc=await Subprocess.call({command:espeak,arguments:["-v",voiceLang,"-b","1","--stdin"]});
+        const proc=await Subprocess.call({command:espeak,arguments:["-v",voiceLang,"-s",String(Math.round(175*Number(rate.value))),"-b","1","--stdin"]});
         if(speech!==token||!dialog.isConnected){proc.kill(0);return}
         token.proc=proc;
         await proc.stdin.write(value.replace(/[\x00-\x08\x0b-\x1f]/g," ").replace(/\[\[/g,"[ ["));
@@ -185,56 +202,81 @@
       const voice=voices()[0],value=result.textContent||text.value.trim();
       if(linuxVoice&&value&&!active){readLinux(value);return}
       if(!voice||!value||active||window.speechSynthesis.speaking||window.speechSynthesis.pending)return;
-      speech=new SpeechSynthesisUtterance(value);speech.voice=voice;speech.lang=voice.lang;
+      speech=new SpeechSynthesisUtterance(value);speech.rate=Number(rate.value);speech.voice=voice;speech.lang=voice.lang;
       speech.onend=speech.onerror=()=>{speech=null;refreshVoice()};
       window.speechSynthesis.speak(speech);refreshVoice();
     };
     text.addEventListener("input",()=>{hush();sources.hidden=true;result.replaceChildren();refreshVoice()});
     function showPair(parts,hosts){
-      const combined="A:\n"+parts[0]+"\n\nB:\n"+parts[1];
+      const combined=parts.map((p,i)=>"ABC"[i]+":\n"+p).join("\n\n");
       text.value=combined;sources.replaceChildren();sources.hidden=false;
-      for(let i=0;i<2;i++)add("bdi",(i?"B":"A")+" · "+hosts[i],sources);
+      for(let i=0;i<parts.length;i++)add("bdi","ABC"[i]+" · "+hosts[i],sources);
       const swap=add("button",studio[7],sources);
       swap.onclick=e=>{
         if(!e.isTrusted||active||text.value!==combined)return;
         hush();result.replaceChildren();showPair([...parts].reverse(),[...hosts].reverse());refresh();
       };
     }
-    const other=add("select","");other.hidden=true;
+    const other=add("select","");other.id="rv-compare-source";other.hidden=true;
     other.setAttribute("aria-label",extra[6]);
+    const triple=add("button",orbit?.[5]||extra[6]);
+    triple.id="rv-compare-three";
+    let third=null;
+    const hint=add("bdi","");hint.hidden=true;other.before(hint);
+    const restorePair=()=>{hint.hidden=true;third=null;other.hidden=true;other.disabled=false};
     let candidates=[];
     const usable=b=>b&&b.isConnected&&["https","http"].includes(b.currentURI.scheme)&&
       b.browsingContext?.originAttributes.userContextId===gBrowser.selectedBrowser.browsingContext?.originAttributes.userContextId;
-    compare.onclick=e=>{
-      if(!e.isTrusted||active||text.value||question.value)return;
-      other.hidden=!other.hidden;
-      if(other.hidden)return;
+    function choose(e,three){
+      if(!e.isTrusted||active||other.disabled||text.value||question.value)return;
+      const hide=!other.hidden&&Boolean(third)===three;
+      restorePair();
+      if(hide)return;
+      other.hidden=false;
       other.replaceChildren();
       candidates=gBrowser.visibleTabs.filter(tab=>!tab.closing&&!tab.hasAttribute("pending")&&tab!==gBrowser.selectedTab&&usable(tab.linkedBrowser))
         .map(tab=>[tab,tab.linkedBrowser.browsingContext.currentWindowGlobal]);
-      add("option","B · "+extra[6],other);
+      add("option",three?"B · "+orbit[5]:"B · "+extra[6],other);
       for(const [tab] of candidates)add("option",tab.label+" · "+tab.linkedBrowser.currentURI.displayHost,other);
-      if(!candidates.length)status.textContent=words[50];
+      other.setAttribute("aria-label",other.options[0].textContent);
+      if(candidates.length<(three?2:1)){status.textContent=words[50];other.hidden=true;return}
+      third=three?[]:null;
     };
+    compare.onclick=e=>choose(e,false);
+    triple.onclick=e=>choose(e,true);
     other.onchange=async e=>{
       if(!e.isTrusted||active||text.value||question.value||!other.selectedIndex)return;
       const [tab,b]=candidates[other.selectedIndex-1],source=gBrowser.selectedBrowser;
       const a=source.browsingContext.currentWindowGlobal;
-      const valid=()=>!active&&!text.value&&!question.value&&dialog.isConnected&&source===gBrowser.selectedBrowser&&
+      if(third&&!third.length){
+        third=[tab,b,source,a];
+        other.options[other.selectedIndex].disabled=true;
+        hint.textContent="B · "+tab.label;
+        hint.hidden=false;
+        other.options[0].textContent="C · "+orbit[5];
+        other.setAttribute("aria-label",other.options[0].textContent);
+        other.selectedIndex=0;
+        return;
+      }
+      const c=third;
+      const thirdOK=()=>!c||(c[0]!==tab&&c[2]===source&&c[3]===a&&usable(c[0].linkedBrowser)&&
+        !c[0].closing&&gBrowser.visibleTabs.includes(c[0])&&c[0].linkedBrowser.browsingContext.currentWindowGlobal===c[1]);
+      const valid=()=>thirdOK()&&!active&&!text.value&&!question.value&&dialog.isConnected&&source===gBrowser.selectedBrowser&&
         usable(source)&&usable(tab.linkedBrowser)&&gBrowser.visibleTabs.includes(tab)&&!tab.closing&&
         source.browsingContext.currentWindowGlobal===a&&tab.linkedBrowser.browsingContext.currentWindowGlobal===b;
       other.disabled=true;
       try{
         if(!valid())throw Error();
-        const parts=await Promise.all([a,b].map(g=>g.getActor("RosavioPlus").sendQuery("RosavioPlus:Page",{compare:true})));
+        const parts=await Promise.all((c?[a,c[1],b]:[a,b]).map(g=>g.getActor("RosavioPlus").sendQuery("RosavioPlus:Page",{compare:true})));
         if(!valid()||parts.some(v=>typeof v!=="string"||!v.trim()))throw Error();
-        const clip=v=>v.slice(0,1990).replace(/[\uD800-\uDBFF]$/u,"");
+        const limit=c?1325:1990;
+        const clip=v=>v.slice(0,limit).replace(/[\uD800-\uDBFF]$/u,"");
         text.value="A:\n"+clip(parts[0])+"\n\nB:\n"+clip(parts[1]);
-        if(studio)showPair(parts.map(clip),[source.currentURI.displayHost,tab.linkedBrowser.currentURI.displayHost]);
-        question.value=extra[7];choices[2].checked=true;
-        result.textContent="";status.textContent=parts.some(v=>v.length>1990)?"⚠ "+numbers.format(1990)+" × 2":"";
+        if(studio)showPair(parts.map(clip),[source.currentURI.displayHost,...(c?[c[0].linkedBrowser.currentURI.displayHost]:[]),tab.linkedBrowser.currentURI.displayHost]);
+        question.value=c?orbit[6]:extra[7];choices[2].checked=true;
+        result.textContent="";status.textContent=parts.some(v=>v.length>limit)?"⚠ "+numbers.format(limit)+" × "+parts.length:"";
         other.hidden=true;text.focus();
-      }catch{status.textContent=words[50]}finally{other.disabled=false;refresh()}
+      }catch{status.textContent=words[50]}finally{restorePair();refresh()}
     };
     const page=add("button",words[46]);
     page.id="rv-use-page";
@@ -263,7 +305,8 @@
       if(active)hush();
       refreshVoice();
       compare.disabled=!!active||!!text.value||!!question.value;
-      if(compare.disabled)other.hidden=true;
+      triple.disabled=compare.disabled||!orbit||!studio;
+      if(compare.disabled)restorePair();
       page.disabled=!!active||!!text.value;
       question.hidden = task() !== "ask";
       run.disabled = !!active || !text.value.trim() || (!question.hidden && !question.value.trim());
